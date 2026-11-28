@@ -519,7 +519,7 @@
     }
     const position = hash >>> 0;
     const side = position & 1 ? "right" : "left";
-    const inset = 3 + ((position >>> 1) % 3);
+    const inset = 1 + ((position >>> 1) % 2);
     const height = 22 + ((position >>> 3) % 57);
     return `<span class="item-starlight" aria-hidden="true" style="${side}:${inset}px;top:${height}%">✦</span>`;
   }
