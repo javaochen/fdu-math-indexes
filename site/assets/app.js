@@ -442,6 +442,26 @@
     kongzhi: "blackboard", shuwuli: "blackboard", youhua: "blackboard", feixianxing: "blackboard",
   };
 
+  const BOOK_MARKS = {
+    shufen1: "lim", shufen: "∫", gaodai: "det", gaodai_fudao: "A⁻¹",
+    changwei: "ẋ", choudai: "G/H", fubian: "ℂ", shibian: "μ",
+    tuopu: "∪", gailv: "ℙ", fanhan: "‖T‖", weifenjihe: "∇",
+    NumericalDE: "Δt", feixianxing: "↻", kongzhi: "Ax", shuwuli: "∂", youhua: "min",
+  };
+
+  function coverMark(book) {
+    return `<span class="cover-mark" aria-hidden="true">${esc(BOOK_MARKS[book.id] || "∑")}</span>`;
+  }
+
+  function firstExerciseLink(book) {
+    for (const chapter of book.chapters || []) {
+      if (chapter.exercises?.status === "ready") return sectionUrl(book.id, chapterExerciseId(chapter), true);
+      const section = chapter.sections.find((s) => exerciseInfo(s).status === "ready");
+      if (section) return sectionUrl(book.id, section.id, true);
+    }
+    return "";
+  }
+
   function setBookBackground(meta) {
     document.body.dataset.bg = meta
       ? (meta.id === "none" ? "none" : BOOK_BG[meta.id] || "library")
@@ -634,39 +654,6 @@
   }
 
   const PHRASES = {
-    home: [
-      "看一条，考自己一次。",
-      "先自己证，再往下看。",
-      "合上书，把结论讲出来。",
-      "把定理当问题做。",
-      "读到结论，先停三秒。",
-    ],
-    section: [
-      "先自己证一遍，再看下文。",
-      "遮住结论，试着复述。",
-      "先想条件，再想结论。",
-      "回忆证明的第一步。",
-      "试着举一个例子。",
-      "再找一个反例。",
-      "把这条改写成问题考自己。",
-      "合上书，能说出它吗？",
-      "它和上一节哪条连着？",
-      "条件少一个，还成立吗？",
-      "先猜结论，再对照。",
-      "用一句话说出它在做什么。",
-    ],
-    book: [
-      "选一节，先测自己。",
-      "从一条结论开始，自己证。",
-      "先看目录，回忆这一章。",
-    ],
-    exercise: [
-      "先动手，再对照。",
-      "写完再翻答案。",
-      "先做一遍，再检查条件。",
-      "别只看，先算。",
-      "给自己计时，做完再停。",
-    ],
     search: [
       "搜到后先回忆，再点开。",
       "先猜结论，再对照原文。",
@@ -686,10 +673,6 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  function sectionTagline() {
-    return pickPhrase("section");
-  }
-
   function sectionHead(s, items) {
     setExerciseView(false);
     setTopbarCopy("section");
@@ -707,7 +690,6 @@
         <span>${esc(s.chapterTitle)}</span>
         <span>${s.items.length} 个条目${items.length !== s.items.length ? `（当前显示 ${items.length}）` : ""}</span>
         ${s.pages ? `<span>原书 p.${esc(s.pages)}</span>` : ""}`,
-      tagline: sectionTagline(),
       tabs: sectionTabs(s),
       extra: `<div class="filters">${chips}${defsBtn}</div>`,
       copy: copyButton("section", "复制本小节", "复制本小节全部条目（含小标题与导语）的 Markdown/LaTeX 源码"),
@@ -847,6 +829,7 @@
     const secs = (meta.chapters || []).flatMap((c) => c.sections);
     const exerciseCount = meta.exercise_count || 0;
     const first = secs[0];
+    const firstExercise = firstExerciseLink(meta);
     const blocks = (meta.chapters || []).map((ch) => `
       <section class="bh-chap" id="chapter-${esc(String(ch.no))}">
         <h2 class="bh-chap-head"><span class="bh-chap-no">${esc(String(ch.no))}</span>
@@ -866,16 +849,19 @@
       </section>`).join("");
     $("#view").innerHTML = `
       <div class="book-home">
-        <header class="bh-head">
-          ${avatar(meta, "avatar-xl")}
+        <header class="bh-head" data-cover="${esc(BOOK_BG[meta.id] || "library")}">
+          ${coverMark(meta)}
           <div class="bh-info">
             <h1>${esc(meta.title)}</h1>
             <div class="bh-meta">${esc(meta.author || "作者待确认")} · ${(meta.chapters || []).length} 章 · ${secs.length} 节 · ${meta.count || 0} 条${exerciseCount ? ` · 习题 ${exerciseCount} 题` : ""}</div>
-            ${meta.note ? `<p class="book-note">${esc(meta.note)}</p>` : ""}
-            <p class="page-tagline">${esc(pickPhrase("book"))}</p>
+            ${meta.note ? `<p class="bh-note">${esc(meta.note)}</p>` : ""}
+            ${first ? `<nav class="bh-start" aria-label="进入书籍">
+              <a class="bh-read" href="${esc(sectionUrl(meta.id, first.id))}">开始阅读 <span aria-hidden="true">→</span></a>
+              ${firstExercise ? `<a href="${esc(firstExercise)}">开始做题 <span aria-hidden="true">→</span></a>` : ""}
+            </nav>` : ""}
           </div>
         </header>
-        ${first ? `<p class="bh-start"><a href="#/${esc(meta.id)}/${esc(first.id)}">开始阅读 →</a></p>` : `<div class="empty">这本书还没有录入条目。</div>`}
+        ${first ? "" : `<div class="empty">这本书还没有录入条目。</div>`}
         <div class="bh-index">${blocks}</div>
       </div>`;
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.short || meta.title)}</b>`;
@@ -1140,15 +1126,20 @@
     const total = BOOKS.reduce((a, b) => a + b.count, 0);
     const exerciseTotal = BOOKS.reduce((sum, b) => sum + (b.exercise_count || 0), 0);
     const cards = BOOKS.map((b) => {
-      const first = b.chapters && b.chapters[0] && b.chapters[0].sections[0];
       const href = `#/${b.id}`;
       const secCount = (b.chapters || []).reduce((a, c) => a + c.sections.length, 0);
       const exerciseCount = b.exercise_count || 0;
-      return `<a class="book-card${b.count ? "" : " empty"}" href="${href}" title="${esc(b.title)} ${b.author ? "· " + esc(b.author) : ""}">
-        <div class="bc-head">${avatar(b)}<span class="bc-title">${esc(b.title)}</span></div>
-        <div class="bc-author">${esc(b.author || "")}</div>
-        <div class="bc-meta">${b.chapters.length} 章 · ${secCount} 节 · ${b.count ? `${b.count} 条` : "待录入"}${exerciseCount ? ` · 习题 ${exerciseCount} 题` : ""}</div>
-        ${b.note ? `<p class="bc-note">${esc(b.note)}</p>` : ""}
+      return `<a class="book-card${b.count ? "" : " is-unavailable"}" href="${esc(href)}">
+        <div class="bc-cover" data-cover="${esc(BOOK_BG[b.id] || "library")}">
+          ${coverMark(b)}
+          <h2 class="bc-title">${esc(b.title)}</h2>
+          ${b.author ? `<span class="bc-author">${esc(b.author)}</span>` : ""}
+        </div>
+        <div class="bc-foot">
+          <span class="bc-meta">${b.chapters.length} 章 · ${secCount} 节 · ${b.count ? `${b.count} 条` : "待录入"}${exerciseCount ? ` · ${exerciseCount} 道习题` : ""}</span>
+          <span class="bc-arrow" aria-hidden="true">↗</span>
+          ${b.note ? `<p class="bc-note">${esc(b.note)}</p>` : ""}
+        </div>
       </a>`;
     }).join("");
     $("#view").innerHTML = `
@@ -1156,11 +1147,9 @@
         <div class="home-head">
           <h1>${esc(SITE.title || "数学命题索引")}</h1>
           <p class="home-sub">${esc(SITE.subtitle || "")}</p>
-          <p class="home-manifesto">${esc(pickPhrase("home"))}</p>
-          <p class="home-stat">共 ${BOOKS.length} 本书 · ${total} 条命题${exerciseTotal ? ` · ${exerciseTotal} 道习题` : ""} · 每一条都能当题做</p>
+          <p class="home-stat">${BOOKS.length} 本教材 · ${total} 个正文条目${exerciseTotal ? ` · ${exerciseTotal} 道习题` : ""}</p>
         </div>
         <div class="book-grid">${cards}</div>
-        <p class="home-tip">点击书名进入。<kbd>/</kbd> 搜索全部条目，<kbd>s</kbd> 切换源码，条目右上角“复制”直接取走 Markdown/LaTeX，顶栏“复制小节”一次取走整节（含节级习题），习题页可复制本节/本章习题。</p>
       </div>`;
     $("#crumbs").innerHTML = `<b>全部书目</b>`;
     document.querySelectorAll(".book-btn").forEach((x) => x.classList.remove("active"));
@@ -1209,7 +1198,6 @@
       meta: `<span>${esc(s.book.title)}${s.book.author ? ` · ${esc(s.book.author)}` : ""}</span>
         <span>${esc(s.chapterTitle || "")}</span>
         <span>${esc(exerciseLabel(s))}</span>${info.pages ? `<span>原书 p.${esc(info.pages)}</span>` : ""}`,
-      tagline: pickPhrase("exercise"),
       tabs: sectionTabs(s, true),
       copy: items.length ? copyButton("exercises", "复制本节习题", "复制本节全部习题的 Markdown/LaTeX 源码") : "",
     });
@@ -1270,7 +1258,6 @@
           const sec = findSection(s.book, sid);
           return `<a href="${esc(sectionUrl(s.book.id, sid))}">${esc(sid)}${sec ? ` ${esc(sec.title)}` : ""}</a>`;
         }).join(" · ")}</span>` : ""}`,
-      tagline: pickPhrase("exercise"),
       tabs: sectionTabs(s, true),
       copy: allItems.length ? copyButton("exercises", "复制本章习题", "复制本章全部习题（含所有主题）的 Markdown/LaTeX 源码") : "",
     });
