@@ -248,6 +248,8 @@ $$C_1d_{S_1}(x,y)\leqslant d_{S_2}(x,y)\leqslant C_2d_{S_1}(x,y),\qquad\forall x
 
 （iii）$B[a,b]$：区间 $[a,b]$ 上有界函数全体。
 
+**定义 (光滑函数与紧支撑函数空间)** @11
+
 （iv）$C^{\infty}(U)$，$C_c(U)$ 与 $C_c^{\infty}(U)$：对于 $\mathbb{R}^n$ 中开集 $U$，其上的无限次可微函数全体记为 $C^{\infty}(U)$。对于 $U$ 中函数 $f$，若它的**支撑集**$$\operatorname{supp} f \stackrel{\text{def}}{=} \text{子集 } \{x\in U: f(x)\neq 0\}\ \text{在}\ \mathbb{R}^n\ \text{中的闭包}$$是 $U$ 的一个紧子集，则称 $f$ 是**紧支撑**的。$U$ 上紧支撑的连续函数全体记作 $C_c(U)$。对于 $C_c(U)$ 中一个函数 $f$，如果延拓定义 $f$ 在 $U$ 外的值总为零，那么可以将其视为 $C_c(\mathbb{R}^n)$ 中的一个元素。令 $C_c^{\infty}(U)=C_c(U)\cap C^{\infty}(U)$ 为无限次可微的紧支撑函数。利用零延拓可将 $C_c^{\infty}(U)$ 视为 $C^{\infty}(\mathbb{R}^n)$ 的一个线性子空间。
 
 **例 1.2.4 (数列空间)** @11
@@ -266,9 +268,11 @@ $$C_1d_{S_1}(x,y)\leqslant d_{S_2}(x,y)\leqslant C_2d_{S_1}(x,y),\qquad\forall x
 
 显然，$c_{00}\subset l^p\subset c_0\subset c\subset l^{\infty}\subset\mathbb{R}^{\infty}$。
 
-**定义 1.2.1 (Hamel 基)** @12
+**定义 (线性无关组)** @12
 
 对于线性空间 $X$，$X$ 中的**线性无关组**是指 $X$ 中的一些元素构成的子集 $A$，使得子集 $A$ 中任意一个元素都不能被 $A$ 中其他有限个元素线性表出。这也是说，子集 $\{x_\lambda\}$ 是 $X$ 的线性无关组当且仅当 $\{x_\lambda\}$ 的任意有限子集 $\{x_{\lambda_1},x_{\lambda_2},\cdots,x_{\lambda_n}\}$ 是线性无关组。
+
+**定义 1.2.1 (Hamel 基)** @12
 
 我们称线性空间 $X$ 上的一个极大线性无关组为空间 $X$ 的一组 **Hamel（哈梅尔）基**。若 $X$ 的某个 Hamel 基中只有有限个元素，则称 $X$ 是**有限维线性空间**，否则称其为**无限维线性空间**。
 
@@ -289,6 +293,8 @@ $\mathcal{F}=\{1,x,\cdots,x^n,\cdots\}$ 是多项式空间 $P[x]$ 的一个线�
 （iii）对任意 $x,y\in X$，$\|x+y\|\leqslant\|x\|+\|y\|$，
 
 则称 $\|\cdot\|$ 为 $X$ 上的**半范数**，$X$ 称为**半赋范空间**。若 $\|\cdot\|$ 还满足$$\|x\|=0\quad\text{当且仅当}\quad x=0,$$则称 $\|\cdot\|$ 为 $X$ 上的**范数**，$(X,\|\cdot\|)$ 称为**赋范线性空间**。
+
+**注 (范数诱导的度量与范数的连续性)** @12
 
 线性空间上的范数诱导了这个空间上的度量 $d(x,y)=\|x-y\|$。显然这个度量具有平移不变性，即 $d(x,y)=d(x+z,y+z)$。而且，若 $x_n$ 按度量 $d$ 收敛于 $x_0$，由三角不等式可得 $\|x_n\|\to\|x_0\|$。换言之，$\|\cdot\|$ 在度量 $d$ 给出的拓扑下是连续的。
 
@@ -3568,7 +3574,11 @@ $$|a_1f_1(x)+a_2f_2(x)+\cdots+a_nf_n(x)|\leqslant M.$$
 
 **例 3.3.3 (矩阵的共轭转置)** @133
 
-设 $\mathbb{C}^n$ 是 $n$ 维复 Hilbert 空间，$e_1,e_2,\cdots,e_n$ 是 $\mathbb{C}^n$ 的标准正交基，设 $T$ 是 $\mathbb{C}^n$ 到 $\mathbb{C}^n$ 的线性算子（这时 $T$ 是有界的）。由于 $e_1,e_2,\cdots,e_n$ 是 $\mathbb{C}^n$ 的基，$T$ 是线性算子，所以 $Te_\mu$（$\mu=1,2,\cdots,n$）的值就决定了算子 $T$。如果$$T\begin{pmatrix}e_1\\ e_2\\ \vdots\\ e_n\end{pmatrix}=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{pmatrix}\begin{pmatrix}e_1\\ e_2\\ \vdots\\ e_n\end{pmatrix},\tag{3.9}$$当 $x\in\mathbb{C}^n$，$y=Tx$，$x,y$ 用 $e_1,e_2,\cdots,e_n$ 表示时，即 $x=\sum\limits_{\nu=1}^{n}x_\nu e_\nu$，$y=\sum\limits_{\nu=1}^{n}y_\nu e_\nu$ 时，由 (3.9) 式就得到$$(y_1,y_2,\cdots,y_n)=(x_1,x_2,\cdots,x_n)\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{pmatrix}.\tag{3.10}$$
+设 $\mathbb{C}^n$ 是 $n$ 维复 Hilbert 空间，$e_1,e_2,\cdots,e_n$ 是 $\mathbb{C}^n$ 的标准正交基，设 $T$ 是 $\mathbb{C}^n$ 到 $\mathbb{C}^n$ 的线性算子（这时 $T$ 是有界的）。由于 $e_1,e_2,\cdots,e_n$ 是 $\mathbb{C}^n$ 的基，$T$ 是线性算子，所以 $Te_\mu$（$\mu=1,2,\cdots,n$）的值就决定了算子 $T$。如果$$T\begin{pmatrix}e_1\\ e_2\\ \vdots\\ e_n\end{pmatrix}=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{pmatrix}\begin{pmatrix}e_1\\ e_2\\ \vdots\\ e_n\end{pmatrix},\tag{3.9}$$
+
+**例 (线性算子在正交基下的坐标公式)** @133
+
+当 $x\in\mathbb{C}^n$，$y=Tx$，$x,y$ 用 $e_1,e_2,\cdots,e_n$ 表示时，即 $x=\sum\limits_{\nu=1}^{n}x_\nu e_\nu$，$y=\sum\limits_{\nu=1}^{n}y_\nu e_\nu$ 时，由 (3.9) 式就得到$$(y_1,y_2,\cdots,y_n)=(x_1,x_2,\cdots,x_n)\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{pmatrix}.\tag{3.10}$$
 
 **定义 (线性算子的表示矩阵与矩阵元)** @133
 
@@ -3766,6 +3776,8 @@ $$\|T_j^*T_k\|\leqslant\alpha_{j-k}^2,\qquad\|T_jT_k^*\|\leqslant\beta_{j-k}^2,\
 
 （i）如果 $\lambda I-T$ 是 $X$ 上的可逆算子，即 $\lambda I-T$ 是 $X$ 上的双射，且它的逆算子 $(\lambda I-T)^{-1}$ 是 $X$ 上的有界线性算子，则称 $\lambda$ 是 $T$ 的**正则点**，并称 $R_\lambda(T)=(\lambda I-T)^{-1}$ 是 $T$ 的**预解算子**．
 
+**定义 (谱点、预解集与谱集)** @141
+
 （ii）不是正则点的复数 $\lambda$ 称为 $T$ 的**谱点**．
 
 （iii）复平面上正则点全体称为 $T$ 的**预解集**，记为 $\rho(T)$．
@@ -3786,11 +3798,17 @@ $$\|T_j^*T_k\|\leqslant\alpha_{j-k}^2,\qquad\|T_jT_k^*\|\leqslant\beta_{j-k}^2,\
 
 （i）设 $T$ 是 Banach 空间 $X$ 上的有界线性算子．对于数 $a\neq 0,b$，由于 $\lambda I-(b+aT)$ 可逆当且仅当 $\dfrac{\lambda-b}{a}I-T$ 可逆，故$$\rho(b+aT)=b+a\rho(T),\qquad \sigma(b+aT)=b+a\sigma(T).$$
 
+**例 (有界算子乘积的可逆性)** @142
+
 （ii）设 $T_1,T_2$ 是 Banach 空间 $X$ 上的有界线性算子，若 $T_1$ 和 $T_2$ 同时可逆，则乘积 $T_1T_2$ 也是可逆的，$T_2^{-1}T_1^{-1}$ 就是 $T_1T_2$ 的逆．逆命题一般不成立（见例 3.2.1）．
 
 但在 $T_1T_2=T_2T_1$ 的情况下，$T_1T_2$ 可逆当且仅当 $T_1$ 和 $T_2$ 同时可逆．
 
+**例 (共轭算子的谱与预解集)** @142
+
 （iii）设 $X$ 为 Banach 空间，$T\in\mathfrak{B}(X)$．由于 $\lambda I_X-T$ 可逆等价于 $\lambda I_{X^*}-T^*$ 可逆，故 $\rho(T)=\rho(T^*)$，$\sigma(T)=\sigma(T^*)$．对于 Hilbert 空间 $H$ 上有界线性算子 $T$，类似可得 $\rho(T)=\rho(T^*)$ 及 $\sigma(T)=\sigma(T^*)$．
+
+**例 (逆算子的谱)** @142
 
 （iv）对 Banach 空间 $X$ 上可逆算子 $T$，由于 $\lambda\neq 0$ 时，$\lambda I_X-T^{-1}$ 可逆当且仅当 $T-\dfrac1\lambda I_X$ 可逆，故$$\sigma(T^{-1})=\left\{\lambda\in\mathbb{C}:\frac1\lambda\in\sigma(T)\right\}.$$
 
@@ -3986,7 +4004,15 @@ Gel'fand 在 Banach 代数的框架下给出了谱半径的准确公式．
 
 **注 (无限维算子的谱分析与不变闭子空间问题)** @152
 
-我们自然希望对照这个理论，对于无限维 Banach 空间上的有界线性算子搞清楚算子的结构，建立起相应的谱分析，这个问题的研究一直是泛函分析的一个重要课题．20 世纪二三十年代已经在两个方面建立起基本理论，其一是相当于是有限维空间中的自共轭矩阵，酉矩阵，正常矩阵的对角化，建立起 Hilbert 空间中正常算子（特别是自伴算子、酉算子）的谱分解理论，其二是由对积分方程的研究产生的紧算子的谱分析．对于一般的有界线性算子，有下面的基本问题：
+我们自然希望对照这个理论，对于无限维 Banach 空间上的有界线性算子搞清楚算子的结构，建立起相应的谱分析，这个问题的研究一直是泛函分析的一个重要课题．
+
+**注 (正规算子和紧算子谱分析的起源)** @152
+
+20 世纪二三十年代已经在两个方面建立起基本理论，其一是相当于是有限维空间中的自共轭矩阵，酉矩阵，正常矩阵的对角化，建立起 Hilbert 空间中正常算子（特别是自伴算子、酉算子）的谱分解理论，其二是由对积分方程的研究产生的紧算子的谱分析．
+
+**注 (Enflo 对不变闭子空间问题的回答)** @152
+
+对于一般的有界线性算子，有下面的基本问题：
 
 问题 I：在无限维的复 Banach 空间中，是否每个有界线性算子都一定存在非平凡的不变闭子空间？
 
@@ -4372,7 +4398,11 @@ $$(Tf)(s)=\int_a^bK(s,t)f(t)\,\mathrm dt,\qquad\forall f\in L^p[a,b]$$
 
 设积分核 $K(x,y)\in L^2(E)$，其中 $E=[a,b]\times[a,b]$，则 $L^2[a,b]$ 上算子$$(Tf)(x)=\int_{[a,b]}K(x,y)f(y)\,\mathrm{d}y,\qquad \forall f\in L^2[a,b]$$是紧的。那么对固定的 $g(x)\in L^2[a,b]$ 及 Fredholm 方程$$\lambda\int_{[a,b]}K(x,y)f(y)\,\mathrm{d}y+g(x)=f(x),\tag{4.15}$$显然只需讨论 $\lambda\neq 0$ 的情况。
 
+**例 (Fredholm 齐次方程只有零解的情形)** @167
+
 若齐次方程$$\lambda\int_{[a,b]}K(x,y)f(y)\,\mathrm{d}y=f(x)$$只有零解，即 $\ker(I-\lambda T)=\{0\}$，则 $I-\lambda T$ 是可逆的。从而，对任意 $f\in L^2[a,b]$，方程 (4.15) 都有唯一的 $L^2[a,b]$ 解。
+
+**例 (Fredholm 方程有解的正交条件)** @167
 
 而当 $\ker(I-\lambda T)\neq\{0\}$ 时，注意到 $\mathfrak{R}(I-\lambda T)={}^\perp\ker(I-\overline{\lambda}T^*)$，故先求解齐次方程$$\overline{\lambda}\int_{[a,b]}\overline{K(y,x)}f(y)\,\mathrm{d}y=f(x),$$取得 $m$ 个线性无关解后，使用 Gram-Schmidt 正交化方法可得 $\ker(I-\overline{\lambda}T^*)$ 中的一组标准正交基 $\{\phi_1,\phi_2,\cdots,\phi_m\}$，则对于 $g\in L^2[a,b]$，方程 (4.15) 有解当且仅当$$\int_{[a,b]}g(y)\overline{\phi_k(y)}\,\mathrm{d}y=0,\qquad k=1,2,\cdots,m.$$
 
@@ -5054,7 +5084,11 @@ $x_0$ 为球心，$r$ 为半径。
 
 （i）在一般的度量空间中，可能 $O(x_0,r)=B(x_0,r)$。例如：在平凡的度量空间中，取 $r=\dfrac{1}{2}$，那么 $O(x_0,r)=B(x_0,r)=\{x_0\}$。
 
+**例 (无收敛子列的闭球内点列)** @196
+
 （ii）$n$ 维 Euclid 空间中包含在闭球中的点列都存在收敛子列，一般的度量空间没有这个性质。例如 $l^2$ 中的点列 $\{e_n:n=1,2,\cdots\}$，每个 $e_n$ 都落在闭球 $B(0,1)$ 中，而 $\|e_n-e_m\|=\sqrt{2}\ (n\neq m)$。
+
+**例 (小半径的球包含大半径的球)** @196
 
 （iii）一般度量空间中半径小的球可以包含半径大的球。例如，考虑度量空间 $X=[0,1]$，作为直线的子空间。对于闭球 $B\left(0,\dfrac{1}{2}\right)=\left[0,\dfrac{1}{2}\right]$，取其中的一个点 $y_0=\dfrac{1}{4}$，则以 $y_0$ 为中心，$\dfrac{1}{3}$ 为半径的闭球 $B\left(y_0,\dfrac{1}{3}\right)=\left[0,\dfrac{7}{12}\right]\supset B\left(0,\dfrac{1}{2}\right)$。
 
@@ -5342,7 +5376,21 @@ $$\bigcup_{x\in B}O(x,\varepsilon)\supset A,$$
 
 完全有界集有以下基本性质：
 
-1. 有限点集是完全有界集。2. 有限个完全有界集的并集是完全有界集。3. 基本点列构成的集合是完全有界的。4. 完全有界集的子集是完全有界集，因此任意一族完全有界集的交集是完全有界集。5. 完全有界集的闭包是完全有界集。6. 完全有界集是有界集，但是反过来不对。
+1. 有限点集是完全有界集。2. 有限个完全有界集的并集是完全有界集。
+
+**注 (基本点列与完全有界性)** @203
+
+3. 基本点列构成的集合是完全有界的。
+
+**注 (完全有界性的子集、交集和闭包性质)** @203
+
+4. 完全有界集的子集是完全有界集，因此任意一族完全有界集的交集是完全有界集。5. 完全有界集的闭包是完全有界集。
+
+**注 (完全有界与有界)** @203
+
+6. 完全有界集是有界集，但是反过来不对。
+
+**注 (由有限子覆盖得到的有限球覆盖)** @203
 
 对于直线上的有界闭集 $F$，由 Heine–Borel 定理，$F$ 的任何开覆盖都有有限的子覆盖。特别地，对于任意的 $\varepsilon>0$，考虑 $F$ 的开覆盖 $\{O(x,\varepsilon):x\in F\}$，得到有限个 $\{x_1,x_2,\cdots,x_n\}\subset F$，使得 $\bigcup_{i=1}^n O(x_i,\varepsilon)\supset F$。因此有如下定理。
 

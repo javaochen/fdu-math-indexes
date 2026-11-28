@@ -32,9 +32,9 @@ PAGES_RE = re.compile(r"^\s*(\d+)\s*[–\-~]\s*(\d+)\s*$")
 TAG_RE = re.compile(r"\\tag\{([A-Z0-9.]+)\}")
 MATH_RE = re.compile(r"\$\$(.+?)\$\$|\$([^$]+)\$", re.S)
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
-SOURCE_LIMIT = 1000
-PROSE_LIMIT = 300
-DISPLAY_LIMIT = 6
+SOURCE_LIMIT = 550
+PROSE_LIMIT = 110
+DISPLAY_LIMIT = 3
 
 
 def strip_text_wrappers(s: str) -> str:
@@ -46,9 +46,16 @@ def lint_length(chunk: str) -> str | None:
     source = len(re.sub(r"\s", "", chunk))
     prose = len(re.sub(r"\s", "", MATH_RE.sub("", chunk)))
     display = sum(m.group(1) is not None for m in MATH_RE.finditer(chunk))
-    if source < SOURCE_LIMIT and prose < PROSE_LIMIT and display < DISPLAY_LIMIT:
+    reasons = []
+    if source >= SOURCE_LIMIT:
+        reasons.append(f"源码 {source}/{SOURCE_LIMIT} 字符")
+    if prose >= PROSE_LIMIT:
+        reasons.append(f"非公式 {prose}/{PROSE_LIMIT} 字符")
+    if display >= DISPLAY_LIMIT:
+        reasons.append(f"块级公式 {display}/{DISPLAY_LIMIT} 个")
+    if not reasons:
         return None
-    return f"长条目待复核（源码 {source} 字符，非公式 {prose} 字符，块级公式 {display} 个）"
+    return f"长条目待复核（{'，'.join(reasons)}）"
 
 
 def lint_file(
