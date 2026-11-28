@@ -196,6 +196,7 @@
     SITE = data.site || SITE;
     BOOKS = data.books || [];
     if (window.PageJump) window.PageJump.init(BOOKS);
+    if (window.StudyMarks) window.StudyMarks.setBooks(BOOKS);
     document.title = SITE.title;
     buildBooks();
     // 空闲时预热搜索索引；书页只预热本书，首页才预热全库。
@@ -502,6 +503,7 @@
         <span class="head-right">
           ${opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
           <span class="pageref">p.${it.page}</span>
+          ${window.StudyMarks ? window.StudyMarks.button(key, it) : ""}
           ${foldable ? `<button class="src-toggle fold-btn" type="button" data-fold="${esc(key)}"
             title="展开/收起该条">${folded ? "展开" : "收起"}</button>` : ""}
           <button class="src-copy" type="button" data-copy-src="${esc(key)}"
@@ -509,6 +511,7 @@
           <button class="src-toggle" type="button" data-src-toggle="${esc(key)}"
             title="在渲染结果与 Markdown/LaTeX 源码之间切换">${showSrc ? "渲染" : "源码"}</button>
         </span>
+        ${window.StudyMarks ? window.StudyMarks.levelButtons(key, it) : ""}
       </div>`;
     const inner = showSrc ? srcBlock(key) : it.html;
     const hide = opts.hidden && (opts.force || !!it.title);
@@ -1327,6 +1330,7 @@
         const rec = INDEX.get(`${meta.id}/${secId}/${anchor}`);
         if (rec) {
           current = rec.section;
+          if (!filterItems([rec.item]).length) typeFilter = "all";
           renderSection(rec.section);
           const el = document.getElementById(`i-${meta.id}-${secId}-${anchor}`);
           if (el) { el.classList.add("revealed", "flash"); el.scrollIntoView({ block: "center" }); }
@@ -1506,6 +1510,7 @@
   }
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === " " && e.target.closest("[data-study-key], [data-study-level], #study-index-btn, #study-pick-cancel")) return;
     if (e.target.matches("input, textarea")) {
       if (e.key === "Escape") { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
       return;
@@ -1598,7 +1603,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel")) b.blur();
+    if (b && !b.closest("#look-panel, #study-dialog, #study-pick, #study-index-btn, [data-study-key], [data-study-level]")) b.blur();
   });
 
   const srcBtn = $("#src-btn");
