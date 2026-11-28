@@ -724,6 +724,18 @@ kbd {
 
 /* 内容区使用中性边界；当前节仅保留一条实色定位线。 */
 .item { position: relative; overflow: hidden; }
+.item-starlight {
+  position: absolute; display: grid; place-items: center;
+  width: 8px; height: 8px; transform: translateY(-50%);
+  pointer-events: none; user-select: none;
+  color: color-mix(in srgb, #dbac55 68%, var(--ink)); opacity: .64;
+  font: 9px/1 system-ui, sans-serif;
+  text-shadow: 0 0 3px #dbac55, 0 0 6px rgb(244 188 83 / .55);
+}
+.item:is(:hover, :focus-within) .item-starlight { opacity: 1; }
+@media (forced-colors: active) {
+  .item-starlight { display: none; }
+}
 .sec-link.active { position: relative; }
 .sec-link.active::before {
   content: ""; position: absolute; left: 3px; top: 6px; bottom: 6px;

@@ -511,6 +511,19 @@
     return `<pre class="src">${esc(SRC.get(key) || "")}</pre>`;
   }
 
+  function itemStarlight(key) {
+    // Derive a position from the item key so it stays put across renders.
+    let hash = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+      hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
+    }
+    const position = hash >>> 0;
+    const side = position & 1 ? "right" : "left";
+    const inset = 3 + ((position >>> 1) % 3);
+    const height = 22 + ((position >>> 3) % 57);
+    return `<span class="item-starlight" aria-hidden="true" style="${side}:${inset}px;top:${height}%">✦</span>`;
+  }
+
   function itemHtml(it, opts = {}) {
     const key = `${it.bookId || ""}/${it.secId || ""}/${it.anchor}`;
     const showSrc = srcAll || srcSet.has(key);
@@ -542,7 +555,7 @@
       : `<div class="stmt">${inner}</div>${foldable ? `<div class="fold-hint">点击条目或“展开”查看陈述</div>` : ""}`;
     return `<article class="item${hide ? "" : " revealed"}${folded ? " folded" : ""}"${foldable ? ' data-foldable="1"' : ""}
       data-type="${esc(it.type)}" data-anchor="${esc(it.anchor)}" data-key="${esc(key)}"
-      id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}</article>`;
+      id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${itemStarlight(key)}</article>`;
   }
 
   function blockHtml(block) {
