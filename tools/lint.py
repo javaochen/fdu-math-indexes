@@ -8,13 +8,16 @@
   3. \\tag 编号的前缀是否与所在节一致、是否重复或倒退
   4. 数学模式里出现未包 \\text{} 的中文
   5. 同一章的节号是否连续、文件名前缀与节号是否一致
+  6. 条目是否过长，提示复核已有的语义边界
 
 用法：
     python tools/lint.py            # 全部书
     python tools/lint.py gaodai     # 只查一本书
+    python tools/lint.py fanhan --length-only
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -29,22 +32,35 @@ PAGES_RE = re.compile(r"^\s*(\d+)\s*[–\-~]\s*(\d+)\s*$")
 TAG_RE = re.compile(r"\\tag\{([A-Z0-9.]+)\}")
 MATH_RE = re.compile(r"\$\$(.+?)\$\$|\$([^$]+)\$", re.S)
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+SOURCE_LIMIT = 1000
+PROSE_LIMIT = 300
+DISPLAY_LIMIT = 6
 
 
 def strip_text_wrappers(s: str) -> str:
     return re.sub(r"\\text\{[^{}]*\}", "", s)
 
 
-def lint_file(path: Path, sec_id: str, chapter: str, tag_style: str) -> list[str]:
+def lint_length(chunk: str) -> str | None:
+    """Separately count text and math so a long formula does not look like prose."""
+    source = len(re.sub(r"\s", "", chunk))
+    prose = len(re.sub(r"\s", "", MATH_RE.sub("", chunk)))
+    display = sum(m.group(1) is not None for m in MATH_RE.finditer(chunk))
+    if source < SOURCE_LIMIT and prose < PROSE_LIMIT and display < DISPLAY_LIMIT:
+        return None
+    return f"长条目待复核（源码 {source} 字符，非公式 {prose} 字符，块级公式 {display} 个）"
+
+
+def lint_file(
+    path: Path, sec_id: str, chapter: str, tag_style: str, *, length_only: bool = False
+) -> list[str]:
     warn: list[str] = []
     fm, body = build.parse_front(path.read_text(encoding="utf-8"))
     pages = fm.get("pages", "")
     m = PAGES_RE.match(pages)
-    if not m:
+    lo, hi = (int(m.group(1)), int(m.group(2))) if m else (None, None)
+    if not m and not length_only:
         warn.append(f"pages 字段无法解析：{pages!r}")
-        lo = hi = None
-    else:
-        lo, hi = int(m.group(1)), int(m.group(2))
 
     lines = body.split("\n")
     heads = [(i, mm) for i, l in enumerate(lines) if (mm := build.TYPE_RE.match(l))]
@@ -55,6 +71,12 @@ def lint_file(path: Path, sec_id: str, chapter: str, tag_style: str) -> list[str
         chunk = "\n".join(lines[idx + 1:end])
         page = int(mm.group("page"))
         label = f"{mm.group('type')} {mm.group('number') or mm.group('title') or ''}".strip()
+        # Like build.py, end the item's body at a subsection header, before its lead-in.
+        body_end = next((i for i in range(idx + 1, end) if build.HEADING_RE.match(lines[i])), end)
+        if warning := lint_length("\n".join(lines[idx + 1:body_end])):
+            warn.append(f"{label} @书页 {page}: {warning}")
+        if length_only:
+            continue
 
         if lo is not None and not (lo <= page <= hi):
             warn.append(f"{label}: 页码 {page} 超出本节范围 {lo}–{hi}")
@@ -97,10 +119,15 @@ def lint_file(path: Path, sec_id: str, chapter: str, tag_style: str) -> list[str
 
 
 def main() -> int:
-    only = sys.argv[1] if len(sys.argv) > 1 else None
+    parser = argparse.ArgumentParser(description="报告教材正文录入问题")
+    parser.add_argument("book", nargs="?", help="只检查该书 ID")
+    parser.add_argument("--length-only", action="store_true", help="只报告过长的正文条目")
+    args = parser.parse_args()
+    if args.book and not (CONTENT / args.book).is_dir():
+        parser.error(f"未知书籍 ID：{args.book}")
     total_warn = 0
     for book_dir in sorted(p for p in CONTENT.iterdir() if p.is_dir()):
-        if only and book_dir.name != only:
+        if args.book and book_dir.name != args.book:
             continue
         files = [p for p in sorted(book_dir.glob("*.md")) if not p.name.startswith("_")]
         if not files:
@@ -115,10 +142,11 @@ def main() -> int:
         for path in files:
             fm, _ = build.parse_front(path.read_text(encoding="utf-8"))
             sec_id = fm.get("section", "")
-            warns = lint_file(path, sec_id, fm.get("chapter", "?"), tag_style)
+            warns = lint_file(path, sec_id, fm.get("chapter", "?"), tag_style,
+                              length_only=args.length_only)
             # 文件名与节号一致性：01-03-x.md -> 1.3
             mname = re.match(r"^(\d+)-(\d+)-", path.name)
-            if mname and sec_id:
+            if mname and sec_id and not args.length_only:
                 expect = f"{int(mname.group(1))}.{int(mname.group(2))}"
                 if expect != sec_id:
                     warns.append(f"文件名前缀 {mname.group(1)}-{mname.group(2)} 与 section {sec_id} 不一致")
@@ -127,7 +155,7 @@ def main() -> int:
                 for w in warns:
                     print(f"    - {w}")
                 total_warn += len(warns)
-            if sec_id:
+            if sec_id and not args.length_only:
                 parts = sec_id.split(".")
                 if len(parts) == 2:
                     sections_by_chapter.setdefault(parts[0], []).append((int(parts[0]), int(parts[1])))

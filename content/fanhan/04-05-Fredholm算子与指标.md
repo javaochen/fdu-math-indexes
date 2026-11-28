@@ -69,14 +69,21 @@ $$\operatorname{ind}T=\operatorname{ind}(T+S).$$
 设 $H$ 是 Hilbert 空间，$F:[0,1]\to\mathfrak{B}(H)$ 是一个连续的算子道路（这里 $\mathfrak{B}(H)$ 取范数拓扑）。若对每个 $t\in[0,1]$，$F(t)$ 都是 $H$ 上的 Fredholm 算子，则
 $$\operatorname{ind}F(0)=\operatorname{ind}F(1).$$
 
-### 构造 (圆周上的 Toeplitz 算子) @181
+### 定义 (圆周上的 $H^2(\mathbb{T})$) @181
 
 对于单位圆周 $\mathbb{T}=\{z=\mathrm{e}^{\mathrm{i}\theta}:0\leqslant\theta<2\pi\}$，$L^2(\mathbb{T})$ 按内积
 $$\langle f,g\rangle=\int_{[0,2\pi]}f(\mathrm{e}^{\mathrm{i}\theta})\overline{g(\mathrm{e}^{\mathrm{i}\theta})}\,\frac{\mathrm{d}\theta}{2\pi},\qquad \forall f,g\in L^2(\mathbb{T})$$
 构成一个 Hilbert 空间。$\{z^n=\mathrm{e}^{\mathrm{i}n\theta}:n\in\mathbb{Z}\}$ 是 $L^2(\mathbb{T})$ 的一组正交基。它的子空间 $H^2(\mathbb{T})$ 定义为 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=-1,-2,-3,\cdots\}$ 的零化子空间，即
 $$H^2(\mathbb{T})=\left\{f\in L^2(\mathbb{T}):\ \langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle=\int_{[0,2\pi]}f(\mathrm{e}^{\mathrm{i}\theta})\mathrm{e}^{-\mathrm{i}n\theta}\,\mathrm{d}\theta=0,\ n=-1,-2,-3,\cdots\right\}.$$
-显然 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 构成 $H^2(\mathbb{T})$ 的一组标准正交基。特别地，对 $H^2(\mathbb{T})$ 中元素 $f$，其展开式是 $f(\mathrm{e}^{\mathrm{i}\theta})=\sum\limits_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta}$，并且 $\|f\|^2=\sum\limits_{n=0}^{\infty}|\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle|^2$。令 $P$ 是从 $L^2(\mathbb{T})$ 到 $H^2(\mathbb{T})$ 上的正交投影，即
+显然 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 构成 $H^2(\mathbb{T})$ 的一组标准正交基。
+
+### 构造 (到 $H^2(\mathbb{T})$ 的正交投影) @181
+
+特别地，对 $H^2(\mathbb{T})$ 中元素 $f$，其展开式是 $f(\mathrm{e}^{\mathrm{i}\theta})=\sum\limits_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta}$，并且 $\|f\|^2=\sum\limits_{n=0}^{\infty}|\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle|^2$。令 $P$ 是从 $L^2(\mathbb{T})$ 到 $H^2(\mathbb{T})$ 上的正交投影，即
 $$P(f)=\sum_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta},\qquad \forall f\in L^2(\mathbb{T}).$$
+
+### 构造 (圆周上的 Toeplitz 算子) @181
+
 对于 $f\in C(\mathbb{T})$，定义 **Toeplitz 算子** $T_f$ 为
 $$T_f(g)=P(fg),\qquad \forall g\in H^2(\mathbb{T}),$$
 则 $T_f$ 是 $H^2(\mathbb{T})$ 上的有界线性算子。实际上，
@@ -95,11 +102,17 @@ $$T_1\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}n\theta})=\mathrm{e}
 $$T_z\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}(n+1)\theta})=\mathrm{e}^{\mathrm{i}(n+1)\theta},\qquad n=0,1,2,\cdots.$$
 所以，$T_z$ 可看作在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的右移位算子。再考虑 $\bar{z}\in C(\mathbb{T})$，直接计算得
 $$T_{\bar{z}}\mathrm{e}^{\mathrm{i}0\theta}=P(\mathrm{e}^{-\mathrm{i}\theta})=0,\qquad T_{\bar{z}}\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}(n-1)\theta})=\mathrm{e}^{\mathrm{i}(n-1)\theta},\qquad n=1,2,\cdots,$$
-从而可以认为 $T_{\bar{z}}$ 是在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的左移位算子。容易验证
+从而可以认为 $T_{\bar{z}}$ 是在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的左移位算子。
+
+### 例 (Toeplitz 移位算子的乘积与 Fredholm 指标) @182
+
+容易验证
 $$T_zT_{\bar{z}}\mathrm{e}^{\mathrm{i}0\theta}=0,\qquad T_zT_{\bar{z}}\mathrm{e}^{\mathrm{i}n\theta}=\mathrm{e}^{\mathrm{i}n\theta},\qquad n=1,2,\cdots,$$
 因此 $T_zT_{\bar{z}}=I-P_0$，这里 $P_0$ 是到常数函数全体 $\mathbb{C}\mathrm{e}^{\mathrm{i}0\theta}$ 的正交投影。类似地，也可以验证 $T_{\bar{z}}T_z=I$。由定理 4.5.1 即得，$T_z$ 和 $T_{\bar{z}}$ 都是 Fredholm 的。并且由 $\ker T_z=\{0\}$，$\mathfrak{R}(T_z)^\perp=\mathbb{C}\mathrm{e}^{\mathrm{i}0\theta}$ 可得
 $$\operatorname{ind}T_z=\dim\ker T_z-\dim\mathfrak{R}(T_z)^\perp=-1,$$
 类似地也可以说明 $\operatorname{ind}T_{\bar{z}}=1$。
+
+### 例 (高次单项式 Toeplitz 算子的 Fredholm 指标) @182
 
 对于 $f(z)=z^k$，由于
 $$T_{z^k}\mathrm{e}^{\mathrm{i}n\theta}=\mathrm{e}^{\mathrm{i}(n+k)\theta}=(T_z)^k(\mathrm{e}^{\mathrm{i}n\theta}),\qquad n=0,1,2,\cdots,$$

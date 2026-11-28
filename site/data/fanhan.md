@@ -304,7 +304,11 @@ $C^{(k)}[a,b]$ 是区间 $[a,b]$ 中具有连续的 $k$ 阶导函数的函数全
 
 设 $E$ 是 Euclid 空间 $\mathbb{R}^k$ 的 Lebesgue 可测集。对 $1\leqslant p<\infty$，定义$$\mathcal{L}^p(E)=\left\{f: f\ \text{是}\ E\ \text{上 Lebesgue 可测函数},\ \|f\|_p=\left(\int_E|f|^p\,\mathrm{d}m\right)^{\frac{1}{p}}<+\infty\right\}.$$容易验证，$\|\cdot\|_p$ 满足定义 1.2.2 的（i）和（ii），由 Minkowski 不等式得 $\|\cdot\|_p$ 也满足定义中的（iii）。那么 $\|\cdot\|_p$ 是 $\mathcal{L}^p(E)$ 的半范数，但不是范数。因为 $\|f\|_p=0$ 时并不能得到 $f=0$，而只能得出 $f\stackrel{m}{=}0$。
 
+**定义 ($L^p$ 空间的等价类与范数)** @13
+
 如果把满足 $f\stackrel{m}{=}g$ 的两个函数 $f,g$ 视为同一个函数（即把 $f\stackrel{m}{=}0$ 的函数 $f$ 视为恒等于零的函数），那么我们就得到 $\mathcal{L}^p(E)$ 上的一个等价关系 $\sim$。我们仍以 $f$ 来表示函数 $f$ 在 $L^p(E)=\mathcal{L}^p(E)/\sim$ 中对应的等价类，$\|\cdot\|_p$ 便是 $L^p(E)$ 上的一个范数。
+
+**例 ($L^p$ 空间的完备性)** @13
 
 由范数诱导的度量$$d(f,g)=\|f-g\|_p=\left(\int_E|f-g|^p\,\mathrm{d}m\right)^{\frac{1}{p}}$$也是完备的：对于 $L^p(E)$ 中的 Cauchy 点列 $\{f_n\}$，则对任意 $\varepsilon>0$，存在 $N$，当 $n,m>N$ 时 $\|f_n-f_m\|_p^p=\int_E|f_n(x)-f_m(x)|^p\,\mathrm{d}m(x)\leqslant\varepsilon$。由 Chebyshev（切比雪夫）不等式，这个函数序列也是依测度 Cauchy 收敛的。由实变函数的理论，可取可测函数 $f_0$ 为 $\{f_n\}$ 的依测度收敛极限。由 Fatou（法图）引理，$\|f_n-f_0\|_p^p\leqslant\varliminf\limits_{m\to\infty}\int_E|f_n(x)-f_m(x)|^p\,\mathrm{d}m(x)\leqslant\varepsilon$，从而 $f_0\in L^p(E)$ 且为 $\{f_n\}$ 的极限（另一个更完整的证明可见例 1.4.13）。
 
@@ -316,7 +320,11 @@ $C^{(k)}[a,b]$ 是区间 $[a,b]$ 中具有连续的 $k$ 阶导函数的函数全
 
 设 $V[a,b]$ 是区间 $[a,b]$ 上的实（或复）有界变差函数的全体，依照通常的线性运算，它是一个线性空间。对于 $f\in V[a,b]$，规定$$\|f\|=|f(a)|+\bigvee_{a}^{b}(f),$$那么 $V[a,b]$ 按范数 $\|f\|$ 成为赋范线性空间。我们令$$V_0[a,b]=\{f: f\in V[a,b],\ f(a)=0,\ f\ \text{在}\ (a,b)\ \text{中任一点是右连续的}\},$$它是 $V[a,b]$ 的线性子空间。在 $V_0[a,b]$ 上，范数 $\|f\|$ 等于全变差 $\bigvee_a^b(f)$。
 
+**例 (有限值广义测度空间的范数)** @14
+
 实（或复）值有界变差函数与广义（复）测度有密切联系。设 $\mathfrak{B}$ 是 $[a,b]$ 中的 Borel（博雷尔）集全体，$M([a,b])$ 是 $([a,b],\mathfrak{B})$ 上有限值广义（复）测度全体。在它上定义加法和数乘为$$(\mu+\nu)(A)=\mu(A)+\nu(A),\quad \forall\mu,\nu\in M([a,b]),\ A\in\mathfrak{B};$$$$(\alpha\mu)(A)=\alpha\mu(A),\quad \forall\mu\in M([a,b]),\ A\in\mathfrak{B},\ \alpha\ \text{为数},$$并规定$$\|\mu\|=\sup\left\{\sum_{i=1}^{\infty}|\mu(E_i)|: E_i\in\mathfrak{B},\ \text{当}\ i\neq j\ \text{时},\ E_i\cap E_j=\varnothing,\ \bigcup_{i=1}^{\infty}E_i=[a,b]\right\},$$则 $\|\cdot\|$ 是 $M([a,b])$ 上的范数。
+
+**例 (广义测度与有界变差函数的保范同构)** @14
 
 由实变函数的理论知，对于 $\mu\in M([a,b])$，令$$f_\mu(x)=\begin{cases}0, & x=a,\\ \mu([a,x]), & a<x\leqslant b,\end{cases}$$则 $\mu\to f_\mu$ 为 $M([a,b])$ 到 $V_0[a,b]$ 上保持范数的线性空间同构。
 
@@ -948,7 +956,13 @@ $C[a,b]$ 和 $L^p[a,b]\ (1\leqslant p<\infty)$ 是可分空间。这是因为多
 
 在 $X/M$ 中可自然地规定线性运算如下：$$[x]+[y]=[x+y],\quad \forall x,y\in X,$$$$\alpha[x]=[\alpha x],\quad \forall \alpha \text{ 是数}.$$容易验证，这样定义的线性运算是有确定的意义的，$X/M$ 按这样规定的线性运算成为线性空间，称 $X/M$ 为 $X$ 关于 $M$ 的**商空间**。如果定义从 $X$ 到 $X/M$ 的映射 $\pi: x\mapsto[x]$，容易验证 $\pi$ 是线性空间 $X$ 到商空间 $X/M$ 的线性映射，这个映射称为**商映射**。
 
-设 $M$ 是赋范线性空间 $X$ 的闭的线性子空间。在商空间 $X/M$ 上定义范数为：对 $X/M$ 中的元素 $[x]$，任取代表元 $x\in[x]$，定义$$\|[x]\|=d(x,M)=\inf_{y\in M}\|x+y\|,$$显然这一定义与 $x$ 的选取无关，是良定义的。容易验证 $\|\cdot\|$ 满足范数的条件，从而 $(X/M,\|\cdot\|)$ 构成了一个赋范线性空间。特别地，当 $X$ 是 Banach 空间时，商空间 $(X/M,\|\cdot\|)$ 也是一个 Banach 空间。而且，容易验证商映射 $\pi(x)=[x]: X\to X/M$ 将 $X$ 的开单位球映为商空间 $X/M$ 的开单位球，从而将 $X$ 中的开集映为开集，故它是一个开映射。
+**定义 (商空间的范数)** @37
+
+设 $M$ 是赋范线性空间 $X$ 的闭的线性子空间。在商空间 $X/M$ 上定义范数为：对 $X/M$ 中的元素 $[x]$，任取代表元 $x\in[x]$，定义$$\|[x]\|=d(x,M)=\inf_{y\in M}\|x+y\|,$$显然这一定义与 $x$ 的选取无关，是良定义的。容易验证 $\|\cdot\|$ 满足范数的条件，从而 $(X/M,\|\cdot\|)$ 构成了一个赋范线性空间。
+
+**例 (Banach 商空间的完备性与商映射的开性)** @38
+
+特别地，当 $X$ 是 Banach 空间时，商空间 $(X/M,\|\cdot\|)$ 也是一个 Banach 空间。而且，容易验证商映射 $\pi(x)=[x]: X\to X/M$ 将 $X$ 的开单位球映为商空间 $X/M$ 的开单位球，从而将 $X$ 中的开集映为开集，故它是一个开映射。
 
 **定理 1.4.2 (有限维赋范空间完备)** @38
 
@@ -1904,11 +1918,19 @@ $$M_x:\ f(x)\mapsto x(t)f(t),\qquad\forall f\in L^2[a,b].$$
 
 （i）$n$ 维线性空间 $\mathbb{R}^n$ 上线性泛函 $f(x)=\sum\limits_{i=1}^{n}a_ix_i$（$\forall x=(x_1,x_2,\cdots,x_n)\in\mathbb{R}^n$），其中 $a=(a_1,a_2,\cdots,a_n)\in\mathbb{R}^n$，则$$\ker f=\left\{x:\ \sum_{i=1}^{n}a_ix_i=0\right\},$$即 $\mathbb{R}^n$ 中的超平面。
 
+**例 (积分泛函的核)** @74
+
 （ii）空间 $C[0,1]$ 上的线性泛函 $f(\varphi)=\int_0^1\varphi(t)\,\mathrm{d}t$（$\varphi\in C[0,1]$），它的核是$$\ker f=\left\{\varphi\in C[0,1]:\ \int_0^1\varphi(t)\,\mathrm{d}t=0\right\}.$$
+
+**例 (点值泛函的核)** @74
 
 （iii）空间 $C[0,1]$ 上的线性泛函 $\delta_0(\varphi)=\varphi(0)$（$\varphi\in C[0,1]$），它的核是$$\ker\delta_0=\{\varphi\in C[0,1]:\varphi(0)=0\}.$$
 
+**例 ($L^p$ 上由积分配对给出的泛函与核)** @74
+
 （iv）设 $1\leqslant q\leqslant\infty$，$\dfrac{1}{q}+\dfrac{1}{p}=1$。对于 $\phi\in L^q[a,b]$，令$$F_\phi(\varphi)=\int_{[a,b]}\varphi(t)\overline{\phi(t)}\,\mathrm{d}t,$$由 Hölder 不等式，$F_\phi$ 为 $L^p[0,1]$ 上的有界线性泛函，且 $\|F_\phi\|=\|\phi\|_q$。它的核$$\ker F_\phi=\left\{\varphi\in L^p[0,1]:\ \int_0^1\varphi(t)\overline{\phi(t)}\,\mathrm{d}t=0\right\}.$$
+
+**例 (Hilbert 空间中由内积给出的泛函与核)** @74
 
 （v）对于 Hilbert 空间 $H$ 中一元素 $x$，令$$F_x(y)=\langle y,x\rangle,\qquad \forall y\in H.$$由 Cauchy–Schwarz 不等式，我们有 $|\langle y,x\rangle|\leqslant\|x\|\|y\|$，并且当 $x=y$ 时等号成立。故 $F_x\in H^*$ 且 $\|F_x\|=\|x\|$。它的核$$\ker F_x=\{x\}^{\perp}.$$
 
@@ -2730,11 +2752,19 @@ $L^1[a,b]$ 不是自反的。
 
 （i）若 $x_n$ 按范数收敛于 $x$，则对 $f\in X^*$，有 $|f(x_n)-f(x)|\leqslant\|f\|\,\|x_n-x\|\to0$，故 $x_n\xrightarrow{w}x$。反之则不成立。如考虑 $X=L^2[0,2\pi]$，则当 $n\to\pm\infty$ 时，$\mathrm{e}^{\mathrm{i}n\theta}\xrightarrow{w}0$，这等价于 Riemann–Lebesgue 引理；但是 $\mathrm{e}^{\mathrm{i}n\theta}$ 并不按范数收敛。
 
+**例 (对偶空间的范数收敛与弱* 收敛)** @104
+
 （ii）在对偶空间 $X^*$ 中，若 $f_n$ 按范数收敛于 $f$，则 $f_n\xrightarrow{w^*}f$，反之则不成立。例如，取 $l^\infty$ 中点列 $\{e_n\}_{n=1}^{\infty}$，$e_n$ 在第 $n$ 个位置为 $1$、其他为 $0$，则 $e_n\xrightarrow{w^*}0$，但 $e_n$ 并不按范数收敛。
+
+**例 (弱收敛与二次对偶中的弱* 收敛)** @104
 
 （iii）赋范线性空间 $X$ 中序列 $x_n\xrightarrow{w}x$，等价于在二次对偶空间 $X^{**}$ 中 $Jx_n\xrightarrow{w^*}Jx$。例如：对于 $c_0$ 中序列 $x^{(n)}$，它弱收敛于 $x$ 是指对任意 $\eta\in l^1$，$$\sum_{k=1}^{\infty}x_k^{(n)}\eta_k\to\sum_{k=1}^{\infty}x_k\eta_k,$$这恰好是说 $x^{(n)}$ 在 $l^\infty$ 中弱* 收敛于 $x$。
 
+**例 (对偶空间中弱收敛与弱* 收敛的区别)** @104
+
 （iv）在对偶空间 $X^*$ 上，现在有三种收敛性：按范数收敛 $(X^*,\|\cdot\|)$，弱收敛 $(X^*,w)$，弱* 收敛 $(X^*,w^*)$。按定义易得，按范数收敛蕴涵弱收敛，弱收敛蕴涵弱* 收敛，反之则不成立。例如，考虑 $X=c_0$，则 $X^*=l^1$，$X^{**}=l^\infty$，取 $l^1$ 中序列 $\{e_n\}_{n=1}^{\infty}$，$e_n$ 在第 $n$ 个位置为 $1$、其他为 $0$，则 $e_n\xrightarrow{w^*}0$；但若取 $\eta=\{1,1,\cdots\}\in l^\infty$，显然有 $\eta(e_n)=1\neq\eta(0)$，故 $e_n$ 不是弱收敛于 $0$。进一步，这样也能说明 $e_n$ 不是弱收敛序列。
+
+**例 (自反空间情形下的弱收敛与弱* 收敛)** @104
 
 （v）当 $X$ 是自反空间时，由定义易得 $X^*$ 的弱收敛 $(X^*,w)$ 与弱* 收敛 $(X^*,w^*)$ 是一致的。
 
@@ -2745,6 +2775,8 @@ $L^1[a,b]$ 不是自反的。
 对赋范线性空间 $X$ 和它的对偶空间 $X^*$，
 
 （i）固定 $x_0\in X$，对于 $f_1,f_2,\cdots,f_n\in X^*$，$\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n>0$，令$$U_{f_1,f_2,\cdots,f_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x_0)=\{x\in X:\ |f_1(x-x_0)|<\varepsilon_1,|f_2(x-x_0)|<\varepsilon_2,\cdots,|f_n(x-x_0)|<\varepsilon_n\}.$$则 $\{U_{f_1,f_2,\cdots,f_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x_0):\ f_1,f_2,\cdots,f_n\in X^*,\ \varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n>0,\ n\in\mathbb{N}_+\}$ 构成 $x_0$ 的一组拓扑基。子集 $U$ 为 $X$ 的**弱拓扑**的开集，是指对任意 $x_0\in U$，存在某个 $U_{f_1,f_2,\cdots,f_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x_0)\subset U$，这也等价于 $U$ 是某些 $U_{f_1,f_2,\cdots,f_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x_0)$ 的并集。
+
+**定义 (对偶空间上的弱* 拓扑)** @105
 
 （ii）固定 $f_0\in X^*$，对于 $x_1,x_2,\cdots,x_n\in X$，$\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n>0$，令$$U_{x_1,x_2,\cdots,x_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(f_0)=\{f\in X^*:\ |(f-f_0)(x_1)|<\varepsilon_1,|(f-f_0)(x_2)|<\varepsilon_2,\cdots,|(f-f_0)(x_n)|<\varepsilon_n\}.$$则 $\{U_{x_1,x_2,\cdots,x_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(f_0):\ x_1,x_2,\cdots,x_n\in X,\ \varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n>0,\ n\in\mathbb{N}_+\}$ 构成 $f_0$ 的一组拓扑基。子集 $U$ 为 $X^*$ 的**弱* 拓扑**的开集，是指对任意 $f_0\in U$，存在某个 $U_{x_1,x_2,\cdots,x_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(f_0)\subset U$，这也等价于 $U$ 是某些 $U_{x_1,x_2,\cdots,x_n}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(f_0)$ 的并集。
 
@@ -3538,9 +3570,13 @@ $$|a_1f_1(x)+a_2f_2(x)+\cdots+a_nf_n(x)|\leqslant M.$$
 
 设 $\mathbb{C}^n$ 是 $n$ 维复 Hilbert 空间，$e_1,e_2,\cdots,e_n$ 是 $\mathbb{C}^n$ 的标准正交基，设 $T$ 是 $\mathbb{C}^n$ 到 $\mathbb{C}^n$ 的线性算子（这时 $T$ 是有界的）。由于 $e_1,e_2,\cdots,e_n$ 是 $\mathbb{C}^n$ 的基，$T$ 是线性算子，所以 $Te_\mu$（$\mu=1,2,\cdots,n$）的值就决定了算子 $T$。如果$$T\begin{pmatrix}e_1\\ e_2\\ \vdots\\ e_n\end{pmatrix}=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{pmatrix}\begin{pmatrix}e_1\\ e_2\\ \vdots\\ e_n\end{pmatrix},\tag{3.9}$$当 $x\in\mathbb{C}^n$，$y=Tx$，$x,y$ 用 $e_1,e_2,\cdots,e_n$ 表示时，即 $x=\sum\limits_{\nu=1}^{n}x_\nu e_\nu$，$y=\sum\limits_{\nu=1}^{n}y_\nu e_\nu$ 时，由 (3.9) 式就得到$$(y_1,y_2,\cdots,y_n)=(x_1,x_2,\cdots,x_n)\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\ a_{21}&a_{22}&\cdots&a_{2n}\\ \vdots&\vdots&&\vdots\\ a_{n1}&a_{n2}&\cdots&a_{nn}\end{pmatrix}.\tag{3.10}$$
 
+**定义 (线性算子的表示矩阵与矩阵元)** @133
+
 $\mathbb{C}^n$ 中的线性算子 $T$ 由 $n$ 阶方阵 $(a_{\mu\nu})$ 决定。而给定任何一个 $n$ 阶方阵 $(a_{\mu\nu})$，由 (3.9) 式决定了一个线性算子 $T$。我们把 $n$ 阶方阵 $(a_{\mu\nu})$ 称为线性算子 $T$ 在标准正交基 $e_1,e_2,\cdots,e_n$ 下的**表示矩阵**。由 (3.9) 式知道$$a_{\mu\nu}=\langle Te_\mu,e_\nu\rangle.$$
 
 容易知道，在取定的标准正交基下，线性算子 $T$ 与它的表示矩阵 $(a_{\mu\nu})$ 之间的这种对应关系是算子与 $n$ 阶方阵之间的一一对应。
+
+**例 (共轭算子的矩阵元与共轭转置)** @134
 
 $T$ 的共轭算子 $T^*$ 的表示矩阵 $(a_{\mu\nu}^*)$ 为$$a_{\mu\nu}^*=\langle T^*e_\mu,e_\nu\rangle=\langle e_\mu,Te_\nu\rangle=\overline{\langle Te_\nu,e_\mu\rangle}=\overline{a_{\nu\mu}}.$$
 
@@ -3764,9 +3800,15 @@ $$\|T_j^*T_k\|\leqslant\alpha_{j-k}^2,\qquad\|T_jT_k^*\|\leqslant\beta_{j-k}^2,\
 
 设 $X$ 是复 Banach 空间，$T$ 为 $X$ 上的有界线性算子，$\lambda\in\sigma(T)$．由逆算子定理，这也就是说 $\lambda I-T$ 不是单射或者满射．
 
+**定义 (点谱)** @142
+
 （i）$\lambda$ 是算子 $T$ 的特征值，即 $\ker(\lambda I-T)\neq\{0\}$．这时算子 $\lambda I-T$ 不是单的，因而特征值是谱点．特征值全体称为算子的**点谱**，记作 $\sigma_p(T)$．
 
+**定义 (剩余谱)** @142
+
 （ii）$\lambda$ 不是算子 $T$ 的特征值，即 $\ker(\lambda I-T)=\{0\}$，然而算子的值域 $\overline{\mathfrak{R}(\lambda I-T)}\neq X$，则称 $\lambda$ 为 $T$ 的**剩余谱**，其全体记作 $\sigma_r(T)$．这时算子 $\lambda I-T$ 是单的．但是如果从它的共轭算子来看，$T$ 的值域不稠密，即$$\ker(\lambda I-T)^*=\overline{\mathfrak{R}(\lambda I-T)}^{\perp}\neq\{0\}.$$
+
+**定义 (连续谱)** @142
 
 （iii）$\lambda$ 不是算子 $T$ 的特征值，算子的值域 $\overline{\mathfrak{R}(\lambda I-T)}=X$，然而 $\mathfrak{R}(\lambda I-T)\neq X$．这类谱点称为**连续谱点**，其全体记作 $\sigma_c(T)$．产生这种情况缘于 $\lambda I-T$ 虽然是单射且稠值域的，但 $\lambda I-T$ 不是下有界的．在这种情况下，可以取到 $X$ 中一个序列 $\{x_n\}$，$\|x_n\|=1$，虽然 $(\lambda I-T)x_n\neq 0$，但 $(\lambda I-T)x_n\to 0$（$n\to\infty$）．
 
@@ -3942,6 +3984,8 @@ Gel'fand 在 Banach 代数的框架下给出了谱半径的准确公式．
 
 我们知道，对于有限维线性空间 $X$ 上的线性算子 $T$，有 Jordan 块的理论，根据这个理论，可以把 $X$ 分解成 $T$ 的不变子空间 $X_1,X_2,\cdots,X_n$ 的和使得当我们把 $T$ 限制在 $X_i$ 上时，所得到的线性算子 $T_i$ 只有一个谱点——就是特征值 $\lambda_i$，这时 $X_i$ 包含算子 $T$ 的特征向量空间 $E_{\lambda_i}$，而且 $T_i$ 有很简单的结构．这就是有限维空间上一般线性算子的谱分析．
 
+**注 (无限维算子的谱分析与不变闭子空间问题)** @152
+
 我们自然希望对照这个理论，对于无限维 Banach 空间上的有界线性算子搞清楚算子的结构，建立起相应的谱分析，这个问题的研究一直是泛函分析的一个重要课题．20 世纪二三十年代已经在两个方面建立起基本理论，其一是相当于是有限维空间中的自共轭矩阵，酉矩阵，正常矩阵的对角化，建立起 Hilbert 空间中正常算子（特别是自伴算子、酉算子）的谱分解理论，其二是由对积分方程的研究产生的紧算子的谱分析．对于一般的有界线性算子，有下面的基本问题：
 
 问题 I：在无限维的复 Banach 空间中，是否每个有界线性算子都一定存在非平凡的不变闭子空间？
@@ -4115,6 +4159,8 @@ $$f(T)=\frac1{2\pi i}\int_\Gamma f(z)(z-T)^{-1}\,\mathrm dz.$$
 设 $f_1,f_2,\cdots,f_n$ 为 $X$ 上线性泛函，从 $Y$ 中取 $n$ 个向量 $y_1,y_2,\cdots,y_n$，作算子 $T$：$$T(x)=f_1(x)y_1+f_2(x)y_2+\cdots+f_n(x)y_n,\qquad \forall x\in X.\tag{4.5}$$这个算子 $T$ 就是 $X\to Y$ 的有限秩算子。
 
 反过来，$X\to Y$ 的任何有限秩算子 $T$ 都可以写成 (4.5) 式的形式。事实上，因为 $TX$ 是 $Y$ 中有限维的线性子空间，从中可以取出极大的线性无关向量组 $y_1,y_2,\cdots,y_n$。由于 $T(x)=\alpha_1(x)y_1+\alpha_2(x)y_2+\cdots+\alpha_n(x)y_n\in Y$，并由 $\{y_k\}$ 的线性无关性，容易验证 $\alpha_k(x)$ 看作 $X$ 上泛函时是线性的。
+
+**例 (有界有限秩算子的连续泛函表示)** @155
 
 如果 $X,Y$ 是赋范线性空间，$f_1,f_2,\cdots,f_n$ 是 $X^*$ 中的 $n$ 个向量，按 (4.5) 式所作算子 $T$ 是 $X\to Y$ 的有限秩的、有界线性算子。事实上，从$$\|Tx\|=\left\|\sum_{k=1}^{n}f_k(x)y_k\right\|\leqslant\left(\sum_{k=1}^{n}\|f_k\|\,\|y_k\|\right)\|x\|$$得到线性算子 $T$ 是有界的。
 
@@ -4712,9 +4758,17 @@ Fredholm 算子及其指标有着广泛的应用，为简化叙述，我们只�
 
 设 $H$ 是 Hilbert 空间，$F:[0,1]\to\mathfrak{B}(H)$ 是一个连续的算子道路（这里 $\mathfrak{B}(H)$ 取范数拓扑）。若对每个 $t\in[0,1]$，$F(t)$ 都是 $H$ 上的 Fredholm 算子，则$$\operatorname{ind}F(0)=\operatorname{ind}F(1).$$
 
+**定义 (圆周上的 $H^2(\mathbb{T})$)** @181
+
+对于单位圆周 $\mathbb{T}=\{z=\mathrm{e}^{\mathrm{i}\theta}:0\leqslant\theta<2\pi\}$，$L^2(\mathbb{T})$ 按内积$$\langle f,g\rangle=\int_{[0,2\pi]}f(\mathrm{e}^{\mathrm{i}\theta})\overline{g(\mathrm{e}^{\mathrm{i}\theta})}\,\frac{\mathrm{d}\theta}{2\pi},\qquad \forall f,g\in L^2(\mathbb{T})$$构成一个 Hilbert 空间。$\{z^n=\mathrm{e}^{\mathrm{i}n\theta}:n\in\mathbb{Z}\}$ 是 $L^2(\mathbb{T})$ 的一组正交基。它的子空间 $H^2(\mathbb{T})$ 定义为 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=-1,-2,-3,\cdots\}$ 的零化子空间，即$$H^2(\mathbb{T})=\left\{f\in L^2(\mathbb{T}):\ \langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle=\int_{[0,2\pi]}f(\mathrm{e}^{\mathrm{i}\theta})\mathrm{e}^{-\mathrm{i}n\theta}\,\mathrm{d}\theta=0,\ n=-1,-2,-3,\cdots\right\}.$$显然 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 构成 $H^2(\mathbb{T})$ 的一组标准正交基。
+
+**构造 (到 $H^2(\mathbb{T})$ 的正交投影)** @181
+
+特别地，对 $H^2(\mathbb{T})$ 中元素 $f$，其展开式是 $f(\mathrm{e}^{\mathrm{i}\theta})=\sum\limits_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta}$，并且 $\|f\|^2=\sum\limits_{n=0}^{\infty}|\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle|^2$。令 $P$ 是从 $L^2(\mathbb{T})$ 到 $H^2(\mathbb{T})$ 上的正交投影，即$$P(f)=\sum_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta},\qquad \forall f\in L^2(\mathbb{T}).$$
+
 **构造 (圆周上的 Toeplitz 算子)** @181
 
-对于单位圆周 $\mathbb{T}=\{z=\mathrm{e}^{\mathrm{i}\theta}:0\leqslant\theta<2\pi\}$，$L^2(\mathbb{T})$ 按内积$$\langle f,g\rangle=\int_{[0,2\pi]}f(\mathrm{e}^{\mathrm{i}\theta})\overline{g(\mathrm{e}^{\mathrm{i}\theta})}\,\frac{\mathrm{d}\theta}{2\pi},\qquad \forall f,g\in L^2(\mathbb{T})$$构成一个 Hilbert 空间。$\{z^n=\mathrm{e}^{\mathrm{i}n\theta}:n\in\mathbb{Z}\}$ 是 $L^2(\mathbb{T})$ 的一组正交基。它的子空间 $H^2(\mathbb{T})$ 定义为 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=-1,-2,-3,\cdots\}$ 的零化子空间，即$$H^2(\mathbb{T})=\left\{f\in L^2(\mathbb{T}):\ \langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle=\int_{[0,2\pi]}f(\mathrm{e}^{\mathrm{i}\theta})\mathrm{e}^{-\mathrm{i}n\theta}\,\mathrm{d}\theta=0,\ n=-1,-2,-3,\cdots\right\}.$$显然 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 构成 $H^2(\mathbb{T})$ 的一组标准正交基。特别地，对 $H^2(\mathbb{T})$ 中元素 $f$，其展开式是 $f(\mathrm{e}^{\mathrm{i}\theta})=\sum\limits_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta}$，并且 $\|f\|^2=\sum\limits_{n=0}^{\infty}|\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle|^2$。令 $P$ 是从 $L^2(\mathbb{T})$ 到 $H^2(\mathbb{T})$ 上的正交投影，即$$P(f)=\sum_{n=0}^{\infty}\langle f,\mathrm{e}^{\mathrm{i}n\theta}\rangle\mathrm{e}^{\mathrm{i}n\theta},\qquad \forall f\in L^2(\mathbb{T}).$$对于 $f\in C(\mathbb{T})$，定义 **Toeplitz 算子** $T_f$ 为$$T_f(g)=P(fg),\qquad \forall g\in H^2(\mathbb{T}),$$则 $T_f$ 是 $H^2(\mathbb{T})$ 上的有界线性算子。实际上，$$\|T_f\|=\sup_{\|g\|=1}\|P(fg)\|\leqslant\sup_{\|g\|=1}\|fg\|=\sup_{\|g\|=1}\left(\int_{[0,2\pi]}|f(\mathrm{e}^{\mathrm{i}\theta})g(\mathrm{e}^{\mathrm{i}\theta})|^2\,\frac{\mathrm{d}\theta}{2\pi}\right)^{1/2}$$$$\leqslant\|f\|_\infty\sup_{\|g\|=1}\left(\int_{[0,2\pi]}|g(\mathrm{e}^{\mathrm{i}\theta})|^2\,\frac{\mathrm{d}\theta}{2\pi}\right)^{1/2}=\|f\|_\infty.\tag{4.19}$$
+对于 $f\in C(\mathbb{T})$，定义 **Toeplitz 算子** $T_f$ 为$$T_f(g)=P(fg),\qquad \forall g\in H^2(\mathbb{T}),$$则 $T_f$ 是 $H^2(\mathbb{T})$ 上的有界线性算子。实际上，$$\|T_f\|=\sup_{\|g\|=1}\|P(fg)\|\leqslant\sup_{\|g\|=1}\|fg\|=\sup_{\|g\|=1}\left(\int_{[0,2\pi]}|f(\mathrm{e}^{\mathrm{i}\theta})g(\mathrm{e}^{\mathrm{i}\theta})|^2\,\frac{\mathrm{d}\theta}{2\pi}\right)^{1/2}$$$$\leqslant\|f\|_\infty\sup_{\|g\|=1}\left(\int_{[0,2\pi]}|g(\mathrm{e}^{\mathrm{i}\theta})|^2\,\frac{\mathrm{d}\theta}{2\pi}\right)^{1/2}=\|f\|_\infty.\tag{4.19}$$
 
 **例 4.5.4 (常值函数算子为单位)** @181
 
@@ -4722,7 +4776,13 @@ Fredholm 算子及其指标有着广泛的应用，为简化叙述，我们只�
 
 **例 (单项式符号的 Toeplitz 算子)** @182
 
-对于恒等映射 $f(z)=z\in C(\mathbb{T})$，容易验证$$T_z\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}(n+1)\theta})=\mathrm{e}^{\mathrm{i}(n+1)\theta},\qquad n=0,1,2,\cdots.$$所以，$T_z$ 可看作在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的右移位算子。再考虑 $\bar{z}\in C(\mathbb{T})$，直接计算得$$T_{\bar{z}}\mathrm{e}^{\mathrm{i}0\theta}=P(\mathrm{e}^{-\mathrm{i}\theta})=0,\qquad T_{\bar{z}}\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}(n-1)\theta})=\mathrm{e}^{\mathrm{i}(n-1)\theta},\qquad n=1,2,\cdots,$$从而可以认为 $T_{\bar{z}}$ 是在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的左移位算子。容易验证$$T_zT_{\bar{z}}\mathrm{e}^{\mathrm{i}0\theta}=0,\qquad T_zT_{\bar{z}}\mathrm{e}^{\mathrm{i}n\theta}=\mathrm{e}^{\mathrm{i}n\theta},\qquad n=1,2,\cdots,$$因此 $T_zT_{\bar{z}}=I-P_0$，这里 $P_0$ 是到常数函数全体 $\mathbb{C}\mathrm{e}^{\mathrm{i}0\theta}$ 的正交投影。类似地，也可以验证 $T_{\bar{z}}T_z=I$。由定理 4.5.1 即得，$T_z$ 和 $T_{\bar{z}}$ 都是 Fredholm 的。并且由 $\ker T_z=\{0\}$，$\mathfrak{R}(T_z)^\perp=\mathbb{C}\mathrm{e}^{\mathrm{i}0\theta}$ 可得$$\operatorname{ind}T_z=\dim\ker T_z-\dim\mathfrak{R}(T_z)^\perp=-1,$$类似地也可以说明 $\operatorname{ind}T_{\bar{z}}=1$。
+对于恒等映射 $f(z)=z\in C(\mathbb{T})$，容易验证$$T_z\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}(n+1)\theta})=\mathrm{e}^{\mathrm{i}(n+1)\theta},\qquad n=0,1,2,\cdots.$$所以，$T_z$ 可看作在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的右移位算子。再考虑 $\bar{z}\in C(\mathbb{T})$，直接计算得$$T_{\bar{z}}\mathrm{e}^{\mathrm{i}0\theta}=P(\mathrm{e}^{-\mathrm{i}\theta})=0,\qquad T_{\bar{z}}\mathrm{e}^{\mathrm{i}n\theta}=P(\mathrm{e}^{\mathrm{i}(n-1)\theta})=\mathrm{e}^{\mathrm{i}(n-1)\theta},\qquad n=1,2,\cdots,$$从而可以认为 $T_{\bar{z}}$ 是在标准正交基 $\{\mathrm{e}^{\mathrm{i}n\theta}:n=0,1,2,\cdots\}$ 下的左移位算子。
+
+**例 (Toeplitz 移位算子的乘积与 Fredholm 指标)** @182
+
+容易验证$$T_zT_{\bar{z}}\mathrm{e}^{\mathrm{i}0\theta}=0,\qquad T_zT_{\bar{z}}\mathrm{e}^{\mathrm{i}n\theta}=\mathrm{e}^{\mathrm{i}n\theta},\qquad n=1,2,\cdots,$$因此 $T_zT_{\bar{z}}=I-P_0$，这里 $P_0$ 是到常数函数全体 $\mathbb{C}\mathrm{e}^{\mathrm{i}0\theta}$ 的正交投影。类似地，也可以验证 $T_{\bar{z}}T_z=I$。由定理 4.5.1 即得，$T_z$ 和 $T_{\bar{z}}$ 都是 Fredholm 的。并且由 $\ker T_z=\{0\}$，$\mathfrak{R}(T_z)^\perp=\mathbb{C}\mathrm{e}^{\mathrm{i}0\theta}$ 可得$$\operatorname{ind}T_z=\dim\ker T_z-\dim\mathfrak{R}(T_z)^\perp=-1,$$类似地也可以说明 $\operatorname{ind}T_{\bar{z}}=1$。
+
+**例 (高次单项式 Toeplitz 算子的 Fredholm 指标)** @182
 
 对于 $f(z)=z^k$，由于$$T_{z^k}\mathrm{e}^{\mathrm{i}n\theta}=\mathrm{e}^{\mathrm{i}(n+k)\theta}=(T_z)^k(\mathrm{e}^{\mathrm{i}n\theta}),\qquad n=0,1,2,\cdots,$$故 $T_{z^k}=(T_z)^k$。因此，$T_{z^k}$ 也是 Fredholm 算子并且$$\operatorname{ind}T_{z^k}=k\operatorname{ind}T_z=-k.$$$T_{z^k}$ 的 Fredholm 性也可通过$$T_{\bar{z}^k}T_{z^k}=I,\qquad T_{z^k}T_{\bar{z}^k}=I-P_0-\cdots-P_{k-1}$$得到，这里 $P_n$ 是到 $\mathbb{C}\mathrm{e}^{\mathrm{i}n\theta}$ 的秩 $1$ 投影。
 
@@ -4856,7 +4916,17 @@ $$\operatorname{ind}(T_f)=-k=-\frac1{2\pi i}\int_{\mathbb T}\frac{f'(z)}{f(z)}\,
 
 **例 4.6.1 (正规矩阵的谱分解)** @189
 
-设 $A$ 是内积空间 $\mathbb{C}^n$ 上的正规矩阵，所有相异的特征值为 $\{\lambda_1,\lambda_2,\cdots,\lambda_k\}$。对每个 $i$，记 $E_i=\ker(\lambda_i-A)$，$P_i$ 是到 $E_i$ 的投影。则有$$A=\lambda_1P_1+\lambda_2P_2+\cdots+\lambda_kP_k.$$并且对任意多项式 $P$，易得$$P(A)=P(\lambda_1)P_1+P(\lambda_2)P_2+\cdots+P(\lambda_k)P_k.$$若令 $\Omega=\{\lambda_1,\lambda_2,\cdots,\lambda_k\}$，$\mathcal{R}$ 为 $\Omega$ 中的子集全体，定义$$E(S)=\sum_{\lambda_i\in S}P_i,$$则 $(\Omega,\mathcal{R},E)$ 是一个测度空间。对 $x,y\in\mathbb{C}^n$，$i=1,2,\cdots,k$，记 $y^H$ 是 $y$ 的共轭转置向量，则$$E_{x,y}(\{\lambda_i\})=\langle P_ix,y\rangle=y^HP_ix$$为高等代数中出现过的二次型。对任意 $\Omega$ 上的有界函数 $f$，令矩阵 $T$ 为$$T=f(\lambda_1)P_1+f(\lambda_2)P_2+\cdots+f(\lambda_k)P_k,$$则对任意 $x,y\in\mathbb{C}^n$，$$\langle Tx,y\rangle=y^HTx=\sum_{i=1}^{k}f(\lambda_i)y^HP_ix=\int_{\Omega}f\,\mathrm{d}E_{x,y}.$$
+设 $A$ 是内积空间 $\mathbb{C}^n$ 上的正规矩阵，所有相异的特征值为 $\{\lambda_1,\lambda_2,\cdots,\lambda_k\}$。对每个 $i$，记 $E_i=\ker(\lambda_i-A)$，$P_i$ 是到 $E_i$ 的投影。则有$$A=\lambda_1P_1+\lambda_2P_2+\cdots+\lambda_kP_k.$$并且对任意多项式 $P$，易得$$P(A)=P(\lambda_1)P_1+P(\lambda_2)P_2+\cdots+P(\lambda_k)P_k.$$
+
+**例 (正规矩阵的谱测度与矩阵元)** @189
+
+若令 $\Omega=\{\lambda_1,\lambda_2,\cdots,\lambda_k\}$，$\mathcal{R}$ 为 $\Omega$ 中的子集全体，定义$$E(S)=\sum_{\lambda_i\in S}P_i,$$则 $(\Omega,\mathcal{R},E)$ 是一个测度空间。对 $x,y\in\mathbb{C}^n$，$i=1,2,\cdots,k$，记 $y^H$ 是 $y$ 的共轭转置向量，则$$E_{x,y}(\{\lambda_i\})=\langle P_ix,y\rangle=y^HP_ix$$为高等代数中出现过的二次型。
+
+**例 (正规矩阵的函数演算)** @189
+
+对任意 $\Omega$ 上的有界函数 $f$，令矩阵 $T$ 为$$T=f(\lambda_1)P_1+f(\lambda_2)P_2+\cdots+f(\lambda_k)P_k,$$则对任意 $x,y\in\mathbb{C}^n$，$$\langle Tx,y\rangle=y^HTx=\sum_{i=1}^{k}f(\lambda_i)y^HP_ix=\int_{\Omega}f\,\mathrm{d}E_{x,y}.$$
+
+**注 (正规算子的多项式演算)** @189
 
 对于一般的正规算子 $N$，我们有如下的谱分解定理。证明可见附录定理 G.11。对多项式 $p(z)=\sum\limits_{\text{有限个 }n,m}a_{n,m}z^n\bar z^m$，我们记 $p(N)=\sum\limits_{\text{有限个 }n,m}a_{n,m}N^nN^{*m}$。
 
@@ -4974,7 +5044,11 @@ $$\widetilde T(x_1,x_2,\cdots)=(Tx_1,\sqrt{I-T^*T}\,x_1,x_2,\cdots),\qquad\foral
 
 $x_0$ 为球心，$r$ 为半径。
 
+**例 (不同度量下的平面开球)** @196
+
 对于实直线或者 $n$ 维 Euclid 空间，开球、闭球是大家熟悉的。在 $\mathbb{R}_1^2$ 中，开球 $O(0,1)$ 是以点 $(0,1)$，$(1,0)$，$(0,-1)$，$(-1,0)$ 为顶点的正方形，而在 $\mathbb{R}_\infty^2$ 中，开球 $O(0,1)$ 是以点 $(1,1)$，$(-1,1)$，$(-1,-1)$，$(1,-1)$ 为顶点的正方形。
+
+**例 (一般度量空间中开球与闭球的性质)** @196
 
 对于一般的度量空间，有几点需要我们注意的：
 
@@ -5510,6 +5584,8 @@ $$d(f,g)=\int_{[a,b]}\frac{|f(t)-g(t)|}{1+|f(t)-g(t)|}\,\mathrm{d}m(t),\quad \fo
 
 设 $X$ 是线性空间，$\{p_i\}_{i\in I}$ 是 $X$ 上一族半范数，$\tau$ 是使得每个 $p_i$ 都连续的最小拓扑，则称 $(X,\{p_i\}_{i\in I},\tau)$ 是一个**局部凸空间**。
 
+**定义 (局部凸空间的邻域基)** @215
+
 对于局部凸空间 $(X,\{p_i\}_{i\in I})$ 中一点 $x_0$，半范数 $p_{i_1},p_{i_2},\cdots,p_{i_n}$ 及正数 $\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n$，令
 
 $$U_{p_{i_1},p_{i_2},\cdots,p_{i_n}}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x_0)=\{x\in X:p_{i_1}(x-x_0)<\varepsilon_1,p_{i_2}(x-x_0)<\varepsilon_2,\cdots,p_{i_n}(x-x_0)<\varepsilon_n\}$$
@@ -5518,15 +5594,21 @@ $$=\bigcap_{m=1}^{n}p_{i_m}^{(-1)}(O(p_{i_m}(x_0),\varepsilon_m)).$$
 
 则 $\{U_{p_{i_1},p_{i_2},\cdots,p_{i_n}}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x_0)\}$ 是 $x_0$ 的一组拓扑基。拓扑 $\tau$ 中开集就是一些形如 $U_{p_{i_1},p_{i_2},\cdots,p_{i_n}}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(x)$ 的并集。
 
+**注 (局部凸空间的凸邻域基判别)** @215
+
 容易看出，点 $0$ 的邻域基 $\{U_{p_{i_1},p_{i_2},\cdots,p_{i_n}}^{\varepsilon_1,\varepsilon_2,\cdots,\varepsilon_n}(0)\}$ 都是凸的。由 2.4 节中 Minkowski 泛函的结果，可以证明拓扑线性空间是局部凸空间的充要条件是它在点 $0$ 有一组由凸集组成的邻域基（参见 [4, 第一章] 或习题 E 第 1 题）。
+
+**注 (局部凸空间中网的收敛与有界集)** @215
 
 由拓扑理论可知，$(X,\{p_i\}_{i\in I})$ 中的网 $x_\lambda$ 收敛到 $x$ 当且仅当对每个 $p_i$，$p_i(x_\lambda)\to p_i(x)$。因此局部凸空间是拓扑线性空间。称 $X$ 中的子集 $E$ 是**有界的**，若对每个 $p_i$，$\sup\limits_{x\in E}p_i(x)<+\infty$。
 
-称半范数族 $\{p_i\}_{i\in I}$ 是**分离点的**，若 $\bigcap\limits_{i\in I}p_i^{(-1)}(\{0\})=\{0\}$。也就是说，两点 $x,y$ 相同当且仅当对每个 $p_i$，$p_i(x-y)=0$。由 $\tau$ 中邻域基的形式，容易看出
+**定义 (分离点的半范数族)** @215
+
+称半范数族 $\{p_i\}_{i\in I}$ 是**分离点的**，若 $\bigcap\limits_{i\in I}p_i^{(-1)}(\{0\})=\{0\}$。也就是说，两点 $x,y$ 相同当且仅当对每个 $p_i$，$p_i(x-y)=0$。
 
 **命题 E.1 (分离点与 Hausdorff)** @215
 
-局部凸空间 $(X,\{p_i\}_{i\in I})$ 是 Hausdorff 的当且仅当半范数族 $\{p_i\}_{i\in I}$ 是分离点的。
+由 $\tau$ 中邻域基的形式，容易看出局部凸空间 $(X,\{p_i\}_{i\in I})$ 是 Hausdorff 的当且仅当半范数族 $\{p_i\}_{i\in I}$ 是分离点的。
 
 下面给出局部凸空间的一些典型例子。
 
