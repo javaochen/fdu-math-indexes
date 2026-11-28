@@ -268,6 +268,16 @@ async function main() {
   assert.equal(new Set(drawnKeys()).size, 12, "A single draw must not repeat entries");
   assert.match(randomApp.html(), /class="stmt hidden-stmt"/, "Batch review must still hide statement answers");
   assert.match(randomApp.html(), /data-type="习题"/, "Batch review must still include exercises");
+  randomApp.element("#copy-random").onclick();
+  assert.equal(randomApp.clipboard.at(-1).split("\n").filter((line) => line.startsWith("### ")).length, 12);
+  assert.match(randomApp.clipboard.at(-1), /泛函分析 · /);
+  const submitBeforeArrow = randomApp.element("#random-draw").onsubmit;
+  await randomApp.key("ArrowLeft");
+  assert.equal(drawnKeys().length, 12);
+  assert.notEqual(randomApp.element("#random-draw").onsubmit, submitBeforeArrow);
+  const readingApp = await start({ hash: "#/fanhan/1.1" });
+  await readingApp.key("ArrowRight");
+  assert.equal(readingApp.location.hash, "#/fanhan/1.2");
   await randomApp.key("r");
   assert.equal(drawnKeys().length, 12, "The redraw shortcut must reuse the selected count");
   const poolSize = fanhan.count + fanhan.exercise_count;

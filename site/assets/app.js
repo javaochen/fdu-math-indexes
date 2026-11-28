@@ -963,6 +963,7 @@
         <label for="random-count">抽取数量</label>
         <input id="random-count" type="number" min="1" max="${pool.length}" step="1" value="${count}" required>
         <button id="again" class="ghost-btn" type="submit">重抽（r）</button>
+        <button id="copy-random" class="ghost-btn" type="button">复制本次抽取</button>
       </form>`,
     });
     const items = picks.map(({ it, secId, kind, label }) =>
@@ -978,6 +979,13 @@
       randomCount = requested;
       await renderRandom();
       $("#again")?.focus({ preventScroll: true });
+    };
+    $("#copy-random").onclick = () => {
+      const text = picks.map(({ it, secId, label }) => {
+        const src = SRC.get(`${book.id}/${secId}/${it.anchor}`) || it.src || srcFromHtml(it.html);
+        return `${itemHeadSrc(it)}\n\n${book.title} · ${label}\n\n${src}`;
+      }).join("\n\n");
+      return copyText(text, $("#copy-random"));
     };
     markActive();
     window.scrollTo({ top: 0 });
@@ -1545,7 +1553,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === " " && e.target.closest("[data-study-key], [data-study-level], #study-index-btn, #study-pick-cancel")) return;
-    if (e.target.matches("input, textarea")) {
+    if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
       return;
     }
@@ -1572,7 +1580,7 @@
       }
     }
     if (exerciseView) {
-      if (e.shiftKey && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
         e.preventDefault(); jumpSection(e.key === "ArrowRight" ? 1 : -1);
       }
       return;
@@ -1596,14 +1604,19 @@
       return;
     }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      if (e.shiftKey) { e.preventDefault(); jumpSection(e.key === "ArrowRight" ? 1 : -1); return; }
-      if (mode === "card" && current) { e.preventDefault(); renderCard(cardIdx + (e.key === "ArrowRight" ? 1 : -1)); return; }
-      const cards = [...document.querySelectorAll(".item")];
-      if (!cards.length) return;
-      const vis = cards.findIndex((c) => c.getBoundingClientRect().top > 40);
-      const i = Math.max(0, Math.min(cards.length - 1, (vis < 0 ? cards.length - 1 : vis) + (e.key === "ArrowRight" ? 1 : -1)));
-      cards[i].scrollIntoView({ block: "center", behavior: "smooth" });
-      cards[i].classList.add("flash");
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const dir = e.key === "ArrowRight" ? 1 : -1;
+      if (e.shiftKey || mode === "read") {
+        if (!current) return;
+        e.preventDefault();
+        jumpSection(dir);
+      } else if (mode === "card" && current) {
+        e.preventDefault();
+        renderCard(cardIdx + dir);
+      } else if (mode === "random") {
+        e.preventDefault();
+        if (!e.repeat) renderRandom();
+      }
     }
   });
 
