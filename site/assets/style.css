@@ -508,6 +508,14 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   color: var(--ink); padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer;
 }
 .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
+.random-draw { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.random-draw label { color: var(--muted); font-size: 13px; }
+.random-draw input {
+  width: 7ch; min-height: 34px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--ink); font: 16px var(--sans);
+}
+.random-draw button { min-height: 34px; }
+.random-items .sr-src { overflow-wrap: anywhere; }
 
 .stmt { font-family: var(--serif); font-size: 15.5px; line-height: 1.95; }
 .stmt p { margin: 0 0 .55em; }

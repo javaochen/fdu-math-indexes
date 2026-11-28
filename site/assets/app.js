@@ -21,6 +21,7 @@
   let srcSet = new Set();
   let srcAll = false;
   let mode = "read";
+  let randomCount = 1;
   let cardIdx = 0;
   const cardTimer = { on: false, seconds: 0, id: null, section: "", cardIdx: null };
   let defsOpen = false;
@@ -900,53 +901,86 @@
   }
 
   async function renderRandom() {
+    const token = ++loadToken;
+    stopCardTimer();
     setExerciseView(false);
     setTopbarCopy(null);
-    document.body.classList.remove("home-mode");
+    document.body.classList.remove("home-mode", "card-mode");
     const meta = currentMeta || BOOKS[0];
     if (!meta) return;
-    const book = await ensureBook(meta.id);
+    let book, records;
+    try {
+      book = await ensureBook(meta.id);
+      if (token !== loadToken || mode !== "random") return;
+      records = meta.exercise_count ? await ensureExercises(meta.id) : {};
+    } catch (err) {
+      if (token === loadToken && mode === "random") {
+        $("#view").innerHTML = `<div class="empty">加载失败：${esc(err.message)}</div>`;
+      }
+      return;
+    }
+    if (token !== loadToken || mode !== "random") return;
+
     const pool = book.sections.flatMap((s) => s.items.map((it) => ({
       it, s, secId: s.id, kind: "stmt", label: `${s.id} ${s.title}`, crumb: s.id,
     })));
     let exerciseTotal = 0;
-    if (meta.exercise_count) {
-      const records = await ensureExercises(meta.id);
-      for (const [sid, rec] of Object.entries(records)) {
-        if (!rec.items || !rec.items.length) continue;
-        const chapter = rec.scope === "chapter"
-          ? book.chapters.find((ch) => String(ch.no) === String(rec.chapter)) : null;
-        const section = rec.scope === "chapter"
-          ? { id: sid, scope: "chapter", chapter: rec.chapter, chapterTitle: chapter ? chapter.title : "", title: "", book: meta }
-          : book.sections.find((s) => s.id === sid);
-        if (!section) continue;
-        const label = rec.scope === "chapter"
-          ? `第${rec.chapter}章${chapter && chapter.title ? ` ${chapter.title}` : ""} · 习题`
-          : `${section.id} ${section.title} · 习题`;
-        const crumb = rec.scope === "chapter" ? `第${rec.chapter}章 习题` : `${section.id} 习题`;
-        for (const it of rec.items) {
-          pool.push({ it, s: section, secId: `${sid}/exercises`, kind: "exercise", label, crumb });
-        }
-        exerciseTotal += rec.items.length;
+    for (const [sid, rec] of Object.entries(records)) {
+      if (!rec.items || !rec.items.length) continue;
+      const chapter = rec.scope === "chapter"
+        ? book.chapters.find((ch) => String(ch.no) === String(rec.chapter)) : null;
+      const section = rec.scope === "chapter"
+        ? { id: sid, scope: "chapter", chapter: rec.chapter, chapterTitle: chapter ? chapter.title : "", title: "", book: meta }
+        : book.sections.find((s) => s.id === sid);
+      if (!section) continue;
+      const label = rec.scope === "chapter"
+        ? `第${rec.chapter}章${chapter && chapter.title ? ` ${chapter.title}` : ""} · 习题`
+        : `${section.id} ${section.title} · 习题`;
+      const crumb = rec.scope === "chapter" ? `第${rec.chapter}章 习题` : `${section.id} 习题`;
+      for (const it of rec.items) {
+        pool.push({ it, s: section, secId: `${sid}/exercises`, kind: "exercise", label, crumb });
       }
+      exerciseTotal += rec.items.length;
     }
     if (!pool.length) { renderEmptyBook(meta); return; }
-    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const count = Math.min(randomCount, pool.length);
+    // Partial Fisher–Yates shuffle: each position is drawn from the remaining entries.
+    for (let i = 0; i < count; i++) {
+      const j = i + Math.floor(Math.random() * (pool.length - i));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const picks = pool.slice(0, count);
+    const pick = picks[0];
     current = pick.s;
     const head = pageHead({
       book,
       title: "随机自测",
       meta: `<span>${esc(book.title)}${book.author ? ` · ${esc(book.author)}` : ""}</span>
-        <span>${esc(pick.label)}</span>
+        <span>${count === 1 ? esc(pick.label) : `本次抽取 ${count} 条`}</span>
         <span>本书共 ${pool.length} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}</span>`,
       tagline: pickPhrase("random"),
+      extra: `<form id="random-draw" class="random-draw">
+        <label for="random-count">抽取数量</label>
+        <input id="random-count" type="number" min="1" max="${pool.length}" step="1" value="${count}" required>
+        <button id="again" class="ghost-btn" type="submit">重抽（r）</button>
+      </form>`,
     });
-    $("#view").innerHTML = head + itemHtml({ ...pick.it, bookId: book.id, secId: pick.secId }, { hidden: pick.kind === "stmt" })
-      + `<p style="margin-top:18px"><button id="again" class="ghost-btn" type="button">换一条（r）</button></p>`;
+    const items = picks.map(({ it, secId, kind, label }) =>
+      itemHtml({ ...it, bookId: book.id, secId }, { hidden: kind === "stmt", label: count > 1 ? label : "" })
+    ).join("");
+    $("#view").innerHTML = `${head}<div class="random-items">${items}</div>`;
     typesetLazy($("#view"));
-    $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)} ${esc(pick.crumb)}`;
-    $("#again").onclick = renderRandom;
+    $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)} ${count === 1 ? esc(pick.crumb) : `${count} 条`}`;
+    $("#random-draw").onsubmit = async (event) => {
+      event.preventDefault();
+      const requested = $("#random-count").valueAsNumber;
+      if (!Number.isSafeInteger(requested) || requested < 1 || requested > pool.length) return;
+      randomCount = requested;
+      await renderRandom();
+      $("#again")?.focus({ preventScroll: true });
+    };
     markActive();
+    window.scrollTo({ top: 0 });
   }
 
   function highlight(text, terms) {
@@ -1512,7 +1546,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === " " && e.target.closest("[data-study-key], [data-study-level], #study-index-btn, #study-pick-cancel")) return;
     if (e.target.matches("input, textarea")) {
-      if (e.key === "Escape") { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
+      if (e.key === "Escape" && e.target === searchEl) { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
       return;
     }
     if (e.key === "Escape") {

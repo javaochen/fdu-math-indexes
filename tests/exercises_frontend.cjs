@@ -257,6 +257,27 @@ async function main() {
   assert.match(randomApp.html(), /id="again"/);
   assert.ok(randomApp.requests.includes("data/fanhan-exercises.json"),
     "Random mode must load exercise data when the book has exercises");
+  const draw = async (n) => {
+    randomApp.element("#random-count").valueAsNumber = n;
+    await randomApp.element("#random-draw").onsubmit({ preventDefault() {} });
+  };
+  const drawnKeys = () => [...randomApp.html().matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(drawnKeys().length, 1);
+  await draw(12);
+  assert.equal(drawnKeys().length, 12);
+  assert.equal(new Set(drawnKeys()).size, 12, "A single draw must not repeat entries");
+  assert.match(randomApp.html(), /class="stmt hidden-stmt"/, "Batch review must still hide statement answers");
+  assert.match(randomApp.html(), /data-type="习题"/, "Batch review must still include exercises");
+  await randomApp.key("r");
+  assert.equal(drawnKeys().length, 12, "The redraw shortcut must reuse the selected count");
+  const poolSize = fanhan.count + fanhan.exercise_count;
+  assert.match(randomApp.html(), new RegExp(`id="random-count"[^>]*max="${poolSize}"`));
+  const batch = drawnKeys();
+  for (const invalid of [0, 2.5, NaN, poolSize + 1]) await draw(invalid);
+  assert.deepEqual(drawnKeys(), batch, "Invalid counts must leave the draw unchanged");
+  await draw(poolSize);
+  assert.equal(drawnKeys().length, poolSize);
+  assert.equal(new Set(drawnKeys()).size, poolSize, "The entire pool can be drawn without repeats");
   // Chapter-level exercises (Probability) join the same book-wide pool.
   const gailvRandom = await start({ hash: "#/gailv/1.2", search: "?mode=random", random: 0.999 });
   assert.match(gailvRandom.html(), /（含 278 道习题）/);
