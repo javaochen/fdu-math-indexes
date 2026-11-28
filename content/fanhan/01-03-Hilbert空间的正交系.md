@@ -36,6 +36,8 @@ $$\langle f,g\rangle=\frac{1}{2\pi}\int_0^{2\pi}f(x)\overline{g(x)}\,\mathrm{d}x
 
 在复空间 $L^2[0,2\pi]$ 中，直接计算可得 $\{\mathrm{e}^{\mathrm{i}nx}: n\in\mathbb{Z}\}$ 组成一组标准正交系。
 
+### 例 (单位圆周上的复指数正交系) @21
+
 另一个常用的研究周期函数的模型是圆周 $\mathbb{T}=\{z=\mathrm{e}^{\mathrm{i}x}: 0\leqslant x<2\pi\}$ 上的函数理论。取 $\mathbb{T}$ 上标准化的弧长测度 $\dfrac{\mathrm{d}x}{2\pi}$，容易证明 $L^2\left(\mathbb{T},\dfrac{\mathrm{d}x}{2\pi}\right)$ 按内积
 $$\langle f,g\rangle\overset{\text{def}}{=}\int_{x\in[0,2\pi)}f(\mathrm{e}^{\mathrm{i}x})\overline{g(\mathrm{e}^{\mathrm{i}x})}\,\frac{\mathrm{d}x}{2\pi},\quad \forall f,g\in L^2\left(\mathbb{T},\frac{\mathrm{d}x}{2\pi}\right)$$
 构成 Hilbert 空间，且 $\{z^n=\mathrm{e}^{\mathrm{i}nx}: n\in\mathbb{Z}\}$ 是标准正交系。
@@ -45,6 +47,8 @@ $$\langle f,g\rangle\overset{\text{def}}{=}\int_{x\in[0,2\pi)}f(\mathrm{e}^{\mat
 设 $\mathcal{E}$ 是 Hilbert 空间 $H$ 的一组标准正交系，$x\in H$，数集
 $$\{\langle x,e\rangle: e\in\mathcal{E}\}$$
 称为向量 $x$ 关于标准正交系 $\mathcal{E}$ 的 **Fourier 系数集**，而 $\langle x,e\rangle$ 称为 $x$ 关于 $e\ (e\in\mathcal{E})$ 的 **Fourier 系数**。
+
+### 例 (三角函数系的 Fourier 系数) @22
 
 在数学分析中，对于函数 $f\in L^2[0,2\pi]$，
 $$a_0(f)=\frac{1}{2\pi}\int_0^{2\pi}f(t)\,\mathrm{d}t=\langle f,1\rangle,$$
@@ -108,6 +112,9 @@ $$\lim_{n\to\infty}\int_0^{2\pi}f(x)\sin nx\,\mathrm{d}x=0;\qquad \lim_{n\to\inf
 $$f=a_0+\sqrt{2}\sum_{n=1}^{\infty}(a_n\cos nt+b_n\sin nt).\tag{1.18}$$
 （1.18）式右边级数的部分和是按照 Hilbert 空间 $L^2[0,2\pi]$ 中的范数收敛于 $f$ 的，换言之，$f$ 的 Fourier 级数的部分和**平方平均收敛**于 $f$。按定义，这并不意味着下式成立：
 $$\lim_{n\to\infty}\left[a_0+\sqrt{2}\sum_{k=1}^{n}(a_k\cos kt+b_k\sin kt)\right]\stackrel{m}{=}f.\tag{1.19}$$
+
+### 注 (Luzin 猜想及其推广) @26
+
 1915 年，Luzin（卢津）猜测：对 $L^2(\mathbb{T})$ 中的函数 $f$，（1.19）式是成立的。Kolmogorov（科尔莫哥罗夫）首先于 1923 年构造性地给出了一个 $L^1(\mathbb{T})$ 的函数，它的部分和是几乎处处点发散的。1966 年，L. Carleson（卡勒松）证明了 Luzin 猜测是正确的。紧接着在 1967 年，R. A. Hunt（亨特）证明：对于 $L^p[0,2\pi]\ (p>1)$ 中的函数，它的 Fourier 级数也是几乎处处收敛的。
 
 ### 例 1.3.7 (复指数标准正交基) @26
@@ -143,6 +150,8 @@ $$\frac{1}{n!}\mathrm{e}^{-\frac{t}{2}}L_n(t)\quad(n=0,1,\cdots)$$
 ### 定理 1.3.3 (正交系的扩张) @27
 
 设 $A$ 是 Hilbert 空间 $H$ 的标准正交系，则 $A$ 可扩张为 $H$ 的一组标准正交基。
+
+### 注 (按正交基的势刻画 Hilbert 空间的同构) @27
 
 一个 Hilbert 空间上可以有很多组不同的标准正交基，但是由集合论的知识可知，两组标准正交基的势总是一样的。而且，Hilbert 空间本质上由标准正交基的势唯一确定。具体来说，两个 Hilbert 空间 $H_1$ 与 $H_2$ 是（保持内积线性）空间同构的充要条件是它们的标准正交基的势是相同的。
 

@@ -66,6 +66,8 @@
 
 设 $(X,d)$ 是度量空间，$A$ 是 $X$ 的非空子集。若对于 $A$ 中的任意两点 $x,y\in A$，规定$$d_A(x,y)=d(x,y),$$则 $(A,d_A)$ 是度量空间，称为 $(X,d)$ 的一个**子空间**。
 
+**定义 (乘积空间上的度量)** @5
+
 设 $(X_1,d_1),(X_2,d_2)$ 是两个度量空间，乘积空间 $X=X_1\times X_2=\{(x_1,x_2):x_1\in X_1,x_2\in X_2\}$ 上可以用以下三个式子之一来定义度量：$$d_2\big((x_1,x_2),(y_1,y_2)\big)=\sqrt{d_1^2(x_1,y_1)+d_2^2(x_2,y_2)},$$$$d_1\big((x_1,x_2),(y_1,y_2)\big)=d_1(x_1,y_1)+d_2(x_2,y_2),$$$$d_\infty\big((x_1,x_2),(y_1,y_2)\big)=\max\{d_1(x_1,y_1),d_2(x_2,y_2)\}.$$
 
 #### 极限 @5
@@ -77,6 +79,8 @@
 **定义 (基本点列与完备性)** @5
 
 对于度量空间 $(X,d)$ 中的点列 $\{x_n\}_{n=1}^{\infty}$，如果对于任何正数 $\varepsilon$，存在正整数 $N$，使得当 $n,m\geqslant N$ 时$$d(x_n,x_m)<\varepsilon,$$就称 $\{x_n\}_{n=1}^{\infty}$ 是 $X$ 中的**基本点列**，或者称为 **Cauchy（柯西）点列**。显然收敛点列必然是基本点列。
+
+**定义 (完备度量空间)** @5
 
 如果 $X$ 中任何基本点列都收敛于 $X$ 中的点，就称 $(X,d)$ 为**完备的**度量空间。
 
@@ -410,6 +414,8 @@ $n$ 维 Euclid 空间 $\mathbb{R}^n$ 是 Banach 空间。
 
 若内积空间 $H$ 所导出的度量是完备的，则称 $H$ 是一个 **Hilbert（希尔伯特）空间**。
 
+**定义 (Hermite 夹角)** @18
+
 Cauchy–Schwarz 不等式的一个直接的推论是，若 $x$ 和 $y$ 均非零，则$$\frac{|\langle x,y\rangle|}{\|x\|\,\|y\|}\leqslant 1.$$因此，存在唯一角度 $\theta\in\left[0,\frac{\pi}{2}\right]$ 使得 $\cos\theta=\dfrac{|\langle x,y\rangle|}{\|x\|\,\|y\|}$，我们称 $\theta$ 为 $x$ 和 $y$ 的 **Hermite（埃尔米特）夹角**。$\theta=\frac{\pi}{2}$ 即为最要紧的垂直情形。
 
 **定义 1.2.4 (正交)** @18
@@ -430,7 +436,11 @@ Cauchy–Schwarz 不等式的一个直接的推论是，若 $x$ 和 $y$ 均非�
 
 **引理 1.2.5 (平行四边形公式)** @18
 
-设 $H$ 是内积空间，$\|\cdot\|$ 是由内积决定的范数，则对任何 $x,y\in H$，成立$$\|x+y\|^2+\|x-y\|^2=2(\|x\|^2+\|y\|^2).\tag{1.14}$$若 $H$ 是二维实空间，则等式（1.14）的几何意义是，平行四边形中对角线长度的平方和等于四边的长度平方和，称其为平行四边形公式。对一般的内积空间，等式（1.14）也称为平行四边形公式。引理 1.2.5 说明，由内积决定的范数必须适合平行四边形公式。
+设 $H$ 是内积空间，$\|\cdot\|$ 是由内积决定的范数，则对任何 $x,y\in H$，成立$$\|x+y\|^2+\|x-y\|^2=2(\|x\|^2+\|y\|^2).\tag{1.14}$$
+
+**注 (平行四边形公式的几何意义)** @18
+
+若 $H$ 是二维实空间，则等式（1.14）的几何意义是，平行四边形中对角线长度的平方和等于四边的长度平方和，称其为平行四边形公式。对一般的内积空间，等式（1.14）也称为平行四边形公式。引理 1.2.5 说明，由内积决定的范数必须适合平行四边形公式。
 
 **定理 1.2.3 (平行四边形公式刻画内积)** @19
 
@@ -578,11 +588,15 @@ $$\langle\{x_n\},\{y_n\}\rangle=\sum_{n=1}^{\infty}\langle x_n,y_n\rangle.$$
 
 在复空间 $L^2[0,2\pi]$ 中，直接计算可得 $\{\mathrm{e}^{\mathrm{i}nx}: n\in\mathbb{Z}\}$ 组成一组标准正交系。
 
+**例 (单位圆周上的复指数正交系)** @21
+
 另一个常用的研究周期函数的模型是圆周 $\mathbb{T}=\{z=\mathrm{e}^{\mathrm{i}x}: 0\leqslant x<2\pi\}$ 上的函数理论。取 $\mathbb{T}$ 上标准化的弧长测度 $\dfrac{\mathrm{d}x}{2\pi}$，容易证明 $L^2\left(\mathbb{T},\dfrac{\mathrm{d}x}{2\pi}\right)$ 按内积$$\langle f,g\rangle\overset{\text{def}}{=}\int_{x\in[0,2\pi)}f(\mathrm{e}^{\mathrm{i}x})\overline{g(\mathrm{e}^{\mathrm{i}x})}\,\frac{\mathrm{d}x}{2\pi},\quad \forall f,g\in L^2\left(\mathbb{T},\frac{\mathrm{d}x}{2\pi}\right)$$构成 Hilbert 空间，且 $\{z^n=\mathrm{e}^{\mathrm{i}nx}: n\in\mathbb{Z}\}$ 是标准正交系。
 
 **定义 1.3.2 (Fourier 系数)** @22
 
 设 $\mathcal{E}$ 是 Hilbert 空间 $H$ 的一组标准正交系，$x\in H$，数集$$\{\langle x,e\rangle: e\in\mathcal{E}\}$$称为向量 $x$ 关于标准正交系 $\mathcal{E}$ 的 **Fourier 系数集**，而 $\langle x,e\rangle$ 称为 $x$ 关于 $e\ (e\in\mathcal{E})$ 的 **Fourier 系数**。
+
+**例 (三角函数系的 Fourier 系数)** @22
 
 在数学分析中，对于函数 $f\in L^2[0,2\pi]$，$$a_0(f)=\frac{1}{2\pi}\int_0^{2\pi}f(t)\,\mathrm{d}t=\langle f,1\rangle,$$$$a_n(f)=\frac{1}{2\pi}\int_0^{2\pi}f(t)\sqrt{2}\cos nt\,\mathrm{d}t=\langle f,\sqrt{2}\cos nx\rangle,$$$$b_n(f)=\frac{1}{2\pi}\int_0^{2\pi}f(t)\sqrt{2}\sin nt\,\mathrm{d}t=\langle f,\sqrt{2}\sin nx\rangle$$就是 $f$ 关于三角函数系的 Fourier 系数，而部分和 $(S_nf)(x)=a_0(f)+\sum\limits_{k=1}^{n}\left(a_k(f)\sqrt{2}\cos kx+b_k(f)\sqrt{2}\sin kx\right)$ 的收敛性正是 Fourier 级数的中心问题。
 
@@ -630,7 +644,11 @@ $L^2[0,2\pi]$ 中 $\mathcal{E}=\{1,\cdots,\sqrt{2}\sin nx,\sqrt{2}\cos nx,\cdots
 
 **注 (Luzin 猜想)** @26
 
-根据定理 1.3.2，对任何 $f\in L^2[0,2\pi]$，有$$f=a_0+\sqrt{2}\sum_{n=1}^{\infty}(a_n\cos nt+b_n\sin nt).\tag{1.18}$$（1.18）式右边级数的部分和是按照 Hilbert 空间 $L^2[0,2\pi]$ 中的范数收敛于 $f$ 的，换言之，$f$ 的 Fourier 级数的部分和**平方平均收敛**于 $f$。按定义，这并不意味着下式成立：$$\lim_{n\to\infty}\left[a_0+\sqrt{2}\sum_{k=1}^{n}(a_k\cos kt+b_k\sin kt)\right]\stackrel{m}{=}f.\tag{1.19}$$1915 年，Luzin（卢津）猜测：对 $L^2(\mathbb{T})$ 中的函数 $f$，（1.19）式是成立的。Kolmogorov（科尔莫哥罗夫）首先于 1923 年构造性地给出了一个 $L^1(\mathbb{T})$ 的函数，它的部分和是几乎处处点发散的。1966 年，L. Carleson（卡勒松）证明了 Luzin 猜测是正确的。紧接着在 1967 年，R. A. Hunt（亨特）证明：对于 $L^p[0,2\pi]\ (p>1)$ 中的函数，它的 Fourier 级数也是几乎处处收敛的。
+根据定理 1.3.2，对任何 $f\in L^2[0,2\pi]$，有$$f=a_0+\sqrt{2}\sum_{n=1}^{\infty}(a_n\cos nt+b_n\sin nt).\tag{1.18}$$（1.18）式右边级数的部分和是按照 Hilbert 空间 $L^2[0,2\pi]$ 中的范数收敛于 $f$ 的，换言之，$f$ 的 Fourier 级数的部分和**平方平均收敛**于 $f$。按定义，这并不意味着下式成立：$$\lim_{n\to\infty}\left[a_0+\sqrt{2}\sum_{k=1}^{n}(a_k\cos kt+b_k\sin kt)\right]\stackrel{m}{=}f.\tag{1.19}$$
+
+**注 (Luzin 猜想及其推广)** @26
+
+1915 年，Luzin（卢津）猜测：对 $L^2(\mathbb{T})$ 中的函数 $f$，（1.19）式是成立的。Kolmogorov（科尔莫哥罗夫）首先于 1923 年构造性地给出了一个 $L^1(\mathbb{T})$ 的函数，它的部分和是几乎处处点发散的。1966 年，L. Carleson（卡勒松）证明了 Luzin 猜测是正确的。紧接着在 1967 年，R. A. Hunt（亨特）证明：对于 $L^p[0,2\pi]\ (p>1)$ 中的函数，它的 Fourier 级数也是几乎处处收敛的。
 
 **例 1.3.7 (复指数标准正交基)** @26
 
@@ -653,6 +671,8 @@ $L^2[0,2\pi]$ 中 $\mathcal{E}=\{1,\cdots,\sqrt{2}\sin nx,\sqrt{2}\cos nx,\cdots
 **定理 1.3.3 (正交系的扩张)** @27
 
 设 $A$ 是 Hilbert 空间 $H$ 的标准正交系，则 $A$ 可扩张为 $H$ 的一组标准正交基。
+
+**注 (按正交基的势刻画 Hilbert 空间的同构)** @27
 
 一个 Hilbert 空间上可以有很多组不同的标准正交基，但是由集合论的知识可知，两组标准正交基的势总是一样的。而且，Hilbert 空间本质上由标准正交基的势唯一确定。具体来说，两个 Hilbert 空间 $H_1$ 与 $H_2$ 是（保持内积线性）空间同构的充要条件是它们的标准正交基的势是相同的。
 
@@ -1292,6 +1312,8 @@ $$a_n=\sum_{i=0}^{2^n-1}\frac1{2^n}f\left(\frac{i}{2^n}\right),$$
 
 设 $f(x)$ 是区间 $[a,b]$ 上的连续函数，$K(x,y)$ 是三角形 $D=\{(x,y): a\leqslant x\leqslant b,\ a\leqslant y\leqslant x\}$ 上的连续函数，那么对于任何常数 $\lambda$，方程$$\varphi(x)=f(x)+\lambda\int_a^x K(x,y)\varphi(y)\,\mathrm{d}y\tag{1.33}$$在 $[a,b]$ 上有唯一的连续函数解 $\varphi(x)$。
 
+**定义 (Volterra 型积分方程)** @50
+
 形如（1.33）的方程称为 **Volterra（沃尔泰拉）型积分方程**。某些数学物理问题和某些变分问题均可归结为解这种积分方程。
 
 #### 习题（p51–54）
@@ -1449,6 +1471,8 @@ $$r_0=\min\{r\in\mathbb{N}_+:\exists b\in G,\ H\subset B(b,r)\}.$$
 （3）相对列紧集的子集是相对列紧集，因此，任意一族相对列紧集的交集是相对列紧集。
 
 （4）相对列紧集的闭包是相对列紧集，从而是列紧集。
+
+**推论 (列紧度量空间的完备性)** @54
 
 （5）相对列紧集中的基本点列都收敛。因此，列紧的度量空间是完备的。
 
@@ -1727,6 +1751,8 @@ $$L(x)=\sup\{r\in\mathbb{R}:0<r<1,\ \text{存在某个 }U_i\text{ 使得 }O(x,r)
 **定义 2.1.1 (线性算子)** @66
 
 设 $\mathbb{K}$ 是实数或复数域，$X$ 及 $Y$ 是域 $\mathbb{K}$ 上的两个线性空间，$D$ 是 $X$ 的线性子空间，$T$ 是从 $D$ 到 $Y$ 中的映射。如果对任何 $x,y\in D$ 及数 $\alpha,\beta\in\mathbb{K}$，成立$$T(\alpha x+\beta y)=\alpha T(x)+\beta T(y),$$就称 $T$ 是**线性算子**，称 $D$ 是 $T$ 的**定义域**，也记为 $\mathcal{D}(T)$。而称集 $T(D)=\{Tx:\ x\in D\}$ 是 $T$ 的**值域**（或**像**），记为 $\mathfrak{R}(T)$。$X$ 的子空间$$\ker T\stackrel{\text{def}}{=}T^{-1}(0)=\{x\in D:\ Tx=0\}$$称为**核**（或**零空间**）。
+
+**定义 (空间上的线性算子与线性泛函)** @66
 
 今后所讨论的算子都是线性算子。特别地，当 $Y=X$ 时，称 $T$ 是 $X$ 上的线性算子；当 $Y=\mathbb{K}$ 时，称 $T$ 是 $X$ 上的**线性泛函**。
 
@@ -2008,7 +2034,11 @@ $$M_x:\ f(x)\mapsto x(t)f(t),\qquad\forall f\in L^2[a,b].$$
 
 （i）如果对于任何 $x,y,z\in H$ 及 $\alpha,\beta\in\mathbb{C}$，都成立$$\varphi(\alpha x+\beta y,z)=\alpha\varphi(x,z)+\beta\varphi(y,z),$$$$\varphi(z,\alpha x+\beta y)=\overline{\alpha}\varphi(z,x)+\overline{\beta}\varphi(z,y),$$那么称 $\varphi(\cdot,\cdot)$ 是 $H$ 上的**共轭双线性泛函**。
 
+**定义 (Hermite 泛函)** @78
+
 （ii）如果对任何 $x,y\in H$ 成立 $\varphi(x,y)=\overline{\varphi(y,x)}$，那么称 $\varphi(x,y)$ 是 $H$ 上的 **Hermite 泛函**。
+
+**定义 (有界共轭双线性泛函及其范数)** @78
 
 （iii）对共轭双线性泛函 $\varphi$，如果有正常数 $c$ 使得$$|\varphi(x,y)|\leqslant c\|x\|\|y\|,\qquad \forall x,y\in H,$$那么称 $\varphi$ 是 $H$ 上**有界的**共轭双线性泛函，$\|\varphi\|=\sup\limits_{\|x\|=\|y\|=1}|\varphi(x,y)|$ 称为泛函 $\varphi$ 的**范数**。
 
@@ -2752,6 +2782,8 @@ $L^1[a,b]$ 不是自反的。
 
 （ii）称 $X^*$ 中的点列 $\{f_n\}_{n=1}^{\infty}$ **弱* 收敛**到 $X^*$ 中点 $f$（记作 $f_n\xrightarrow{w^*}f$）是指：对于任意的 $x\in X$，$f_n(x)$ 收敛到 $f(x)$。
 
+**注 (弱收敛与弱星收敛的极限唯一)** @104
+
 由于 $X^*$ 分离 $X$ 中的点，所以可得弱收敛的极限必然唯一。类似地，弱* 收敛的极限也是唯一的。
 
 **例 2.5.5 (弱收敛与范数收敛)** @104
@@ -2813,6 +2845,8 @@ $L^1[a,b]$ 不是自反的。
 **定义 2.5.4 (端点)** @106
 
 设 $A$ 是线性空间 $V$ 中的凸集，$x\in A$。称 $x$ 为 $A$ 的**端点**，是指不能表示为 $A$ 中不同两点的凸组合，也就是说：若存在 $0<t<1$ 与 $y,z\in A$ 使得 $x=(1-t)y+tz$，则 $x=y=z$。集合 $A$ 的端点全体记为 $\operatorname{Ext}A$。
+
+**例 (多边形和单位球的端点)** @106
 
 显然，凸多边形的端点就是其顶点；Euclid 空间单位球 $\{x\in\mathbb{R}^n:\ \|x\|_2=1\}$ 的端点正好为单位球面上的点。但是，无穷维空间的单位球未必有端点。
 
@@ -3047,6 +3081,8 @@ $$E=\{x=\{x_1,x_2,\cdots,x_n,\cdots\}:|x_n|=1\},$$
 **例 3.1.4 (有理数集不是开集之交)** @113
 
 由于 $\mathbb{Q}$ 是 $(\mathbb{R},|\cdot|)$ 中的第一纲集，因此它不是 $\mathbb{R}$ 中的 $G_\delta$ 集，即不能表示为一列开集交的形式。否则，设 $\mathbb{Q}=\bigcap_n U_n$，这里 $\{U_n\}$ 是 $\mathbb{R}$ 中的一族开集。由于每个 $U_n$ 都包含 $\mathbb{Q}$，是 $\mathbb{R}$ 中的一个稠密开集，由定理 3.1.2 知 $\bigcap_n U_n$ 是第二纲的，这与 $\mathbb{Q}$ 是第一纲集矛盾。再注意到 $\mathbb{Q}$ 是 $F_\sigma$ 集，所以 $F_\sigma$ 与 $G_\delta$ 是 $\mathbb{R}$ 上两个不同的集类。
+
+**例 (零测集也可能是第二纲集)** @113
 
 此外，在实变函数中为了证明 $\mathbb{Q}$ 是 Lebesgue 零测集，我们取了一族开集：
 
@@ -3284,6 +3320,8 @@ $$p(f)=\int_a^b\frac{|f(t)|}{1+|f(t)|}\,\mathrm dt,\qquad\forall f\in S.$$
 
 设 $X$ 是 Banach 空间，$\{f_\lambda:\lambda\in\Lambda\}$ 是 $X^*$ 中一族线性泛函。若它是**弱*有界的**，即对任意 $x\in X$，有$$\sup_{\lambda\in\Lambda}|f_\lambda(x)|<\infty,$$由共鸣定理得 $\{f_\lambda:\lambda\in\Lambda\}$ 是一致有界的。特别地，弱*收敛序列 $\{f_n\}$ 是有界序列。
 
+**例 (弱有界集与范数有界性)** @125
+
 类似地，如果 $\{x_\lambda:\lambda\in\Lambda\}$ 是赋范线性空间 $X$ 中一个**弱有界**的子集：即对任意 $f\in X^*$，有 $\sup\limits_{\lambda\in\Lambda}|f(x_\lambda)|<\infty$，那么 $\{Jx_\lambda:\lambda\in\Lambda\}$ 在二次对偶空间 $X^{**}$ 中弱*有界。因此 $\{Jx_\lambda:\lambda\in\Lambda\}$ 以及 $\{x_\lambda:\lambda\in\Lambda\}$ 是（依范数）有界的。特别地，弱收敛序列 $\{x_n\}$ 是有界序列。
 
 **定义 3.2.5 (强算子收敛与弱算子收敛)** @125
@@ -3295,6 +3333,8 @@ $$p(f)=\int_a^b\frac{|f(t)|}{1+|f(t)|}\,\mathrm dt,\qquad\forall f\in S.$$
 **注 (三种收敛性的强弱关系)** @126
 
 显然依范数收敛强于强算子收敛，强算子收敛强于弱算子收敛。反之则不然。例如，设 $S$ 为 $l^2$ 上左移位算子，即 $S(x_1,x_2,\cdots)=(x_2,x_3,\cdots)$，则算子列 $\{S^n\}$ 强算子收敛到 $0$：$$\forall x\in l^2,\quad \|S^nx\|=\left(\sum_{k=n+1}^{\infty}|x_k|^2\right)^{\frac{1}{2}}\to 0\quad (n\to\infty).$$但是，$\|S^n\|=1$，故 $S^n$ 不范数收敛到 $0$，这也说明 $S^n$ 不是范数收敛算子列。
+
+**例 (弱算子收敛未必是强算子收敛)** @126
 
 再考虑等距算子 $T(x_1,x_2,\cdots)=(0,x_1,x_2,\cdots)$。由于对任意的 $x\in l^2$，有 $\|T^nx\|=\|x\|$ 成立，所以 $T^n$ 不强算子收敛到 $0$。但是，对于任意的 $x,y\in l^2$，有$$|\langle T^nx,y\rangle|=|\langle x,S^ny\rangle|\leqslant\|x\|\,\|S^ny\|\to 0\quad (n\to\infty),$$所以 $T^n$ 弱算子收敛到 $0$。
 
@@ -3570,6 +3610,8 @@ $$|a_1f_1(x)+a_2f_2(x)+\cdots+a_nf_n(x)|\leqslant M.$$
 
 定理 3.3.2 说明对任何 $T\in\mathfrak{B}(H,G)$，存在唯一的共轭算子 $T^*\in\mathfrak{B}(G,H)$。
 
+**注 (Hilbert 空间伴随与对偶算子的区别)** @133
+
 这个共轭算子与赋范线性空间上有界线性算子的共轭算子在形式上有些差别。对于实 Hilbert 空间，两者是完全一致的；而对于复空间，两个共轭算子稍有不同，Hilbert 空间上的共轭算子对应于高等代数中矩阵的共轭转置。
 
 **例 3.3.3 (矩阵的共轭转置)** @133
@@ -3622,7 +3664,11 @@ $T$ 的共轭算子 $T^*$ 的表示矩阵 $(a_{\mu\nu}^*)$ 为$$a_{\mu\nu}^*=\la
 
 （i）如果 $T^*T=TT^*$，则称 $T$ 是**正规算子**。它是复内积空间 $\mathbb{C}^n$ 上的正规矩阵的推广。
 
+**定义 (自伴算子)** @135
+
 （ii）如果 $T^*=T$，则称 $T$ 是**自伴算子**（或**自共轭算子**、**Hermite 算子**）。它是复内积空间 $\mathbb{C}^n$ 上的 Hermite 矩阵的推广。
+
+**定义 (酉算子)** @135
 
 （iii）如果 $T^*T=TT^*=I$，则称 $T$ 是**酉算子**。它是复内积空间 $\mathbb{C}^n$ 上的酉矩阵的推广。
 
@@ -3748,7 +3794,11 @@ $$\|T_j^*T_k\|\leqslant\alpha_{j-k}^2,\qquad\|T_jT_k^*\|\leqslant\beta_{j-k}^2,\
 
 （i）如果存在 $X$ 中非零向量 $x$，使得$$Tx=\lambda x,\tag{4.1}$$那么就称 $\lambda$ 是 $T$ 的**特征值**（或**本征值**），而称 $x$ 为 $T$（相应于特征值 $\lambda$）的**特征向量**（或**本征向量**）．
 
+**定义 (特征向量空间)** @140
+
 （ii）记 $E_\lambda=\{x:Tx=\lambda x\}$ 是算子 $T$ 的（相应于特征值 $\lambda$ 的）特征向量全体，再加入零向量，称 $E_\lambda$ 为算子 $T$ 的（相应于特征值 $\lambda$ 的）**特征向量空间**．$E_\lambda$ 是闭子空间．
+
+**定义 (特征值的重复度)** @140
 
 （iii）称 $E_\lambda$ 的维数 $\dim E_\lambda$ 为特征值 $\lambda$ 的**重复度**，这就是方程 (4.1) 的最大线性无关解组中向量的个数．
 
@@ -3974,6 +4024,8 @@ Gel'fand 在 Banach 代数的框架下给出了谱半径的准确公式．
 
 设 $T$ 是带单位元的 Banach 代数 $\mathcal{A}$ 中元素．若 $p$ 是一个多项式，则有 $\sigma(p(T))=p(\sigma(T))$（见习题 4.1 第 1 题）．这一结果对更多的解析函数也是成立的，通常称之为**谱映射定理**．
 
+**构造 (解析函数的函数演算)** @150
+
 设 $\Omega$ 是包含 $\{z\in\mathbb{C}:|z|\leqslant r(T)\}$ 的区域，$f$ 在 $\Omega$ 上解析，$f(z)=\sum\limits_{n=0}^\infty a_nz^n$ 是 $f$ 在点 $0$ 处的 Taylor（泰勒）展开．那么，可取某个严格大于 $r(T)$ 的正数 $R$ 使得 $\sum\limits_{n=0}^\infty a_nz^n$ 在 $|z|\leqslant R$ 时收敛，因此 $M=\sup_n|a_n|R^n<+\infty$．由此可得$$\sum_{n=0}^\infty\|a_nT^n\|\leqslant M\sum_{n=0}^\infty\frac{\|T^n\|}{R^n}=M\sum_{n=0}^\infty\frac{\|T^n\|}{r(T)^n}\left(\frac{r(T)}{R}\right)^n<+\infty.$$从而，算子 $T$ 关于函数 $f$ 的**函数演算** $f(T)=\sum\limits_{n=0}^\infty a_nT^n$ 是合理定义的．
 
 **定理 4.1.7 (谱映射定理)** @150
@@ -4190,6 +4242,8 @@ $$f(T)=\frac1{2\pi i}\int_\Gamma f(z)(z-T)^{-1}\,\mathrm dz.$$
 
 如果 $X,Y$ 是赋范线性空间，$f_1,f_2,\cdots,f_n$ 是 $X^*$ 中的 $n$ 个向量，按 (4.5) 式所作算子 $T$ 是 $X\to Y$ 的有限秩的、有界线性算子。事实上，从$$\|Tx\|=\left\|\sum_{k=1}^{n}f_k(x)y_k\right\|\leqslant\left(\sum_{k=1}^{n}\|f_k\|\,\|y_k\|\right)\|x\|$$得到线性算子 $T$ 是有界的。
 
+**例 (有限秩有界算子表示中坐标泛函的连续性)** @155
+
 反之，$X\to Y$ 的任何有限秩的有界线性算子 $T$ 都是 (4.5) 式的形式，其中 $f_1,f_2,\cdots,f_n\in X^*$。利用 Hahn-Banach 延拓定理：令 $y_1,y_2,\cdots,y_{n-1}$ 张成的子空间为 $L_{n-1}$，则 $y_n\notin L_{n-1}$，所以存在连续线性泛函 $f_n\in Y^*$，使得 $f_n(y)=0$（$\forall y\in L_{n-1}$），而 $f_n(y_n)=1$。因而$$f_n(Tx)=f_n\left(\sum_{k=1}^{n}\alpha_k(x)y_k\right)=\alpha_n(x)f_n(y_n)=\alpha_n(x).$$因此 $|\alpha_n(x)|\leqslant\|f_n\|\,\|T\|\,\|x\|$，即 $\alpha_n$ 是 $X$ 上的连续线性泛函；同样可证 $\alpha_1,\alpha_2,\cdots,\alpha_{n-1}\in X^*$。
 
 **例 4.2.2 (有限秩算子的谱)** @155
@@ -4197,6 +4251,8 @@ $$f(T)=\frac1{2\pi i}\int_\Gamma f(z)(z-T)^{-1}\,\mathrm dz.$$
 设 $X$ 是无限维的 Banach 空间，$\{x_1,x_2,\cdots,x_n\}$ 是 $X$ 中 $n$ 个线性无关的向量，$T$ 是 $X$ 上有限秩的、有界线性算子，$$Tx=\alpha_1(x)x_1+\alpha_2(x)x_2+\cdots+\alpha_n(x)x_n,\tag{4.6}$$其中 $\alpha_j(x)\in X^*$（$j=1,2,\cdots,n$）。
 
 如果 $\lambda\in\mathbb{C}$，$\lambda\neq0$ 是 $T$ 的特征值，那么 $Tx=\lambda x$，则 $x$ 是 $x_1,x_2,\cdots,x_n$ 的线性组合。设$$x=a_1x_1+a_2x_2+\cdots+a_nx_n,$$将它代入方程 (4.6)，得到方程组$$\sum_{i=1}^{n}a_i\alpha_j(x_i)=\lambda a_j\quad(j=1,2,\cdots,n).$$即 $\lambda$ 是矩阵 $(\alpha_j(x_i))_{n\times n}$ 的特征值，$(a_1,a_2,\cdots,a_n)$ 是相应的特征向量。
+
+**例 (无限维空间上有限秩算子的零特征值)** @155
 
 如果 $\lambda=0$，那么 $Tx=0$ 的所有向量就是满足方程组$$\alpha_j(x)=0\quad(j=1,2,\cdots,n)$$的所有向量。不妨假设 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 中极大线性无关组的个数为 $k$，并且就是 $\alpha_1,\alpha_2,\cdots,\alpha_k$，使用高等代数中的方法容易证明存在 $X$ 中的线性无关向量 $z_1,z_2,\cdots,z_k$，使得 $\alpha_j(z_i)=\delta_{ji}$（$1\leqslant j,i\leqslant k$），那么对于任意的 $x\in X$，向量 $y=x-\sum\limits_{j=1}^{k}\alpha_j(x)z_j$ 都满足 $\alpha_i(y)=0$（$i=1,2,\cdots,n$），即 $Ty=0$，这是一个无限维的子空间。除了这些特征值之外，根据下一节中有关紧算子的谱的定理，有限秩算子没有其他的谱点。
 
@@ -4556,6 +4612,8 @@ $$(Tf)(x)=\int_0^1K(x,y)f(y)\,\mathrm dy.$$
 
 设积分核 $K(x,y)\in L^2(E)$ 满足 $K(x,y)=\overline{K(y,x)}$，其中 $E=[a,b]\times[a,b]$，则 $L^2[a,b]$ 上算子$$(Tf)(x)=\int_{[a,b]}K(x,y)f(y)\,\mathrm{d}y,\qquad \forall f\in L^2[a,b]$$是自伴的紧算子。取 $T$ 的特征向量构成的一组正交基 $\{e_n\}$，设对应特征值为 $\lambda_n$，即 $Te_n=\lambda_ne_n$。令 $E_n=\mathbb{C}e_n$ 为对应的特征空间，则 $P_n(x)=\langle x,e_n\rangle e_n$ 为 $H$ 到 $E_n$ 的投影算子，且 $H=\bigoplus_nE_n$。
 
+**例 (自伴积分算子的谱展开解法)** @171
+
 那么，对固定的 $g(x)\in L^2[a,b]$ 及 Fredholm 方程$$\lambda\int_{[a,b]}K(x,y)f(y)\,\mathrm{d}y+g(x)=f(x),\tag{4.16}$$令 $f=\sum\limits_nf_ne_n$、$g=\sum\limits_ng_ne_n$ 为 $f,g$ 在此基底下的 Fourier 展开，则方程 (4.16) 等价于$$\sum_n(\lambda_n\lambda f_n+g_n)e_n=\sum_nf_ne_n,$$这意味着对于 $n$，有 $(\lambda_n\lambda f_n+g_n)=f_n$，由此容易求出系数 $f_n$ 以及方程的解 $f$。例如，若对每个 $n$ 均有 $\lambda_n\lambda\neq1$，则可解得 $f_n=\dfrac{g_n}{1-\lambda_n\lambda}$ 以及 $f=\sum\limits_n\dfrac{g_n}{1-\lambda_n\lambda}e_n$。
 
 **注 (自伴紧算子的函数演算)** @172
@@ -4583,6 +4641,8 @@ $$(Tf)(x)=\int_0^1K(x,y)f(y)\,\mathrm dy.$$
 **定义 4.4.1 (Hilbert-Schmidt 算子)** @173
 
 若 Hilbert 空间 $H$ 上的有界线性算子 $T$ 满足 $\|T\|_2<\infty$，则称 $T$ 是 **Hilbert-Schmidt 算子**，其中$$\|T\|_2=\sqrt{\sum_n\|Te_n\|^2}$$称为 $T$ 的 **Hilbert-Schmidt 范数**。$H$ 上的 Hilbert-Schmidt 算子全体记作 $S_2(H)$（或简写为 $S_2$）。
+
+**注 (Hilbert-Schmidt 算子取伴随后范数不变)** @173
 
 由引理 4.4.4，若 $T$ 是 Hilbert-Schmidt 算子，显然 $T^*$ 也是 Hilbert-Schmidt 算子，并且 $\|T\|_2=\|T^*\|_2$。因此 $S_2(H)$ 是一个自伴的算子类。
 
@@ -5142,6 +5202,8 @@ $C[0,1]$ 作为度量空间 $L^1[0,1]$ 的子集，其中的任何点都不是�
 
 （iii）有限个开集的交集是开集。
 
+**定义 (度量诱导的拓扑)** @197
+
 度量空间以及它的开子集族构成一个拓扑空间，我们称为**由度量诱导的拓扑**。它是一个 Hausdorff 空间。以后凡是遇到度量空间的拓扑，我们都是指诱导拓扑。不同的度量可能诱导相同的拓扑空间。
 
 **例 A.5 (等价度量)** @197
@@ -5206,6 +5268,8 @@ $$A=\{z:|z|<1\}\cup\{z:1\leqslant |z|<2,\ z=x+\mathrm{i}y,\ x\ \text{是有理�
 
 容易明白，只有在单位圆盘 $\{z:|z|<1\}$ 内的点是 $A$ 的内点，即 $A^\circ=\{z:|z|<1\}$。而圆环 $\{z:1\leqslant |z|<2\}$ 中属于 $A$ 的点都不是 $A$ 的内点。
 
+**例 (内点随环境空间改变)** @199
+
 我们注意，本节中所述的内点以及后面的各种概念，都是相对于给定的度量空间而言。例如开区间 $(a,b)$，作为直线 $\mathbb{R}$ 中的点集，其中每个点都是内点；但如果把它放在二维平面 $\mathbb{R}^2$ 中考察，即将它看成 $\mathbb{R}^2$ 的子集，那么其中每个点就都不是内点了。因为随着空间的改变，邻域的含义也改变了。
 
 **引理 A.1 (收敛的等价刻画)** @199
@@ -5244,6 +5308,8 @@ $$A=\{z:|z|<1\}\cup\{z:1\leqslant |z|<2,\ z=x+\mathrm{i}y,\ x\ \text{是有理�
 
 （iv）在集合 $A$ 中存在一列互不相同的点 $\{x_n\}_{n=1}^{\infty}$，满足 $x_n\neq x_0$，且 $x_n\to x_0\ (n\to\infty)$。
 
+**注 (孤立点与极限点)** @200
+
 从上面的性质，我们可以看出孤立点和极限点是相对立的概念，即集合 $A$ 中的点要么是 $A$ 的极限点，要么是孤立点。
 
 **例 A.8 (离散点列的极限点)** @200
@@ -5267,6 +5333,8 @@ $$A=\{z:|z|<1\}\cup\{z:1\leqslant |z|<2,\ z=x+\mathrm{i}y,\ x\ \text{是有理�
 （ii）$x$ 的每个邻域 $O(x)$ 中都有 $A$ 的点。
 
 （iii）存在点列 $\{x_n\}_{n=1}^{\infty}\subset A$ 使得 $x_n\to x\ (n\to\infty)$。
+
+**例 (离散度量空间的开闭集)** @200
 
 在离散的度量空间中，任一点集都没有极限点。因而每个点集都是闭集，同时还是开集。由此可见，在有的度量空间中，既开又闭的集可能很多。
 
@@ -5430,6 +5498,8 @@ $$\bigcup_{i=1}^n O_i\supset A.$$
 
 设 $A$ 是度量空间 $X$ 的子集，如果集合 $A$ 的任何一族开覆盖都有有限的子覆盖，就称 $A$ 是 $X$ 的（覆盖）**紧集**。
 
+**推论 (度量空间中覆盖紧性与列紧性等价)** @206
+
 根据上面两个定理，证明了在度量空间中紧集和列紧集是等价的。因此，在度量空间中，不需再区分（覆盖）紧集和列紧集。
 
 下面讨论 $L^p(\mathbb{R})$ 中的完全有界集。
@@ -5545,6 +5615,8 @@ $c_0$ 在 $l^{\infty}$ 中弱$^*$稠密（见习题 2.5 第 14 题）。
 **定理 D.4 (Krein-Mil'man 定理)** @212
 
 设 $X$ 是赋范线性空间，$A$ 是 $X^*$ 中的凸的弱$^*$紧集，则 $A$ 的端点集 $\operatorname{Ext}A$ 非空，且 $A$ 是包含凸包 $\operatorname{co}\operatorname{Ext}A$ 的最小弱$^*$闭集。
+
+**定义 (凸集的面与闭面)** @212
 
 为陈述端点与面的关系，先引入下面的概念。对于 $A$ 的一个非空凸子集 $S$，如果 $x,y\in A$ 且 $tx+(1-t)y\in S$ 时有 $x,y\in S$，则称 $S$ 是 $A$ 的一个**面**。如果 $S$ 还是弱$^*$闭（从而弱$^*$紧）的，则称 $S$ 是一个**闭面**。显然，端点构成一个特殊的面；反之，如果单点集 $\{x\}$ 是 $A$ 的面，则 $x$ 是端点。对于 Euclid 空间中的多面体，它的每一个侧面都是一个面。容易证明：若 $B$ 是 $A$ 的面，$C$ 是 $B$ 的面，那么 $C$ 也是 $A$ 的一个面。
 
@@ -5746,7 +5818,11 @@ $$|f(x)|\leqslant \sup_{1\leqslant j\leqslant m}c_jp_{i_j}(x),\quad \forall x\in
 
 $$|q_k(T(x))|\leqslant \sup_{1\leqslant j\leqslant m}c_jp_{i_j}(x),\quad \forall x\in X.$$
 
+**推论 (连续线性映射保持有界性)** @219
+
 由定理 E.2，若 $T\in\mathfrak{B}(X,Y)$，$T$ 将 $X$ 中的有界集映成有界集。若 $X$ 是可度量化的，那么定理的逆命题也是成立的（见习题 E 第 4 题）。
+
+**注 (从 Banach 空间到 Fréchet 空间)** @219
 
 若可度量化的局部凸空间还是完备的，即它是 Fréchet 空间，由 Baire 纲定理，它是第二纲的。直接采用 3.2 节的证明，无须大的修改，即可将 Banach 空间的基本定理推广至 Fréchet 空间。因此我们只给出定理的陈述，证明留作练习。
 
@@ -5859,6 +5935,8 @@ $$f(x)<\alpha<f(y),\quad \forall x\in A,\ y\in B.$$
 **定理 F.1 (Lomonosov 不变子空间定理)** @222
 
 设 $X$ 是无限维的复 Banach 空间，$T$ 是非零的紧算子。那么，存在 $X$ 的一个非平凡闭子空间 $M$，对于每个与 $T$ 可交换的有界线性算子 $S$，都有 $S(M)\subset M$。
+
+**注 (Lomonosov 定理的证明思路)** @222
 
 定理的证明思路是反证法：若不存在这样的非平凡闭子空间，则对任意 $x\neq 0$，由 $T$ 生成的交换子代数的轨道闭包 $\overline{A(x)}$ 必等于全空间 $X$，由此可以构造出一列被紧性压到某个不含零点的开集内的点，最终导出 $T$ 有非零特征值，其特征子空间即为所需的不变子空间。
 
@@ -6056,6 +6134,8 @@ $$\Gamma(x^*)=\overline{\Gamma(x)}\quad(\forall x\in\mathcal{A}).$$
 
 特别地，$x$ 是自共轭的充要条件是 $\Gamma(x)$ 是实函数。
 
+**注 (交换代数的连续函数空间表述)** @229
+
 由这一定理，交换的 $C^*$ 代数等同于一个紧 Hausdorff 拓扑空间，因此可以把一般的 $C^*$ 代数看作一个「虚拟」拓扑空间上的连续函数空间，从而将拓扑空间及度量空间等理论「搬」进 $C^*$ 代数研究中，这就是非交换分析理论及非交换几何的基本出发点。
 
 **定理 G.10 (抽象正规算子谱理论)** @230
@@ -6065,6 +6145,8 @@ $$\Gamma(x^*)=\overline{\Gamma(x)}\quad(\forall x\in\mathcal{A}).$$
 **注 (正规算子的函数演算)** @230
 
 对于 Hilbert 空间 $H$ 上正规算子 $N$，令 $\mathcal{A}$ 为 $N$ 在 $\mathfrak{B}(H)$ 中生成的 $C^*$ 代数（见例 G.6），则 $\mathcal{A}$ 是一个具有单位元的 $C^*$ 代数。由定理 G.10，映射 $f\mapsto\Phi(f)$ 给出了 $C(\sigma(N))$ 到 $\mathcal{A}$ 的 $C^*$ 代数同态。$f(N)\stackrel{\mathrm{def}}{=}\Phi(f)$ 称为正规算子的**函数演算**。
+
+**构造 (用多项式逼近定义连续函数演算)** @230
 
 函数演算也可由如下办法较为直接地定义：由于 $\Phi$ 是代数 $*$ 同态，并将恒等函数 $z$ 映为 $N$，故对于多项式 $p(z)=\sum\limits_{n,m=0}^{k}a_{n,m}z^n\bar{z}^m$ 有
 

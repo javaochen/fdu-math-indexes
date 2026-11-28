@@ -56,6 +56,8 @@ pages: "112–116"
 
 由于 $\mathbb{Q}$ 是 $(\mathbb{R},|\cdot|)$ 中的第一纲集，因此它不是 $\mathbb{R}$ 中的 $G_\delta$ 集，即不能表示为一列开集交的形式。否则，设 $\mathbb{Q}=\bigcap_n U_n$，这里 $\{U_n\}$ 是 $\mathbb{R}$ 中的一族开集。由于每个 $U_n$ 都包含 $\mathbb{Q}$，是 $\mathbb{R}$ 中的一个稠密开集，由定理 3.1.2 知 $\bigcap_n U_n$ 是第二纲的，这与 $\mathbb{Q}$ 是第一纲集矛盾。再注意到 $\mathbb{Q}$ 是 $F_\sigma$ 集，所以 $F_\sigma$ 与 $G_\delta$ 是 $\mathbb{R}$ 上两个不同的集类。
 
+### 例 (零测集也可能是第二纲集) @113
+
 此外，在实变函数中为了证明 $\mathbb{Q}$ 是 Lebesgue 零测集，我们取了一族开集：
 
 $$E_k=\bigcup_{r_n\in\mathbb{Q}}\left(r_n-\frac{1}{k2^n},\ r_n+\frac{1}{k2^n}\right).$$
