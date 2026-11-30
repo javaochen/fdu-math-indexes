@@ -279,6 +279,12 @@ async function main() {
   await settle();
   assert.ok(exPickApp.clipboard.at(-1).startsWith("### 习题"), "Exercise pages must support multi-select copy");
 
+  // 拆到小节后，“题号”仍列整章题目，并默认展开。
+  const qApp = await start({ hash: "#/gailv/1.3/exercises" });
+  assert.match(qApp.html(), /class="question-jump" open/);
+  const qLinks = qApp.html().match(/class="exercise-question-links"[\s\S]*?<\/nav>/)[0];
+  assert.equal((qLinks.match(/<a /g) || []).length, 33, "Question number row must cover the whole chapter");
+
   const exerciseHit = readJSON("search.json").find((entry) => entry[3] === "习题" && entry[5]);
   assert.ok(exerciseHit, 'Exercises must be searchable');
   await app.search(exerciseHit[5]);

@@ -202,11 +202,17 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                                    if min(left_pages) != max(left_pages) else str(min(left_pages)))
             if moved_numbers:
                 record["mixed"] = True
+            if not record["items"]:
+                record["status"] = "none"
+                record["count"] = 0
+                record["groups"] = []
 
     for chapter in config:
         if chapter not in ready_chapters:
             raise ValueError(f"{group_where}: 第 {chapter} 章分组没有对应的已录入章习题")
     for chapter, record in ready_chapters.items():
+        if record.get("status") != "ready":
+            continue
         record["groups"] = chapter_groups(config.get(chapter), chapter, record["items"], group_where,
                                           chapter_sections)
     return {"book": book_id, "sections": sections}

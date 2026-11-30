@@ -1267,6 +1267,34 @@
     $("#view").innerHTML = `<div class="empty">加载中…</div>`;
   }
 
+  // 习题页“题号”：优先列出整章所有已录入题目，并指向各自的小节/章综合页。
+  function chapterQuestionIndex(s, fallback) {
+    const chapter = (s.book.chapters || []).find((ch) => String(ch.no) === String(s.chapter));
+    const records = EXERCISES.get(s.book.id) || {};
+    const fallbackRows = (fallback || s.items || []).map((it) => ({
+      it, sid: s.id, href: `${sectionUrl(s.book.id, s.id, true)}/${it.anchor}`,
+    }));
+    if (!chapter || !chapter.exercises || chapter.exercises.status === "unrecorded") return fallbackRows;
+    const rows = [];
+    for (const sec of chapter.sections) {
+      const rec = records[sec.id];
+      if (!rec || rec.status !== "ready") continue;
+      for (const it of rec.items) {
+        rows.push({ it, sid: sec.id, href: `${sectionUrl(s.book.id, sec.id, true)}/${it.anchor}` });
+      }
+    }
+    const chapterId = `chapter-${chapter.no}`;
+    const chapterRec = records[chapterId];
+    if (chapterRec && chapterRec.status === "ready") {
+      for (const it of chapterRec.items) {
+        rows.push({ it, sid: chapterId, href: `${sectionUrl(s.book.id, chapterId, true)}/${it.anchor}` });
+      }
+    }
+    if (!rows.length) return fallbackRows;
+    rows.sort((a, b) => parseInt(a.it.number, 10) - parseInt(b.it.number, 10));
+    return rows;
+  }
+
   function renderExercises(s, record, anchor = "", error = "") {
     stopCardTimer();
     if (s.scope === "chapter") { renderChapterExercises(s, record, anchor, error); return; }
@@ -1276,6 +1304,8 @@
     const info = exerciseInfo(s);
     const items = record && record.items || [];
     setPickPage(items, `${s.book.id}/${s.id}/exercises`);
+    const currentNumbers = new Set(items.map((it) => it.number));
+    const questionIndex = chapterQuestionIndex(s, items);
     const sections = (s.book.chapters || []).flatMap((ch) => ch.sections);
     const i = sections.findIndex((sec) => sec.id === s.id);
     const previous = sections[i - 1], next = sections[i + 1];
@@ -1296,8 +1326,8 @@
     } else {
       body = `<p class="exercise-note">保留原书题号与小问，只录题目，不附解答。页码均为书内印刷页码。</p>
         <div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
-        <details class="question-jump"><summary>题号</summary><nav class="exercise-question-links" aria-label="本节习题">${items.map((it) =>
-          `<a href="${esc(sectionUrl(s.book.id, s.id, true))}/${esc(it.anchor)}">${esc(it.number)}</a>`).join("")}</nav></details>
+        <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
+          `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
     }
     const head = pageHead({
@@ -1336,6 +1366,7 @@
     const numbers = new Set(group && group.numbers || []);
     const items = group ? allItems.filter((it) => numbers.has(parseInt(it.number, 10))) : allItems;
     setPickPage(items, `${s.book.id}/${s.id}/exercises`);
+    const questionIndex = chapterQuestionIndex(s, allItems);
     s.exerciseGroup = group ? group.id : "";
     const index = groups.indexOf(group);
     const previous = groups[index - 1], next = groups[index + 1];
@@ -1359,7 +1390,7 @@
           <nav class="exercise-topic-links" aria-label="本章习题主题">${groups.map((g) => `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}"${g === group ? ' aria-current="page"' : ""}>${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}</nav>
           <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
         </div>
-        <details class="question-jump"><summary>题号</summary><nav class="exercise-question-links" aria-label="本章全部习题题号">${allItems.map((it) => `<a href="${esc(sectionUrl(s.book.id, s.id, true))}/${esc(it.anchor)}"${numbers.has(parseInt(it.number, 10)) ? ' class="in-topic"' : ""}>${esc(it.number)}</a>`).join("")}</nav></details>
+        <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(parseInt(row.it.number, 10)) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
     }
     const head = pageHead({
