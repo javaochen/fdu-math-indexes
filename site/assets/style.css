@@ -812,6 +812,9 @@ kbd {
 .exercise-topic-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .exercise-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 .exercise-toolbar .exercise-topic-links { margin: 0; }
+.exercise-section-link { font-size: 12px; color: var(--muted); }
+.exercise-section-link a { color: var(--accent); text-decoration: none; }
+.exercise-section-link a:hover { text-decoration: underline; }
 .question-jump { margin: 0 0 14px; }
 .question-jump summary { cursor: pointer; font-size: 12px; color: var(--muted); }
 .question-jump[open] summary { margin-bottom: 8px; }

@@ -736,7 +736,7 @@
             <h1 class="section-title">${title}</h1>
             ${copy}
           </div>
-          <div class="meta">${meta}</div>
+          ${meta ? `<div class="meta">${meta}</div>` : ""}
           ${tagline ? `<p class="page-tagline">${esc(tagline)}</p>` : ""}
           ${note}
           ${tabs}
@@ -786,10 +786,6 @@
     return pageHead({
       book: b,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
-      meta: `<span>${esc(b.title)}${b.author ? ` · ${esc(b.author)}` : ""}</span>
-        <span>${esc(s.chapterTitle)}</span>
-        <span>${s.items.length} 个条目${items.length !== s.items.length ? `（当前显示 ${items.length}）` : ""}</span>
-        ${s.pages ? `<span>原书 p.${esc(s.pages)}</span>` : ""}`,
       tabs: sectionTabs(s),
       extra: `<div class="filters">${chips}${defsBtn}${pickBtn}</div>`,
       copy: copyButton("section", "复制本小节", "复制本小节全部条目（含小标题与导语）的 Markdown/LaTeX 源码"),
@@ -1324,8 +1320,7 @@
     } else if (!items.length) {
       body = `<div class="empty" role="alert">习题数据暂不可用，请稍后重试。</div>`;
     } else {
-      body = `<p class="exercise-note">保留原书题号与小问，只录题目，不附解答。页码均为书内印刷页码。</p>
-        <div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
+      body = `<div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
           `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
@@ -1333,9 +1328,6 @@
     const head = pageHead({
       book: s.book,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)} · 习题`,
-      meta: `<span>${esc(s.book.title)}${s.book.author ? ` · ${esc(s.book.author)}` : ""}</span>
-        <span>${esc(s.chapterTitle || "")}</span>
-        <span>${esc(exerciseLabel(s))}</span>${info.pages ? `<span>原书 p.${esc(info.pages)}</span>` : ""}`,
       tabs: sectionTabs(s, true),
       copy: items.length ? copyButton("exercises", "复制本节习题", "复制本节全部习题的 Markdown/LaTeX 源码") : "",
     });
@@ -1391,10 +1383,14 @@
     } else if (!items.length) {
       body = `<div class="empty" role="alert">习题数据暂不可用，请稍后重试。</div>`;
     } else {
-      body = `<p class="exercise-note">${mixed ? "以下为未归入具体小节的综合题；其余习题见对应小节。" : "本章习题按主题分组，保留原书题号与小问，不附解答。页码均为书内印刷页码。"}</p>
+      body = `${mixed ? `<p class="exercise-note">以下为未归入具体小节的综合题；其余习题见对应小节。</p>` : ""}
         <div class="exercise-toolbar">
           <nav class="exercise-topic-links" aria-label="本章习题主题">${groups.map((g) => `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}"${g === group ? ' aria-current="page"' : ""}>${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}</nav>
           <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
+          ${group && group.sections && group.sections.length ? `<span class="exercise-section-link">对应小节：${group.sections.map((sid) => {
+            const sec = findSection(s.book, sid);
+            return `<a href="${esc(sectionUrl(s.book.id, sid))}">${esc(sid)}${sec ? ` ${esc(sec.title)}` : ""}</a>`;
+          }).join(" · ")}</span>` : ""}
         </div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(parseInt(row.it.number, 10)) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
@@ -1402,13 +1398,6 @@
     const head = pageHead({
       book: s.book,
       title: `第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""} · 习题`,
-      meta: `<span>${esc(s.book.title)}${s.book.author ? ` · ${esc(s.book.author)}` : ""}</span>
-        <span>${esc(s.chapterTitle || "")}</span>
-        <span>${mixed ? `综合 ${info.count} 题` : `${group ? `本主题 ${items.length} 题 · ` : ""}全章 ${info.count} 题`}</span>${info.pages ? `<span>原书 p.${esc(info.pages)}</span>` : ""}
-        ${group && group.sections && group.sections.length ? `<span>对应小节：${group.sections.map((sid) => {
-          const sec = findSection(s.book, sid);
-          return `<a href="${esc(sectionUrl(s.book.id, sid))}">${esc(sid)}${sec ? ` ${esc(sec.title)}` : ""}</a>`;
-        }).join(" · ")}</span>` : ""}`,
       tabs: sectionTabs(s, true),
       copy: allItems.length ? copyButton("exercises", mixed ? "复制综合习题" : "复制本章习题", mixed ? "复制本章未归入具体小节的综合题" : "复制本章全部习题（含所有主题）的 Markdown/LaTeX 源码") : "",
     });
