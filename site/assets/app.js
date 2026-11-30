@@ -29,7 +29,9 @@
   let typeFilter = "all";
   let selectMode = false;
   const selectedItems = new Set();
-  let selectSection = "";
+  let pickPrefix = "";
+  let pickItems = [];
+  let pickSig = "";
   let currentMeta = null;
   let current = null;
   let query = "";
@@ -153,7 +155,9 @@
     selectMode = !!on;
     if (!selectMode) {
       selectedItems.clear();
-      selectSection = "";
+      pickPrefix = "";
+      pickItems = [];
+      pickSig = "";
     }
     document.body.classList.toggle("select-mode", selectMode);
     document.querySelectorAll("[data-select-mode]").forEach((btn) =>
@@ -166,20 +170,30 @@
     updatePickBar();
   }
 
-  function togglePick(key, sectionId) {
+  // 切换页面时换一套可选条目；前缀变化就清空旧选择。
+  function setPickPage(items, prefix) {
+    const list = items || [];
+    const sig = `${prefix}|${list.map((it) => it.anchor).join("|")}`;
+    if (pickPrefix !== prefix || pickSig !== sig) {
+      selectedItems.clear();
+      pickPrefix = prefix;
+      pickSig = sig;
+    }
+    pickItems = list;
+    updatePickBar();
+  }
+
+  function togglePick(key) {
     if (!key) return;
-    if (sectionId && selectSection && sectionId !== selectSection) selectedItems.clear();
-    selectSection = sectionId || selectSection;
     if (selectedItems.has(key)) selectedItems.delete(key);
     else selectedItems.add(key);
     updatePickBar();
   }
 
   function selectedSource() {
-    if (!current) return "";
     const parts = [];
-    for (const it of current.items || []) {
-      const key = `${current.book.id}/${current.id}/${it.anchor}`;
+    for (const it of pickItems) {
+      const key = `${pickPrefix}/${it.anchor}`;
       if (!selectedItems.has(key)) continue;
       parts.push(itemHeadSrc(it));
       parts.push(SRC.get(key) || srcFromHtml(it.html));
@@ -794,8 +808,8 @@
 
   function renderSection(s) {
     stopCardTimer();
-    if (selectMode && selectSection && selectSection !== s.id) clearPicks();
     const b = s.book;
+    setPickPage(s.items, `${b.id}/${s.id}`);
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
     const itemNode = (it) => itemHtml({ ...it, bookId: b.id, secId: s.id },
@@ -1251,7 +1265,6 @@
   }
 
   function renderExercises(s, record, anchor = "", error = "") {
-    setSelectMode(false);
     stopCardTimer();
     if (s.scope === "chapter") { renderChapterExercises(s, record, anchor, error); return; }
     setExerciseView(true);
@@ -1259,6 +1272,7 @@
     if (mathObserver) { mathObserver.disconnect(); mathObserver = null; }
     const info = exerciseInfo(s);
     const items = record && record.items || [];
+    setPickPage(items, `${s.book.id}/${s.id}/exercises`);
     const sections = (s.book.chapters || []).flatMap((ch) => ch.sections);
     const i = sections.findIndex((sec) => sec.id === s.id);
     const previous = sections[i - 1], next = sections[i + 1];
@@ -1278,8 +1292,9 @@
       body = `<div class="empty" role="alert">习题数据暂不可用，请稍后重试。</div>`;
     } else {
       body = `<p class="exercise-note">保留原书题号与小问，只录题目，不附解答。页码均为书内印刷页码。</p>
-        <nav class="exercise-question-links" aria-label="本节习题">${items.map((it) =>
-          `<a href="${esc(sectionUrl(s.book.id, s.id, true))}/${esc(it.anchor)}">${esc(it.number)}</a>`).join("")}</nav>
+        <div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
+        <details class="question-jump"><summary>题号</summary><nav class="exercise-question-links" aria-label="本节习题">${items.map((it) =>
+          `<a href="${esc(sectionUrl(s.book.id, s.id, true))}/${esc(it.anchor)}">${esc(it.number)}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
     }
     const head = pageHead({
@@ -1291,7 +1306,8 @@
       tabs: sectionTabs(s, true),
       copy: items.length ? copyButton("exercises", "复制本节习题", "复制本节全部习题的 Markdown/LaTeX 源码") : "",
     });
-    $("#view").innerHTML = searchBackLink() + head + navigation + body + (items.length ? navigation : "");
+    $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
+    updatePickBar();
     setTopbarCopy(items.length ? "exercises" : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · ${esc(s.id)} 习题`;
     markActive();
@@ -1315,6 +1331,7 @@
       : target ? groups.find((g) => g.numbers.includes(parseInt(target.number, 10))) || groups[0] : groups[0];
     const numbers = new Set(group && group.numbers || []);
     const items = group ? allItems.filter((it) => numbers.has(parseInt(it.number, 10))) : allItems;
+    setPickPage(items, `${s.book.id}/${s.id}/exercises`);
     s.exerciseGroup = group ? group.id : "";
     const index = groups.indexOf(group);
     const previous = groups[index - 1], next = groups[index + 1];
@@ -1334,8 +1351,11 @@
       body = `<div class="empty" role="alert">习题数据暂不可用，请稍后重试。</div>`;
     } else {
       body = `<p class="exercise-note">本章习题按主题分组，保留原书题号与小问，不附解答。页码均为书内印刷页码。</p>
-        <nav class="exercise-topic-links" aria-label="本章习题主题">${groups.map((g) => `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}"${g === group ? ' aria-current="page"' : ""}>${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}</nav>
-        <nav class="exercise-question-links" aria-label="本章全部习题题号">${allItems.map((it) => `<a href="${esc(sectionUrl(s.book.id, s.id, true))}/${esc(it.anchor)}"${numbers.has(parseInt(it.number, 10)) ? ' class="in-topic"' : ""}>${esc(it.number)}</a>`).join("")}</nav>
+        <div class="exercise-toolbar">
+          <nav class="exercise-topic-links" aria-label="本章习题主题">${groups.map((g) => `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}"${g === group ? ' aria-current="page"' : ""}>${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}</nav>
+          <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
+        </div>
+        <details class="question-jump"><summary>题号</summary><nav class="exercise-question-links" aria-label="本章全部习题题号">${allItems.map((it) => `<a href="${esc(sectionUrl(s.book.id, s.id, true))}/${esc(it.anchor)}"${numbers.has(parseInt(it.number, 10)) ? ' class="in-topic"' : ""}>${esc(it.number)}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
     }
     const head = pageHead({
@@ -1351,7 +1371,8 @@
       tabs: sectionTabs(s, true),
       copy: allItems.length ? copyButton("exercises", "复制本章习题", "复制本章全部习题（含所有主题）的 Markdown/LaTeX 源码") : "",
     });
-    $("#view").innerHTML = searchBackLink() + head + navigation + body + (items.length ? navigation : "");
+    $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
+    updatePickBar();
     setTopbarCopy(allItems.length ? "chapter" : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · 第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""}`;
     markActive();
@@ -1487,7 +1508,7 @@
     if (selectModeBtn) { setSelectMode(!selectMode); return; }
 
     const pickBtn = e.target.closest("[data-pick]");
-    if (pickBtn) { togglePick(pickBtn.dataset.pick, pickBtn.dataset.pickSection); return; }
+    if (pickBtn) { togglePick(pickBtn.dataset.pick); return; }
 
     const pickCopy = e.target.closest("[data-pick-copy]");
     if (pickCopy) {
@@ -1545,7 +1566,7 @@
       const pickCard = e.target.closest(".item[data-key]");
       if (pickCard && !e.target.closest("button, a, input, .src")) {
         const pick = pickCard.querySelector("[data-pick]");
-        if (pick) { togglePick(pick.dataset.pick, pick.dataset.pickSection); return; }
+        if (pick) { togglePick(pick.dataset.pick); return; }
       }
     }
 

@@ -263,6 +263,22 @@ async function main() {
   assert.ok(pickApp.clipboard.at(-1).startsWith("### "), "Multi-select copy must include item headings");
   assert.ok(pickApp.clipboard.at(-1).includes(firstItem.title || firstItem.type));
 
+  // 习题页也接同一套多选复制。
+  const exPickApp = await start({ hash: "#/gailv/chapter-2/exercises" });
+  const exItem = readJSON("gailv-exercises.json").sections["chapter-2"].items[0];
+  const exKey = `gailv/chapter-2/exercises/${exItem.anchor}`;
+  const exMode = new Element(); exMode.dataset.selectMode = "";
+  exMode.closest = (selector) => selector === "[data-select-mode]" ? exMode : null;
+  await exPickApp.document.events.click({ target: exMode });
+  const exPick = new Element(); exPick.dataset.pick = exKey;
+  exPick.closest = (selector) => selector === "[data-pick]" ? exPick : null;
+  await exPickApp.document.events.click({ target: exPick });
+  const exCopy = new Element(); exCopy.dataset.pickCopy = "";
+  exCopy.closest = (selector) => selector === "[data-pick-copy]" ? exCopy : null;
+  await exPickApp.document.events.click({ target: exCopy });
+  await settle();
+  assert.ok(exPickApp.clipboard.at(-1).startsWith("### 习题"), "Exercise pages must support multi-select copy");
+
   const exerciseHit = readJSON("search.json").find((entry) => entry[3] === "习题" && entry[5]);
   assert.ok(exerciseHit, 'Exercises must be searchable');
   await app.search(exerciseHit[5]);
