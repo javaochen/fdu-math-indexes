@@ -344,9 +344,11 @@ async function checkProbabilityChapters() {
   const chapters = probability.chapters.filter((chapter) => chapter.exercises && chapter.exercises.scope === "chapter");
   assert.equal(chapters.length, 10);
   assert.equal(fanhan.exercise_count, 315);
-  const total = chapters.reduce((sum, chapter) => sum + chapter.exercises.count, 0);
+  const total = Object.values(data)
+    .filter((record) => record.status === "ready")
+    .reduce((sum, record) => sum + record.count, 0);
   assert.equal(probability.exercise_count, total);
-  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 30);
+  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 28);
   assert.equal(readJSON("search.json").filter((entry) => entry[0] === "gailv" && entry[3] === "习题").length, total);
   const bundle = fs.readFileSync(path.join(site, "data", "gailv.md"), "utf8");
   assert.ok(bundle.includes("# 概率论"), "Book bundle must start with the title");
@@ -363,11 +365,19 @@ async function checkProbabilityChapters() {
     assert.deepEqual(record.groups, info.groups);
     assert.equal(record.items.length, info.count);
     assert.ok(!chapter.sections.some((section) => section.id === info.id), "Chapter exercises must not create a fake statement section");
-    for (const section of chapter.sections) assert.equal(section.exercises.chapter_id, info.id);
+    for (const section of chapter.sections) {
+      if (section.exercises.status === "ready") assert.ok(!section.exercises.chapter_id,
+        "Section-level exercises must not fall back to the chapter page");
+      else assert.equal(section.exercises.chapter_id, info.id);
+    }
     const numbers = record.groups.flatMap((group) => group.numbers);
     assert.equal(new Set(numbers).size, record.count, "Each question must belong to exactly one topic");
     assert.deepEqual([...numbers].sort((a, b) => a - b), record.items.map((item) => parseInt(item.number, 10)));
     for (const group of record.groups) {
+      if (!group.sections) {
+        assert.equal(group.id, "mixed", "Only the unassigned comprehensive group may omit sections");
+        continue;
+      }
       assert.ok(group.sections.length, `${group.id} must link to at least one section`);
       for (const sid of group.sections) {
         assert.ok(chapter.sections.some((section) => section.id === sid), `${group.id} links to unknown section ${sid}`);
@@ -404,22 +414,31 @@ async function checkProbabilityChapters() {
     assert.ok(app.jumps.includes(info.id), "Returning to a chapter scrolls to its real book index entry");
     for (const group of record.groups) assert.ok(app.html().includes(`#/gailv/${info.id}/exercises/topic-${group.id}`));
 
-    const section = chapter.sections.find((section) =>
-      record.groups.some((group) => group.sections.includes(section.id)));
-    const related = record.groups.find((group) => group.sections.includes(section.id));
-    assert.ok(section && related, "Each chapter needs at least one section linked to a topic");
+    const related = record.groups.find((group) => group.sections && group.sections.length);
+    const section = related
+      ? chapter.sections.find((sec) => related.sections.includes(sec.id))
+      : chapter.sections.find((sec) => sec.exercises.status === "ready");
+    assert.ok(section, "Each chapter needs a section with its own or linked exercises");
     await app.navigate(`#/gailv/${section.id}`);
-    assert.ok(app.html().includes(`href="#/gailv/${info.id}/exercises\"`));
-    assert.ok(app.html().includes(`本章习题 ${info.count} 题`));
-    assert.match(app.html(), /class="tab-topic"/);
-    assert.ok(app.html().includes(`#/gailv/${info.id}/exercises/topic-${related.id}"`),
-      "Section page must link to its related chapter topic");
-    await app.navigate(`#/gailv/${info.id}/exercises/topic-${related.id}`);
-    assert.ok(app.html().includes("对应小节："));
-    assert.ok(app.html().includes(`href="#/gailv/${section.id}"`),
-      "Topic page must link back to its related section");
+    if (related) {
+      assert.ok(app.html().includes(`href="#/gailv/${info.id}/exercises\"`));
+      assert.ok(app.html().includes(`本章习题 ${info.count} 题`));
+      assert.match(app.html(), /class="tab-topic"/);
+      assert.ok(app.html().includes(`#/gailv/${info.id}/exercises/topic-${related.id}"`),
+        "Section page must link to its related chapter topic");
+      await app.navigate(`#/gailv/${info.id}/exercises/topic-${related.id}`);
+      assert.ok(app.html().includes("对应小节："));
+      assert.ok(app.html().includes(`href="#/gailv/${section.id}"`),
+        "Topic page must link back to its related section");
+    } else {
+      assert.ok(section.exercises.count > 0);
+      assert.ok(app.html().includes(`href="#/gailv/${section.id}/exercises\"`));
+      assert.ok(app.html().includes(`习题 ${section.exercises.count} 题`));
+    }
     await app.navigate(`#/gailv/${section.id}/exercises`);
-    assert.equal(app.location.hash, `#/gailv/${info.id}/exercises`);
+    assert.equal(app.location.hash, related
+      ? `#/gailv/${info.id}/exercises`
+      : `#/gailv/${section.id}/exercises`);
     assert.match(app.html(), /class="exercise-items"/);
   }
 

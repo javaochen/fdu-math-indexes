@@ -16,6 +16,8 @@ def summary(section: dict | None) -> dict:
     if section.get("scope") == "chapter":
         result.update({"scope": "chapter", "chapter": section["chapter"],
                        "id": "chapter-" + section["chapter"], "groups": section["groups"]})
+        if section.get("mixed"):
+            result["mixed"] = True
     return result
 
 
@@ -151,6 +153,56 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
         raise ValueError(f"{group_where}: 顶层必须是按章编号索引的对象")
     ready_chapters = {record["chapter"]: record for record in sections.values()
                       if record.get("scope") == "chapter" and record["status"] == "ready"}
+
+    # 可选的按题归节表：{章: {"题号": "小节 id"}}。归节题从章习题中移出，
+    # 在对应小节生成独立习题记录；未列出的题留在章级“综合”页。
+    section_map_path = directory / "_sections.json"
+    if section_map_path.exists():
+        mapping = json.loads(section_map_path.read_text(encoding="utf-8"))
+        map_where = str(section_map_path.relative_to(ROOT))
+        if not isinstance(mapping, dict):
+            raise ValueError(f"{map_where}: 顶层必须是按章编号索引的对象")
+        for chapter, numbers in mapping.items():
+            record = ready_chapters.get(chapter)
+            if record is None:
+                raise ValueError(f"{map_where}: 第 {chapter} 章没有对应的已录入章习题")
+            if not isinstance(numbers, dict):
+                raise ValueError(f"{map_where}: 第 {chapter} 章必须为题号到小节的映射")
+            known = {int(item["number"].rstrip("*")) for item in record["items"]}
+            valid = set((chapter_sections or {}).get(chapter, []))
+            assigned: dict[str, set[int]] = {}
+            for number, sid in numbers.items():
+                try:
+                    num = int(number)
+                except ValueError:
+                    raise ValueError(f"{map_where}: 第 {chapter} 章题号 {number!r} 无效")
+                if num not in known:
+                    raise ValueError(f"{map_where}: 第 {chapter} 章没有题号 {num}")
+                if sid not in valid:
+                    raise ValueError(f"{map_where}: 第 {chapter} 章题号 {num} 指向未知小节 {sid!r}")
+                assigned.setdefault(sid, set()).add(num)
+            for sid, nums in assigned.items():
+                if sid in sections:
+                    raise ValueError(f"{map_where}: 小节 {sid} 已有独立习题，不能再从章习题归入")
+                moved = [item for item in record["items"]
+                         if int(item["number"].rstrip("*")) in nums]
+                pages = [item["page"] for item in moved]
+                sections[sid] = {
+                    "status": "ready", "count": len(moved),
+                    "pages": f"{min(pages)}–{max(pages)}" if min(pages) != max(pages) else str(min(pages)),
+                    "items": moved,
+                }
+            moved_numbers = {n for nums in assigned.values() for n in nums}
+            record["items"] = [item for item in record["items"]
+                               if int(item["number"].rstrip("*")) not in moved_numbers]
+            record["count"] = len(record["items"])
+            left_pages = [item["page"] for item in record["items"]]
+            if left_pages:
+                record["pages"] = (f"{min(left_pages)}–{max(left_pages)}"
+                                   if min(left_pages) != max(left_pages) else str(min(left_pages)))
+            if moved_numbers:
+                record["mixed"] = True
+
     for chapter in config:
         if chapter not in ready_chapters:
             raise ValueError(f"{group_where}: 第 {chapter} 章分组没有对应的已录入章习题")

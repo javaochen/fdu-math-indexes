@@ -119,6 +119,25 @@ class ExerciseMarkdownTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "与正文节冲突"):
             exercises.build_data("sample", {"chapter-2"}, {"2"})
 
+    def test_section_map_splits_chapter_exercises_and_keeps_leftovers(self):
+        body = ("### 习题 1 @8\n\n证明 $x=x$。\n\n"
+                "### 习题 2 @8\n\n求 $y$。\n\n"
+                "### 习题 3 @9\n\n求 $z$。\n")
+        self.write(chapter="2", body=body, filename="02.md")
+        self.write_groups({"2": [{"id": "mixed", "title": "综合", "numbers": [3]}]})
+        (self.root / "exercises/sample/_sections.json").write_text(
+            json.dumps({"2": {"1": "2.1", "2": "2.2"}}), encoding="utf-8")
+        data = exercises.build_data(
+            "sample", {"2.1", "2.2"}, {"2"}, {"2": ["2.1", "2.2"]})["sections"]
+        chapter = data["chapter-2"]
+        self.assertEqual([item["number"] for item in chapter["items"]], ["3"])
+        self.assertEqual(chapter["count"], 1)
+        self.assertTrue(chapter.get("mixed"))
+        self.assertEqual([item["number"] for item in data["2.1"]["items"]], ["1"])
+        self.assertEqual([item["number"] for item in data["2.2"]["items"]], ["2"])
+        self.assertEqual(data["2.1"]["pages"], "8")
+        self.assertEqual(data["2.2"]["pages"], "8")
+
     def test_group_sections_link_to_existing_chapter_sections(self):
         self.write(chapter="2", filename="02.md")
         self.write_groups({"2": [{"id": "a", "title": "甲", "numbers": [1, 2], "sections": ["2.2", "2.1"]}]})
@@ -190,7 +209,7 @@ class ExerciseMarkdownTests(unittest.TestCase):
         self.assertEqual(book["chapters"][0]["exercises"]["count"], 2)
         self.assertEqual([s["id"] for s in book["chapters"][0]["sections"]], ["2.1"])
         entry = book["chapters"][0]["sections"][0]["exercises"]
-        self.assertEqual(entry["chapter_id"], "chapter-2")
+        self.assertNotIn("chapter_id", entry)
         self.assertEqual(entry["count"], 2)
         search = json.loads((data_path / "search.json").read_text(encoding="utf-8"))
         self.assertEqual(len([it for it in search if it[1] == "chapter-2"]), 2)

@@ -419,9 +419,10 @@
 
   function sectionTabs(s, exercises = false) {
     if (s.scope === "chapter") {
+      const label = exerciseInfo(s).mixed ? "综合习题" : "本章习题";
       return `<nav class="section-tabs" aria-label="本章内容">
         <a href="${esc(sectionUrl(s.book.id, s.id))}"${exercises ? "" : ' aria-current="page"'}>本章正文</a>
-        <a href="${esc(sectionUrl(s.book.id, s.id, true))}"${exercises ? ' aria-current="page"' : ""}>本章习题</a>
+        <a href="${esc(sectionUrl(s.book.id, s.id, true))}"${exercises ? ' aria-current="page"' : ""}>${label}</a>
       </nav>`;
     }
     const chapter = chapterExerciseForSection(s);
@@ -944,7 +945,7 @@
             ${exerciseInfo(s).status === "ready" ? `<a class="bh-exercises" href="${esc(sectionUrl(meta.id, s.id, true))}">${esc(exerciseLabel(s))} →</a>` : ""}</li>`).join("")}
         </ul>
         ${ch.exercises && ch.exercises.status === "ready" ? `<div class="bh-chapter-exercises">
-          <a class="bh-exercises" href="${esc(sectionUrl(meta.id, chapterExerciseId(ch), true))}">本章习题 · ${ch.exercises.count} 题 →</a>
+          <a class="bh-exercises" href="${esc(sectionUrl(meta.id, chapterExerciseId(ch), true))}">${ch.exercises.mixed ? "综合习题" : "本章习题"} · ${ch.exercises.count} 题 →</a>
           <ul class="bh-exercise-topics">${(ch.exercises.groups || []).map((group) => `<li><a href="${esc(topicUrl(meta.id, chapterExerciseId(ch), group.id))}"><span>${esc(group.title)}${group.sections && group.sections.length ? `<em class="bh-topic-secs">${esc(group.sections.join(" · "))}</em>` : ""}</span><span>${group.count} 题</span></a></li>`).join("")}</ul>
         </div>` : ""}
       </section>`).join("");
@@ -1323,6 +1324,7 @@
     document.body.classList.remove("home-mode", "card-mode");
     if (mathObserver) { mathObserver.disconnect(); mathObserver = null; }
     const info = exerciseInfo(s);
+    const mixed = !!info.mixed;
     const allItems = record && record.items || [];
     const groups = record && record.groups || info.groups || [];
     const target = /^p\d+$/.test(anchor) ? allItems.find((it) => it.page === Number(anchor.slice(1)))
@@ -1350,7 +1352,7 @@
     } else if (!items.length) {
       body = `<div class="empty" role="alert">习题数据暂不可用，请稍后重试。</div>`;
     } else {
-      body = `<p class="exercise-note">本章习题按主题分组，保留原书题号与小问，不附解答。页码均为书内印刷页码。</p>
+      body = `<p class="exercise-note">${mixed ? "以下为未归入具体小节的综合题；其余习题见对应小节。" : "本章习题按主题分组，保留原书题号与小问，不附解答。页码均为书内印刷页码。"}</p>
         <div class="exercise-toolbar">
           <nav class="exercise-topic-links" aria-label="本章习题主题">${groups.map((g) => `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}"${g === group ? ' aria-current="page"' : ""}>${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}</nav>
           <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
@@ -1363,13 +1365,13 @@
       title: `第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""} · 习题`,
       meta: `<span>${esc(s.book.title)}${s.book.author ? ` · ${esc(s.book.author)}` : ""}</span>
         <span>${esc(s.chapterTitle || "")}</span>
-        <span>${group ? `本主题 ${items.length} 题 · ` : ""}全章 ${info.count} 题</span>${info.pages ? `<span>原书 p.${esc(info.pages)}</span>` : ""}
+        <span>${mixed ? `综合 ${info.count} 题` : `${group ? `本主题 ${items.length} 题 · ` : ""}全章 ${info.count} 题`}</span>${info.pages ? `<span>原书 p.${esc(info.pages)}</span>` : ""}
         ${group && group.sections && group.sections.length ? `<span>对应小节：${group.sections.map((sid) => {
           const sec = findSection(s.book, sid);
           return `<a href="${esc(sectionUrl(s.book.id, sid))}">${esc(sid)}${sec ? ` ${esc(sec.title)}` : ""}</a>`;
         }).join(" · ")}</span>` : ""}`,
       tabs: sectionTabs(s, true),
-      copy: allItems.length ? copyButton("exercises", "复制本章习题", "复制本章全部习题（含所有主题）的 Markdown/LaTeX 源码") : "",
+      copy: allItems.length ? copyButton("exercises", mixed ? "复制综合习题" : "复制本章习题", mixed ? "复制本章未归入具体小节的综合题" : "复制本章全部习题（含所有主题）的 Markdown/LaTeX 源码") : "",
     });
     $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
     updatePickBar();

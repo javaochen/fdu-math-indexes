@@ -327,8 +327,8 @@ async function main() {
   assert.equal(topChApp.element("#copy-btn").textContent, "复制本章");
 
   // Chapter-level exercise books: a section copy must not append the whole chapter's questions.
-  const gailvSec = findSection(gailv, "1.2");
-  const gailvApp = await start({ hash: "#/gailv/1.2" });
+  const gailvSec = findSection(gailv, "2.1");
+  const gailvApp = await start({ hash: "#/gailv/2.1" });
   await gailvApp.copySection();
   assert.equal(gailvApp.clipboard.at(-1), expectedSectionText(gailvSec));
   assert.equal(gailvApp.clipboard.at(-1), expectedStatements(gailvSec));
