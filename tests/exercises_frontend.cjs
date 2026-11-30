@@ -354,7 +354,7 @@ async function checkProbabilityChapters() {
     .filter((record) => record.status === "ready")
     .reduce((sum, record) => sum + record.count, 0);
   assert.equal(probability.exercise_count, total);
-  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 2);
+  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 5);
   assert.equal(readJSON("search.json").filter((entry) => entry[0] === "gailv" && entry[3] === "习题").length, total);
   const bundle = fs.readFileSync(path.join(site, "data", "gailv.md"), "utf8");
   assert.ok(bundle.includes("# 概率论"), "Book bundle must start with the title");
