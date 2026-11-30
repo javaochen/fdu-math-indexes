@@ -710,12 +710,14 @@
       delete btn.dataset.copyExercises;
       return;
     }
-    const label = kind === "section" ? "复制小节" : kind === "chapter" ? "复制本章" : "复制习题";
+    const label = kind === "section" ? "复制小节" : kind === "chapter" ? "复制本章" : kind === "mixed" ? "复制综合" : "复制习题";
     btn.textContent = label;
     btn.dataset.label = label;
     btn.title = kind === "section"
       ? "复制本小节（含节级习题）的 Markdown/LaTeX 源码"
-      : "复制本节/本章习题的 Markdown/LaTeX 源码";
+      : kind === "mixed"
+        ? "复制本章未归入具体小节的综合题"
+        : "复制本节/本章习题的 Markdown/LaTeX 源码";
     if (kind === "section") {
       btn.dataset.copySection = "";
       delete btn.dataset.copyExercises;
@@ -1375,7 +1377,7 @@
     });
     $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
     updatePickBar();
-    setTopbarCopy(allItems.length ? "chapter" : null);
+    setTopbarCopy(allItems.length ? (mixed ? "mixed" : "chapter") : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · 第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""}`;
     markActive();
     typesetLazy($("#view"));
