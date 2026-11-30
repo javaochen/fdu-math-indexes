@@ -239,6 +239,30 @@ async function main() {
   assert.match(timerApp.html(), /data-card-timer/);
   assert.match(timerApp.html(), /计时 00:00/);
 
+  // 多选复制：开启多选 → 选一条 → 复制选中。
+  const pickApp = await start({ hash: "#/fanhan/1.1" });
+  const fanhanData = readJSON("fanhan.json");
+  const firstItem = fanhanData.chapters
+    .flatMap((chapter) => chapter.sections)
+    .find((section) => section.id === "1.1").items[0];
+  const firstKey = `fanhan/1.1/${firstItem.anchor}`;
+  const modeBtn = new Element(); modeBtn.dataset.selectMode = "";
+  modeBtn.closest = (selector) => selector === "[data-select-mode]" ? modeBtn : null;
+  await pickApp.document.events.click({ target: modeBtn });
+  await settle();
+  assert.ok(pickApp.document.body.classList.contains("select-mode"));
+  const pickBtn = new Element(); pickBtn.dataset.pick = firstKey; pickBtn.dataset.pickSection = "1.1";
+  pickBtn.closest = (selector) => selector === "[data-pick]" ? pickBtn : null;
+  await pickApp.document.events.click({ target: pickBtn });
+  await settle();
+  assert.equal(pickApp.element("[data-pick-count]").textContent, "1");
+  const pickCopy = new Element(); pickCopy.dataset.pickCopy = "";
+  pickCopy.closest = (selector) => selector === "[data-pick-copy]" ? pickCopy : null;
+  await pickApp.document.events.click({ target: pickCopy });
+  await settle();
+  assert.ok(pickApp.clipboard.at(-1).startsWith("### "), "Multi-select copy must include item headings");
+  assert.ok(pickApp.clipboard.at(-1).includes(firstItem.title || firstItem.type));
+
   const exerciseHit = readJSON("search.json").find((entry) => entry[3] === "习题" && entry[5]);
   assert.ok(exerciseHit, 'Exercises must be searchable');
   await app.search(exerciseHit[5]);

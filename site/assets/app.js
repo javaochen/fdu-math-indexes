@@ -27,6 +27,9 @@
   let defsOpen = false;
   let lastFoldCard = null;
   let typeFilter = "all";
+  let selectMode = false;
+  const selectedItems = new Set();
+  let selectSection = "";
   let currentMeta = null;
   let current = null;
   let query = "";
@@ -120,7 +123,70 @@
     return text;
   }
 
-  // 作者头像：只显示有图的作者，无图不占位、不显示文字
+  // 多选复制：只处理当前节的条目，按原书顺序合并源码。
+  function pickBarHtml() {
+    return `<div class="pick-bar" data-pick-bar ${selectMode ? "" : "hidden"}>
+      <span>已选 <b data-pick-count>${selectedItems.size}</b> 条</span>
+      <button class="sec-copy" type="button" data-pick-copy ${selectedItems.size ? "" : "disabled"}>复制选中</button>
+      <button class="sec-copy" type="button" data-pick-clear>清空</button>
+    </div>`;
+  }
+
+  function updatePickBar() {
+    const bar = document.querySelector("[data-pick-bar]");
+    if (bar) bar.hidden = !selectMode;
+    const count = document.querySelector("[data-pick-count]");
+    if (count) count.textContent = String(selectedItems.size);
+    const copy = document.querySelector("[data-pick-copy]");
+    if (copy) copy.disabled = selectedItems.size === 0;
+    document.querySelectorAll("[data-pick]").forEach((btn) => {
+      const picked = selectedItems.has(btn.dataset.pick);
+      btn.textContent = picked ? "已选" : "选";
+      btn.setAttribute("aria-pressed", picked ? "true" : "false");
+      btn.classList.toggle("picked", picked);
+      const card = btn.closest(".item");
+      if (card) card.classList.toggle("picked", picked);
+    });
+  }
+
+  function setSelectMode(on) {
+    selectMode = !!on;
+    if (!selectMode) {
+      selectedItems.clear();
+      selectSection = "";
+    }
+    document.body.classList.toggle("select-mode", selectMode);
+    document.querySelectorAll("[data-select-mode]").forEach((btn) =>
+      btn.classList.toggle("active", selectMode));
+    updatePickBar();
+  }
+
+  function clearPicks() {
+    selectedItems.clear();
+    updatePickBar();
+  }
+
+  function togglePick(key, sectionId) {
+    if (!key) return;
+    if (sectionId && selectSection && sectionId !== selectSection) selectedItems.clear();
+    selectSection = sectionId || selectSection;
+    if (selectedItems.has(key)) selectedItems.delete(key);
+    else selectedItems.add(key);
+    updatePickBar();
+  }
+
+  function selectedSource() {
+    if (!current) return "";
+    const parts = [];
+    for (const it of current.items || []) {
+      const key = `${current.book.id}/${current.id}/${it.anchor}`;
+      if (!selectedItems.has(key)) continue;
+      parts.push(itemHeadSrc(it));
+      parts.push(SRC.get(key) || srcFromHtml(it.html));
+    }
+    return parts.filter(Boolean).join("\n\n");
+  }
+
   function avatar(b, cls = "") {
     const src = b && b.author_img ? b.author_img : "";
     if (!src) return "";
@@ -535,6 +601,9 @@
         ${it.number ? `<span class="num">${esc(it.number)}</span>` : ""}
         ${it.title ? `<span class="title">${esc(it.title)}</span>` : ""}
         <span class="head-right">
+          <button class="item-pick" type="button" data-pick="${esc(key)}" data-pick-section="${esc(it.secId || "")}"
+            aria-pressed="${selectedItems.has(key) ? "true" : "false"}"
+            title="选择该条">${selectedItems.has(key) ? "已选" : "选"}</button>
           ${opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
           <span class="pageref">p.${it.page}</span>
           ${window.StudyMarks ? window.StudyMarks.button(key, it) : ""}
@@ -696,6 +765,7 @@
       return `<button class="chip${typeFilter === key ? " active" : ""}" type="button" data-filter="${key}">${label}<em>${n}</em></button>`;
     }).join("");
     const defsBtn = `<button class="chip${defsOpen ? " active" : ""}" type="button" data-defs>${defsOpen ? "收起定义" : "展开定义"}</button>`;
+    const pickBtn = `<button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>`;
     return pageHead({
       book: b,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
@@ -704,7 +774,7 @@
         <span>${s.items.length} 个条目${items.length !== s.items.length ? `（当前显示 ${items.length}）` : ""}</span>
         ${s.pages ? `<span>原书 p.${esc(s.pages)}</span>` : ""}`,
       tabs: sectionTabs(s),
-      extra: `<div class="filters">${chips}${defsBtn}</div>`,
+      extra: `<div class="filters">${chips}${defsBtn}${pickBtn}</div>`,
       copy: copyButton("section", "复制本小节", "复制本小节全部条目（含小标题与导语）的 Markdown/LaTeX 源码"),
     });
   }
@@ -724,6 +794,7 @@
 
   function renderSection(s) {
     stopCardTimer();
+    if (selectMode && selectSection && selectSection !== s.id) clearPicks();
     const b = s.book;
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
@@ -748,7 +819,8 @@
       }
       body = parts.join("");
     }
-    $("#view").innerHTML = searchBackLink() + sectionHead(s, items) + body + sectionNav(s);
+    $("#view").innerHTML = searchBackLink() + sectionHead(s, items) + body + pickBarHtml() + sectionNav(s);
+    updatePickBar();
     typesetLazy($("#view"), blocks ? ".item, .prose, .subhead" : ".item");
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(s.id)} ${esc(s.title)}`;
     markActive();
@@ -797,6 +869,7 @@
   }
 
   function renderCard(idx) {
+    setSelectMode(false);
     if (!current) { route(); return; }
     const items = filterItems(current.items);
     if (!items.length) { renderSection(current); return; }
@@ -827,6 +900,7 @@
   }
 
   function renderBookHome(meta, chapterNo = "") {
+    setSelectMode(false);
     stopCardTimer();
     setBookBackground(meta);
     setExerciseView(false);
@@ -1051,6 +1125,7 @@
   }
 
   function renderSearchResults(q, index, partial = false) {
+    setSelectMode(false);
     stopCardTimer();
     const terms = norm(q).split(" ").filter(Boolean);
     const hitIdx = [];
@@ -1126,6 +1201,7 @@
   }
 
   function renderHome() {
+    setSelectMode(false);
     stopCardTimer();
     ++loadToken;
     setBookBackground(null);
@@ -1175,6 +1251,7 @@
   }
 
   function renderExercises(s, record, anchor = "", error = "") {
+    setSelectMode(false);
     stopCardTimer();
     if (s.scope === "chapter") { renderChapterExercises(s, record, anchor, error); return; }
     setExerciseView(true);
@@ -1406,6 +1483,22 @@
     const copySrc = e.target.closest("[data-copy-src]");
     if (copySrc) { copyText(SRC.get(copySrc.dataset.copySrc) || "", copySrc); return; }
 
+    const selectModeBtn = e.target.closest("[data-select-mode]");
+    if (selectModeBtn) { setSelectMode(!selectMode); return; }
+
+    const pickBtn = e.target.closest("[data-pick]");
+    if (pickBtn) { togglePick(pickBtn.dataset.pick, pickBtn.dataset.pickSection); return; }
+
+    const pickCopy = e.target.closest("[data-pick-copy]");
+    if (pickCopy) {
+      const text = selectedSource();
+      if (text) copyText(text, pickCopy);
+      return;
+    }
+
+    const pickClear = e.target.closest("[data-pick-clear]");
+    if (pickClear) { clearPicks(); return; }
+
     const copySearch = e.target.closest("[data-copy-search]");
     if (copySearch) { copyText(searchMarkdown(searchState), copySearch); return; }
 
@@ -1447,6 +1540,15 @@
     const foldBtn = e.target.closest("[data-fold]");
     if (foldBtn) { toggleFold(foldBtn.closest(".item")); return; }
 
+    // 多选模式下，点条目任意空白处即可选中/取消，省去逐个点小按钮。
+    if (selectMode) {
+      const pickCard = e.target.closest(".item[data-key]");
+      if (pickCard && !e.target.closest("button, a, input, .src")) {
+        const pick = pickCard.querySelector("[data-pick]");
+        if (pick) { togglePick(pick.dataset.pick, pick.dataset.pickSection); return; }
+      }
+    }
+
     const foldableCard = e.target.closest(".item[data-foldable]");
     if (foldableCard && !e.target.closest("button, a")) {
       const sel = window.getSelection();
@@ -1465,6 +1567,7 @@
     const chip = e.target.closest("[data-filter]");
     if (chip) {
       typeFilter = chip.dataset.filter;
+      clearPicks();
       if (current) { if (mode === "card") renderCard(0); else renderSection(current); }
       return;
     }

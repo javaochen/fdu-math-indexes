@@ -322,6 +322,29 @@ pre.src {
 .src-copy:hover { border-color: var(--accent); color: var(--accent); }
 .src-copy.copied { font-weight: 600; }
 
+/* 多选复制：条目头部的小按钮默认隐藏，开启“多选”后出现。 */
+.item-pick {
+  display: none; background: none; border: 1px solid var(--line); border-radius: 6px;
+  font-size: 11px; color: var(--muted); padding: 1px 7px; cursor: pointer; white-space: nowrap;
+}
+body.select-mode .item-pick { display: inline-block; }
+body.card-mode .item-pick, body.exercise-mode .item-pick { display: none !important; }
+body.card-mode [data-select-mode], body.exercise-mode [data-select-mode] { display: none; }
+.item-pick:hover { border-color: var(--accent); color: var(--accent); }
+.item-pick.picked { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.item.picked { box-shadow: inset 0 0 0 1px var(--accent); }
+.pick-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px);
+  padding: 8px 12px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,.14); z-index: 40;
+  font-size: 13px; color: var(--muted); white-space: nowrap;
+}
+.pick-bar[hidden] { display: none; }
+.pick-bar b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.pick-bar .sec-copy { padding: 3px 10px; font-size: 12px; }
+body.select-mode #view { padding-bottom: 96px; }
+
 /* 节头动作：桌面端按钮在顶栏；手机端与标题同一行，省掉单独一行。 */
 .sec-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
 .sec-title-row .section-title { margin: 0; flex: 1 1 auto; min-width: 0; }
