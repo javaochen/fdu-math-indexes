@@ -1034,6 +1034,86 @@ $$F(x,y)=\mathbb P(\xi\leqslant x,\eta\leqslant y),\qquad x,y\in\mathbb R.$$
 
 独立地重复成功概率 $p>0$ 的 Bernoulli 试验直到成功（出现）为止，用 $\xi$ 表示已做试验的次数，$\xi$ 的分布是什么？更一般地，对任何 $r\geqslant 1$，设 $\xi_r$ 是第 $r$ 次成功时所进行的试验次数，$\xi_r$ 的分布又是什么？并考虑分赌注问题：设甲乙两个棋艺相当的赌徒下棋博，约好先胜三场者赢得奖金，现在棋下了一局，甲赢，而后赌博因故终止，问应该怎样分奖金才是公平的？
 
+#### 习题（p64–67）
+
+**习题 1** @64
+
+掷一个骰子 $n$ 次，$A_{ij}$ 表示第 $i$ 次与 $j$ 次得到同样点数的事件，证明：$\{A_{ij}:1\leqslant i,j\leqslant n\}$ 两两独立，但不是相互独立的。
+
+**习题 2** @64
+
+设 $p$ 是素数，从 $\Omega=\{1,2,\cdots,p\}$ 中随机取个数，$A,B\subset\Omega$，事件 $A,B$ 表示所取数分别落在 $A,B$ 集内。若 $A,B$ 独立，那么 $A,B$ 中至少有一个是 $\varnothing$ 或者 $\Omega$。
+
+**习题 3** @64
+
+设 $A_1,A_2,\cdots,A_n,\cdots$ 是独立事件序列，$A:=\limsup A_n$，证明：
+
+(a) 对任何 $n$，$A,A_1,\cdots,A_n$ 独立；
+
+(b) (*) $\mathbb P(A)$ 是 0 或者 1。
+
+**习题 4** @65
+
+掷两个骰子，证明：和为 7 的事件与第一个骰子的点数是独立的。
+
+**习题 5** @65
+
+事件 $A$ 与所有事件独立当且仅当 $\mathbb P(A)$ 是 0 或者 1。
+
+**习题 6** @65
+
+设 $\xi,\eta$ 是独立同分布随机变量，取值 $x$ 的概率是 $2^{-x}$，$x=1,2,\cdots$。求：
+
+(a) $\mathbb P(\min(\xi,\eta)\leqslant x)$；
+
+(b) $\mathbb P(\eta>\xi)$；
+
+(c) $\mathbb P(\xi=\eta)$；
+
+(d) $\mathbb P(\xi\geqslant k\eta)$，其中 $k$ 是正整数；
+
+(e) $\mathbb P(\xi\ \text{整除}\ \eta)$；
+
+(f) $\mathbb P(\xi=r\eta)$，其中 $r$ 是实数。
+
+**习题 7** @65
+
+设 $X_1,X_2,X_3$ 是独立随机变量，$\mathbb P(X_i=x)=(1-p_i)p_i^{x-1}$，$x=1,2,\cdots$，$i=1,2,3$。
+
+(a) 求 $\mathbb P(X_1<X_2<X_3)$；
+
+(b) 求 $\mathbb P(X_1\leqslant X_2\leqslant X_3)$。
+
+**习题 8** @65
+
+如果 $X$ 是参数为 $n,p$ 的二项分布，$Y$ 是 $m,p$ 的二项分布，且 $X,Y$ 独立，计算 $X+Y$ 的分布。
+
+**习题 10** @65
+
+证明：事件 $A_1,\cdots,A_n$ 独立当且仅当指标 $1_{A_1},\cdots,1_{A_n}$ 独立。
+
+**习题 12** @65
+
+掷 6 个骰子，用 $\xi$ 表示其中最多的相同点骰子的个数，求其分布律。
+
+**习题 14** @66
+
+如果随机变量 $\xi,\eta$ 是独立的且都服从几何分布，那么 $\xi\wedge\eta$ 也服从几何分布。
+
+**习题 16** @66
+
+设 $\xi,\eta$ 是独立 Bernoulli 分布的，成功概率为 $p$，定义 $\zeta$ 为 $\xi+\eta$ 为偶数这个事件的指标，问何时 $\xi$ 与 $\zeta$ 独立？
+
+**习题 17** @66
+
+设 $\xi,\eta$ 独立且是 $1,-1$ 上等可能分布的，$\zeta:=\xi\eta$。证明：$\xi,\eta,\zeta$ 两两独立但不独立。
+
+**习题 29** @67
+
+如果 $\{A_n:n\geqslant1\}$ 独立，证明：
+
+$$\mathbb P\left(\bigcap_{n\geqslant1}A_n\right)=\prod_{n\geqslant1}\mathbb P(A_n).$$
+
 ### 3.2 条件概率（p55–57）
 
 **定义 3.2.1 (条件概率)** @56
@@ -1071,6 +1151,50 @@ $\mathbb{P}(\cdot\mid A)$ 是 $(\Omega,\mathscr{F})$ 上的概率，用 $\mathbb
 **例 3.2.3 (放回加球模型)** @57
 
 在某些概率模型中，样本空间不是等概率的，条件后的样本空间却是等概率的，这时用乘法公式来赋予样本点的概率。在一个有一黑一白两个球的盒子中等可能地取一个球，记录颜色后放回：如果是白球，再加一个白球；如果是黑球，就不再加球。然后再等可能地取一个球记录颜色。求样本空间$$\Omega=\{ww,wb,bw,bb\}$$中各样本点的概率，其中两个字母分别表示两次取球的颜色。
+
+#### 习题（p65–66）
+
+**习题 9** @65
+
+设 $X$ 是非负整数值随机变量，对整数 $k\geqslant 0$ 定义
+
+$$h(k):=\mathbb P(X=k\mid X\geqslant k),$$
+
+如果 $\{U_i:i\geqslant 0\}$ 是一个服从 $[0,1]$ 上均匀分布的独立随机序列，证明：$Z:=\min\{n:U_n\leqslant h(n)\}$ 与 $X$ 同分布。
+
+**习题 13** @65
+
+证明：
+
+(a) $\xi$ 是几何分布的当且仅当存在 $q\in(0,1)$ 使得对任何 $n\geqslant 0$，$\mathbb P(\xi>n)=q^n$；
+
+(b) 几何分布有遗忘性：对任何 $m,n\in\mathbf Z_+$，有
+
+$$\mathbb P(\xi>m+n\mid\xi>m)=\mathbb P(\xi>n);$$
+
+(c) 有遗忘性的 $\mathbf Z_+$ 值随机变量的分布一定是几何分布。
+
+**习题 18** @66
+
+有标号为 $1,2,\cdots,m$ 的 $m$ 张卡片，随机地一张一张抽取，已知第 $k$ 张是前 $k$ 张中最大的，求它是 $m$ 的概率。
+
+**习题 19** @66
+
+一个盒子中 5 个球，3 黑 2 白，两人依次取球不放回，记 $A$ 为第一个人取得黑球的事件，$B$ 为第二个人取得黑球的事件，求 $\mathbb P(A\mid B)$ 与 $\mathbb P(B\mid A)$。
+
+**习题 20** @66
+
+设 $\xi_1,\xi_2$ 独立且分别服从参数为 $\lambda_1,\lambda_2$ 的 Poisson 分布，对整数 $n\geqslant k\geqslant 0$，求 $\mathbb P(\xi_1=k\mid\xi_1+\xi_2=n)$。
+
+**习题 21** @66
+
+设 $\xi_1,\cdots,\xi_r$ 是独立同分布随机变量，都服从几何分布，证明在 $\xi_1+\cdots+\xi_r=n$ 的条件下，$(\xi_1,\cdots,\xi_r)$ 的分布是均匀分布，即
+
+$$\mathbb P(\xi_1=n_1,\cdots,\xi_r=n_r\mid\xi_1+\cdots+\xi_r=n)=1\Big/\binom{n-1}{n-r}.$$
+
+**习题 22** @66
+
+在 $n$ 次重复 Bernoulli 试验中，$\xi_i$ 是第 $i$ 次试验中成功的指标 $(0\leqslant i\leqslant n)$。求在 $\xi_1+\cdots+\xi_n=r$，$r\leqslant n$ 的条件下，$\xi_i$ 的分布律。
 
 ### 3.3 全概率公式与 Bayes 公式（p58–67）
 
@@ -1130,129 +1254,15 @@ A、B 两人各携带赌资 $a,b$ 进行简单的赌博：独立地重复某种�
 
 无论对于哪种类型的读者，在学习概率论时，我们建议读者应该注意到但却不必拘泥于由此引起的疑问和困惑，在解决经典问题时发挥自己的直觉和想象力，在回到公理体系时严格地追随形式逻辑，然后体会两者的关系。
 
-### 第3章 习题（p64–67）
-
-**习题 1** @64
-
-掷一个骰子 $n$ 次，$A_{ij}$ 表示第 $i$ 次与 $j$ 次得到同样点数的事件，证明：$\{A_{ij}:1\leqslant i,j\leqslant n\}$ 两两独立，但不是相互独立的。
-
-**习题 2** @64
-
-设 $p$ 是素数，从 $\Omega=\{1,2,\cdots,p\}$ 中随机取个数，$A,B\subset\Omega$，事件 $A,B$ 表示所取数分别落在 $A,B$ 集内。若 $A,B$ 独立，那么 $A,B$ 中至少有一个是 $\varnothing$ 或者 $\Omega$。
-
-**习题 3** @64
-
-设 $A_1,A_2,\cdots,A_n,\cdots$ 是独立事件序列，$A:=\limsup A_n$，证明：
-
-(a) 对任何 $n$，$A,A_1,\cdots,A_n$ 独立；
-
-(b) (*) $\mathbb P(A)$ 是 0 或者 1。
-
-**习题 4** @65
-
-掷两个骰子，证明：和为 7 的事件与第一个骰子的点数是独立的。
-
-**习题 5** @65
-
-事件 $A$ 与所有事件独立当且仅当 $\mathbb P(A)$ 是 0 或者 1。
-
-**习题 6** @65
-
-设 $\xi,\eta$ 是独立同分布随机变量，取值 $x$ 的概率是 $2^{-x}$，$x=1,2,\cdots$。求：
-
-(a) $\mathbb P(\min(\xi,\eta)\leqslant x)$；
-
-(b) $\mathbb P(\eta>\xi)$；
-
-(c) $\mathbb P(\xi=\eta)$；
-
-(d) $\mathbb P(\xi\geqslant k\eta)$，其中 $k$ 是正整数；
-
-(e) $\mathbb P(\xi\ \text{整除}\ \eta)$；
-
-(f) $\mathbb P(\xi=r\eta)$，其中 $r$ 是实数。
-
-**习题 7** @65
-
-设 $X_1,X_2,X_3$ 是独立随机变量，$\mathbb P(X_i=x)=(1-p_i)p_i^{x-1}$，$x=1,2,\cdots$，$i=1,2,3$。
-
-(a) 求 $\mathbb P(X_1<X_2<X_3)$；
-
-(b) 求 $\mathbb P(X_1\leqslant X_2\leqslant X_3)$。
-
-**习题 8** @65
-
-如果 $X$ 是参数为 $n,p$ 的二项分布，$Y$ 是 $m,p$ 的二项分布，且 $X,Y$ 独立，计算 $X+Y$ 的分布。
-
-**习题 9** @65
-
-设 $X$ 是非负整数值随机变量，对整数 $k\geqslant 0$ 定义
-
-$$h(k):=\mathbb P(X=k\mid X\geqslant k),$$
-
-如果 $\{U_i:i\geqslant 0\}$ 是一个服从 $[0,1]$ 上均匀分布的独立随机序列，证明：$Z:=\min\{n:U_n\leqslant h(n)\}$ 与 $X$ 同分布。
-
-**习题 10** @65
-
-证明：事件 $A_1,\cdots,A_n$ 独立当且仅当指标 $1_{A_1},\cdots,1_{A_n}$ 独立。
+#### 习题（p65–67）
 
 **习题 11** @65
 
 重复 Bernoulli 试验，求第 $n$ 次成功发生在第 $m$ 次失败前的概率。
 
-**习题 12** @65
-
-掷 6 个骰子，用 $\xi$ 表示其中最多的相同点骰子的个数，求其分布律。
-
-**习题 13** @65
-
-证明：
-
-(a) $\xi$ 是几何分布的当且仅当存在 $q\in(0,1)$ 使得对任何 $n\geqslant 0$，$\mathbb P(\xi>n)=q^n$；
-
-(b) 几何分布有遗忘性：对任何 $m,n\in\mathbf Z_+$，有
-
-$$\mathbb P(\xi>m+n\mid\xi>m)=\mathbb P(\xi>n);$$
-
-(c) 有遗忘性的 $\mathbf Z_+$ 值随机变量的分布一定是几何分布。
-
-**习题 14** @66
-
-如果随机变量 $\xi,\eta$ 是独立的且都服从几何分布，那么 $\xi\wedge\eta$ 也服从几何分布。
-
 **习题 15** @66
 
 设 $A,B$ 是一随机试验的两个互斥事件，重复这个试验，问 $B$ 事件比 $A$ 事件先出现的概率是多少？
-
-**习题 16** @66
-
-设 $\xi,\eta$ 是独立 Bernoulli 分布的，成功概率为 $p$，定义 $\zeta$ 为 $\xi+\eta$ 为偶数这个事件的指标，问何时 $\xi$ 与 $\zeta$ 独立？
-
-**习题 17** @66
-
-设 $\xi,\eta$ 独立且是 $1,-1$ 上等可能分布的，$\zeta:=\xi\eta$。证明：$\xi,\eta,\zeta$ 两两独立但不独立。
-
-**习题 18** @66
-
-有标号为 $1,2,\cdots,m$ 的 $m$ 张卡片，随机地一张一张抽取，已知第 $k$ 张是前 $k$ 张中最大的，求它是 $m$ 的概率。
-
-**习题 19** @66
-
-一个盒子中 5 个球，3 黑 2 白，两人依次取球不放回，记 $A$ 为第一个人取得黑球的事件，$B$ 为第二个人取得黑球的事件，求 $\mathbb P(A\mid B)$ 与 $\mathbb P(B\mid A)$。
-
-**习题 20** @66
-
-设 $\xi_1,\xi_2$ 独立且分别服从参数为 $\lambda_1,\lambda_2$ 的 Poisson 分布，对整数 $n\geqslant k\geqslant 0$，求 $\mathbb P(\xi_1=k\mid\xi_1+\xi_2=n)$。
-
-**习题 21** @66
-
-设 $\xi_1,\cdots,\xi_r$ 是独立同分布随机变量，都服从几何分布，证明在 $\xi_1+\cdots+\xi_r=n$ 的条件下，$(\xi_1,\cdots,\xi_r)$ 的分布是均匀分布，即
-
-$$\mathbb P(\xi_1=n_1,\cdots,\xi_r=n_r\mid\xi_1+\cdots+\xi_r=n)=1\Big/\binom{n-1}{n-r}.$$
-
-**习题 22** @66
-
-在 $n$ 次重复 Bernoulli 试验中，$\xi_i$ 是第 $i$ 次试验中成功的指标 $(0\leqslant i\leqslant n)$。求在 $\xi_1+\cdots+\xi_n=r$，$r\leqslant n$ 的条件下，$\xi_i$ 的分布律。
 
 **习题 23** @67
 
@@ -1285,12 +1295,6 @@ $$u_n=\frac12u_{n-1}+\frac14u_{n-2}+\frac18u_{n-3}+\frac1{16}u_{n-4},$$
 $$\tau=\inf\{k:\xi_k\text{ 是个偶数}\}.$$
 
 求复合随机变量 $\xi_\tau$ 的分布。注意：$\xi_\tau$ 的严格定义 $\xi_\tau:=\sum_{k\geqslant1}\xi_k\cdot1_{\{\tau=k\}}$。
-
-**习题 29** @67
-
-如果 $\{A_n:n\geqslant1\}$ 独立，证明：
-
-$$\mathbb P\left(\bigcap_{n\geqslant1}A_n\right)=\prod_{n\geqslant1}\mathbb P(A_n).$$
 
 **习题 30** @67
 
@@ -1362,6 +1366,28 @@ $$\mathbb P\left(\bigcap_{n\geqslant1}A_n\right)=\prod_{n\geqslant1}\mathbb P(A_
 
 如果定理 4.1.2 中的 $\eta$ 是一个常数，这时 $\eta$ 可积条件满足，控制收敛定理也称为有界收敛定理。
 
+#### 习题（p89–92）
+
+**习题 1** @89
+
+设 $\xi$ 是离散随机变量，$A$ 是事件，那么 $\mathbb E(\xi;A)=\sum_{x\in R(\xi)}x\mathbb P(\xi=x,A)$。
+
+**习题 11** @90
+
+在一个球面上 10% 涂上蓝色，其他红色，证明：不管色彩怎么涂，都可以内接一个正方体，其所有顶点都是红色的。
+
+**习题 16** @90
+
+设圆周上涂有红与白两种颜色，如果其任意内接正三角形总有一个顶点是红色，证明：涂有红色部分的长度不小于圆周总长的三分之一。
+
+**习题 32** @92
+
+设随机变量 $\xi$ 与 $\eta$ 几乎处处相等，证明：
+
+(a) 它们的分布函数相等；
+
+(b) 如果 $\xi$ 可积，那么 $\eta$ 也可积且 $\mathbb E\xi=\mathbb E\eta$。
+
 ### 4.2 期望的计算公式（p75–78）
 
 期望怎样通过其分布律或者分布函数来计算，是计算期望的两个重要公式，在许多教科书中，它们是作为定义来使用的。
@@ -1393,6 +1419,76 @@ $$\mathbb P\left(\bigcap_{n\geqslant1}A_n\right)=\prod_{n\geqslant1}\mathbb P(A_
 **注 (变量替换公式的计算意义)** @77
 
 变量替换公式$$\mathbb{E}\phi(\xi)=\int_{\mathbb{R}}\phi(x)\,\mathrm{d}F(x)$$的左边是概率空间 $(\Omega,\mathscr{F},\mathbb{P})$ 上随机变量 $\phi(\xi)$ 的积分，除一些简单情况外很难实际计算；右边是 Euclid 空间上连续函数 $\phi$ 关于一个分布函数的积分，可以用微积分知识计算，从而把抽象的数学期望化为 Euclid 空间上具体的积分。一般 Stieltjes 积分也不容易算，但有两种特殊情况比较容易：一是当 $\xi$ 离散（或 $F$ 是跳跃型分布函数）时，定理 4.2.2 中的积分化为推论 4.2.1 中的级数；二是当 $F$ 绝对连续且密度函数 $f$ 为 Riemann 可积时，$$\int\phi\,\mathrm{d}F=\int\phi(x)\cdot f(x)\,\mathrm{d}x.$$
+
+#### 习题（p89–92）
+
+**习题 3** @89
+
+设 $\xi$ 为非负整值随机变量，其数学期望存在，证明：$\mathbb E\xi=\sum_{n=1}^\infty\mathbb P(\xi\geqslant n)$。
+
+**习题 8** @89
+
+从数字 $1,\cdots,n$ 中任取两个不同的数，求两数之差绝对值的期望当 $n$ 趋于无穷时的极限。
+
+**习题 9** @89
+
+8 个单身男与 7 个单身女随机坐在一排 15 个座位上，$\xi$ 表示其中形成的相邻且有可能成婚的对数，如用 M,F 分别表示男与女，例如 MMMFFFMFMMMMFFF 的坐次，$\xi=5$。求 $\mathbb E\xi$。（提示：用 $\xi_1$ 表示头两个座位的两个人是异性这个事件的指标。求 $\mathbb P(\xi_1=1)$。）
+
+**习题 14** @90
+
+袋子 $A$ 里有 $n$ 个红球，袋子 $B$ 里有 $n$ 个蓝球，每次都从两个袋子里各取一球交换，证明：在 $k$ 次交换后 $A$ 袋中红球数的期望为
+
+$$\frac12n\left(1+\left(1-\frac2n\right)^k\right).$$
+
+**习题 17** @90
+
+$n$ 个球随机放入 $m$ 个盒子，$\xi$ 是空盒的个数，求 $\mathbb E\xi$。
+
+**习题 18** @90
+
+从 $1,2,\cdots,n$ 中随机地选 $\xi$ 个数，设 $\xi$ 是 $\{1,2,\cdots,n\}$ 上均匀分布的，求选出的数字和的期望。
+
+**习题 19** @90
+
+设 $\xi_1,\cdots,\xi_k$ 是独立同分布的非负整数值随机变量，证明
+
+$$\mathbb E\min(\xi_1,\cdots,\xi_k)=\sum_{n\geqslant1}\left(\sum_{m\geqslant n}p_m\right)^k,$$
+
+其中 $p_m=\mathbb P(\xi_1=m)$。
+
+**习题 20** @90
+
+设 $\xi$ 是随机变量。证明：
+
+(a) 如果存在 $N>0$ 使得 $\mathbb E(|\xi|;|\xi|>N)<\infty$，则 $\mathbb E|\xi|<\infty$；
+
+(b) 如果 $\xi$ 可积，则 $\lim_n\mathbb E(\xi;|\xi|>n)=0$；
+
+(c) 设 $\alpha>0$。如果 $|\xi|^\alpha$ 可积，则 $\mathbb P(|\xi|>n)$ 是 $n^{-\alpha}$ 的高阶无穷小量。举例说明逆命题不成立。
+
+**习题 21** @91
+
+设 $\xi$ 是随机变量，证明：$\mathbb E|\xi|<\infty$ 当且仅当 $\sum_{n\geqslant1}\mathbb P(|\xi|\geqslant n)<\infty$。
+
+**习题 27** @92
+
+一个连续函数 $f$ 称为有紧支撑，如果 $\{x\in\mathbf R:f(x)\neq0\}$ 是有界集。证明：随机变量 $\xi,\eta$ 有相同分布函数当且仅当对任何有紧支撑的非负连续函数 $f$ 有 $\mathbb Ef(\xi)=\mathbb Ef(\eta)$。
+
+**习题 30** @92
+
+设 $N$ 是取非负整数值的随机变量，$\{\xi_i\}_{i\geqslant1}$ 是独立同分布可积随机变量列且与 $N$ 独立。证明：$\mathbb E\sum_{i=1}^N\xi_i=\mathbb EN\cdot\mathbb E\xi_1$。
+
+**习题 31** @92
+
+设 $N$ 服从参数为 $\lambda$ 的 Poisson 分布，$\{\xi_n:n\geqslant0\}$ 是独立同分布非负整数值随机变量也独立于 $N$，$S:=\sum_{k=1}^N\xi_k$，证明：$\mathbb ESg(S)=\lambda\mathbb E(g(S+\xi_0)\xi_0)$。
+
+**习题 33*** @92
+
+设 $\alpha>0$，$\beta\geqslant0$，$\xi$ 是随机变量。证明：$\lim_{x\uparrow+\infty}x^{\alpha+\beta}\mathbb P(|\xi|>x)=0$ 当且仅当
+
+$$\lim_{x\uparrow+\infty}x^\alpha\mathbb E(|\xi|^\beta;|\xi|>x)=0.$$
+
+对于必要性，$\alpha>0$ 是必须的。
 
 ### 4.3 方差及其不等式（p79–80）
 
@@ -1436,6 +1532,44 @@ Chebyshev 不等式也称为 **Markov 不等式**，它的一个简单推论：$
 
 一个期望为零、方差为 $1$ 的平方可积随机变量称为**标准化的**，也说其分布函数是标准化的。如果 $\xi$ 是平方可积的且 $D\xi>0$，那么随机变量$$\frac{\xi-\mathbb{E}\xi}{\sqrt{D\xi}}$$的期望为零、方差为 $1$，称为是 $\xi$ 的**标准化**。
 
+#### 习题（p90–91）
+
+**习题 10** @90
+
+设 $\xi,\eta$ 是二值（值域仅有两个元素）随机变量，证明：$\xi,\eta$ 独立当且仅当它们不相关。
+
+**习题 13** @90
+
+一个盒子里有标号为 $1,2,\cdots,n$ 的 $n$ 个球，不放回地随机取 $k$ 个，求它们的和的期望与方差。
+
+**习题 24** @91
+
+设随机变量 $\xi$ 的分布函数连续，期望为 $\mu$，中点为 $m$，方差为 $\sigma^2$，证明：
+
+$$(\mu-m)^2\leqslant\sigma^2.$$
+
+**习题 25** @91
+
+设 $g$ 是 $\mathbf R$ 上非负递增连续函数，$\xi$ 是随机变量。证明：对于 $x>0$，若 $g(x)>0$，则有
+
+$$\mathbb P(\xi>x)\leqslant\frac{\mathbb Eg(\xi)}{g(x)}.$$
+
+**习题 26** @91
+
+设随机变量 $\xi$ 是标准化的，证明：对 $x>0$，
+
+$$\mathbb P(\xi\geqslant x)\leqslant\frac1{1+x^2}.$$
+
+此不等式不能再改进，证明：对任何 $x>0$，存在某概率空间上的标准化随机变量 $\xi$ 使得
+
+$$\mathbb P(\xi\geqslant x)=\frac1{1+x^2}.$$
+
+（提示：先利用 Chebyshev 的方法找适当的函数证明
+
+$$\mathbb P(\xi>x)\leqslant\frac{1+a^2}{(x+a)^2}$$
+
+对任何 $a>0$ 成立，然后取适当的 $a$。）
+
 ### 4.4 常见分布的期望（p80–83）
 
 **例 4.4.1 (0-1 分布与二项分布)** @80
@@ -1470,6 +1604,54 @@ $n$ 个球任意放入 $n$ 个盒子中，用 $\xi$ 表示空盒子的个数，�
 
 设 $G=(V,E)$ 是一个有限图，对顶点的子集 $W\subset V$ 和边 $e\in E$，定义$$I_e(W)=\begin{cases}1,&\text{如果 } e \text{ 连接 } W \text{ 和 } W^c,\\ 0,&\text{否则}.\end{cases}$$设 $N(W)=\sum_{e\in E}I_e(W)$。是否一定存在 $W\subset V$ 使得 $N(W)\ge |E|/2$？试证明。
 
+#### 习题（p89–92）
+
+**习题 2** @89
+
+平均地讲，掷一个硬币多少次就可以得到连续的两次正面或连续的两次反面？
+
+**习题 4** @89
+
+设 $\xi$ 服从参数为 $n,p$ 的二项分布，证明：
+
+$$\mathbb E\frac1{1+\xi}=\frac{1-(1-p)^{n+1}}{(n+1)p}.$$
+
+**习题 5** @89
+
+（Coupon 问题）推销装有卡通人物的卡片的某种方便面，一套卡片共 $N$ 张。在每包方便面中随机地放置一张卡通卡片。求买了 $n$ 包方便面仍然没有收集到一整套卡通卡片的概率，与收集到一套卡片时所买方便面的包数的期望。
+
+**习题 6** @89
+
+某人用 $n$ 把外形相似的钥匙去开门，只有一把能打开。今逐个任取一把试开，直至打开门为止。分别考虑每次试毕 (a) 不放回；(b) 放回两情形。求试开次数 $\xi$ 的数学期望。
+
+**习题 7** @89
+
+如果 $X$ 服从参数为 $\lambda$ 的 Poisson 分布，证明：
+
+$$\mathbb E(X(X-1)\cdots(X-k))=\lambda^{k+1},\quad k=0,1,2\cdots.$$
+
+求 $X$ 的方差。
+
+**习题 12** @90
+
+掷一个骰子到所有点数都至少出现一次即停止，$\xi$ 表示掷的次数。求 $\mathbb E\xi$。
+
+**习题 15** @90
+
+连续地掷一个正面概率为 $p$ 的硬币，$X_n$ 是得到 $n$ 次连续正面所掷的次数，证明：$\mathbb EX_n=\sum_{k=1}^np^{-k}$。
+
+**习题 28** @92
+
+设 $\{\xi_n:n\geqslant0\}$ 是成功概率为 $p$ 的独立 Bernoulli 随机序列，定义
+
+$$X=\inf\{n\geqslant1:\xi_n>\xi_{n-1}\},$$
+
+也就是说 $X$ 是首次从失败到成功的转折，求 $\mathbb EX$。
+
+**习题 29** @92
+
+求在一个掷硬币游戏里，分别求 3-pattern (101)，(111) 和 (110) 首次出现时刻的期望。
+
 ### 4.5 大数定律（p84–92）
 
 **定理 4.5.1 (Bernoulli)** @84
@@ -1502,117 +1684,7 @@ $n$ 个球任意放入 $n$ 个盒子中，用 $\xi$ 表示空盒子的个数，�
 
 直觉上我们总把期望理解为对随机变量取值的期待，比如在一个赌局中，你愿意押的钱数应该相当于你在这个赌局中的预期收益。但这样的想法有时会令人疑惑。例如有一个游戏：让你掷一个硬币，如果掷第 $n$ 次时正面首次出现，那么你得到 $2^n$ 元钱，然后游戏结束。用 $\xi$ 表示所得，那么$$\mathbb{E}\xi=\sum_{n\ge 1}2^n\mathbb{P}(\xi=2^n)=\sum_{n\ge 1}2^n\cdot\frac{1}{2^n}=+\infty,$$即 $\xi$ 的期望是无穷。那么你究竟愿意付多少钱参加这样一个至少在理论上的期望获益是无穷的游戏呢？10 元、100 元还是 10,000 元？如果对这个游戏的期望真的是无穷的话，从理论上讲你会愿意付任何（有限）代价来参加。那么你会愿意吗？
 
-### 第4章 习题（p89–92）
-
-**习题 1** @89
-
-设 $\xi$ 是离散随机变量，$A$ 是事件，那么 $\mathbb E(\xi;A)=\sum_{x\in R(\xi)}x\mathbb P(\xi=x,A)$。
-
-**习题 2** @89
-
-平均地讲，掷一个硬币多少次就可以得到连续的两次正面或连续的两次反面？
-
-**习题 3** @89
-
-设 $\xi$ 为非负整值随机变量，其数学期望存在，证明：$\mathbb E\xi=\sum_{n=1}^\infty\mathbb P(\xi\geqslant n)$。
-
-**习题 4** @89
-
-设 $\xi$ 服从参数为 $n,p$ 的二项分布，证明：
-
-$$\mathbb E\frac1{1+\xi}=\frac{1-(1-p)^{n+1}}{(n+1)p}.$$
-
-**习题 5** @89
-
-（Coupon 问题）推销装有卡通人物的卡片的某种方便面，一套卡片共 $N$ 张。在每包方便面中随机地放置一张卡通卡片。求买了 $n$ 包方便面仍然没有收集到一整套卡通卡片的概率，与收集到一套卡片时所买方便面的包数的期望。
-
-**习题 6** @89
-
-某人用 $n$ 把外形相似的钥匙去开门，只有一把能打开。今逐个任取一把试开，直至打开门为止。分别考虑每次试毕 (a) 不放回；(b) 放回两情形。求试开次数 $\xi$ 的数学期望。
-
-**习题 7** @89
-
-如果 $X$ 服从参数为 $\lambda$ 的 Poisson 分布，证明：
-
-$$\mathbb E(X(X-1)\cdots(X-k))=\lambda^{k+1},\quad k=0,1,2\cdots.$$
-
-求 $X$ 的方差。
-
-**习题 8** @89
-
-从数字 $1,\cdots,n$ 中任取两个不同的数，求两数之差绝对值的期望当 $n$ 趋于无穷时的极限。
-
-**习题 9** @89
-
-8 个单身男与 7 个单身女随机坐在一排 15 个座位上，$\xi$ 表示其中形成的相邻且有可能成婚的对数，如用 M,F 分别表示男与女，例如 MMMFFFMFMMMMFFF 的坐次，$\xi=5$。求 $\mathbb E\xi$。（提示：用 $\xi_1$ 表示头两个座位的两个人是异性这个事件的指标。求 $\mathbb P(\xi_1=1)$。）
-
-**习题 10** @90
-
-设 $\xi,\eta$ 是二值（值域仅有两个元素）随机变量，证明：$\xi,\eta$ 独立当且仅当它们不相关。
-
-**习题 11** @90
-
-在一个球面上 10% 涂上蓝色，其他红色，证明：不管色彩怎么涂，都可以内接一个正方体，其所有顶点都是红色的。
-
-**习题 12** @90
-
-掷一个骰子到所有点数都至少出现一次即停止，$\xi$ 表示掷的次数。求 $\mathbb E\xi$。
-
-**习题 13** @90
-
-一个盒子里有标号为 $1,2,\cdots,n$ 的 $n$ 个球，不放回地随机取 $k$ 个，求它们的和的期望与方差。
-
-**习题 14** @90
-
-袋子 $A$ 里有 $n$ 个红球，袋子 $B$ 里有 $n$ 个蓝球，每次都从两个袋子里各取一球交换，证明：在 $k$ 次交换后 $A$ 袋中红球数的期望为
-
-$$\frac12n\left(1+\left(1-\frac2n\right)^k\right).$$
-
-**习题 15** @90
-
-连续地掷一个正面概率为 $p$ 的硬币，$X_n$ 是得到 $n$ 次连续正面所掷的次数，证明：$\mathbb EX_n=\sum_{k=1}^np^{-k}$。
-
-**习题 16** @90
-
-设圆周上涂有红与白两种颜色，如果其任意内接正三角形总有一个顶点是红色，证明：涂有红色部分的长度不小于圆周总长的三分之一。
-
-**习题 17** @90
-
-$n$ 个球随机放入 $m$ 个盒子，$\xi$ 是空盒的个数，求 $\mathbb E\xi$。
-
-**习题 18** @90
-
-从 $1,2,\cdots,n$ 中随机地选 $\xi$ 个数，设 $\xi$ 是 $\{1,2,\cdots,n\}$ 上均匀分布的，求选出的数字和的期望。
-
-**习题 19** @90
-
-设 $\xi_1,\cdots,\xi_k$ 是独立同分布的非负整数值随机变量，证明
-
-$$\mathbb E\min(\xi_1,\cdots,\xi_k)=\sum_{n\geqslant1}\left(\sum_{m\geqslant n}p_m\right)^k,$$
-
-其中 $p_m=\mathbb P(\xi_1=m)$。
-
-**习题 20** @90
-
-设 $\xi$ 是随机变量。证明：
-
-(a) 如果存在 $N>0$ 使得 $\mathbb E(|\xi|;|\xi|>N)<\infty$，则 $\mathbb E|\xi|<\infty$；
-
-(b) 如果 $\xi$ 可积，则 $\lim_n\mathbb E(\xi;|\xi|>n)=0$；
-
-(c) 设 $\alpha>0$。如果 $|\xi|^\alpha$ 可积，则 $\mathbb P(|\xi|>n)$ 是 $n^{-\alpha}$ 的高阶无穷小量。举例说明逆命题不成立。
-
-**习题 21** @91
-
-设 $\xi$ 是随机变量，证明：$\mathbb E|\xi|<\infty$ 当且仅当 $\sum_{n\geqslant1}\mathbb P(|\xi|\geqslant n)<\infty$。
-
-**习题 22** @91
-
-设 $\{A_n\}$ 是一个事件列，证明：
-
-$$\liminf_n\mathbb P(A_n)\geqslant\mathbb P(\liminf_n A_n);$$
-
-$$\limsup_n\mathbb P(A_n)\leqslant\mathbb P(\limsup_n A_n).$$
+#### 习题（p91）
 
 **习题 23** @91
 
@@ -1622,73 +1694,15 @@ $$f_n(x)=\sum_{k=0}^n\binom nk f\left(\frac kn\right)x^k(1-x)^{n-k},\quad x\in[0
 
 则 $f_n$ 在 $[0,1]$ 上一致收敛于 $f$。
 
-**习题 24** @91
+### 第4章 习题（p91）
 
-设随机变量 $\xi$ 的分布函数连续，期望为 $\mu$，中点为 $m$，方差为 $\sigma^2$，证明：
+**习题 22** @91
 
-$$(\mu-m)^2\leqslant\sigma^2.$$
+设 $\{A_n\}$ 是一个事件列，证明：
 
-**习题 25** @91
+$$\liminf_n\mathbb P(A_n)\geqslant\mathbb P(\liminf_n A_n);$$
 
-设 $g$ 是 $\mathbf R$ 上非负递增连续函数，$\xi$ 是随机变量。证明：对于 $x>0$，若 $g(x)>0$，则有
-
-$$\mathbb P(\xi>x)\leqslant\frac{\mathbb Eg(\xi)}{g(x)}.$$
-
-**习题 26** @91
-
-设随机变量 $\xi$ 是标准化的，证明：对 $x>0$，
-
-$$\mathbb P(\xi\geqslant x)\leqslant\frac1{1+x^2}.$$
-
-此不等式不能再改进，证明：对任何 $x>0$，存在某概率空间上的标准化随机变量 $\xi$ 使得
-
-$$\mathbb P(\xi\geqslant x)=\frac1{1+x^2}.$$
-
-（提示：先利用 Chebyshev 的方法找适当的函数证明
-
-$$\mathbb P(\xi>x)\leqslant\frac{1+a^2}{(x+a)^2}$$
-
-对任何 $a>0$ 成立，然后取适当的 $a$。）
-
-**习题 27** @92
-
-一个连续函数 $f$ 称为有紧支撑，如果 $\{x\in\mathbf R:f(x)\neq0\}$ 是有界集。证明：随机变量 $\xi,\eta$ 有相同分布函数当且仅当对任何有紧支撑的非负连续函数 $f$ 有 $\mathbb Ef(\xi)=\mathbb Ef(\eta)$。
-
-**习题 28** @92
-
-设 $\{\xi_n:n\geqslant0\}$ 是成功概率为 $p$ 的独立 Bernoulli 随机序列，定义
-
-$$X=\inf\{n\geqslant1:\xi_n>\xi_{n-1}\},$$
-
-也就是说 $X$ 是首次从失败到成功的转折，求 $\mathbb EX$。
-
-**习题 29** @92
-
-求在一个掷硬币游戏里，分别求 3-pattern (101)，(111) 和 (110) 首次出现时刻的期望。
-
-**习题 30** @92
-
-设 $N$ 是取非负整数值的随机变量，$\{\xi_i\}_{i\geqslant1}$ 是独立同分布可积随机变量列且与 $N$ 独立。证明：$\mathbb E\sum_{i=1}^N\xi_i=\mathbb EN\cdot\mathbb E\xi_1$。
-
-**习题 31** @92
-
-设 $N$ 服从参数为 $\lambda$ 的 Poisson 分布，$\{\xi_n:n\geqslant0\}$ 是独立同分布非负整数值随机变量也独立于 $N$，$S:=\sum_{k=1}^N\xi_k$，证明：$\mathbb ESg(S)=\lambda\mathbb E(g(S+\xi_0)\xi_0)$。
-
-**习题 32** @92
-
-设随机变量 $\xi$ 与 $\eta$ 几乎处处相等，证明：
-
-(a) 它们的分布函数相等；
-
-(b) 如果 $\xi$ 可积，那么 $\eta$ 也可积且 $\mathbb E\xi=\mathbb E\eta$。
-
-**习题 33*** @92
-
-设 $\alpha>0$，$\beta\geqslant0$，$\xi$ 是随机变量。证明：$\lim_{x\uparrow+\infty}x^{\alpha+\beta}\mathbb P(|\xi|>x)=0$ 当且仅当
-
-$$\lim_{x\uparrow+\infty}x^\alpha\mathbb E(|\xi|^\beta;|\xi|>x)=0.$$
-
-对于必要性，$\alpha>0$ 是必须的。
+$$\limsup_n\mathbb P(A_n)\leqslant\mathbb P(\limsup_n A_n).$$
 
 ## 第5章 连续型随机变量
 
@@ -2544,6 +2558,80 @@ $$\mathbb{E}\left[\max_\tau\sum_{k=1}^n\xi_{k,\tau_k}\right]$$
 
 设 $\xi_n$ 是连续型随机变量，密度函数是$$f(x)=\frac{n^\alpha}{\pi(1+n^{2\alpha}x^2)},$$且 $\alpha>0$。问：对任何 $\varepsilon>0$，$\xi_n$ 是否依概率收敛于 $0$？
 
+#### 习题（p151–153）
+
+**习题 1** @151
+
+设 $\{A_n\}$ 是独立事件列，$\xi(\omega):=|\{n:\omega\in A_n\}|$，即包含有 $\omega$ 的集合 $A_n$ 的个数。证明：$\mathbb{P}(\xi<\infty)>0$ 蕴含着 $\mathbb{E}\xi<\infty$。
+
+**习题 2** @151
+
+设 $\{\xi_n\}$ 是独立同分布随机序列且 $\mathbb{P}(\xi\neq0)>0$，证明：$\sum_{n\geqslant1}\xi_n$ 收敛的概率为零。
+
+**习题 3** @151
+
+设 $\{A_n\}$ 是事件列，证明：$\mathbb{P}(\limsup_n A_n)\geqslant\limsup_n\mathbb{P}(A_n)$。
+
+**习题 4** @152
+
+设 $\{\xi_n\}$ 是随机序列，满足 $\sum_{n\geqslant1}\mathbb{E}|\xi_n|<\infty$。证明：$\sum_{n\geqslant1}\xi_n$ 几乎处处收敛于一个可积函数 $\xi$，且 $\mathbb{E}\xi=\sum_{n\geqslant1}\mathbb{E}\xi_n$。
+
+**习题 5** @152
+
+设 $\xi_n\xrightarrow{\mathbb{P}}\xi$ 且 $\xi_n\xrightarrow{\mathbb{P}}\eta$，证明：$\mathbb{P}(\xi=\eta)=1$。
+
+**习题 6** @152
+
+证明：随机序列 $\{\xi_n\}$ 依概率收敛于随机变量 $\xi$ 当且仅当 $\{\xi_n\}$ 的任何子序列中存在一个子序列几乎处处收敛于 $\xi$。
+
+**习题 7** @152
+
+设随机序列 $\xi_n$ 与 $\eta_n$ 分别依概率收敛于 $\xi$ 与 $\eta$，证明：$\xi_n+\eta_n$，$\xi_n\cdot\eta_n$ 分别依概率收敛于 $\xi+\eta$，$\xi\cdot\eta$。
+
+**习题 9** @152
+
+证明：如果存在极限为零的正数列 $\{\delta_n\}$ 使得 $\sum_n\mathbb{P}(|\xi_n-\xi|>\delta_n)<\infty$，那么 $\xi_n\xrightarrow{\mathrm{a.s.}}\xi$。
+
+**习题 10** @152
+
+设 $\{\xi_n\}$ 是独立同分布随机序列，服从参数为 $1$ 的指数分布，令 $Y_n=\inf\left\{\dfrac{\xi_k}{k}:1\leqslant k\leqslant n\right\}$，计算 $\mathbb{P}(Y_n>n^{-3/2})$ 并证明 $\sum_{n\geqslant1}Y_n$ 几乎处处收敛。
+
+**习题 11** @152
+
+设 $\{A_n\}$ 是事件列，$m$ 是固定自然数。用 $G$ 表示至少属于 $m$ 个 $A_n$ 中的元素全体。证明：$G$ 可测且 $m\mathbb{P}(G)\leqslant\sum_n\mathbb{P}(A_n)$。
+
+**习题 12** @152
+
+设 $\xi_n\xrightarrow{\mathbb{P}}\xi$，$g$ 是连续函数，证明：$g(\xi_n)\xrightarrow{\mathbb{P}}g(\xi)$。
+
+**习题 13** @152
+
+设 $\xi_n$ 是非负递减随机变量序列，$\xi_n\xrightarrow{\mathbb{P}}0$。证明：$\xi_n\xrightarrow{\mathrm{a.s.}}0$。
+
+**习题 14** @152
+
+重复两个结果成功 S 失败 F 的 Bernoulli 试验，给定的一个系列，如 SFS，在试验中无限次出现的概率是多少？
+
+**习题 16** @152
+
+依概率收敛是可以度量化的。对于随机变量 $X,Y$，定义（Ky Fan 度量）
+
+$$\alpha(X,Y):=\inf\{\delta\geqslant0:\mathbb{P}(|X-Y|>\delta)\leqslant\delta\},$$
+
+证明：$\alpha$ 是度量，且诱导了依概率收敛。实际上
+
+$$\alpha_1(X,Y):=\mathbb{E}(|X-Y|\wedge1)$$
+
+也是一个诱导依概率收敛的度量。（依概率收敛可以度量化的最早是 Fréchet 证明的。）
+
+**习题 17** @153
+
+设 $f$ 是 $(0,\infty)$ 上有界连续严格递增函数且 $f(0)=0$。证明：随机序列 $\{\xi_n\}$ 依概率收敛于 $0$ 当且仅当 $\mathbb{E}[f(|\xi_n|)]$ 趋于 $0$。
+
+**习题 18** @153
+
+设 $\{X_n\}$ 是独立随机序列，$X_n$ 服从参数为 $\lambda_n$ 的 Poisson 分布，证明：$\sum_n X_n$ 几乎处处收敛当且仅当 $\sum_n\lambda_n$ 收敛。
+
 ### 7.2 强大数定律（p138–140）
 
 **定义 (大数定律与强大数定律)** @138
@@ -2557,6 +2645,24 @@ $$\mathbb{E}\left[\max_\tau\sum_{k=1}^n\xi_{k,\tau_k}\right]$$
 **例 7.2.1 (乘积序列的极限)** @140
 
 设 $u<0<v$，$p\in(0,1)$，$q=1-p$，且 $qu+pv<0$。设 $\{\xi_n\}$ 是独立同分布的随机序列，分布为$$\mathbb{P}(\xi=\mathrm{e}^u)=q,\qquad \mathbb{P}(\xi=\mathrm{e}^v)=p,$$令 $S_n:=\xi_1\cdots\xi_n$。为什么 $\mathbb{E}S_n$ 趋于无穷，而 $S_n$ 几乎必然趋于 $0$？
+
+#### 习题（p152–155）
+
+**习题 8** @152
+
+设 $\{\xi_n\}$ 是独立同分布随机序列，服从 $(0,1)$ 上均匀分布，令 $Y_n$ 是 $\xi_1,\xi_2,\cdots,\xi_{2n+1}$ 按大小排列后位于中间的那个，证明：$Y_n$ 几乎处处收敛于 $1/2$。
+
+**习题 15** @152
+
+设有独立同分布非负随机序列 $\{\xi_n\}$，证明：如果 $\mathbb{E}\xi_1=+\infty$，那么 $\dfrac1n\sum_{i=1}^n\xi_i$ 几乎处处收敛于 $+\infty$。
+
+**习题 34*** @155
+
+设 $\{\xi_n\}$ 是独立同分布随机序列，如果 $\dfrac1n\sum_{i=1}^n\xi_i$ 几乎处处收敛于一个有限常数 $a$，证明：$\xi_n$ 可积。
+
+**习题 35*** @155
+
+设 $\{\xi_n\}$ 是独立同分布取值为正整数的随机序列，$R_n$ 表示集合 $\{\xi_1,\cdots,\xi_n\}$ 的元素的个数（注意集合中重复元素只能算一次），证明：$\lim\mathbb{E}(R_n)/n=0$。
 
 ### 7.3 Kolmogorov 不等式与强大数律（*）（p141–143）
 
@@ -2623,6 +2729,30 @@ $$\mathbb{E}\left[\max_\tau\sum_{k=1}^n\xi_{k,\tau_k}\right]$$
 设 $\{\xi_i: i\in I\}$ 是随机变量族。则它是一致可积的充要条件是
 
 1. $L^1$-有界：$\sup_{i\in I}\mathbb{E}|\xi_i|<\infty$；2. 一致绝对连续：对任何 $\varepsilon>0$，存在 $\delta>0$ 使得当 $A\in\mathscr{F}$，$\mathbb{P}(A)<\delta$ 时，$\sup_{i\in I}\mathbb{E}(|\xi_i|;A)<\varepsilon$。
+
+#### 习题（p153–155）
+
+**习题 19*** @153
+
+设 $\{\xi_n\}$ 是随机变量列，被一个可积随机变量控制或者满足 $\sup_n\mathbb{E}|\xi_n|^2<\infty$，证明：$\{\xi_n\}$ 是一致可积的。
+
+**习题 20*** @153
+
+(a) 如果 $\{\xi_n\}$ 被可积的 $\eta$ 控制且 $\xi_n\xrightarrow{\mathbb{P}}\xi$，证明：$\xi_n\xrightarrow{L^1}\xi$；
+
+(b) 设 $\xi_n,\xi$ 是非负可积随机变量，$\xi_n\xrightarrow{\mathbb{P}}\xi$，$\mathbb{E}\xi_n\to\mathbb{E}\xi$。证明：$\xi_n\xrightarrow{L^1}\xi$。
+
+**习题 21*** @153
+
+设可积随机序列 $\{\xi_n\}$ 与 $\{\eta_n\}$，随机变量 $\xi$ 与 $\eta$ 满足 $|\xi_n|\leqslant\eta_n$，$\xi_n\xrightarrow{\mathrm{a.s.}}\xi$，$\eta_n\xrightarrow{\mathrm{a.s.}}\eta$ 且 $\mathbb{E}\eta_n\to\mathbb{E}\eta$。证明：$\mathbb{E}\xi_n\to\mathbb{E}\xi$。
+
+**习题 22*** @153
+
+设有可积的随机变量 $\xi,\xi_1,\xi_2,\cdots$，证明：如果 $\xi_n\xrightarrow{\mathrm{a.s.}}\xi$ 且 $\mathbb{E}|\xi_n|\to\mathbb{E}|\xi|$，那么 $\xi_n\xrightarrow{L^1}\xi$。
+
+**习题 36*** @155
+
+设 $\{\xi_n\}$ 是一致可积的且依分布收敛于 $\xi$，证明：$\lim_n\mathbb{E}[\xi_n]=\mathbb{E}[\xi]$。
 
 ### 7.5 依分布收敛（p147–155）
 
@@ -2694,105 +2824,7 @@ Skorohod 定理的证明实际上比定理本身说得更多一些。设有分�
 
 这里所用的方法在数学上称为**对角线法**，是一个常用方法。由此定理推出分布函数列 $\{F_n\}$ 弱收敛当且仅当其所有弱收敛子列都弱收敛于同一个函数 $F$，证明留作习题。
 
-### 第7章 习题（p151–155）
-
-**习题 1** @151
-
-设 $\{A_n\}$ 是独立事件列，$\xi(\omega):=|\{n:\omega\in A_n\}|$，即包含有 $\omega$ 的集合 $A_n$ 的个数。证明：$\mathbb{P}(\xi<\infty)>0$ 蕴含着 $\mathbb{E}\xi<\infty$。
-
-**习题 2** @151
-
-设 $\{\xi_n\}$ 是独立同分布随机序列且 $\mathbb{P}(\xi\neq0)>0$，证明：$\sum_{n\geqslant1}\xi_n$ 收敛的概率为零。
-
-**习题 3** @151
-
-设 $\{A_n\}$ 是事件列，证明：$\mathbb{P}(\limsup_n A_n)\geqslant\limsup_n\mathbb{P}(A_n)$。
-
-**习题 4** @152
-
-设 $\{\xi_n\}$ 是随机序列，满足 $\sum_{n\geqslant1}\mathbb{E}|\xi_n|<\infty$。证明：$\sum_{n\geqslant1}\xi_n$ 几乎处处收敛于一个可积函数 $\xi$，且 $\mathbb{E}\xi=\sum_{n\geqslant1}\mathbb{E}\xi_n$。
-
-**习题 5** @152
-
-设 $\xi_n\xrightarrow{\mathbb{P}}\xi$ 且 $\xi_n\xrightarrow{\mathbb{P}}\eta$，证明：$\mathbb{P}(\xi=\eta)=1$。
-
-**习题 6** @152
-
-证明：随机序列 $\{\xi_n\}$ 依概率收敛于随机变量 $\xi$ 当且仅当 $\{\xi_n\}$ 的任何子序列中存在一个子序列几乎处处收敛于 $\xi$。
-
-**习题 7** @152
-
-设随机序列 $\xi_n$ 与 $\eta_n$ 分别依概率收敛于 $\xi$ 与 $\eta$，证明：$\xi_n+\eta_n$，$\xi_n\cdot\eta_n$ 分别依概率收敛于 $\xi+\eta$，$\xi\cdot\eta$。
-
-**习题 8** @152
-
-设 $\{\xi_n\}$ 是独立同分布随机序列，服从 $(0,1)$ 上均匀分布，令 $Y_n$ 是 $\xi_1,\xi_2,\cdots,\xi_{2n+1}$ 按大小排列后位于中间的那个，证明：$Y_n$ 几乎处处收敛于 $1/2$。
-
-**习题 9** @152
-
-证明：如果存在极限为零的正数列 $\{\delta_n\}$ 使得 $\sum_n\mathbb{P}(|\xi_n-\xi|>\delta_n)<\infty$，那么 $\xi_n\xrightarrow{\mathrm{a.s.}}\xi$。
-
-**习题 10** @152
-
-设 $\{\xi_n\}$ 是独立同分布随机序列，服从参数为 $1$ 的指数分布，令 $Y_n=\inf\left\{\dfrac{\xi_k}{k}:1\leqslant k\leqslant n\right\}$，计算 $\mathbb{P}(Y_n>n^{-3/2})$ 并证明 $\sum_{n\geqslant1}Y_n$ 几乎处处收敛。
-
-**习题 11** @152
-
-设 $\{A_n\}$ 是事件列，$m$ 是固定自然数。用 $G$ 表示至少属于 $m$ 个 $A_n$ 中的元素全体。证明：$G$ 可测且 $m\mathbb{P}(G)\leqslant\sum_n\mathbb{P}(A_n)$。
-
-**习题 12** @152
-
-设 $\xi_n\xrightarrow{\mathbb{P}}\xi$，$g$ 是连续函数，证明：$g(\xi_n)\xrightarrow{\mathbb{P}}g(\xi)$。
-
-**习题 13** @152
-
-设 $\xi_n$ 是非负递减随机变量序列，$\xi_n\xrightarrow{\mathbb{P}}0$。证明：$\xi_n\xrightarrow{\mathrm{a.s.}}0$。
-
-**习题 14** @152
-
-重复两个结果成功 S 失败 F 的 Bernoulli 试验，给定的一个系列，如 SFS，在试验中无限次出现的概率是多少？
-
-**习题 15** @152
-
-设有独立同分布非负随机序列 $\{\xi_n\}$，证明：如果 $\mathbb{E}\xi_1=+\infty$，那么 $\dfrac1n\sum_{i=1}^n\xi_i$ 几乎处处收敛于 $+\infty$。
-
-**习题 16** @152
-
-依概率收敛是可以度量化的。对于随机变量 $X,Y$，定义（Ky Fan 度量）
-
-$$\alpha(X,Y):=\inf\{\delta\geqslant0:\mathbb{P}(|X-Y|>\delta)\leqslant\delta\},$$
-
-证明：$\alpha$ 是度量，且诱导了依概率收敛。实际上
-
-$$\alpha_1(X,Y):=\mathbb{E}(|X-Y|\wedge1)$$
-
-也是一个诱导依概率收敛的度量。（依概率收敛可以度量化的最早是 Fréchet 证明的。）
-
-**习题 17** @153
-
-设 $f$ 是 $(0,\infty)$ 上有界连续严格递增函数且 $f(0)=0$。证明：随机序列 $\{\xi_n\}$ 依概率收敛于 $0$ 当且仅当 $\mathbb{E}[f(|\xi_n|)]$ 趋于 $0$。
-
-**习题 18** @153
-
-设 $\{X_n\}$ 是独立随机序列，$X_n$ 服从参数为 $\lambda_n$ 的 Poisson 分布，证明：$\sum_n X_n$ 几乎处处收敛当且仅当 $\sum_n\lambda_n$ 收敛。
-
-**习题 19*** @153
-
-设 $\{\xi_n\}$ 是随机变量列，被一个可积随机变量控制或者满足 $\sup_n\mathbb{E}|\xi_n|^2<\infty$，证明：$\{\xi_n\}$ 是一致可积的。
-
-**习题 20*** @153
-
-(a) 如果 $\{\xi_n\}$ 被可积的 $\eta$ 控制且 $\xi_n\xrightarrow{\mathbb{P}}\xi$，证明：$\xi_n\xrightarrow{L^1}\xi$；
-
-(b) 设 $\xi_n,\xi$ 是非负可积随机变量，$\xi_n\xrightarrow{\mathbb{P}}\xi$，$\mathbb{E}\xi_n\to\mathbb{E}\xi$。证明：$\xi_n\xrightarrow{L^1}\xi$。
-
-**习题 21*** @153
-
-设可积随机序列 $\{\xi_n\}$ 与 $\{\eta_n\}$，随机变量 $\xi$ 与 $\eta$ 满足 $|\xi_n|\leqslant\eta_n$，$\xi_n\xrightarrow{\mathrm{a.s.}}\xi$，$\eta_n\xrightarrow{\mathrm{a.s.}}\eta$ 且 $\mathbb{E}\eta_n\to\mathbb{E}\eta$。证明：$\mathbb{E}\xi_n\to\mathbb{E}\xi$。
-
-**习题 22*** @153
-
-设有可积的随机变量 $\xi,\xi_1,\xi_2,\cdots$，证明：如果 $\xi_n\xrightarrow{\mathrm{a.s.}}\xi$ 且 $\mathbb{E}|\xi_n|\to\mathbb{E}|\xi|$，那么 $\xi_n\xrightarrow{L^1}\xi$。
+#### 习题（p153–155）
 
 **习题 23** @153
 
@@ -2854,18 +2886,6 @@ $$\int f\,\mathrm{d}F_n\to\int f\,\mathrm{d}F.$$
 
 设 $\{X_n\}$ 是分布收敛于 $X$ 的随机序列，$\{N_n\}$ 是独立于 $\{X_n\}$ 的正整数值的随机序列且几乎处处趋于无穷，证明：$\{X_{N_n}\}$ 依分布收敛于 $X$。
 
-**习题 34*** @155
-
-设 $\{\xi_n\}$ 是独立同分布随机序列，如果 $\dfrac1n\sum_{i=1}^n\xi_i$ 几乎处处收敛于一个有限常数 $a$，证明：$\xi_n$ 可积。
-
-**习题 35*** @155
-
-设 $\{\xi_n\}$ 是独立同分布取值为正整数的随机序列，$R_n$ 表示集合 $\{\xi_1,\cdots,\xi_n\}$ 的元素的个数（注意集合中重复元素只能算一次），证明：$\lim\mathbb{E}(R_n)/n=0$。
-
-**习题 36*** @155
-
-设 $\{\xi_n\}$ 是一致可积的且依分布收敛于 $\xi$，证明：$\lim_n\mathbb{E}[\xi_n]=\mathbb{E}[\xi]$。
-
 **习题 37** @155
 
 （局部极限定理）设随机变量 $\xi_n$ 的密度函数 $p_n$ 几乎处处收敛于随机变量 $\xi$ 的密度函数 $p$，证明：对任何 Borel 子集 $E$，有
@@ -2916,53 +2936,7 @@ $$\lim_n\mathbb{P}(\xi_n\in E)=\mathbb{P}(\xi\in E).$$
 
 Bernoulli 分布、二项分布、参数为 $\lambda$ 的 Poisson 分布，以及 $[a,b]$ 上均匀分布的特征函数分别是什么？特别地，单位区间 $[0,1]$ 与对称区间 $[-a,a]$ 上均匀分布的特征函数各是什么？
 
-### 8.2 唯一性定理（p159–162）
-
-本节证明特征函数唯一地决定分布，想法是找到一个用特征函数来表示分布函数的公式。唯一性定理由下面的反演公式直接推出。
-
-**定理 8.2.1 (反演公式)** @160
-
-设 $\xi$ 是随机变量，$a<b$，$F$ 是 $\xi$ 的分布函数，$a,b$ 是 $F$ 的连续点，$\hat F(x)=\mathbb{E}\mathrm{e}^{\mathrm{i}x\xi}$，那么有反演公式$$F(b)-F(a)=\frac{1}{2\pi}\lim_{T\to\infty}\int_{-T}^{T}\frac{\mathrm{e}^{-\mathrm{i}ax}-\mathrm{e}^{-\mathrm{i}bx}}{\mathrm{i}x}\hat F(x)\,\mathrm{d}x .$$因此如果 $\hat F$ 是绝对可积的，那么 $F$ 是绝对连续的且有$$F'(y)=\frac{1}{2\pi}\int_{\mathbb{R}}\mathrm{e}^{-\mathrm{i}xy}\hat F(x)\,\mathrm{d}x .$$
-
-此公式也说明分布函数由特征函数唯一决定。
-
-**例 8.2.1 (拉普拉斯分布特征函数)** @160
-
-设随机变量 $\xi$ 是连续型的，密度函数为 $f(x)=\frac{1}{2}\mathrm{e}^{-|x|}$，$x\in\mathbb{R}$，$\xi$ 称为服从 Laplace 分布。问 $\xi$ 的特征函数 $\varphi(x)=\mathbb{E}\mathrm{e}^{\mathrm{i}x\xi}$ 是什么？
-
-**注 (Cauchy 分布的特征函数)** @161
-
-Laplace 分布的特征函数是 Cauchy 分布密度的常数倍，于是可以利用反演公式来算 Cauchy 分布的特征函数。这说明 Cauchy 分布的特征函数是 Laplace 密度函数的常数倍 $x\mapsto\mathrm{e}^{-|x|}$，即$$\mathrm{e}^{-|x|}=\int_{\mathbb{R}}\mathrm{e}^{\mathrm{i}xz}\frac{1}{\pi(1+z^2)}\,\mathrm{d}z .$$注意这个特征函数在零点不可导。
-
-**例 8.2.2 (再生性问题)** @161
-
-称某类型分布具有**再生性**，如果两个同类型分布的独立随机变量的和仍然是同类型分布的。问正态分布、Poisson 分布、$\Gamma$ 分布与 Cauchy 分布是否都具有再生性？
-
-**例 8.2.3 (正态变量之商的分布)** @162
-
-当 $\xi,\eta$ 独立都服从标准正态分布时，其商 $\xi/\eta$ 是否服从 Cauchy 分布？能否用特征函数的方法验证这一结论？
-
-**定理 8.2.2 (独立与特征函数)** @162
-
-随机变量 $\xi_1,\cdots,\xi_n$ 相互独立当且仅当对任何 $(x_1,\cdots,x_n)\in\mathbb{R}^n$，有$$\mathbb{E}\left[\mathrm{e}^{\mathrm{i}\sum_{k=1}^{n}x_k\xi_k}\right]=\prod_{k=1}^{n}\mathbb{E}\left[\mathrm{e}^{\mathrm{i}x_k\xi_k}\right]. \tag{8.2.2}$$
-
-### 8.3 连续性定理（p163–168）
-
-由 Helly–Bray 定理，$F_n\xrightarrow{w}F$ 蕴含 $\hat F_n$ 点点收敛于 $\hat F$。连续性定理断言逆命题在极限函数于零点连续时也成立，从而映射 $F\mapsto\hat F$ 及其逆映射都是连续的。（$\xrightarrow{w}$ 表示弱收敛。）
-
-**定理 8.3.1 (连续性定理)** @163
-
-设 $\{F_n\}$ 是分布函数列。若 $\hat F_n$ 点点收敛于一个在零点连续的函数 $\varphi$，则 $\varphi$ 是一个分布函数 $F$ 的特征函数且 $F_n\xrightarrow{w}F$。
-
-**例 8.3.1 (继续正态分布的特征函数)** @164
-
-当 $a\in\mathbb{R}^n$，$A$ 是对称正定矩阵时，函数$$\varphi(x;a,A):=\exp\Big\{i(a,x)-\frac{1}{2}xAx^{\mathrm{T}}\Big\}$$是正态分布 $N(a,A)$ 的特征函数。问：当 $A$ 只是对称非负定矩阵时，$\varphi(\cdot\,;a,A)$ 是否仍是某个分布函数的特征函数？
-
-**注 (极限函数不连续的反例)** @164
-
-参数为 $n$ 的 Cauchy 分布的特征函数是 $\mathrm{e}^{-n|x|}$，当 $n$ 趋于无穷时极限函数等于 $1_{\{0\}}$，它在零点不连续。
-
-### 第8章 习题（p165–168）
+#### 习题（p165–167）
 
 **习题 1** @165
 
@@ -3026,22 +3000,6 @@ $$\hat{G}=\exp(\hat{F}-1).$$
 
 (c) $\xi$ 是平方可积的当且仅当其对称化随机变量是平方可积的。
 
-**习题 11** @166
-
-设随机序列 $\xi_n$ 依分布收敛于 $\xi$，证明：对应的特征函数列在任何有界区间上一致收敛。
-
-**习题 12** @166
-
-设
-
-$$p(x,y)=\frac14(1+xy(x^2-y^2))1_{[-1,1]}(x)1_{[-1,1]}(y),$$
-
-(a) 证明：$p$ 是一个二维密度函数；
-
-(b) 如果 $(X,Y)$ 的联合密度是 $p$，证明：
-
-$$\mathbb{E}\mathrm{e}^{\mathrm{i}(X+Y)\xi}=\mathbb{E}\mathrm{e}^{\mathrm{i}X\xi}\cdot\mathbb{E}\mathrm{e}^{\mathrm{i}Y\xi},\qquad\xi\in\mathbb{R}.$$
-
 **习题 13** @166
 
 设 $\xi$ 服从参数为 $t$ 的 Cauchy 分布。
@@ -3051,10 +3009,6 @@ $$\mathbb{E}\mathrm{e}^{\mathrm{i}(X+Y)\xi}=\mathbb{E}\mathrm{e}^{\mathrm{i}X\xi
 (b) 证明：两个独立的服从参数分别为 $t,s$ 的 Cauchy 分布的随机变量之和是一个服从参数为 $t+s$ 的 Cauchy 分布；
 
 (c) 验证如果 $\xi$ 服从参数 $1$ 的 Cauchy 分布，则 $2\xi$ 的特征函数是 $\xi$ 的特征函数的平方，以此说明两非独立随机变量和的特征函数可以是两者的乘积。
-
-**习题 14** @167
-
-证明：不存在独立同分布随机变量 $X,Y$ 使得 $X-Y$ 是 $[-1,1]$ 上均匀分布。
 
 **习题 15** @167
 
@@ -3069,6 +3023,58 @@ $$\mathbb{E}\mathrm{e}^{\mathrm{i}(X+Y)\xi}=\mathbb{E}\mathrm{e}^{\mathrm{i}X\xi
 如果随机变量 $\xi$ 的密度函数是两次连续可微的紧支撑函数，$\varphi$ 是其特征函数，证明：
 
 $$\int_{\mathbb{R}}|\varphi(x)|\,\mathrm{d}x<\infty.$$
+
+**习题 22** @167
+
+设 $X$ 服从 $\Gamma(m,\alpha)$ 分布，$Y$ 独立于 $X$ 服从参数为 $n,m-n$ 的 $\beta$ 分布，$m,n$ 是非负整数，$n\leqslant m$。用特征函数的方法求 $XY$ 的分布。
+
+### 8.2 唯一性定理（p159–162）
+
+本节证明特征函数唯一地决定分布，想法是找到一个用特征函数来表示分布函数的公式。唯一性定理由下面的反演公式直接推出。
+
+**定理 8.2.1 (反演公式)** @160
+
+设 $\xi$ 是随机变量，$a<b$，$F$ 是 $\xi$ 的分布函数，$a,b$ 是 $F$ 的连续点，$\hat F(x)=\mathbb{E}\mathrm{e}^{\mathrm{i}x\xi}$，那么有反演公式$$F(b)-F(a)=\frac{1}{2\pi}\lim_{T\to\infty}\int_{-T}^{T}\frac{\mathrm{e}^{-\mathrm{i}ax}-\mathrm{e}^{-\mathrm{i}bx}}{\mathrm{i}x}\hat F(x)\,\mathrm{d}x .$$因此如果 $\hat F$ 是绝对可积的，那么 $F$ 是绝对连续的且有$$F'(y)=\frac{1}{2\pi}\int_{\mathbb{R}}\mathrm{e}^{-\mathrm{i}xy}\hat F(x)\,\mathrm{d}x .$$
+
+此公式也说明分布函数由特征函数唯一决定。
+
+**例 8.2.1 (拉普拉斯分布特征函数)** @160
+
+设随机变量 $\xi$ 是连续型的，密度函数为 $f(x)=\frac{1}{2}\mathrm{e}^{-|x|}$，$x\in\mathbb{R}$，$\xi$ 称为服从 Laplace 分布。问 $\xi$ 的特征函数 $\varphi(x)=\mathbb{E}\mathrm{e}^{\mathrm{i}x\xi}$ 是什么？
+
+**注 (Cauchy 分布的特征函数)** @161
+
+Laplace 分布的特征函数是 Cauchy 分布密度的常数倍，于是可以利用反演公式来算 Cauchy 分布的特征函数。这说明 Cauchy 分布的特征函数是 Laplace 密度函数的常数倍 $x\mapsto\mathrm{e}^{-|x|}$，即$$\mathrm{e}^{-|x|}=\int_{\mathbb{R}}\mathrm{e}^{\mathrm{i}xz}\frac{1}{\pi(1+z^2)}\,\mathrm{d}z .$$注意这个特征函数在零点不可导。
+
+**例 8.2.2 (再生性问题)** @161
+
+称某类型分布具有**再生性**，如果两个同类型分布的独立随机变量的和仍然是同类型分布的。问正态分布、Poisson 分布、$\Gamma$ 分布与 Cauchy 分布是否都具有再生性？
+
+**例 8.2.3 (正态变量之商的分布)** @162
+
+当 $\xi,\eta$ 独立都服从标准正态分布时，其商 $\xi/\eta$ 是否服从 Cauchy 分布？能否用特征函数的方法验证这一结论？
+
+**定理 8.2.2 (独立与特征函数)** @162
+
+随机变量 $\xi_1,\cdots,\xi_n$ 相互独立当且仅当对任何 $(x_1,\cdots,x_n)\in\mathbb{R}^n$，有$$\mathbb{E}\left[\mathrm{e}^{\mathrm{i}\sum_{k=1}^{n}x_k\xi_k}\right]=\prod_{k=1}^{n}\mathbb{E}\left[\mathrm{e}^{\mathrm{i}x_k\xi_k}\right]. \tag{8.2.2}$$
+
+#### 习题（p166–168）
+
+**习题 12** @166
+
+设
+
+$$p(x,y)=\frac14(1+xy(x^2-y^2))1_{[-1,1]}(x)1_{[-1,1]}(y),$$
+
+(a) 证明：$p$ 是一个二维密度函数；
+
+(b) 如果 $(X,Y)$ 的联合密度是 $p$，证明：
+
+$$\mathbb{E}\mathrm{e}^{\mathrm{i}(X+Y)\xi}=\mathbb{E}\mathrm{e}^{\mathrm{i}X\xi}\cdot\mathbb{E}\mathrm{e}^{\mathrm{i}Y\xi},\qquad\xi\in\mathbb{R}.$$
+
+**习题 14** @167
+
+证明：不存在独立同分布随机变量 $X,Y$ 使得 $X-Y$ 是 $[-1,1]$ 上均匀分布。
 
 **习题 18** @167
 
@@ -3090,9 +3096,49 @@ $$\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}|\hat{F}(x)|^2\,\mathrm{d}x=\sum_{x\in
 
 容易验证，如果 $X,Y$ 独立服从标准正态分布，则 $X+Y$ 与 $X-Y$ 独立。反过来设有独立同分布的平方可积且标准化的随机变量 $X,Y$，如果 $X+Y$ 与 $X-Y$ 独立，证明：$X,Y$ 服从标准正态分布。（提示：设 $X,Y$ 的特征函数是 $\varphi$。首先证明 $\varphi$ 恒不为零。再证明 $\varphi$ 是实的，这由考虑商 $p(x)=\varphi(-x)/\varphi(x)$ 并由性质 $p(2x)=p(x)^2$ 推出。）
 
-**习题 22** @167
+**习题 28*** @168
 
-设 $X$ 服从 $\Gamma(m,\alpha)$ 分布，$Y$ 独立于 $X$ 服从参数为 $n,m-n$ 的 $\beta$ 分布，$m,n$ 是非负整数，$n\leqslant m$。用特征函数的方法求 $XY$ 的分布。
+构造一个不可积的随机变量使得它的特征函数在 $0$ 点可导。
+
+**习题 29*** @168
+
+设 $\{\xi_n\}$ 是独立同分布随机序列，证明：$\dfrac1n\sum_{i=1}^n\xi_i$ 依概率收敛于一个有限数 $a$ 当且仅当 $\xi_n$ 的特征函数在零点可导。
+
+**习题 30** @168
+
+(Bochner-Khinchin 定理) 设 $\varphi$ 是 $\mathbb{R}$ 上复值函数。则 $\varphi$ 是一个概率测度的特征函数当且仅当它是非负定的，在 $0$ 点连续且 $\varphi(0)=1$。
+
+（提示：首先证明 $\varphi$ 连续有界。然后定义
+
+$$p_m(x)=\frac1{2\pi m}\int_0^m\int_0^m\varphi(s-t)\mathrm{e}^{-\mathrm{i}(s-t)x}\,\mathrm{d}s\mathrm{d}t.$$
+
+再定义
+
+$$\varphi_m(t)=\left(1-\frac{|t|}{m}\right)\varphi(t)1_{\{|t|<m\}}.$$
+
+验证 (1) $p_m$ 是分布密度函数；(2) $\varphi_m$ 是 $p_m$ 的特征函数；(3) $\varphi_m$ 点点收敛于 $\varphi$。）
+
+### 8.3 连续性定理（p163–168）
+
+由 Helly–Bray 定理，$F_n\xrightarrow{w}F$ 蕴含 $\hat F_n$ 点点收敛于 $\hat F$。连续性定理断言逆命题在极限函数于零点连续时也成立，从而映射 $F\mapsto\hat F$ 及其逆映射都是连续的。（$\xrightarrow{w}$ 表示弱收敛。）
+
+**定理 8.3.1 (连续性定理)** @163
+
+设 $\{F_n\}$ 是分布函数列。若 $\hat F_n$ 点点收敛于一个在零点连续的函数 $\varphi$，则 $\varphi$ 是一个分布函数 $F$ 的特征函数且 $F_n\xrightarrow{w}F$。
+
+**例 8.3.1 (继续正态分布的特征函数)** @164
+
+当 $a\in\mathbb{R}^n$，$A$ 是对称正定矩阵时，函数$$\varphi(x;a,A):=\exp\Big\{i(a,x)-\frac{1}{2}xAx^{\mathrm{T}}\Big\}$$是正态分布 $N(a,A)$ 的特征函数。问：当 $A$ 只是对称非负定矩阵时，$\varphi(\cdot\,;a,A)$ 是否仍是某个分布函数的特征函数？
+
+**注 (极限函数不连续的反例)** @164
+
+参数为 $n$ 的 Cauchy 分布的特征函数是 $\mathrm{e}^{-n|x|}$，当 $n$ 趋于无穷时极限函数等于 $1_{\{0\}}$，它在零点不连续。
+
+#### 习题（p166–168）
+
+**习题 11** @166
+
+设随机序列 $\xi_n$ 依分布收敛于 $\xi$，证明：对应的特征函数列在任何有界区间上一致收敛。
 
 **习题 23** @167
 
@@ -3119,28 +3165,6 @@ $$F_n(x)=x-\frac{\sin(2n\pi x)}{2n\pi},\qquad x\in[0,1].$$
 **习题 27** @168
 
 用特征函数方法证明 Khinchin 大数定律：可积的独立同分布随机序列 $\{\xi_n\}$ 服从大数定律。
-
-**习题 28*** @168
-
-构造一个不可积的随机变量使得它的特征函数在 $0$ 点可导。
-
-**习题 29*** @168
-
-设 $\{\xi_n\}$ 是独立同分布随机序列，证明：$\dfrac1n\sum_{i=1}^n\xi_i$ 依概率收敛于一个有限数 $a$ 当且仅当 $\xi_n$ 的特征函数在零点可导。
-
-**习题 30** @168
-
-(Bochner-Khinchin 定理) 设 $\varphi$ 是 $\mathbb{R}$ 上复值函数。则 $\varphi$ 是一个概率测度的特征函数当且仅当它是非负定的，在 $0$ 点连续且 $\varphi(0)=1$。
-
-（提示：首先证明 $\varphi$ 连续有界。然后定义
-
-$$p_m(x)=\frac1{2\pi m}\int_0^m\int_0^m\varphi(s-t)\mathrm{e}^{-\mathrm{i}(s-t)x}\,\mathrm{d}s\mathrm{d}t.$$
-
-再定义
-
-$$\varphi_m(t)=\left(1-\frac{|t|}{m}\right)\varphi(t)1_{\{|t|<m\}}.$$
-
-验证 (1) $p_m$ 是分布密度函数；(2) $\varphi_m$ 是 $p_m$ 的特征函数；(3) $\varphi_m$ 点点收敛于 $\varphi$。）
 
 ## 第9章 中心极限定理
 
@@ -3178,6 +3202,12 @@ $$\varphi_m(t)=\left(1-\frac{|t|}{m}\right)\varphi(t)1_{\{|t|<m\}}.$$
 
 设 $\phi$ 是标准正态密度函数，$h:=\frac{1}{\sqrt{npq}}$。应用 Stirling 公式得 $a_0\sim\frac{1}{c\sqrt{npq}}$，且$$\frac{a_k}{\sqrt{2\pi}\,c^{-1}h\phi(kh)}=\mathrm{e}^{\rho_k}.$$于是对 $y>x\ge0$，$$\mathbb{P}\left(x\le\frac{S_n-np}{\sqrt{npq}}\le y\right)=\sqrt{2\pi}\,c^{-1}\left(\sum_{k}h\phi(kh)+\sum_{k}h\phi(kh)\left(\mathrm{e}^{\rho_k}-1\right)\right),$$其中 $k\le y\sqrt{npq}$ 时 $|\mathrm{e}^{\rho_k}-1|\le|\rho_k|\le\frac{2(y^{3}+y)}{\sqrt{npq}}$ 与 $k$ 无关。令 $n$ 趋于无穷，第二个和的极限为 $0$，第一个和趋于 $\phi$ 从 $x$ 到 $y$ 的积分，故$$\lim_{n\to\infty}\mathbb{P}\left(x\le\frac{S_n-np}{\sqrt{npq}}\le y\right)=\sqrt{2\pi}\,c^{-1}\int_{x}^{y}\phi(z)\,\mathrm{d}z. \tag{9.1.1}$$右边与 $p$ 无关。再由左边不超过 $1$ 得 $\sqrt{2\pi}\,c^{-1}\le1$，并用上面的尾估计得$$\lim_{n\to\infty}\mathbb{P}\left(\frac{S_n-np}{\sqrt{npq}}\ge y\right)\le\lim_{n\to\infty}\frac{(np+y\sqrt{npq})q}{(y\sqrt{npq})^{2}}=y^{-2}.$$取 $p=\frac12$、$n$ 换成 $2n$ 的特殊情形，由对称性有$$\lim_{n\to\infty}\mathbb{P}(S_{2n}\le n)=\lim_{n\to\infty}\mathbb{P}(S_{2n}\ge n)=\frac12,$$由此定出 $c=\sqrt{2\pi}$。
 
+#### 习题（p178）
+
+**习题 6*** @178
+
+设 $\{\xi_n\}$ 是独立随机序列，$\mathbb{P}(\xi_n=1)=p_n$，$\mathbb{P}(\xi_n=0)=1-p_n$，寻找使得此序列满足中心极限定理的充分必要条件。
+
 ### 9.2 独立同分布场合的中心极限定理（p173–173）
 
 **定义 9.2.1 (中心极限定理)** @173
@@ -3187,6 +3217,22 @@ $$\varphi_m(t)=\left(1-\frac{|t|}{m}\right)\varphi(t)1_{\{|t|<m\}}.$$
 **定理 9.2.1 (Lévy-Lindenberg)** @173
 
 设 $\{\xi_n\}$ 是平方可积的独立同分布的随机变量列，$\mathbb{E}\xi_n=0$，$D\xi_n=1$。则 $\dfrac{1}{\sqrt{n}}\sum_{k=1}^n\xi_k$ 的分布弱收敛于标准正态分布，即对任何 $x\in\mathbf{R}$，有$$\lim_{n\to\infty}\mathbb{P}\left(\frac{\sum_{k=1}^n\xi_k}{\sqrt{n}}\le x\right)=\int_{-\infty}^{x}\frac{1}{\sqrt{2\pi}}\mathrm{e}^{-\frac{1}{2}t^2}\,\mathrm{d}t.$$
+
+#### 习题（p178）
+
+**习题 1** @178
+
+用中心极限定理证明
+
+$$\lim_n\mathrm{e}^{-n}\sum_{k=0}^{n}\frac{n^k}{k!}=\frac12.$$
+
+**习题 2** @178
+
+设 $\{\xi_n\}$ 是独立同分布随机序列，证明：如果 $\sum_{k=1}^n\xi_k/\sqrt{n}$ 依分布收敛，那么 $\xi_1$ 是平方可积的。因此该极限必定是正态分布。
+
+**习题 7** @178
+
+设 $\{\xi_n\}$ 是独立同分布的 Cauchy 分布的随机序列，证明：不管 $\{d_n\}$ 是什么样的正数列，$\dfrac1{d_n}\sum_{k=1}^n\xi_k$ 都不会依分布收敛于正态分布。
 
 ### 9.3 一般中心极限定理（*）（p174–178）
 
@@ -3210,17 +3256,7 @@ Lindeberg 条件离中心极限定理的必要性也不远：如果中心极限�
 
 Lindeberg 条件还蕴含着上面的全微小条件$$\lim_n\max_{1\le i\le k_n}\frac{\sigma_{n,i}}{\sigma_n}=0;$$而且更进一步，全微小条件加入中心极限定理，反过来可以推出 Lindeberg 条件。
 
-### 第9章 习题（p178）
-
-**习题 1** @178
-
-用中心极限定理证明
-
-$$\lim_n\mathrm{e}^{-n}\sum_{k=0}^{n}\frac{n^k}{k!}=\frac12.$$
-
-**习题 2** @178
-
-设 $\{\xi_n\}$ 是独立同分布随机序列，证明：如果 $\sum_{k=1}^n\xi_k/\sqrt{n}$ 依分布收敛，那么 $\xi_1$ 是平方可积的。因此该极限必定是正态分布。
+#### 习题（p178）
 
 **习题 3** @178
 
@@ -3239,14 +3275,6 @@ $$\lim_n\frac1{\sigma_n^{2+\delta}}\sum_{k=1}^n\mathbb{E}[|\xi_k-\mathbb{E}\xi_k
 证明：Lindeberg 条件蕴含着全微小条件：
 
 $$\lim_n\max_{1\leqslant i\leqslant k_n}\frac{\sigma_{n,i}}{\sigma_n}=0.$$
-
-**习题 6*** @178
-
-设 $\{\xi_n\}$ 是独立随机序列，$\mathbb{P}(\xi_n=1)=p_n$，$\mathbb{P}(\xi_n=0)=1-p_n$，寻找使得此序列满足中心极限定理的充分必要条件。
-
-**习题 7** @178
-
-设 $\{\xi_n\}$ 是独立同分布的 Cauchy 分布的随机序列，证明：不管 $\{d_n\}$ 是什么样的正数列，$\dfrac1{d_n}\sum_{k=1}^n\xi_k$ 都不会依分布收敛于正态分布。
 
 ## 第10章 单调类方法与条件期望
 
@@ -3291,6 +3319,16 @@ $$ \mathbb{E}\Big(\int_{\mathbb{R}}f(\xi,x)\,\mathrm{d}x\Big)=\int_{\mathbb{R}}\
 **例 10.1.1 (期望的尾概率公式)** @181
 
 设 $\xi$ 是非负随机变量，$F$ 是它的分布函数。如何由 Fubini 定理得到 $\mathbb{E}\xi=\int_0^\infty\mathbb{P}(\xi>t)\,\mathrm{d}t$、$\mathbb{E}\xi^n=\int_0^\infty nt^{n-1}\mathbb{P}(\xi>t)\,\mathrm{d}t$，以及对任何 $a>0$ 的 $\int_{\mathbb{R}}\big(F(x+a)-F(x)\big)\mathrm{d}x=a$？不用 Fubini 定理又该怎么做？
+
+#### 习题（p201）
+
+**习题 26** @201
+
+设有随机变量集 $\{\xi_i:i\in I\}$，如果
+
+$$\mathscr{G}:=\bigcup_{I_0}\sigma(\xi_i:i\in I_0),$$
+
+其中 $I_0$ 取遍 $I$ 的所有有限子集，证明：事件类 $\mathscr{G}$ 对交封闭且 $\sigma(\xi_i:i\in I)=\sigma(\mathscr{G})$。
 
 ### 10.2 独立性（p182–185）
 
@@ -3339,6 +3377,78 @@ $$ \mathbb{E}\Big(\int_{\mathbb{R}}f(\xi,x)\,\mathrm{d}x\Big)=\int_{\mathbb{R}}\
 **定理 10.2.3 (Kolmogorov 01 律)** @185
 
 独立随机序列的尾事件域服从 01 律。
+
+#### 习题（p198–201）
+
+**习题 1** @198
+
+设 $\xi,\eta$ 是独立随机变量，证明：
+
+$$\mathbb{P}(\xi=\eta)=\sum_{x\in\mathbb{R}}\mathbb{P}(\xi=x)\mathbb{P}(\eta=x),$$
+
+**习题 2** @198
+
+设 $X=(X_1,\cdots,X_n)$ 是独立的参数为 $p$ 的 Bernoulli 随机变量。设 $f,g:\{0,1\}^n\to\mathbb{R}$ 是递增的。
+
+(a) 令 $e(p):=\mathbb{E}f(X)$，证明：$e$ 关于 $p$ 也是递增的；
+
+(b) 证明：$\operatorname{cov}(f(X),g(X))\geqslant0$。
+
+**习题 3** @199
+
+设 $\xi,\eta$ 独立，证明：如果 $\xi+\eta$ 可积，那么 $\xi,\eta$ 都可积。举例说明没有独立性条件则命题不成立。
+
+**习题 4** @199
+
+(a) 设两个非负随机序列 $\{\xi_n:n\geqslant1\}$ 与 $\{\eta_n:n\geqslant1\}$ 独立，证明：$\liminf_n\xi_n$ 与 $\liminf_n\eta_n$ 独立；
+
+(b) 证明定理 10.2.2 中 $\{\eta_n:n\geqslant1\}$ 是独立随机序列。
+
+**习题 5*** @199
+
+设 $\{\xi_n\}$ 是独立同分布随机序列，满足 $\mathbb{P}(\xi_n=1)=\mathbb{P}(\xi_n=-1)=1/2$，$S_n=\sum_{k=1}^n\xi_k$。证明：
+
+$$\mathbb{P}(\{\sup_n S_n=\infty\})=1.$$
+
+**习题 6** @199
+
+设 $\xi,\eta$ 是有界随机变量，用 Weierstrass 逼近定理证明 $\xi,\eta$ 独立当且仅当对任何非负整数 $m,n$ 有 $\mathbb{E}\xi^m\eta^n=\mathbb{E}\xi^m\cdot\mathbb{E}\eta^n$。
+
+**习题 7** @199
+
+设 $\xi,\eta$ 是独立随机变量。如果 $\xi$ 与 $\xi-\eta$ 也独立，证明 $\xi$ 等于常数。
+
+**习题 16** @200
+
+设 $X,Y$ 分别服从参数为 $\alpha,\beta$ 的指数分布，求 $\mathbb{P}(X<Y)$。
+
+**习题 22** @200
+
+设 $X,Y,Z$ 服从 $3$ 维正态分布，边缘分布都是标准正态的，$\rho_1=\rho(X,Y)$，$\rho_2=\rho(Y,Z)$，$\rho_3=\rho(Z,X)$。
+
+(a) 证明：
+
+$$\mathbb{P}(X>0,Y>0,Z>0)=\frac18+\frac1{4\pi}\sum_{i=1}^3\arcsin\rho_i;$$
+
+(b) 设 $\rho_1=\rho(X,Y)$，证明：
+
+$$\mathbb{E}(Z|X,Y)=\frac{(\rho_3-\rho_1\rho_2)X+(\rho_2-\rho_1\rho_3)Y}{1-\rho_1^2}.$$
+
+**习题 24** @200
+
+设 $\xi,\eta$ 可积，独立且期望为零，证明：$\mathbb{E}|\xi+\eta|\geqslant\mathbb{E}|\xi|$。（徐佩教授告诉作者：本题是钟开莱先生当年面试他的题目。）
+
+**习题 25** @201
+
+设 $\xi,\eta$ 是两个随机变量，证明：下面三个论断等价
+
+(a) $\xi,\eta$ 独立；
+
+(b) 对任何 $x\in\mathbb{R}$ 有
+
+$$\mathbb{E}[\mathrm{e}^{\mathrm{i}x\xi}|\eta]=\mathbb{E}[\mathrm{e}^{\mathrm{i}x\xi}];$$
+
+(c) 对任何有界连续函数 $f$ 有 $\mathbb{E}[f(\xi)|\eta]=\mathbb{E}[f(\xi)]$。
 
 ### 10.3 条件期望（p186–195）
 
@@ -3432,65 +3542,7 @@ $$\mathbb{E}(\xi';\eta\le y)=\mathbb{E}(\xi;\eta\le y).$$
 
 在单位圆 $S$ 内随机取两点 $A,B$，计算以 $A$ 为中心、$|AB|$ 为半径的圆位于 $S$ 内的概率。把这个事件记为 $K$，$A$ 到单位圆心的距离为 $r(A)$，试用条件期望写出 $\mathbb{P}(K)$。
 
-### 10.4 鞅与鞅基本定理（*）（p196–201）
-
-**定义 10.4.1 (鞅的定义)** @197
-
-一个随机序列 $\{X_n:n\ge 0\}$ 称为是一个**鞅** (martingale)，如果它是可积的且对任何 $n\ge 1$ 有$$\mathbb{E}[X_n\mid X_{n-1},\cdots,X_1,X_0]=X_{n-1}.$$
-
-如果 $X_n$ 表示一个赌局中（或者换个好听的名词，投资）$n$ 时刻的财富，那么 $X_n-X_{n-1}$ 是第 $n$ 个时间段的财富的增量。鞅等价于说$$\mathbb{E}[X_n-X_{n-1}\mid X_{n-1},\cdots,X_1,X_0]=0.$$直观地说，基于过去的信息预期下一时间段的财富增量是 $0$，这就是公平的含义。为了方便，记 $\mathscr{F}_n^X:=\sigma(X_0,X_1,\cdots,X_n)$，那么鞅的定义简单地写成为$$\mathbb{E}[X_n\mid \mathscr{F}_{n-1}^X]=X_{n-1}.$$
-
-**例 10.4.1 (随机游走是鞅)** @197
-
-设 $\{\xi_n\}$ 是连续掷一个均匀硬币的独立同分布随机序列，定义$$X_0:=a,\qquad X_n:=X_0+\sum_{i=1}^n\xi_i.$$为什么 $\{X_n\}$ 是一个鞅？
-
-**定义 (随机积分)** @198
-
-设 $\{H_n\}$ 是一列随机变量，其中对任何 $n$，$H_n$ 是依赖于 $X_0,\cdots,X_n$（即关于 $\mathscr{F}_n^X$ 可测）的有界随机变量。定义新的随机序列$$Y_0:=0,\qquad Y_n:=H_0(X_1-X_0)+H_1(X_2-X_1)+\cdots+H_{n-1}(X_n-X_{n-1}).$$称 $\{Y_n\}$ 为 $H$ 关于 $X$ 的**随机积分**。
-
-**定理 10.4.1 (Doob)** @198
-
-如果 $(X_n)$ 是鞅，那么随机积分 $(Y_n)$ 也是鞅。
-
-### 第10章 习题（p198–201）
-
-**习题 1** @198
-
-设 $\xi,\eta$ 是独立随机变量，证明：
-
-$$\mathbb{P}(\xi=\eta)=\sum_{x\in\mathbb{R}}\mathbb{P}(\xi=x)\mathbb{P}(\eta=x),$$
-
-**习题 2** @198
-
-设 $X=(X_1,\cdots,X_n)$ 是独立的参数为 $p$ 的 Bernoulli 随机变量。设 $f,g:\{0,1\}^n\to\mathbb{R}$ 是递增的。
-
-(a) 令 $e(p):=\mathbb{E}f(X)$，证明：$e$ 关于 $p$ 也是递增的；
-
-(b) 证明：$\operatorname{cov}(f(X),g(X))\geqslant0$。
-
-**习题 3** @199
-
-设 $\xi,\eta$ 独立，证明：如果 $\xi+\eta$ 可积，那么 $\xi,\eta$ 都可积。举例说明没有独立性条件则命题不成立。
-
-**习题 4** @199
-
-(a) 设两个非负随机序列 $\{\xi_n:n\geqslant1\}$ 与 $\{\eta_n:n\geqslant1\}$ 独立，证明：$\liminf_n\xi_n$ 与 $\liminf_n\eta_n$ 独立；
-
-(b) 证明定理 10.2.2 中 $\{\eta_n:n\geqslant1\}$ 是独立随机序列。
-
-**习题 5*** @199
-
-设 $\{\xi_n\}$ 是独立同分布随机序列，满足 $\mathbb{P}(\xi_n=1)=\mathbb{P}(\xi_n=-1)=1/2$，$S_n=\sum_{k=1}^n\xi_k$。证明：
-
-$$\mathbb{P}(\{\sup_n S_n=\infty\})=1.$$
-
-**习题 6** @199
-
-设 $\xi,\eta$ 是有界随机变量，用 Weierstrass 逼近定理证明 $\xi,\eta$ 独立当且仅当对任何非负整数 $m,n$ 有 $\mathbb{E}\xi^m\eta^n=\mathbb{E}\xi^m\cdot\mathbb{E}\eta^n$。
-
-**习题 7** @199
-
-设 $\xi,\eta$ 是独立随机变量。如果 $\xi$ 与 $\xi-\eta$ 也独立，证明 $\xi$ 等于常数。
+#### 习题（p199–201）
 
 **习题 8** @199
 
@@ -3530,10 +3582,6 @@ $$\mathbb{P}(\{\sup_n S_n=\infty\})=1.$$
 
 $$\mathbb{E}(\xi|\eta)=\int_{\mathbb{R}}sf_{\xi|\eta}(s|\eta)\,\mathrm{d}s.$$
 
-**习题 16** @200
-
-设 $X,Y$ 分别服从参数为 $\alpha,\beta$ 的指数分布，求 $\mathbb{P}(X<Y)$。
-
 **习题 17** @200
 
 设 $(X,Y)$ 服从二维正态分布，$\mathbb{E}X=\mathbb{E}Y=0$，$\mathbb{E}X^2=\sigma^2$，$\mathbb{E}Y^2=\tau^2$，$\rho(X,Y)=\rho$。证明：
@@ -3560,45 +3608,9 @@ $$\mathbb{E}(\xi|\eta)=\int_{\mathbb{R}}sf_{\xi|\eta}(s|\eta)\,\mathrm{d}s.$$
 
 $$\mathbb{E}(X_j|X_k)=\left(\frac{\sum_ic_{ji}c_{ki}}{\sum_ic_{ki}^2}\right)X_k.$$
 
-**习题 22** @200
-
-设 $X,Y,Z$ 服从 $3$ 维正态分布，边缘分布都是标准正态的，$\rho_1=\rho(X,Y)$，$\rho_2=\rho(Y,Z)$，$\rho_3=\rho(Z,X)$。
-
-(a) 证明：
-
-$$\mathbb{P}(X>0,Y>0,Z>0)=\frac18+\frac1{4\pi}\sum_{i=1}^3\arcsin\rho_i;$$
-
-(b) 设 $\rho_1=\rho(X,Y)$，证明：
-
-$$\mathbb{E}(Z|X,Y)=\frac{(\rho_3-\rho_1\rho_2)X+(\rho_2-\rho_1\rho_3)Y}{1-\rho_1^2}.$$
-
 **习题 23** @200
 
 设 $\xi$ 是可积随机变量，$\mathscr{G}$ 是 $\mathscr{F}$ 的子 $\sigma$-域，证明：$|\mathbb{E}(\xi|\mathscr{G})|\leqslant\mathbb{E}(|\xi||\mathscr{G})$。
-
-**习题 24** @200
-
-设 $\xi,\eta$ 可积，独立且期望为零，证明：$\mathbb{E}|\xi+\eta|\geqslant\mathbb{E}|\xi|$。（徐佩教授告诉作者：本题是钟开莱先生当年面试他的题目。）
-
-**习题 25** @201
-
-设 $\xi,\eta$ 是两个随机变量，证明：下面三个论断等价
-
-(a) $\xi,\eta$ 独立；
-
-(b) 对任何 $x\in\mathbb{R}$ 有
-
-$$\mathbb{E}[\mathrm{e}^{\mathrm{i}x\xi}|\eta]=\mathbb{E}[\mathrm{e}^{\mathrm{i}x\xi}];$$
-
-(c) 对任何有界连续函数 $f$ 有 $\mathbb{E}[f(\xi)|\eta]=\mathbb{E}[f(\xi)]$。
-
-**习题 26** @201
-
-设有随机变量集 $\{\xi_i:i\in I\}$，如果
-
-$$\mathscr{G}:=\bigcup_{I_0}\sigma(\xi_i:i\in I_0),$$
-
-其中 $I_0$ 取遍 $I$ 的所有有限子集，证明：事件类 $\mathscr{G}$ 对交封闭且 $\sigma(\xi_i:i\in I)=\sigma(\mathscr{G})$。
 
 **习题 27** @201
 
@@ -3617,3 +3629,23 @@ $$\mathbb{E}S=\frac{35a^2}{48\pi}.$$
 **习题 30*** @201
 
 在三角形 $\Delta_1$ 中随机取三点连成三角形 $\Delta_2$，证明：$\mathbb{E}|\Delta_2|=|\Delta_1|/12$。
+
+### 10.4 鞅与鞅基本定理（*）（p196–201）
+
+**定义 10.4.1 (鞅的定义)** @197
+
+一个随机序列 $\{X_n:n\ge 0\}$ 称为是一个**鞅** (martingale)，如果它是可积的且对任何 $n\ge 1$ 有$$\mathbb{E}[X_n\mid X_{n-1},\cdots,X_1,X_0]=X_{n-1}.$$
+
+如果 $X_n$ 表示一个赌局中（或者换个好听的名词，投资）$n$ 时刻的财富，那么 $X_n-X_{n-1}$ 是第 $n$ 个时间段的财富的增量。鞅等价于说$$\mathbb{E}[X_n-X_{n-1}\mid X_{n-1},\cdots,X_1,X_0]=0.$$直观地说，基于过去的信息预期下一时间段的财富增量是 $0$，这就是公平的含义。为了方便，记 $\mathscr{F}_n^X:=\sigma(X_0,X_1,\cdots,X_n)$，那么鞅的定义简单地写成为$$\mathbb{E}[X_n\mid \mathscr{F}_{n-1}^X]=X_{n-1}.$$
+
+**例 10.4.1 (随机游走是鞅)** @197
+
+设 $\{\xi_n\}$ 是连续掷一个均匀硬币的独立同分布随机序列，定义$$X_0:=a,\qquad X_n:=X_0+\sum_{i=1}^n\xi_i.$$为什么 $\{X_n\}$ 是一个鞅？
+
+**定义 (随机积分)** @198
+
+设 $\{H_n\}$ 是一列随机变量，其中对任何 $n$，$H_n$ 是依赖于 $X_0,\cdots,X_n$（即关于 $\mathscr{F}_n^X$ 可测）的有界随机变量。定义新的随机序列$$Y_0:=0,\qquad Y_n:=H_0(X_1-X_0)+H_1(X_2-X_1)+\cdots+H_{n-1}(X_n-X_{n-1}).$$称 $\{Y_n\}$ 为 $H$ 关于 $X$ 的**随机积分**。
+
+**定理 10.4.1 (Doob)** @198
+
+如果 $(X_n)$ 是鞅，那么随机积分 $(Y_n)$ 也是鞅。

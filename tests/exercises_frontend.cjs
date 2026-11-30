@@ -264,9 +264,9 @@ async function main() {
   assert.ok(pickApp.clipboard.at(-1).includes(firstItem.title || firstItem.type));
 
   // 习题页也接同一套多选复制。
-  const exPickApp = await start({ hash: "#/gailv/chapter-3/exercises" });
-  const exItem = readJSON("gailv-exercises.json").sections["chapter-3"].items[0];
-  const exKey = `gailv/chapter-3/exercises/${exItem.anchor}`;
+  const exPickApp = await start({ hash: "#/gailv/chapter-4/exercises" });
+  const exItem = readJSON("gailv-exercises.json").sections["chapter-4"].items[0];
+  const exKey = `gailv/chapter-4/exercises/${exItem.anchor}`;
   const exMode = new Element(); exMode.dataset.selectMode = "";
   exMode.closest = (selector) => selector === "[data-select-mode]" ? exMode : null;
   await exPickApp.document.events.click({ target: exMode });
@@ -354,14 +354,14 @@ async function checkProbabilityChapters() {
     .filter((record) => record.status === "ready")
     .reduce((sum, record) => sum + record.count, 0);
   assert.equal(probability.exercise_count, total);
-  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 19);
+  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 2);
   assert.equal(readJSON("search.json").filter((entry) => entry[0] === "gailv" && entry[3] === "习题").length, total);
   const bundle = fs.readFileSync(path.join(site, "data", "gailv.md"), "utf8");
   assert.ok(bundle.includes("# 概率论"), "Book bundle must start with the title");
   assert.ok(bundle.includes("**习题 1**"), "Book bundle must contain exercises");
   assert.ok(bundle.includes("## 第2章"), "Book bundle must keep chapter order");
 
-  const app = await start({ hash: "#/gailv/chapter-3/exercises" });
+  const app = await start({ hash: "#/gailv/chapter-4/exercises" });
   assert.deepEqual(app.requests, ["data/books.json", "data/gailv-exercises.json"]);
   const itemAnchors = () => Array.from(app.html().matchAll(/data-anchor="([^"]+)"/g), (match) => match[1]);
   for (const chapter of chapters) {
@@ -374,7 +374,7 @@ async function checkProbabilityChapters() {
     for (const section of chapter.sections) {
       if (section.exercises.status === "ready") assert.ok(!section.exercises.chapter_id,
         "Section-level exercises must not fall back to the chapter page");
-      else assert.equal(section.exercises.chapter_id, info.id);
+      else if (section.exercises.chapter_id) assert.equal(section.exercises.chapter_id, info.id);
     }
     const numbers = record.groups.flatMap((group) => group.numbers);
     assert.equal(new Set(numbers).size, record.count, "Each question must belong to exactly one topic");
@@ -469,22 +469,21 @@ async function checkProbabilityChapters() {
   assert.deepEqual(itemAnchors(), density.items.map((item) => item.anchor));
   assert.equal(itemAnchors().length, 11, "Density section keeps all assigned questions");
 
-  const hit = readJSON("search.json").find((entry) => entry[0] === "gailv" && entry[1] === "chapter-3" && entry[4] === "21");
+  const hit = readJSON("search.json").find((entry) => entry[0] === "gailv" && entry[1] === "chapter-4" && entry[4] === "22");
   assert.ok(hit);
-  const question21 = data["chapter-3"].items.find((item) => item.number === "21");
-  await app.navigate("#/gailv/chapter-3/exercises/topic-discrete-distributions");
+  await app.navigate("#/gailv/chapter-4/exercises/topic-mixed");
   const searchTerm = hit[7].slice(-50);
   await app.search(searchTerm);
   assert.ok(app.html().includes(`href="#/${hit[0]}/${hit[1]}/${hit[2]}\"`));
   const sourceLabels = Array.from(app.html().matchAll(/<span class="hit-src">([^<]*)<\/span>/g), (match) => match[1]);
-  assert.ok(sourceLabels.some((label) => label.includes("第3章")));
+  assert.ok(sourceLabels.some((label) => label.includes("第4章")));
   assert.ok(sourceLabels.every((label) => !label.includes("chapter-")), "Search results must display chapter names, not technical route IDs");
   await app.navigate(`#/${hit[0]}/${hit[1]}/${hit[2]}`);
-  assert.ok(app.html().includes("/exercises/topic-discrete-distributions\" aria-current=\"page\""));
-  assert.ok(app.jumps.includes("i-gailv-chapter-3/exercises-习题-21"));
+  assert.ok(app.html().includes("/exercises/topic-mixed\" aria-current=\"page\""));
+  assert.ok(app.jumps.includes("i-gailv-chapter-4/exercises-习题-22"));
   await app.search(searchTerm);
   await app.search("");
-  assert.ok(app.html().includes("/exercises/topic-discrete-distributions\" aria-current=\"page\""));
+  assert.ok(app.html().includes("/exercises/topic-mixed\" aria-current=\"page\""));
   assert.ok(app.document.body.classList.contains("exercise-mode"));
   await app.key("r");
   assert.match(app.html(), /class="exercise-items"/);

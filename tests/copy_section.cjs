@@ -323,12 +323,12 @@ async function main() {
   await topExApp.copyTopbar();
   assert.equal(topExApp.clipboard.at(-1), expectedExerciseSrc(dense, denseEx));
 
-  const topChApp = await start({ hash: "#/gailv/chapter-3/exercises" });
-  assert.equal(topChApp.element("#copy-btn").textContent, "复制本章");
+  const topChApp = await start({ hash: "#/gailv/chapter-4/exercises" });
+  assert.equal(topChApp.element("#copy-btn").textContent, "复制综合");
 
   // Chapter-level exercise books: a section copy must not append the whole chapter's questions.
-  const gailvSec = findSection(gailv, "3.1");
-  const gailvApp = await start({ hash: "#/gailv/3.1" });
+  const gailvSec = findSection(gailv, "7.3");
+  const gailvApp = await start({ hash: "#/gailv/7.3" });
   await gailvApp.copySection();
   assert.equal(gailvApp.clipboard.at(-1), expectedSectionText(gailvSec));
   assert.equal(gailvApp.clipboard.at(-1), expectedStatements(gailvSec));
@@ -354,17 +354,17 @@ async function main() {
   assert.ok(exApp.clipboard.at(-1).startsWith("## 1.1 度量空间 · 习题\n\n### 习题 1 @"));
 
   // Chapter exercise page: copy every question across all topics.
-  const ch3 = gailv.chapters.find((ch) => String(ch.no) === "3");
-  const ch3Record = gailvEx["chapter-3"];
-  const chapterSection = { id: "chapter-3", scope: "chapter", chapter: "3", chapterTitle: ch3.title, title: "", items: [] };
-  const chApp = await start({ hash: "#/gailv/chapter-3/exercises" });
+  const ch4 = gailv.chapters.find((ch) => String(ch.no) === "4");
+  const ch4Record = gailvEx["chapter-4"];
+  const chapterSection = { id: "chapter-4", scope: "chapter", chapter: "4", chapterTitle: ch4.title, title: "", items: [] };
+  const chApp = await start({ hash: "#/gailv/chapter-4/exercises" });
   assert.match(chApp.html(), /data-copy-exercises/);
-  assert.match(chApp.html(), /复制本章习题/);
+  assert.match(chApp.html(), /复制综合习题/);
   await chApp.copyExercises();
   const chCopied = chApp.clipboard.at(-1);
-  assert.equal(chCopied, expectedExerciseSrc(chapterSection, ch3Record));
-  assert.ok(chCopied.startsWith(`## 第3章 ${ch3.title} · 习题\n\n`));
-  assert.equal((chCopied.match(/### /g) || []).length, ch3Record.items.length,
+  assert.equal(chCopied, expectedExerciseSrc(chapterSection, ch4Record));
+  assert.ok(chCopied.startsWith(`## 第4章 ${ch4.title} · 习题\n\n`));
+  assert.equal((chCopied.match(/### /g) || []).length, ch4Record.items.length,
     "Chapter copy must include every topic");
 
   // No copy button when there is nothing to copy.
@@ -375,7 +375,7 @@ async function main() {
   assert.match(unrecordedApp.html(), /本节习题尚未录入/);
   assert.ok(!/data-copy-exercises/.test(unrecordedApp.html()), "An unrecorded section must not offer the exercise copy");
 
-  console.log(`PASS: 复制本小节 (statements + section exercises), 复制本节习题, 复制本章习题; ${dense.items.length} statements + ${denseEx.items.length} questions, chapter ${ch3Record.items.length} questions; j/k and [ / ] section flips in read/exercise mode, g opens quick-jump; no button without exercises.`);
+  console.log(`PASS: 复制本小节 (statements + section exercises), 复制本节习题, 复制本章习题; ${dense.items.length} statements + ${denseEx.items.length} questions, chapter ${ch4Record.items.length} questions; j/k and [ / ] section flips in read/exercise mode, g opens quick-jump; no button without exercises.`);
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -428,7 +428,8 @@ def main() -> int:
             for s in c["sections"]:
                 record = data["sections"].get(s["id"]) if data else None
                 s["exercises"] = exercises.summary(record)
-                if chapter_record is not None and (record is None or record.get("status") != "ready"):
+                if (chapter_record is not None and chapter_record.get("status") == "ready"
+                        and (record is None or record.get("status") != "ready")):
                     s["exercises"]["chapter_id"] = chapter_id
 
     seen: dict[str, str] = {}
