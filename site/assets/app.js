@@ -1379,7 +1379,13 @@
     if (error) {
       body = `<div class="empty" role="alert">${esc(error)} <button type="button" class="ghost-btn" data-exercise-retry>重新加载</button></div>`;
     } else if (info.status === "none") {
-      body = `<div class="empty">已核对原书，本章没有独立习题。</div>`;
+      const chapterMeta = (s.book.chapters || []).find((ch) => String(ch.no) === String(s.chapter));
+      const splitSections = ((chapterMeta && chapterMeta.sections) || [])
+        .filter((sec) => exerciseInfo(sec).status === "ready");
+      body = splitSections.length
+        ? `<div class="empty">本章习题已分配到各节：${splitSections.map((sec) =>
+            `<a href="${esc(sectionUrl(s.book.id, sec.id, true))}">${esc(sec.id)} ${esc(sec.title)}（${exerciseInfo(sec).count} 题）</a>`).join(" · ")}</div>`
+        : `<div class="empty">已核对原书，本章没有独立习题。</div>`;
     } else if (info.status !== "ready") {
       body = `<div class="empty">本章习题尚未录入。</div>`;
     } else if (!items.length) {

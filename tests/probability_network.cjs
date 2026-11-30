@@ -28,8 +28,8 @@ for (const app of network.applications) {
   assert.equal((html.match(/data-pn-application=/g)||[]).length, 4);
   assert(html.includes(`data-pn-app="${app.id}"`));
   assert(html.includes('aria-live="polite"'));
-  assert(html.includes('chapter-2/exercises'));
-  assert(html.includes('chapter-5/exercises'));
+  assert(html.includes('2.1/exercises'));
+  assert(html.includes('5.3/exercises'));
   assert(!html.includes('undefined'));
 }
 const host = { innerHTML:'', querySelector(selector) {

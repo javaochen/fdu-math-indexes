@@ -7,8 +7,8 @@ const sectionCount=books.reduce((n,b)=>n+b.chapters.reduce((v,ch)=>v+ch.sections
 assert.equal(items.filter(i=>i.kind==='正文').length,sectionCount);
 assert.equal(new Set(items.map(i=>i.href)).size,items.length);
 assert(items.some(i=>i.href==='#/fanhan/1.1/exercises'));
-assert(items.some(i=>i.href==='#/gailv/chapter-5/exercises/topic-density'));
-assert(!items.some(i=>i.href==='#/gailv/5.3/exercises'));
+assert(items.some(i=>i.href==='#/gailv/5.3/exercises'));
+assert(items.some(i=>i.href==='#/gailv/5.3'));
 assert(filter(items,'概率论 密度').some(i=>i.href==='#/gailv/5.3'));
 assert(filter(items,'投影定理').every(i=>`${i.label} ${i.chapter}`.includes('投影定理')));
 assert(filter(items,'习题','fanhan').every(i=>i.bookId==='fanhan'&&i.kind==='习题'));

@@ -554,6 +554,12 @@ $$A^{c}:=\Omega\setminus A.$$
 
 通常记 $\mathbf{R},\mathbf{Z},\mathbf{N},\mathbf{Q}$ 分别为实数集、整数集、自然数集和有理数集。符号 $A_+$ 表示集合 $A$ 中的非负元素（如果有意义的话）的子集。
 
+#### 习题（p48）
+
+**习题 1** @48
+
+证明 De Morgan 公式与定理 1.1.1。
+
 ### 2.2 概率空间（p32–38）
 
 **注 (概率空间的构造思路)** @32
@@ -673,6 +679,74 @@ $$A^{c}:=\Omega\setminus A.$$
 几何概率模型几乎和古典概率模型一样直观，在上一节中我们已经看到过许多的例子，解决这些问题似乎不需要太复杂的思考，但实际上几何概率模型在理论上比古典概率模型要复杂得多，而且这个例子本身也要具备 Lebesgue 测度的知识才能理解。Lebesgue 测度不难理解，它就是平常经常用的长度、面积、体积，只是平常说长度、面积、体积时，是对诸如线段、长方形、长方体、圆及球等很规则的集合来说的，而对更一般的集合（即 Borel 集）谈论这些概念时，就通称为 Lebesgue 测度。
 
 让我们从最简单的开始：从单位区间 $[0,1]$ 任取一个数。这可以吗？因为这区间中有无限个数，你甚至无法把它们排起来，即使你以你的一生不停地取，你也只能取出微不足道的数（测度为零）。设 $\Omega=[0,1]$，$\mathscr{F}$ 是 $[0,1]$ 上的 Borel 子集全体，那么能否在这个概率空间中描述"从 $[0,1]$ 中任取一个数"这一随机试验？取出的数落在某个 Borel 集 $A$ 中的概率应当如何定义？
+
+#### 习题（p48–49）
+
+**习题 6** @48
+
+证明：任意多个 $\sigma$-域的交仍然是 $\sigma$-域。
+
+**习题 7** @48
+
+如果一个 $\sigma$-域的元素个数有限，证明：其元素个数一定是 $2$ 的整数幂。
+
+**习题 8** @48
+
+设 $(\Omega,\mathscr F)$ 是可测空间，$\mathbb P$ 是 $\mathscr F$ 上非负函数且 $\mathbb P(\Omega)=1$，证明下列命题等价：
+
+(a) $\mathbb P$ 是可列可加的；
+
+(b) $\mathbb P$ 是有限可加的且是下连续的；
+
+(c) $\mathbb P$ 是有限可加的且次可列可加的。
+
+**习题 9** @49
+
+设 $A,B$ 是概率空间中的两个事件且 $\mathbb P(A)=1$，证明：$\mathbb P(A\cap B)=\mathbb P(B)$。
+
+**习题 10** @49
+
+设 $\mathbb P$ 是概率，$\mathbb P(A)=3/4$，$\mathbb P(B)=1/3$，证明：$1/12\leqslant\mathbb P(A\cap B)\leqslant1/3$。
+
+**习题 11** @49
+
+证明：
+
+$$\mathbb P\left(\bigcap_{i=1}^n A_i\right)=\sum_i\mathbb P(A_i)+(-1)\sum_{i<j}\mathbb P(A_i\cup A_j)+\sum_{i<j<k}\mathbb P(A_i\cup A_j\cup A_k)+\cdots+(-1)^{n-1}\mathbb P(A_1\cup\cdots\cup A_n).$$
+
+**习题 12** @49
+
+证明：
+
+$$\mathbb P\left(\bigcup_{i=1}^n A_i\right)\geqslant\sum_{i=1}^n\mathbb P(A_i)-\sum_{i<j}\mathbb P(A_i\cap A_j).$$
+
+**习题 13** @49
+
+证明：
+
+$$\mathbb P\left(\bigcup_{i=1}^n A_i\right)\leqslant\min_k\left\{\sum_{i=1}^n\mathbb P(A_i)-\sum_{i:i\neq k}\mathbb P(A_i\cap A_k)\right\}.$$
+
+**习题 14** @49
+
+设有事件 $A_1,\cdots,A_n$，$N_k$ 表示恰有 $k$ 个 $A_i$ 发生的事件。证明：
+
+$$\mathbb P(N_k)=\sum_{i=0}^{n-k}(-1)^i\binom{k+i}{k}S_{k+i},$$
+
+其中 $S_j=\sum_{i_1<i_2<\cdots<i_j}\mathbb P(A_{i_1}\cap A_{i_2}\cap\cdots\cap A_{i_j})$。
+
+**习题 15** @49
+
+设有事件 $A_1,\cdots,A_n$，其中至少有一个一定发生，但不可能有多于两个同时发生，$\mathbb P(A_i)=p$，$\mathbb P(A_i\cap A_j)=q$，$i\neq j$，证明：$p\geqslant1/n$，$q\leqslant2/n$。
+
+**习题 16*** @49
+
+设 $\Omega=\{\omega_n:n\geqslant1\}$，记 $p_n:=\mathbb P(\{\omega_n\})>0$，证明：
+
+(a) $\mathbb P$ 的值域是 $[0,1]$ 的一个闭子集；
+
+(b) 若 $\{p_n\}$ 递减，则 $\mathbb P$ 的值域是一个完全集；
+
+(c) 若 $\{p_n\}$ 递减，则 $\mathbb P$ 的值域是 $[0,1]$ 当且仅当 $p_n\leqslant\sum_{k>n}p_k$，$n\geqslant1$。
 
 ### 2.3 随机变量与分布（p39–48）
 
@@ -844,11 +918,7 @@ $\mathscr{F}$ 可测的随机变量全体是线性空间。
 
 同分布和随机变量相等是两个完全不同的概念，在概率论中，前者是一个更重要的概念，是理解概率论的关键。两个人各掷 $n$ 个硬币，他们的正面数可能不同，但正面数的分布是一样的。
 
-### 第2章 习题（p48–50）
-
-**习题 1** @48
-
-证明 De Morgan 公式与定理 1.1.1。
+#### 习题（p48–50）
 
 **习题 2** @48
 
@@ -873,72 +943,6 @@ $$\mathscr B:=\{B\subset Y:f^{-1}(B)\in\mathscr A\}.$$
 **习题 5** @48
 
 证明：$1_{A\cup B}=1_A+1_B$ 当且仅当 $A,B$ 不相交。
-
-**习题 6** @48
-
-证明：任意多个 $\sigma$-域的交仍然是 $\sigma$-域。
-
-**习题 7** @48
-
-如果一个 $\sigma$-域的元素个数有限，证明：其元素个数一定是 $2$ 的整数幂。
-
-**习题 8** @48
-
-设 $(\Omega,\mathscr F)$ 是可测空间，$\mathbb P$ 是 $\mathscr F$ 上非负函数且 $\mathbb P(\Omega)=1$，证明下列命题等价：
-
-(a) $\mathbb P$ 是可列可加的；
-
-(b) $\mathbb P$ 是有限可加的且是下连续的；
-
-(c) $\mathbb P$ 是有限可加的且次可列可加的。
-
-**习题 9** @49
-
-设 $A,B$ 是概率空间中的两个事件且 $\mathbb P(A)=1$，证明：$\mathbb P(A\cap B)=\mathbb P(B)$。
-
-**习题 10** @49
-
-设 $\mathbb P$ 是概率，$\mathbb P(A)=3/4$，$\mathbb P(B)=1/3$，证明：$1/12\leqslant\mathbb P(A\cap B)\leqslant1/3$。
-
-**习题 11** @49
-
-证明：
-
-$$\mathbb P\left(\bigcap_{i=1}^n A_i\right)=\sum_i\mathbb P(A_i)+(-1)\sum_{i<j}\mathbb P(A_i\cup A_j)+\sum_{i<j<k}\mathbb P(A_i\cup A_j\cup A_k)+\cdots+(-1)^{n-1}\mathbb P(A_1\cup\cdots\cup A_n).$$
-
-**习题 12** @49
-
-证明：
-
-$$\mathbb P\left(\bigcup_{i=1}^n A_i\right)\geqslant\sum_{i=1}^n\mathbb P(A_i)-\sum_{i<j}\mathbb P(A_i\cap A_j).$$
-
-**习题 13** @49
-
-证明：
-
-$$\mathbb P\left(\bigcup_{i=1}^n A_i\right)\leqslant\min_k\left\{\sum_{i=1}^n\mathbb P(A_i)-\sum_{i:i\neq k}\mathbb P(A_i\cap A_k)\right\}.$$
-
-**习题 14** @49
-
-设有事件 $A_1,\cdots,A_n$，$N_k$ 表示恰有 $k$ 个 $A_i$ 发生的事件。证明：
-
-$$\mathbb P(N_k)=\sum_{i=0}^{n-k}(-1)^i\binom{k+i}{k}S_{k+i},$$
-
-其中 $S_j=\sum_{i_1<i_2<\cdots<i_j}\mathbb P(A_{i_1}\cap A_{i_2}\cap\cdots\cap A_{i_j})$。
-
-**习题 15** @49
-
-设有事件 $A_1,\cdots,A_n$，其中至少有一个一定发生，但不可能有多于两个同时发生，$\mathbb P(A_i)=p$，$\mathbb P(A_i\cap A_j)=q$，$i\neq j$，证明：$p\geqslant1/n$，$q\leqslant2/n$。
-
-**习题 16*** @49
-
-设 $\Omega=\{\omega_n:n\geqslant1\}$，记 $p_n:=\mathbb P(\{\omega_n\})>0$，证明：
-
-(a) $\mathbb P$ 的值域是 $[0,1]$ 的一个闭子集；
-
-(b) 若 $\{p_n\}$ 递减，则 $\mathbb P$ 的值域是一个完全集；
-
-(c) 若 $\{p_n\}$ 递减，则 $\mathbb P$ 的值域是 $[0,1]$ 当且仅当 $p_n\leqslant\sum_{k>n}p_k$，$n\geqslant1$。
 
 **习题 17** @49
 
@@ -1742,6 +1746,24 @@ $$ \xi^{-1}(\mathscr{B}_0):=\{\xi^{-1}(B):\ B\in\mathscr{B}_0\}, $$
 
 $$ \xi^{-1}(\mathscr{B})\subset\mathscr{F}. $$
 
+#### 习题（p108）
+
+**习题 1** @108
+
+证明：$\mathcal{B}=\sigma(\{(-\infty,x]:x\in\mathbb{Q}\})$。
+
+**习题 2** @108
+
+设 $\xi$ 是 $\Omega$ 上的函数，$\mathcal{A}$ 是 $\mathbb{R}$ 的子集类，证明：$\xi^{-1}(\sigma(\mathcal{A}))=\sigma(\xi^{-1}(\mathcal{A}))$。
+
+**习题 4** @108
+
+设 $\xi,\eta$ 是 $\Omega$ 上函数，如果 $\eta$ 是关于 $\sigma(\xi)$ 可测的随机变量，那么存在 $\mathbb{R}$ 上 Borel 可测函数 $f$ 使得 $\eta=f(\xi)$。
+
+**习题 5** @108
+
+设 $(\Omega,\mathcal{F},\mathbb{P})$ 是概率空间，用 $\mathcal{N}$ 表示 $\mathcal{F}$ 的零概率集的子集全体，即 $N\in\mathcal{N}$ 当且仅当存在 $N_0\in\mathcal{F}$，满足 $N\subset N_0$ 且 $\mathbb{P}(N_0)=0$。证明：$\{A\cup N:A\in\mathcal{F},N\in\mathcal{N}\}$ 是 $\sigma$-域。
+
 ### 5.2 分布函数的实现（p95–97）
 
 **注 (随机向量情形的推广)** @95
@@ -1801,6 +1823,48 @@ $$F^{-1}(x):=\inf\{y: F(y)\ge x\},\qquad x\in(0,1).$$
 **定理 5.2.1 (分布函数的实现)** @97
 
 直线 $\mathbb{R}$ 上的任意分布函数 $F$ 可以实现。
+
+#### 习题（p108–110）
+
+**习题 3** @108
+
+设 $(\Omega,\mathcal{F},\mathbb{P})$ 是概率空间，$\xi$ 是随机变量，对任何 $B\in\mathcal{B}(\mathbb{R})$，定义 $\mu(B):=\mathbb{P}(\xi\in B)$，证明：$(\mathbb{R},\mathcal{B}(\mathbb{R}),\mu)$ 也是概率空间。它称为是 $\xi$ 的像概率空间。概率 $\mu$ 与 $\xi$ 的分布函数是什么关系？
+
+**习题 8** @109
+
+证明：如果随机变量 $\xi$ 可积，则
+
+(a) $\lim_{y\to+\infty}y\mathbb{P}(\xi>y)=0$；
+
+(b)
+
+$$\mathbb{E}\xi=\int_0^{\infty}\mathbb{P}(\xi>y)\,\mathrm{d}y-\int_0^{\infty}\mathbb{P}(\xi<-y)\,\mathrm{d}y.$$
+
+**习题 9** @109
+
+证明：如果 $\xi$ 是非负随机变量，那么
+
+$$\mathbb{E}\xi^n=\int_0^{\infty}nx^{n-1}\mathbb{P}(\xi>x)\,\mathrm{d}x.$$
+
+**习题 17** @110
+
+设随机变量 $\xi$ 的分布函数 $F$ 连续，期望存在为 $\mu$。证明：
+
+$$\int_{-\infty}^a F(x)\,\mathrm{d}x=\int_a^{+\infty}(1-F(x))\,\mathrm{d}x$$
+
+当且仅当 $a=\mu$。
+
+**习题 19** @110
+
+设 $F$ 是分布函数，证明：
+
+$$\lim_{x\to+\infty}x\int_x^{+\infty}\frac1y\,\mathrm{d}F(y)=0.$$
+
+**习题 20** @110
+
+设 $F$ 是分布函数，$a>0$。证明：
+
+$$\int_{-\infty}^{+\infty}(F(x+a)-F(x))\,\mathrm{d}x=a.$$
 
 ### 5.3 密度函数（p98–110）
 
@@ -1958,27 +2022,7 @@ $$F^{-1}(x):=\inf\{y: F(y)\ge x\},\qquad x\in(0,1).$$
 
 Stieltjes 积分的计算经常用到分部积分公式。如果 $F,G$ 是 $[a,b]$ 上右连续递增或递减函数，那么$$F(b)G(b)-F(a)G(a)=\int_{(a,b]}F(t-)\,\mathrm{d}G(t)+\int_{(a,b]}G(t)\,\mathrm{d}F(t),$$若其中有一个函数是连续的，那么上式中 $F(t-)$ 换成 $F(t)$ 仍然成立。
 
-### 第5章 习题（p108–110）
-
-**习题 1** @108
-
-证明：$\mathcal{B}=\sigma(\{(-\infty,x]:x\in\mathbb{Q}\})$。
-
-**习题 2** @108
-
-设 $\xi$ 是 $\Omega$ 上的函数，$\mathcal{A}$ 是 $\mathbb{R}$ 的子集类，证明：$\xi^{-1}(\sigma(\mathcal{A}))=\sigma(\xi^{-1}(\mathcal{A}))$。
-
-**习题 3** @108
-
-设 $(\Omega,\mathcal{F},\mathbb{P})$ 是概率空间，$\xi$ 是随机变量，对任何 $B\in\mathcal{B}(\mathbb{R})$，定义 $\mu(B):=\mathbb{P}(\xi\in B)$，证明：$(\mathbb{R},\mathcal{B}(\mathbb{R}),\mu)$ 也是概率空间。它称为是 $\xi$ 的像概率空间。概率 $\mu$ 与 $\xi$ 的分布函数是什么关系？
-
-**习题 4** @108
-
-设 $\xi,\eta$ 是 $\Omega$ 上函数，如果 $\eta$ 是关于 $\sigma(\xi)$ 可测的随机变量，那么存在 $\mathbb{R}$ 上 Borel 可测函数 $f$ 使得 $\eta=f(\xi)$。
-
-**习题 5** @108
-
-设 $(\Omega,\mathcal{F},\mathbb{P})$ 是概率空间，用 $\mathcal{N}$ 表示 $\mathcal{F}$ 的零概率集的子集全体，即 $N\in\mathcal{N}$ 当且仅当存在 $N_0\in\mathcal{F}$，满足 $N\subset N_0$ 且 $\mathbb{P}(N_0)=0$。证明：$\{A\cup N:A\in\mathcal{F},N\in\mathcal{N}\}$ 是 $\sigma$-域。
+#### 习题（p108–110）
 
 **习题 6** @108
 
@@ -1995,22 +2039,6 @@ $$x\mapsto f(\phi^{-1}(x))\cdot\frac{\mathrm{d}\phi^{-1}(x)}{\mathrm{d}x}.$$
 $$f(x)=\begin{cases}a+bx^2,&x\in[0,1],\\0,&x\notin[0,1].\end{cases}$$
 
 如果 $\mathbb{E}\xi=\dfrac35$，求 $a,b$。
-
-**习题 8** @109
-
-证明：如果随机变量 $\xi$ 可积，则
-
-(a) $\lim_{y\to+\infty}y\mathbb{P}(\xi>y)=0$；
-
-(b)
-
-$$\mathbb{E}\xi=\int_0^{\infty}\mathbb{P}(\xi>y)\,\mathrm{d}y-\int_0^{\infty}\mathbb{P}(\xi<-y)\,\mathrm{d}y.$$
-
-**习题 9** @109
-
-证明：如果 $\xi$ 是非负随机变量，那么
-
-$$\mathbb{E}\xi^n=\int_0^{\infty}nx^{n-1}\mathbb{P}(\xi>x)\,\mathrm{d}x.$$
 
 **习题 10** @109
 
@@ -2054,29 +2082,9 @@ $$\lim_{x\to+\infty}\mathbb{P}\left(X>x+\frac ax\mid X>x\right)=e^{-a}.$$
 
 设 $X$ 是 Cauchy 分布，证明：$1/X$ 也是 Cauchy 分布的。
 
-**习题 17** @110
-
-设随机变量 $\xi$ 的分布函数 $F$ 连续，期望存在为 $\mu$。证明：
-
-$$\int_{-\infty}^a F(x)\,\mathrm{d}x=\int_a^{+\infty}(1-F(x))\,\mathrm{d}x$$
-
-当且仅当 $a=\mu$。
-
 **习题 18** @110
 
 设 $\xi$ 服从参数为 $\alpha>0$ 的指数分布，求 $\eta=[\xi]$ 的分布（其中 $[x]$ 表示 $x$ 的整数部分）。
-
-**习题 19** @110
-
-设 $F$ 是分布函数，证明：
-
-$$\lim_{x\to+\infty}x\int_x^{+\infty}\frac1y\,\mathrm{d}F(y)=0.$$
-
-**习题 20** @110
-
-设 $F$ 是分布函数，$a>0$。证明：
-
-$$\int_{-\infty}^{+\infty}(F(x+a)-F(x))\,\mathrm{d}x=a.$$
 
 **习题 21** @110
 
@@ -2156,6 +2164,54 @@ $$\rho(\xi,\eta):=\frac{\operatorname{cov}(\xi,\eta)}{\sqrt{D\xi\cdot D\eta}}$$�
 
 $n$ 个随机变量 $\xi_1,\cdots,\xi_n$ 之间的两种平凡的关系之一是独立，它们独立当且仅当联合分布函数是个体分布函数的乘积：$$F(x_1,x_2,\cdots,x_n)=F_{\xi_1}(x_1)F_{\xi_2}(x_2)\cdots F_{\xi_n}(x_n).$$
 
+#### 习题（p129–133）
+
+**习题 1** @129
+
+设 $\xi,\eta$ 是独立随机变量，证明：当其中一个的分布函数连续时，$\mathbb{P}(\xi=\eta)=0$。
+
+**习题 2** @129
+
+设 $F$ 是 $1$ 维分布函数，定义 $n$ 维空间上的函数
+
+$$G(x_1,x_2,\cdots,x_n):=F(x_1\wedge x_2\wedge\cdots\wedge x_n),\qquad (x_1,\cdots,x_n)\in\mathbb{R}^n.$$
+
+证明：$G$ 是分布函数。如果 $F$ 连续，则 $G$ 连续。但是当 $n\geqslant2$ 时 $G$ 不可能有密度函数。
+
+**习题 3** @130
+
+设有随机向量 $(\xi,\eta)$，如果存在 $\mathbb{R}$ 上的函数 $F$ 使得对任何 $x,y$ 有
+
+$$\mathbb{P}(\xi\leqslant x,\eta\leqslant y)=F(x\wedge y),$$
+
+证明：$\xi=\eta$ a.s.。
+
+**习题 14** @131
+
+设 $X,Y$ 是随机变量，期望 $0$，方差 $1$，协方差 $\rho$。证明：
+
+$$\mathbb{E}\left(\max\{X^2,Y^2\}\right)\leqslant1+\sqrt{1-\rho^2}.$$
+
+**习题 15** @131
+
+设 $X$ 是 $n$-维随机（行）向量，$V(X)$ 是其协方差矩阵，证明：$\det(V(X))=0$ 当且仅当存在非零的 $a\in\mathbb{R}^n$，$b\in\mathbb{R}$ 使得 $\mathbb{P}(aX^{\mathrm{T}}=b)=1$。
+
+**习题 26** @132
+
+设随机变量 $\xi_1,\xi_2,\cdots,\xi_{m+n}$（$n>m$）是独立的，有相同的分布并且有有限的方差。试求 $S=\xi_1+\xi_2+\cdots+\xi_n$ 与 $T=\xi_{m+1}+\xi_{m+2}+\cdots+\xi_{m+n}$ 两和之间的相关系数。
+
+**习题 27** @132
+
+若随机变量 $\xi$ 的密度函数是偶函数，且 $\mathbb{E}\xi^2<\infty$。试证 $|\xi|$ 与 $\xi$ 不相关，但它们不相互独立。
+
+**习题 31*** @133
+
+设 $X=(X_1,\cdots,X_n)$ 是 $n$ 维平方可积的随机向量，期望为零，协方差矩阵 $\Sigma$ 是非退化的。证明：若 $S$ 是 $\mathbb{R}^n$ 的一个紧凸集，那么
+
+$$\mathbb{P}(X\in S)\leqslant\frac{1}{1+\inf\{x\Sigma^{-1}x^{\mathrm{T}}:x\in S\}}.$$
+
+（提示：先考虑一维的情况。）
+
 ### 6.2 均匀分布与正态分布（p114–117）
 
 本节先介绍多维均匀分布和正态分布。均匀分布是最基本最常见的多维分布：取值在某个有界区域 $D$ 上的随机向量落在其子区域中的概率与该子区域的体积成比例。
@@ -2203,6 +2259,24 @@ $n$ 个随机变量 $\xi_1,\cdots,\xi_n$ 之间的两种平凡的关系之一是
 **注 (二维正态分布的联合密度)** @117
 
 上面 $(\xi_1,\xi_2)$ 的联合密度函数为$$f_{\xi_1,\xi_2}(x_1,x_2)=\frac{1}{2\pi\sqrt{1-\rho^2}\sigma_1\sigma_2}\exp\left\{-\frac{1}{2(1-\rho^2)}\left[\left(\frac{x_1-\mu_1}{\sigma_1}\right)^2-2\rho\frac{x_1-\mu_1}{\sigma_1}\frac{x_2-\mu_2}{\sigma_2}+\left(\frac{x_2-\mu_2}{\sigma_2}\right)^2\right]\right\}.$$容易看出右边函数是 $x_1$ 的函数与 $x_2$ 的函数的乘积当且仅当 $\rho=0$。
+
+#### 习题（p130–131）
+
+**习题 6** @130
+
+证明：若 $X\sim N(a,A)$，则 $(X-a)B^{-1}$ 是标准正态的。
+
+**习题 10** @130
+
+设 $(X,Y)$ 服从区域 $D$ 上均匀分布，其中 $D$ 是点 $(0,0),(1,0),(1,1)$ 所围成的三角形。求 $\rho(X,Y)$。
+
+**习题 13** @130
+
+设 $\xi=(\xi_1,\xi_2,\xi_3)$ 是在 $\mathbb{R}^3$ 的单位球面上均匀分布的，求 $\xi_1$ 的边缘分布。
+
+**习题 18** @131
+
+设随机变量 $(\xi,\eta)$ 独立且都有连续的密度，如果 $(\xi,\eta)$ 的分布是旋转不变的，证明：它们服从正态分布。
 
 ### 6.3 随机向量的函数的分布（p118–133）
 
@@ -2284,27 +2358,7 @@ $n$ 个随机变量 $\xi_1,\cdots,\xi_n$ 之间的两种平凡的关系之一是
 
 设 $\{\xi_i:1\le i\le n\}$ 是独立且都服从参数为 $1$ 的指数分布的随机变量集。最小顺序统计量 $\xi_{(1)}$ 服从什么分布？把 $\{\xi_i\}$ 看成从左到右的排队、每次去掉最小的那个并重新编号后，新编号 $1'$ 取老编号 $1$ 与 $2$ 的概率各是多少？残差 $\xi_{1'}-\xi_{(1)},\cdots,\xi_{(n-1)'}-\xi_{(1)}$ 是否独立、是否仍服从参数为 $1$ 的指数分布、是否与 $\xi_{(1)}$ 独立？由此 $\xi_{(2)}-\xi_{(1)}$ 服从什么分布？
 
-### 第6章 习题（p129–133）
-
-**习题 1** @129
-
-设 $\xi,\eta$ 是独立随机变量，证明：当其中一个的分布函数连续时，$\mathbb{P}(\xi=\eta)=0$。
-
-**习题 2** @129
-
-设 $F$ 是 $1$ 维分布函数，定义 $n$ 维空间上的函数
-
-$$G(x_1,x_2,\cdots,x_n):=F(x_1\wedge x_2\wedge\cdots\wedge x_n),\qquad (x_1,\cdots,x_n)\in\mathbb{R}^n.$$
-
-证明：$G$ 是分布函数。如果 $F$ 连续，则 $G$ 连续。但是当 $n\geqslant2$ 时 $G$ 不可能有密度函数。
-
-**习题 3** @130
-
-设有随机向量 $(\xi,\eta)$，如果存在 $\mathbb{R}$ 上的函数 $F$ 使得对任何 $x,y$ 有
-
-$$\mathbb{P}(\xi\leqslant x,\eta\leqslant y)=F(x\wedge y),$$
-
-证明：$\xi=\eta$ a.s.。
+#### 习题（p130–133）
 
 **习题 4** @130
 
@@ -2313,10 +2367,6 @@ $$\mathbb{P}(\xi\leqslant x,\eta\leqslant y)=F(x\wedge y),$$
 **习题 5** @130
 
 设 $(X,Y)$ 是 $2$ 维随机向量，如果对任何 $2$ 阶正交矩阵 $Q$，$(X,Y)Q$ 与 $(X,Y)$ 有相同的分布（或说 $(X,Y)$ 有正交不变的分布），且 $\mathbb{P}(X=0,Y=0)=0$，证明：$\mathbb{P}(Y=0)=1$。这样随机变量 $\dfrac{X}{Y}$ 与 $\dfrac{X}{|Y|}$ 有意义，证明它们有相同分布并求它们共同的分布。
-
-**习题 6** @130
-
-证明：若 $X\sim N(a,A)$，则 $(X-a)B^{-1}$ 是标准正态的。
 
 **习题 7** @130
 
@@ -2334,10 +2384,6 @@ $$\mathrm{B}(r_1,r_2)=\frac{\Gamma(r_1)\Gamma(r_2)}{\Gamma(r_1+r_2)};$$
 
 设 $(X,Y)$ 是上单位半圆上均匀分布的，求 $Z=\dfrac{Y}{X}$ 的分布。
 
-**习题 10** @130
-
-设 $(X,Y)$ 服从区域 $D$ 上均匀分布，其中 $D$ 是点 $(0,0),(1,0),(1,1)$ 所围成的三角形。求 $\rho(X,Y)$。
-
 **习题 11** @130
 
 在 $[0,1]$ 上随机取点 $\xi$ 把它分成为两段，记 $U:=\xi\wedge(1-\xi)$，$V=1-U$，分别是短段与长段的长度。求 $\dfrac{V}{U}$ 的密度。
@@ -2350,20 +2396,6 @@ $$\mathrm{B}(r_1,r_2)=\frac{\Gamma(r_1)\Gamma(r_2)}{\Gamma(r_1+r_2)};$$
 
 (b) 在一个线段上任取两点自然形成三个线段，求它们能组成三角形的概率。
 
-**习题 13** @130
-
-设 $\xi=(\xi_1,\xi_2,\xi_3)$ 是在 $\mathbb{R}^3$ 的单位球面上均匀分布的，求 $\xi_1$ 的边缘分布。
-
-**习题 14** @131
-
-设 $X,Y$ 是随机变量，期望 $0$，方差 $1$，协方差 $\rho$。证明：
-
-$$\mathbb{E}\left(\max\{X^2,Y^2\}\right)\leqslant1+\sqrt{1-\rho^2}.$$
-
-**习题 15** @131
-
-设 $X$ 是 $n$-维随机（行）向量，$V(X)$ 是其协方差矩阵，证明：$\det(V(X))=0$ 当且仅当存在非零的 $a\in\mathbb{R}^n$，$b\in\mathbb{R}$ 使得 $\mathbb{P}(aX^{\mathrm{T}}=b)=1$。
-
 **习题 16** @131
 
 设 $\xi,\eta$ 独立，分别服从参数为 $a,b$ 的 Cauchy 分布，证明 $\xi+\eta$ 服从参数为 $a+b$ 的 Cauchy 分布。（提示：利用复变的留数定理计算积分。）因此 Cauchy 分布有再生性。
@@ -2371,10 +2403,6 @@ $$\mathbb{E}\left(\max\{X^2,Y^2\}\right)\leqslant1+\sqrt{1-\rho^2}.$$
 **习题 17** @131
 
 设 $X=(\xi_1,\cdots,\xi_n)$ 是服从 $n$-维正态分布的随机向量，$Q$ 是秩为 $m$ 的 $n\times m$-阶矩阵，证明：$XQ$ 是 $m$-维正态分布的随机向量，也就是说，正态分布随机向量的非退化线性变换仍然是正态分布的。
-
-**习题 18** @131
-
-设随机变量 $(\xi,\eta)$ 独立且都有连续的密度，如果 $(\xi,\eta)$ 的分布是旋转不变的，证明：它们服从正态分布。
 
 **习题 19** @131
 
@@ -2413,14 +2441,6 @@ $$\frac{\sqrt{1-\rho^2}}{2\pi(1-2\rho\sin\theta\cos\theta)},\qquad 0\leqslant\th
 **习题 25** @132
 
 在单位圆周上任取三点 $A,B,C$，求三角形 $ABC$ 面积的期望。
-
-**习题 26** @132
-
-设随机变量 $\xi_1,\xi_2,\cdots,\xi_{m+n}$（$n>m$）是独立的，有相同的分布并且有有限的方差。试求 $S=\xi_1+\xi_2+\cdots+\xi_n$ 与 $T=\xi_{m+1}+\xi_{m+2}+\cdots+\xi_{m+n}$ 两和之间的相关系数。
-
-**习题 27** @132
-
-若随机变量 $\xi$ 的密度函数是偶函数，且 $\mathbb{E}\xi^2<\infty$。试证 $|\xi|$ 与 $\xi$ 不相关，但它们不相互独立。
 
 **习题 28** @132
 
@@ -2465,14 +2485,6 @@ $$\mathbb{E}\sum_{k=1}^n\xi_{i_k,j_k};$$
 $$\mathbb{E}\left[\max_\tau\sum_{k=1}^n\xi_{k,\tau_k}\right]$$
 
 其中的 $\max$ 是对 $1$ 到 $n$ 的所有排列 $\tau=(\tau_k)$ 取的。
-
-**习题 31*** @133
-
-设 $X=(X_1,\cdots,X_n)$ 是 $n$ 维平方可积的随机向量，期望为零，协方差矩阵 $\Sigma$ 是非退化的。证明：若 $S$ 是 $\mathbb{R}^n$ 的一个紧凸集，那么
-
-$$\mathbb{P}(X\in S)\leqslant\frac{1}{1+\inf\{x\Sigma^{-1}x^{\mathrm{T}}:x\in S\}}.$$
-
-（提示：先考虑一维的情况。）
 
 ## 第7章 随机序列的收敛
 

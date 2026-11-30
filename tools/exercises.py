@@ -206,6 +206,7 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 record["status"] = "none"
                 record["count"] = 0
                 record["groups"] = []
+                record.pop("mixed", None)
 
     for chapter in config:
         if chapter not in ready_chapters:

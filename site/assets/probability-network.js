@@ -106,7 +106,28 @@
     }).join("");
     const chapter = meta.chapters.find((ch) => String(ch.no) === selected.chapter);
     const exercise = chapter && chapter.exercises;
-    const practice = meta.chapters.filter((ch) => ch.exercises && ch.exercises.status === "ready");
+    const sectionExercise = selected.exercises && selected.exercises.status === "ready";
+    const selectedExercise = sectionExercise ? selected.exercises : exercise;
+    const selectedExerciseId = sectionExercise ? selected.id : exercise && exercise.id;
+    const practice = [];
+    for (const ch of meta.chapters) {
+      for (const sec of ch.sections) {
+        if (sec.exercises && sec.exercises.status === "ready") {
+          practice.push({
+            href: `#/${meta.id}/${sec.id}/exercises`, kicker: `第 ${ch.no} 章 · 本节习题`,
+            title: `${sec.id} ${sec.title}`, count: sec.exercises.count, groups: [],
+          });
+        }
+      }
+      if (ch.exercises && ch.exercises.status === "ready") {
+        practice.push({
+          href: `#/${meta.id}/${ch.exercises.id}/exercises`,
+          kicker: ch.exercises.mixed ? "章末综合" : "章末习题",
+          title: `第 ${ch.no} 章 · ${ch.title}`, count: ch.exercises.count,
+          groups: ch.exercises.groups || [],
+        });
+      }
+    }
     return `<div class="pn-home" data-pn-app="${app.id}" data-pn-selected="${esc(selected.id)}">
       <header class="pn-hero">
         <div class="pn-hero-copy"><p class="pn-eyebrow">概率论 / ${esc(meta.author)}</p>
@@ -132,14 +153,14 @@
       <section class="pn-workbench"><div class="pn-path"><p class="pn-eyebrow">沿着问题，向前一步</p><h2>${app.title}</h2><ol>${app.steps.map(([id,reason],i) => `<li><button type="button" data-pn-node="${id}" aria-pressed="${selected.id===id}"><small>0${i+1}</small><strong>${esc(byId.get(id).title)}</strong><span>${reason}</span></button></li>`).join("")}</ol></div>
         <aside class="pn-detail" aria-live="polite"><p class="pn-detail-kicker">第 ${selected.chapter} 章 / ${esc(selected.chapterTitle)}</p><h3><small>${esc(selected.id)}</small>${esc(selected.title)}</h3>
           <p>${esc((app.steps.find(([id]) => id===selected.id)||[])[1] || "这也是全书网络中的一个节点。可以直接进入本节，或选择上方的问题，观察另一组知识联系。")}</p>
-          <div class="pn-detail-links"><a href="#/${meta.id}/${selected.id}">阅读本节 <span>↗</span></a>${exercise && exercise.status==='ready' ? `<a href="#/${meta.id}/${exercise.id}/exercises">本章习题 · ${exercise.count} 题 <span>↗</span></a>` : ""}</div>
+          <div class="pn-detail-links"><a href="#/${meta.id}/${selected.id}">阅读本节 <span>↗</span></a>${selectedExercise && selectedExercise.status==='ready' ? `<a href="#/${meta.id}/${selectedExerciseId}/exercises">${sectionExercise ? "本节习题" : "本章习题"} · ${selectedExercise.count} 题 <span>↗</span></a>` : ""}</div>
           <div class="pn-connections"><p class="pn-detail-kicker">与本节相连 · ${neighbors.length} 个联系</p>${neighbors.map((edge) => {
             const other=byId.get(edge.from===selected.id ? edge.to : edge.from);
             return `<button type="button" data-pn-node="${other.id}"><strong>${esc(other.id+' '+other.title)} <span>↗</span></strong><span>${esc(edge.reason)}</span></button>`;
           }).join("")}</div>
           <p class="pn-detail-kicker">本节收录 ${selected.count} 条 · 书内 p.${esc(selected.pages)}</p>
         </aside></section>
-      <section class="pn-practice" aria-label="已整理的章末习题">${practice.map((ch) => `<div class="bh-chapter-exercises"><a class="pn-practice-card" href="#/${meta.id}/${ch.exercises.id}/exercises"><small>把理解，交给一道题</small><h3>第 ${ch.no} 章 · ${esc(ch.title)}</h3><p>${ch.exercises.count} 道原书习题 / ${ch.exercises.groups.length} 个主题</p><span>进入练习 ↗</span></a><ul class="bh-exercise-topics">${ch.exercises.groups.map((g) => `<li><a href="#/${meta.id}/${ch.exercises.id}/exercises/topic-${g.id}">${esc(g.title)}<span>${g.count} 题</span></a></li>`).join("")}</ul></div>`).join("")}</section>
+      <section class="pn-practice" aria-label="已整理的习题">${practice.map((p) => `<div class="bh-chapter-exercises"><a class="pn-practice-card" href="${p.href}"><small>${esc(p.kicker)}</small><h3>${esc(p.title)}</h3><p>${p.count} 道原书习题${p.groups.length ? ` / ${p.groups.length} 个主题` : ""}</p><span>进入练习 ↗</span></a>${p.groups.length ? `<ul class="bh-exercise-topics">${p.groups.map((g) => `<li><a href="${p.href}/topic-${g.id}">${esc(g.title)}<span>${g.count} 题</span></a></li>`).join("")}</ul>` : ""}</div>`).join("")}</section>
       <p class="pn-footer">这是一张问题导向的阅读地图，连线不表示严格的先修关系。完整目录始终在左侧。</p>
     </div>`;
   }

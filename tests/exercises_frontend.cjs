@@ -264,9 +264,9 @@ async function main() {
   assert.ok(pickApp.clipboard.at(-1).includes(firstItem.title || firstItem.type));
 
   // 习题页也接同一套多选复制。
-  const exPickApp = await start({ hash: "#/gailv/chapter-2/exercises" });
-  const exItem = readJSON("gailv-exercises.json").sections["chapter-2"].items[0];
-  const exKey = `gailv/chapter-2/exercises/${exItem.anchor}`;
+  const exPickApp = await start({ hash: "#/gailv/chapter-3/exercises" });
+  const exItem = readJSON("gailv-exercises.json").sections["chapter-3"].items[0];
+  const exKey = `gailv/chapter-3/exercises/${exItem.anchor}`;
   const exMode = new Element(); exMode.dataset.selectMode = "";
   exMode.closest = (selector) => selector === "[data-select-mode]" ? exMode : null;
   await exPickApp.document.events.click({ target: exMode });
@@ -354,14 +354,14 @@ async function checkProbabilityChapters() {
     .filter((record) => record.status === "ready")
     .reduce((sum, record) => sum + record.count, 0);
   assert.equal(probability.exercise_count, total);
-  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 28);
+  assert.equal(chapters.reduce((sum, chapter) => sum + chapter.exercises.groups.length, 0), 19);
   assert.equal(readJSON("search.json").filter((entry) => entry[0] === "gailv" && entry[3] === "习题").length, total);
   const bundle = fs.readFileSync(path.join(site, "data", "gailv.md"), "utf8");
   assert.ok(bundle.includes("# 概率论"), "Book bundle must start with the title");
   assert.ok(bundle.includes("**习题 1**"), "Book bundle must contain exercises");
   assert.ok(bundle.includes("## 第2章"), "Book bundle must keep chapter order");
 
-  const app = await start({ hash: "#/gailv/chapter-2/exercises" });
+  const app = await start({ hash: "#/gailv/chapter-3/exercises" });
   assert.deepEqual(app.requests, ["data/books.json", "data/gailv-exercises.json"]);
   const itemAnchors = () => Array.from(app.html().matchAll(/data-anchor="([^"]+)"/g), (match) => match[1]);
   for (const chapter of chapters) {
@@ -388,6 +388,20 @@ async function checkProbabilityChapters() {
       for (const sid of group.sections) {
         assert.ok(chapter.sections.some((section) => section.id === sid), `${group.id} links to unknown section ${sid}`);
       }
+    }
+
+    // Fully assigned chapters have no chapter exercise page; each section owns its questions.
+    if (info.status !== "ready") {
+      for (const sec of chapter.sections) {
+        if (sec.exercises.status !== "ready") continue;
+        await app.navigate(`#/gailv/${sec.id}`);
+        assert.ok(app.html().includes(`href="#/gailv/${sec.id}/exercises\"`));
+        assert.ok(app.html().includes(`习题 ${sec.exercises.count} 题`));
+        await app.navigate(`#/gailv/${sec.id}/exercises`);
+        assert.equal(app.location.hash, `#/gailv/${sec.id}/exercises`);
+        assert.equal(itemAnchors().length, sec.exercises.count);
+      }
+      continue;
     }
 
     await app.navigate(`#/gailv/${info.id}/exercises`);
@@ -448,29 +462,29 @@ async function checkProbabilityChapters() {
     assert.match(app.html(), /class="exercise-items"/);
   }
 
-  // Chapter 5's density group contains nonconsecutive original numbers.
-  const density = data["chapter-5"].groups.find((group) => group.id === "density");
-  assert.ok(density.numbers.some((number, i) => i && number !== density.numbers[i - 1] + 1));
-  await app.navigate("#/gailv/chapter-5/exercises/topic-density");
-  assert.deepEqual(itemAnchors(), data["chapter-5"].items.filter((item) => density.numbers.includes(parseInt(item.number, 10))).map((item) => item.anchor));
-  assert.equal(itemAnchors().length, 11, "One topic is a whole page without secondary pagination");
+  // Section 5.3 contains nonconsecutive original numbers after per-question assignment.
+  const density = data["5.3"];
+  assert.ok(density.items.some((item, i) => i && parseInt(item.number, 10) !== parseInt(density.items[i - 1].number, 10) + 1));
+  await app.navigate("#/gailv/5.3/exercises");
+  assert.deepEqual(itemAnchors(), density.items.map((item) => item.anchor));
+  assert.equal(itemAnchors().length, 11, "Density section keeps all assigned questions");
 
-  const hit = readJSON("search.json").find((entry) => entry[0] === "gailv" && entry[1] === "chapter-2" && entry[4] === "21");
+  const hit = readJSON("search.json").find((entry) => entry[0] === "gailv" && entry[1] === "chapter-3" && entry[4] === "21");
   assert.ok(hit);
-  const question21 = data["chapter-2"].items.find((item) => item.number === "21");
-  await app.navigate("#/gailv/chapter-2/exercises/topic-events");
+  const question21 = data["chapter-3"].items.find((item) => item.number === "21");
+  await app.navigate("#/gailv/chapter-3/exercises/topic-discrete-distributions");
   const searchTerm = hit[7].slice(-50);
   await app.search(searchTerm);
   assert.ok(app.html().includes(`href="#/${hit[0]}/${hit[1]}/${hit[2]}\"`));
   const sourceLabels = Array.from(app.html().matchAll(/<span class="hit-src">([^<]*)<\/span>/g), (match) => match[1]);
-  assert.ok(sourceLabels.some((label) => label.includes("第2章")));
+  assert.ok(sourceLabels.some((label) => label.includes("第3章")));
   assert.ok(sourceLabels.every((label) => !label.includes("chapter-")), "Search results must display chapter names, not technical route IDs");
   await app.navigate(`#/${hit[0]}/${hit[1]}/${hit[2]}`);
-  assert.ok(app.html().includes("/exercises/topic-distributions\" aria-current=\"page\""));
-  assert.ok(app.jumps.includes("i-gailv-chapter-2/exercises-习题-21"));
+  assert.ok(app.html().includes("/exercises/topic-discrete-distributions\" aria-current=\"page\""));
+  assert.ok(app.jumps.includes("i-gailv-chapter-3/exercises-习题-21"));
   await app.search(searchTerm);
   await app.search("");
-  assert.ok(app.html().includes("/exercises/topic-distributions\" aria-current=\"page\""));
+  assert.ok(app.html().includes("/exercises/topic-discrete-distributions\" aria-current=\"page\""));
   assert.ok(app.document.body.classList.contains("exercise-mode"));
   await app.key("r");
   assert.match(app.html(), /class="exercise-items"/);
