@@ -602,7 +602,26 @@
     const side = position & 1 ? "right" : "left";
     const inset = 1 + ((position >>> 1) % 2);
     const height = 22 + ((position >>> 3) % 57);
-    return `<span class="item-starlight" aria-hidden="true" style="${side}:${inset}px;top:${height}%">✦</span>`;
+    const hue = Math.floor(Math.random() * 360);
+    const duration = 4 + ((position >>> 10) % 40) / 10;
+    const delay = -((position >>> 16) % 40) / 10;
+    const peak = 1.04 + ((position >>> 22) % 9) / 100;
+    return `<span class="item-starlight" aria-hidden="true" style="${side}:${inset}px;top:${height}%;--star-hue:${hue};--star-duration:${duration}s;--star-delay:${delay}s;--star-peak:${peak}">✦</span>`;
+  }
+
+  function watchStarlight() {
+    if (typeof IntersectionObserver === "undefined" || typeof MutationObserver === "undefined") return;
+    const view = $("#view");
+    const visible = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle("starlight-visible", isIntersecting);
+      }
+    });
+    // The views replace their top-level content when rendering a new batch or page.
+    new MutationObserver(() => {
+      visible.disconnect();
+      view.querySelectorAll(".item").forEach((item) => visible.observe(item));
+    }).observe(view, { childList: true });
   }
 
   function itemHtml(it, opts = {}) {
@@ -1848,6 +1867,7 @@
   });
 
   /* ---------------- 启动 ---------------- */
+  watchStarlight();
   loadBooks()
     .then(() => {
       const qs = new URLSearchParams(location.search);

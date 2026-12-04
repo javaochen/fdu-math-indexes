@@ -748,19 +748,30 @@ kbd {
 /* 内容区使用中性边界；当前节仅保留一条实色定位线。 */
 .item { position: relative; overflow: hidden; }
 .item-starlight {
+  --star-lightness: 33%;
+  --star-glow: hsl(var(--star-hue) 85% 68% / .8);
   position: absolute; display: grid; place-items: center;
   width: 12px; height: 12px; transform: translateY(-50%);
   pointer-events: none; user-select: none;
-  color: #946115;
+  color: hsl(var(--star-hue) 63% var(--star-lightness));
   font: 13px/1 system-ui, sans-serif;
-  text-shadow: 0 0 3px #f7c967, 0 0 8px #edb34f;
+  text-shadow: 0 0 3px var(--star-glow), 0 0 8px var(--star-glow);
 }
 .item:is(:hover, :focus-within) .item-starlight {
-  text-shadow: 0 0 2px #ffe6a1, 0 0 7px #f7c357, 0 0 11px #edb34f;
+  text-shadow: 0 0 2px var(--star-glow), 0 0 7px var(--star-glow), 0 0 11px var(--star-glow);
 }
-:root[data-theme="dark"] .item-starlight { color: #ffe2a2; }
+:root[data-theme="dark"] .item-starlight { --star-lightness: 82%; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .item-starlight { color: #ffe2a2; }
+  :root:not([data-theme="light"]) .item-starlight { --star-lightness: 82%; }
+}
+@keyframes star-pulse {
+  0%, 100% { transform: translateY(-50%) scale(.86); }
+  46% { transform: translateY(-50%) scale(var(--star-peak)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item.starlight-visible > .item-starlight {
+    animation: star-pulse var(--star-duration) var(--star-delay) ease-in-out infinite;
+  }
 }
 @media (forced-colors: active) {
   .item-starlight { display: none; }
