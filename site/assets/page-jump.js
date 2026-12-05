@@ -34,8 +34,10 @@
 
   function setupTabs(books, items, dialog, options) {
     const region = document.getElementById("page-tabs");
-    const pin = document.getElementById("pin-page");
     const list = document.getElementById("page-tab-list");
+    const bar = document.getElementById("open-pages");
+    const barList = document.getElementById("open-page-list");
+    const newTab = document.getElementById("new-page-tab");
     const storageKey = "fduMath.pageTabs";
     const titles = new Map(items.map(item => [pageKey(item.href), `${item.book} · ${item.label}`]));
     for (const book of books) {
@@ -61,6 +63,14 @@
     let ready = false;
     let revision = 0;
     let restoring = "";
+    let currentTab = "#/";
+    let closedHere = "";
+
+    function tabKey(key) {
+      if (saved.has(key) || titles.has(key)) return key;
+      const parent = key.slice(0, key.lastIndexOf("/"));
+      return titleFor(key) ? parent : key;
+    }
 
     function persist() {
       try { sessionStorage.setItem(storageKey, JSON.stringify([...saved])); } catch (_) { /* In-memory tabs remain usable. */ }
@@ -78,49 +88,64 @@
     }
 
     function remember() {
-      if (!ready || !options.canPin() || !saved.has(current)) return;
-      saved.set(current, readingPosition());
+      if (!ready || !options.canPin() || !saved.has(currentTab)) return;
+      saved.set(currentTab, { ...readingPosition(), href: current });
       persist();
     }
 
     function paint() {
-      const pinnable = ready && options.canPin() && Boolean(titleFor(current));
-      region.hidden = !pinnable && !saved.size;
-      pin.hidden = !pinnable;
-      pin.disabled = saved.has(current);
-      pin.textContent = pin.disabled ? "此页已保留" : "保留此页";
-      list.innerHTML = [...saved.keys()].map(key => {
+      const active = ready && options.canPin() ? currentTab : "";
+      region.hidden = bar.hidden = !saved.size;
+      const html = [...saved.keys()].map(key => {
         const title = esc(titleFor(key));
-        return `<li><a href="${esc(key)}" title="${title}"${pinnable && key === current ? ' aria-current="page"' : ""}>${title}</a><button type="button" data-close-tab="${esc(key)}" aria-label="关闭标签页：${title}">×</button></li>`;
+        const href = saved.get(key).href;
+        return `<li><a href="${esc(typeof href === "string" && pageKey(href) === href && titleFor(href) ? href : key)}" data-page-tab="${esc(key)}" title="${title}"${key === active ? ' aria-current="page"' : ""}>${title}</a><button type="button" data-close-tab="${esc(key)}" aria-label="关闭标签页：${title}">×</button></li>`;
       }).join("");
+      if (dialog.open) list.innerHTML = html;
+      const scroll = barList.scrollLeft;
+      const hadFocus = barList.contains(document.activeElement);
+      barList.innerHTML = html;
+      barList.scrollLeft = scroll;
+      const selected = barList.querySelector('[aria-current="page"]');
+      if (selected) {
+        const outer = barList.getBoundingClientRect(), inner = selected.parentElement.getBoundingClientRect();
+        if (inner.left < outer.left) barList.scrollLeft += inner.left - outer.left;
+        else if (inner.right > outer.right) barList.scrollLeft += inner.right - outer.right;
+        if (hadFocus) selected.focus({ preventScroll: true });
+      }
     }
 
-    pin.addEventListener("click", () => {
-      if (!ready || !titleFor(current) || !options.canPin()) return;
-      saved.set(current, readingPosition());
-      persist();
-      paint();
-      list.querySelector('[aria-current="page"]')?.focus();
-    });
-    list.addEventListener("click", event => {
+    newTab.addEventListener("click", () => document.getElementById("jump-btn").click());
+
+    function handleTabClick(event) {
       const close = event.target.closest("[data-close-tab]");
       if (close) {
-        saved.delete(close.dataset.closeTab);
+        const key = close.dataset.closeTab;
+        const keys = [...saved.keys()];
+        const index = keys.indexOf(key);
+        const neighbor = keys[index + 1] || keys[index - 1];
+        saved.delete(key);
+        if (key === currentTab) closedHere = current;
         persist();
         paint();
-        (list.querySelector("a") || (pin.hidden ? dialog.querySelector("#jump-query") : pin))?.focus();
+        const links = [...event.currentTarget.querySelectorAll("[data-page-tab]")];
+        const nearby = links.find(link => link.dataset.pageTab === neighbor);
+        if (key === currentTab && nearby) nearby.click();
+        else (nearby || document.getElementById(dialog.open ? "jump-query" : "jump-btn"))?.focus({ preventScroll: true });
         return;
       }
       const link = event.target.closest("a");
       if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      dialog.close();
-      if (ready && pageKey(link.hash) === current && options.canPin()) return;
+      if (dialog.open) dialog.close();
+      if (ready && link.dataset.pageTab === currentTab && options.canPin()) return;
       remember();
       ready = false;
-      restoring = pageKey(link.hash);
+      restoring = link.dataset.pageTab;
       options.open(link.hash);
-    });
+    }
+    list.addEventListener("click", handleTabClick);
+    barList.addEventListener("click", handleTabClick);
     window.addEventListener("pagehide", remember);
 
     return {
@@ -128,18 +153,29 @@
       remember,
       begin(hash) {
         const next = pageKey(hash);
-        if (next !== current) remember();
+        if (next !== current) {
+          remember();
+          closedHere = "";
+        }
         current = next;
-        if (restoring !== next) restoring = "";
+        currentTab = tabKey(next);
+        if (restoring !== currentTab) restoring = "";
         ready = false;
+        if (current.startsWith("#/search/")) paint();
         return ++revision;
       },
       complete(token) {
         if (token !== revision) return;
         ready = true;
-        if (restoring !== current) return;
+        if (options.canPin() && titleFor(currentTab) && current !== closedHere) {
+          const previous = saved.get(currentTab);
+          saved.set(currentTab, { ...previous, top: previous?.top ?? window.scrollY, href: current });
+          persist();
+        }
+        paint();
+        if (restoring !== currentTab) return;
         restoring = "";
-        const position = saved.get(current);
+        const position = saved.get(currentTab);
         if (!position) return;
         const item = position.item && document.getElementById(position.item);
         const top = item && Number.isFinite(position.offset)
@@ -166,7 +202,7 @@
     }
     trigger.addEventListener('click',()=>{
       if(window.SiteDrawer) window.SiteDrawer.close(false);
-      paint();tabs?.paint();dialog.showModal();trigger.setAttribute('aria-expanded','true');input.focus();
+      paint();dialog.showModal();tabs?.paint();trigger.setAttribute('aria-expanded','true');input.focus();
     });
     input.addEventListener('input',paint);select.addEventListener('change',paint);
     results.addEventListener('click',event=>{if(event.target.closest('a[href]'))dialog.close();});

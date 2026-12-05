@@ -1845,7 +1845,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel, #page-tabs, #study-dialog, #study-pick, #study-index-btn, [data-study-key], [data-study-level]")) b.blur();
+    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-index-btn, [data-study-key], [data-study-level]")) b.blur();
   });
 
   const srcBtn = $("#src-btn");
