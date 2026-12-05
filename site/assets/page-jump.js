@@ -38,6 +38,8 @@
     const bar = document.getElementById("open-pages");
     const barList = document.getElementById("open-page-list");
     const newTab = document.getElementById("new-page-tab");
+    const closeOthers = document.getElementById("close-other-tabs");
+    const trigger = document.getElementById("jump-btn");
     const storageKey = "fduMath.pageTabs";
     const titles = new Map(items.map(item => [pageKey(item.href), `${item.book} · ${item.label}`]));
     for (const book of books) {
@@ -51,7 +53,7 @@
       return `${titles.get(parent)} · ${decodeURIComponent(key.slice(end + 1))}`;
     }
 
-    const saved = new Map();
+    let saved = new Map();
     try {
       for (const [key, position] of JSON.parse(sessionStorage.getItem(storageKey) || "[]")) {
         if (typeof key === "string" && key === pageKey(key) && titleFor(key) && Number.isFinite(position?.top)) {
@@ -65,6 +67,8 @@
     let restoring = "";
     let currentTab = "#/";
     let closedHere = "";
+    let choosingNew = false;
+    let newDestination = "";
 
     function tabKey(key) {
       if (saved.has(key) || titles.has(key)) return key;
@@ -88,18 +92,19 @@
     }
 
     function remember() {
-      if (!ready || !options.canPin() || !saved.has(currentTab)) return;
+      if (!ready || !options.canPin() || !titleFor(current) || !saved.has(currentTab)) return;
       saved.set(currentTab, { ...readingPosition(), href: current });
       persist();
     }
 
     function paint() {
-      const active = ready && options.canPin() ? currentTab : "";
-      region.hidden = bar.hidden = !saved.size;
+      const active = ready && options.canPin() && titleFor(current) ? currentTab : "";
+      region.hidden = !saved.size;
+      bar.hidden = !saved.size && !titleFor(current);
+      closeOthers.hidden = saved.size < 2 || !saved.has(active);
       const html = [...saved.keys()].map(key => {
         const title = esc(titleFor(key));
-        const href = saved.get(key).href;
-        return `<li><a href="${esc(typeof href === "string" && pageKey(href) === href && titleFor(href) ? href : key)}" data-page-tab="${esc(key)}" title="${title}"${key === active ? ' aria-current="page"' : ""}>${title}</a><button type="button" data-close-tab="${esc(key)}" aria-label="关闭标签页：${title}">×</button></li>`;
+        return `<li><a href="${esc(tabHref(key))}" data-page-tab="${esc(key)}" title="${title}"${key === active ? ' aria-current="page"' : ""}>${title}</a><button type="button" data-close-tab="${esc(key)}" aria-label="关闭标签页：${title}">×</button></li>`;
       }).join("");
       if (dialog.open) list.innerHTML = html;
       const scroll = barList.scrollLeft;
@@ -115,42 +120,95 @@
       }
     }
 
-    newTab.addEventListener("click", () => document.getElementById("jump-btn").click());
+    function tabHref(key) {
+      const href = saved.get(key)?.href;
+      return typeof href === "string" && pageKey(href) === href && titleFor(href) ? href : key;
+    }
+
+    function openNew() {
+      choosingNew = true;
+      if (dialog.open) {
+        heading();
+        document.getElementById("jump-query").focus();
+      } else trigger.click();
+    }
+
+    function heading() {
+      document.getElementById("jump-title").textContent = choosingNew ? "新建标签页" : "快速跳转";
+    }
+
+    function openSaved(key) {
+      if (dialog.open) dialog.close();
+      if (ready && key === currentTab && titleFor(current) && options.canPin()) return;
+      remember();
+      ready = false;
+      restoring = key;
+      options.open(tabHref(key));
+    }
+
+    function closeTab(key, source = barList) {
+      if (!saved.has(key)) return;
+      const keys = [...saved.keys()];
+      const index = keys.indexOf(key);
+      const neighbor = keys[index + 1] || keys[index - 1];
+      saved.delete(key);
+      if (key === currentTab) closedHere = current;
+      persist();
+      paint();
+      if (key === currentTab && neighbor) openSaved(neighbor);
+      else {
+        const nearby = [...source.querySelectorAll("[data-page-tab]")]
+          .find(link => link.dataset.pageTab === neighbor);
+        (nearby || document.getElementById(dialog.open ? "jump-query" : "jump-btn"))?.focus({ preventScroll: true });
+      }
+    }
 
     function handleTabClick(event) {
       const close = event.target.closest("[data-close-tab]");
-      if (close) {
-        const key = close.dataset.closeTab;
-        const keys = [...saved.keys()];
-        const index = keys.indexOf(key);
-        const neighbor = keys[index + 1] || keys[index - 1];
-        saved.delete(key);
-        if (key === currentTab) closedHere = current;
-        persist();
-        paint();
-        const links = [...event.currentTarget.querySelectorAll("[data-page-tab]")];
-        const nearby = links.find(link => link.dataset.pageTab === neighbor);
-        if (key === currentTab && nearby) nearby.click();
-        else (nearby || document.getElementById(dialog.open ? "jump-query" : "jump-btn"))?.focus({ preventScroll: true });
-        return;
-      }
-      const link = event.target.closest("a");
+      if (close) { closeTab(close.dataset.closeTab, event.currentTarget); return; }
+      const link = event.target.closest("[data-page-tab]");
       if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
-      if (dialog.open) dialog.close();
-      if (ready && link.dataset.pageTab === currentTab && options.canPin()) return;
-      remember();
-      ready = false;
-      restoring = link.dataset.pageTab;
-      options.open(link.hash);
+      openSaved(link.dataset.pageTab);
     }
+    newTab.addEventListener("click", openNew);
+    closeOthers.addEventListener("click", () => {
+      if (!saved.has(currentTab)) return;
+      remember();
+      saved = new Map([[currentTab, saved.get(currentTab)]]);
+      persist();
+      paint();
+      list.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+    });
     list.addEventListener("click", handleTabClick);
     barList.addEventListener("click", handleTabClick);
     window.addEventListener("pagehide", remember);
+    window.addEventListener("keydown", event => {
+      if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat ||
+          event.target.matches?.("input, textarea, select, [contenteditable]")) return;
+      if (document.querySelector("dialog[open]:not(#quick-jump)")) return;
+      const keys = [...saved.keys()];
+      const index = keys.indexOf(currentTab);
+      const adjacent = event.code === "ArrowLeft" ? keys[index - 1] : keys[index + 1];
+      if (event.code === "KeyN") openNew();
+      else if (event.code === "KeyW" && index >= 0) closeTab(currentTab);
+      else if (["ArrowLeft", "ArrowRight"].includes(event.code) && adjacent) openSaved(adjacent);
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
 
     return {
       paint,
       remember,
+      heading,
+      cancelNew() { choosingNew = false; },
+      choose(event, link) {
+        if (!choosingNew || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        newDestination = pageKey(link.hash);
+        options.open(link.hash);
+      },
       begin(hash) {
         const next = pageKey(hash);
         if (next !== current) {
@@ -158,8 +216,8 @@
           closedHere = "";
         }
         current = next;
-        currentTab = tabKey(next);
-        if (restoring !== currentTab) restoring = "";
+        if (restoring !== tabKey(next)) restoring = "";
+        if (newDestination !== next) newDestination = "";
         ready = false;
         if (current.startsWith("#/search/")) paint();
         return ++revision;
@@ -167,9 +225,19 @@
       complete(token) {
         if (token !== revision) return;
         ready = true;
-        if (options.canPin() && titleFor(currentTab) && current !== closedHere) {
-          const previous = saved.get(currentTab);
-          saved.set(currentTab, { ...previous, top: previous?.top ?? window.scrollY, href: current });
+        const explicitNew = current === newDestination;
+        newDestination = "";
+        if (options.canPin() && titleFor(current) && (current !== closedHere || explicitNew)) {
+          const nextTab = tabKey(current);
+          const previous = saved.get(nextTab);
+          const position = { ...previous, top: previous?.top ?? window.scrollY, href: current };
+          if (!explicitNew && !restoring && !previous && saved.has(currentTab)) {
+            saved = new Map([...saved].map(([key, value]) =>
+              key === currentTab ? [nextTab, position] : [key, value]));
+          } else {
+            saved.set(nextTab, position);
+          }
+          currentTab = nextTab;
           persist();
         }
         paint();
@@ -202,11 +270,14 @@
     }
     trigger.addEventListener('click',()=>{
       if(window.SiteDrawer) window.SiteDrawer.close(false);
-      paint();dialog.showModal();tabs?.paint();trigger.setAttribute('aria-expanded','true');input.focus();
+      paint();tabs?.heading();dialog.showModal();tabs?.paint();trigger.setAttribute('aria-expanded','true');input.focus();
     });
     input.addEventListener('input',paint);select.addEventListener('change',paint);
-    results.addEventListener('click',event=>{if(event.target.closest('a[href]'))dialog.close();});
-    dialog.addEventListener('close',()=>{trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});});
+    results.addEventListener('click',event=>{
+      const link = event.target.closest('a[href]');
+      if (link) { tabs?.choose(event, link); dialog.close(); }
+    });
+    dialog.addEventListener('close',()=>{tabs?.cancelNew();trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});});
     dialog.addEventListener('click',event=>{
       if(event.target!==dialog) return;
       const r=dialog.getBoundingClientRect();
