@@ -276,7 +276,17 @@
     const data = await res.json();
     SITE = data.site || SITE;
     BOOKS = data.books || [];
-    if (window.PageJump) window.PageJump.init(BOOKS);
+    if (window.PageJump) window.PageJump.init(BOOKS, {
+      canPin: () => exerciseView || mode === "read",
+      open: (hash) => {
+        clearTimeout(timer);
+        mode = "read";
+        document.querySelectorAll(".mode[data-mode]").forEach((button) =>
+          button.classList.toggle("active", button.dataset.mode === mode));
+        if (hash !== location.hash) location.hash = hash;
+        else route();
+      },
+    });
     if (window.StudyMarks) window.StudyMarks.setBooks(BOOKS);
     document.title = SITE.title;
     buildBooks();
@@ -1200,6 +1210,7 @@
     setBookBackground({ id: "none" });
     lastSearch = q;
     const h = `#/search/${encodeURIComponent(q)}`;
+    window.PageJump?.beginTabPage?.(h);
     if (location.hash !== h) {
       const fromSearch = location.hash.startsWith("#/search/");
       if (fromSearch) history.replaceState(null, "", h);
@@ -1456,6 +1467,15 @@
   }
 
   async function route() {
+    const tabPage = window.PageJump?.beginTabPage?.(location.hash);
+    try {
+      await renderRoute();
+    } finally {
+      window.PageJump?.completeTabPage?.(tabPage);
+    }
+  }
+
+  async function renderRoute() {
     const token = ++loadToken;
     updateDataLink();
     setTopbarCopy(null);
@@ -1673,6 +1693,7 @@
       if (exerciseView) return;
       const m = b.dataset.mode;
       if (!m) return;
+      window.PageJump?.rememberTabPage?.();
       mode = m;
       document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === m));
       if (m === "random") renderRandom();
@@ -1760,6 +1781,7 @@
     }
     if (e.key === "s") { e.preventDefault(); setSrcAll(!srcAll); return; }
     if (e.key === "r") {
+      window.PageJump?.rememberTabPage?.();
       mode = "random";
       document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === "random"));
       renderRandom();
@@ -1823,7 +1845,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel, #study-dialog, #study-pick, #study-index-btn, [data-study-key], [data-study-level]")) b.blur();
+    if (b && !b.closest("#look-panel, #page-tabs, #study-dialog, #study-pick, #study-index-btn, [data-study-key], [data-study-level]")) b.blur();
   });
 
   const srcBtn = $("#src-btn");

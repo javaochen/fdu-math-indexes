@@ -8,7 +8,7 @@
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="description" content="本科数学教材中定义、定理、命题与例的索引，正文只含陈述，习题按节独立阅读，不附解答。">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=starlight-3">
+<link rel="stylesheet" href="assets/style.css?v=page-tabs-1">
 </head>
 <body>
 <div id="app">
@@ -34,7 +34,7 @@
     <header id="topbar">
       <button id="menu-btn" class="icon-btn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">☰</button>
       <div id="crumbs" class="crumbs"></div>
-      <button id="jump-btn" class="ghost-toggle" type="button" aria-haspopup="dialog" aria-controls="quick-jump" aria-expanded="false">跳转</button>
+      <button id="jump-btn" class="ghost-toggle" type="button" aria-label="跳转和标签页" aria-haspopup="dialog" aria-controls="quick-jump" aria-expanded="false">跳转</button>
       <div class="modes" role="group" aria-label="显示模式">
         <button class="mode" data-mode="read" type="button">阅读</button>
         <button class="mode" data-mode="card" type="button">卡片</button>
@@ -68,6 +68,10 @@
 
 <dialog id="quick-jump" aria-labelledby="jump-title">
   <header class="jump-head"><div><h2 id="jump-title">快速跳转</h2><p>所有书的小节标题与已录入习题入口</p></div><form method="dialog"><button type="submit" class="ghost-toggle" aria-label="关闭快速跳转">×</button></form></header>
+  <section id="page-tabs" aria-labelledby="page-tabs-title" hidden>
+    <div class="page-tabs-head"><h3 id="page-tabs-title">标签页</h3><button id="pin-page" class="ghost-toggle" type="button">保留此页</button></div>
+    <ul id="page-tab-list"></ul>
+  </section>
   <div class="jump-filters"><label class="jump-book-label">书籍<select id="jump-book" aria-label="选择书籍"></select></label><input id="jump-query" type="search" aria-label="筛选页面标题" placeholder="输入书名、节号或页面标题" autocomplete="off"></div>
   <p id="jump-count" role="status"></p><nav id="jump-results" aria-label="页面跳转结果"></nav>
 </dialog>
@@ -100,8 +104,8 @@
 <script src="vendor/katex/contrib/copy-tex.min.js"></script>
 <script src="assets/probability-network.js"></script>
 <script src="assets/drawer.js"></script>
-<script src="assets/page-jump.js"></script>
+<script src="assets/page-jump.js?v=page-tabs-1"></script>
 <script src="assets/study-marks.js"></script>
-<script src="assets/app.js?v=starlight-3"></script>
+<script src="assets/app.js?v=page-tabs-1"></script>
 </body>
 </html>
