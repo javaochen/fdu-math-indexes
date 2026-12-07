@@ -282,19 +282,19 @@ async function main() {
   await cardApp.copySection();
   assert.equal(cardApp.clipboard.at(-1), expectedSectionText(dense));
 
-  // Keyboard: j/k and [ / ] flip sections; g opens the quick-jump dialog.
+  // Keyboard and footer use one sequence for statements and exercises.
   const jApp = await start({ hash: "#/fanhan/1.1" });
   await jApp.key("j");
-  assert.equal(jApp.location.hash, "#/fanhan/1.2");
+  assert.equal(jApp.location.hash, "#/fanhan/1.1/exercises");
   const kApp = await start({ hash: "#/fanhan/1.2" });
   await kApp.key("k");
-  assert.equal(kApp.location.hash, "#/fanhan/1.1");
+  assert.equal(kApp.location.hash, "#/fanhan/1.1/exercises");
   const brApp = await start({ hash: "#/fanhan/1.1" });
   await brApp.key("]");
-  assert.equal(brApp.location.hash, "#/fanhan/1.2");
+  assert.equal(brApp.location.hash, "#/fanhan/1.1/exercises");
   await brApp.navigate("#/fanhan/1.2");
   await brApp.key("[");
-  assert.equal(brApp.location.hash, "#/fanhan/1.1");
+  assert.equal(brApp.location.hash, "#/fanhan/1.1/exercises");
   const gApp = await start({ hash: "#/fanhan/1.1" });
   let jumped = false;
   gApp.element("#jump-btn").events.click = () => { jumped = true; };
@@ -302,7 +302,22 @@ async function main() {
   assert.ok(jumped, "g must open the quick-jump dialog");
   const exNav = await start({ hash: "#/fanhan/1.1/exercises" });
   await exNav.key("j");
-  assert.equal(exNav.location.hash, "#/fanhan/1.2/exercises");
+  assert.equal(exNav.location.hash, "#/fanhan/1.2");
+  assert.match(exNav.html(), /href="#\/fanhan\/1\.2" rel="next"/);
+  const emptyNav = await start({ hash: "#/gaodai/1.1" });
+  await emptyNav.key("ArrowRight");
+  assert.equal(emptyNav.location.hash, "#/gaodai/1.2", "Skip unrecorded exercises");
+  const mixed = await start({ hash: "#/gailv/4.5/exercises" });
+  await mixed.key("ArrowRight");
+  const mixedPage = "#/gailv/chapter-4/exercises/topic-mixed";
+  assert.equal(mixed.location.hash, mixedPage, "The chapter's mixed exercises follow its final section");
+  assert.match(mixed.html(), /href="#\/gailv\/chapter-4\/exercises\/topic-mixed" rel="next"/);
+  await mixed.navigate(mixedPage);
+  await mixed.key("ArrowRight");
+  assert.equal(mixed.location.hash, "#/gailv/5.1");
+  await mixed.navigate("#/gailv/5.1");
+  await mixed.key("ArrowLeft");
+  assert.equal(mixed.location.hash, mixedPage, "Reverse navigation visits the same pages");
 
   // The topbar button mirrors the section/exercise action and hides elsewhere.
   const topApp = await start({ hash: "#/fanhan/1.1" });

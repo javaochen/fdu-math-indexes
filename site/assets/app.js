@@ -426,7 +426,7 @@
     if (s.scope === "chapter") {
       const label = exerciseInfo(s).mixed ? "综合习题" : "本章习题";
       return `<nav class="section-tabs" aria-label="本章内容">
-        <a href="${esc(sectionUrl(s.book.id, s.id))}"${exercises ? "" : ' aria-current="page"'}>本章正文</a>
+        <a href="${esc(sectionUrl(s.book.id, s.id))}"${exercises ? "" : ' aria-current="page"'}>返回本章</a>
         <a href="${esc(sectionUrl(s.book.id, s.id, true))}"${exercises ? ' aria-current="page"' : ""}>${label}</a>
       </nav>`;
     }
@@ -816,16 +816,59 @@
     });
   }
 
-  // 节末的上一节/下一节与进度，配合 j/k 翻节。
-  function sectionNav(s) {
-    const sections = (s.book.chapters || []).flatMap((ch) => ch.sections);
-    const i = sections.findIndex((x) => x.id === s.id);
-    if (i < 0) return "";
-    const prev = sections[i - 1], next = sections[i + 1];
-    return `<nav class="section-nav" aria-label="节导航">
-      ${prev ? `<a class="nav-prev" href="${esc(sectionUrl(s.book.id, prev.id))}">← ${esc(prev.id)} ${esc(prev.title)}</a>` : "<span></span>"}
-      <span class="nav-count">${i + 1} / ${sections.length}</span>
-      ${next ? `<a class="nav-next" href="${esc(sectionUrl(s.book.id, next.id))}">${esc(next.id)} ${esc(next.title)} →</a>` : "<span></span>"}
+  const readingOrders = new WeakMap();
+
+  function readingOrder(book) {
+    if (readingOrders.has(book)) return readingOrders.get(book);
+    const pages = [];
+    for (const chapter of book.chapters || []) {
+      for (const section of chapter.sections) {
+        const title = `${section.id} ${section.title}`;
+        pages.push({ href: sectionUrl(book.id, section.id), title, chapter: chapter.no });
+        if (exerciseInfo(section).status === "ready" && !exerciseInfo(section).chapter_id) {
+          pages.push({ href: sectionUrl(book.id, section.id, true), title: `${title} · 习题`, chapter: chapter.no });
+        }
+      }
+      const info = exerciseInfo(chapter);
+      if (info.status !== "ready") continue;
+      const id = chapterExerciseId(chapter);
+      const title = `第${chapter.no}章 · ${info.mixed ? "综合习题" : "章末习题"}`;
+      if (info.groups?.length) {
+        for (const group of info.groups) {
+          const groupTitle = info.mixed && info.groups.length === 1 ? title : `第${chapter.no}章 · ${group.title}`;
+          pages.push({ href: topicUrl(book.id, id, group.id), title: groupTitle, chapter: chapter.no });
+        }
+      } else {
+        pages.push({ href: sectionUrl(book.id, id, true), title, chapter: chapter.no });
+      }
+    }
+    readingOrders.set(book, pages);
+    return pages;
+  }
+
+  function pageNeighbors(s, exercises) {
+    const pages = readingOrder(s.book);
+    const groups = exercises && s.scope === "chapter" ? exerciseInfo(s).groups : null;
+    const href = groups?.length
+      ? topicUrl(s.book.id, s.id, s.exerciseGroup || groups[0].id)
+      : sectionUrl(s.book.id, s.id, exercises);
+    const index = pages.findIndex(page => page.href === href);
+    if (index >= 0) return { previous: pages[index - 1], next: pages[index + 1], index, total: pages.length };
+    // An old direct link can still show an unrecorded exercise page between these neighbors.
+    if (!exercises) return {};
+    const before = s.scope === "chapter"
+      ? pages.findLastIndex(page => String(page.chapter) === String(s.chapter))
+      : pages.findIndex(page => page.href === sectionUrl(s.book.id, s.id));
+    return before >= 0 ? { previous: pages[before], next: pages[before + 1] } : {};
+  }
+
+  function sectionNav(s, exercises = false) {
+    const { previous, next, index, total } = pageNeighbors(s, exercises);
+    if (!previous && !next) return "";
+    return `<nav class="section-nav" aria-label="阅读翻页">
+      ${previous ? `<a class="nav-prev" href="${esc(previous.href)}" rel="prev">← 上一页 · ${esc(previous.title)}</a>` : "<span></span>"}
+      ${index !== undefined ? `<span class="nav-count">${index + 1} / ${total}</span>` : ""}
+      ${next ? `<a class="nav-next" href="${esc(next.href)}" rel="next">下一页 · ${esc(next.title)} →</a>` : "<span></span>"}
     </nav>`;
   }
 
@@ -928,7 +971,7 @@
           <button class="card-nav card-timer" type="button" data-card-timer aria-pressed="${cardTimer.on}" title="正计时开关">${cardTimer.on ? "停止" : "计时"} ${formatCardTimer(cardTimer.seconds)}</button>
         </div>
         ${itemHtml({ ...it, bookId: b.id, secId: current.id }, { foldable: true, folded: true })}
-        <p class="card-hint">← → 翻动 · 空格 显示/隐藏 · j / k 切节 · Esc 回到阅读</p>
+        <p class="card-hint">← → 翻卡 · 空格 显示/隐藏 · j / k 翻页 · Esc 回到阅读</p>
       </div>`;
     typesetLazy($("#view"));
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(current.id)} 卡片`;
@@ -1327,14 +1370,7 @@
     setPickPage(items, `${s.book.id}/${s.id}/exercises`);
     const currentNumbers = new Set(items.map((it) => it.number));
     const questionIndex = chapterQuestionIndex(s, items);
-    const sections = (s.book.chapters || []).flatMap((ch) => ch.sections);
-    const i = sections.findIndex((sec) => sec.id === s.id);
-    const previous = sections[i - 1], next = sections[i + 1];
-    const navigation = `<nav class="exercise-navigation" aria-label="习题节导航">
-      ${previous ? `<a href="${esc(sectionUrl(s.book.id, previous.id, true))}">← ${esc(previous.id)} 习题</a>` : "<span></span>"}
-      <a href="${esc(sectionUrl(s.book.id, s.id))}">返回本节正文</a>
-      ${next ? `<a href="${esc(sectionUrl(s.book.id, next.id, true))}">${esc(next.id)} 习题 →</a>` : "<span></span>"}
-    </nav>`;
+    const navigation = sectionNav(s, true);
     let body;
     if (error) {
       body = `<div class="empty" role="alert">${esc(error)} <button type="button" class="ghost-btn" data-exercise-retry>重新加载</button></div>`;
@@ -1385,13 +1421,7 @@
     setPickPage(items, `${s.book.id}/${s.id}/exercises`);
     const questionIndex = chapterQuestionIndex(s, allItems);
     s.exerciseGroup = group ? group.id : "";
-    const index = groups.indexOf(group);
-    const previous = groups[index - 1], next = groups[index + 1];
-    const navigation = `<nav class="exercise-navigation" aria-label="习题主题导航">
-      ${previous ? `<a href="${esc(topicUrl(s.book.id, s.id, previous.id))}">← ${esc(previous.title)}</a>` : "<span></span>"}
-      <a href="${esc(sectionUrl(s.book.id, s.id))}">返回本章</a>
-      ${next ? `<a href="${esc(topicUrl(s.book.id, s.id, next.id))}">${esc(next.title)} →</a>` : "<span></span>"}
-    </nav>`;
+    const navigation = sectionNav(s, true);
     let body;
     if (error) {
       body = `<div class="empty" role="alert">${esc(error)} <button type="button" class="ghost-btn" data-exercise-retry>重新加载</button></div>`;
@@ -1725,25 +1755,24 @@
     }, 160);
   });
 
-  function jumpSection(dir) {
-    if (!current || !currentMeta) return;
-    if (exerciseView && current.scope === "chapter") {
-      const groups = exerciseInfo(current).groups || [];
-      const i = groups.findIndex((group) => group.id === current.exerciseGroup);
-      const j = Math.max(0, Math.min(groups.length - 1, i + dir));
-      if (i >= 0 && j !== i) location.hash = topicUrl(currentMeta.id, current.id, groups[j].id);
-      return;
-    }
-    const sections = (currentMeta.chapters || []).flatMap((ch) => ch.sections);
-    const i = sections.findIndex((s) => s.id === current.id);
-    const j = Math.max(0, Math.min(sections.length - 1, i + dir));
-    if (i >= 0 && j !== i) location.hash = sectionUrl(currentMeta.id, sections[j].id, exerciseView);
+  function jumpPage(dir) {
+    if (!current || query) return;
+    const { previous, next } = pageNeighbors(current, exerciseView);
+    const target = dir < 0 ? previous : next;
+    if (target) location.hash = target.href;
   }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === " " && e.target.closest("[data-study-key], [data-study-level], #study-index-btn, #study-pick-cancel")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
+      return;
+    }
+    const horizontal = e.key === "ArrowLeft" || e.key === "ArrowRight";
+    const dir = e.key === "ArrowLeft" ? -1 : 1;
+    if (horizontal && e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      const selection = document.getSelection?.();
+      if (!e.repeat && (!selection || selection.isCollapsed) && window.PageJump?.switchTab?.(dir)) e.preventDefault();
       return;
     }
     if (e.key === "Escape") {
@@ -1764,13 +1793,13 @@
       if (e.key === "g") { e.preventDefault(); $("#jump-btn").click(); return; }
       if (e.key === "j" || e.key === "]" || e.key === "k" || e.key === "[") {
         e.preventDefault();
-        jumpSection(e.key === "j" || e.key === "]" ? 1 : -1);
+        jumpPage(e.key === "j" || e.key === "]" ? 1 : -1);
         return;
       }
     }
     if (exerciseView) {
-      if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
-        e.preventDefault(); jumpSection(e.key === "ArrowRight" ? 1 : -1);
+      if (!e.altKey && !e.ctrlKey && !e.metaKey && horizontal) {
+        e.preventDefault(); if (!e.repeat) jumpPage(dir);
       }
       return;
     }
@@ -1793,13 +1822,12 @@
       if (!card.classList.contains("math-done")) { typeset(card); card.classList.add("math-done"); }
       return;
     }
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    if (horizontal) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
-      const dir = e.key === "ArrowRight" ? 1 : -1;
-      if (e.shiftKey || mode === "read") {
+      if (mode === "read") {
         if (!current) return;
         e.preventDefault();
-        jumpSection(dir);
+        if (!e.repeat) jumpPage(dir);
       } else if (mode === "card" && current) {
         e.preventDefault();
         renderCard(cardIdx + dir);

@@ -183,16 +183,22 @@
     list.addEventListener("click", handleTabClick);
     barList.addEventListener("click", handleTabClick);
     window.addEventListener("pagehide", remember);
+    function switchTab(dir) {
+      const keys = [...saved.keys()];
+      const next = keys[keys.indexOf(currentTab) + dir];
+      if (!next) return false;
+      openSaved(next);
+      return true;
+    }
     window.addEventListener("keydown", event => {
       if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat ||
           event.target.matches?.("input, textarea, select, [contenteditable]")) return;
       if (document.querySelector("dialog[open]:not(#quick-jump)")) return;
-      const keys = [...saved.keys()];
-      const index = keys.indexOf(currentTab);
-      const adjacent = event.code === "ArrowLeft" ? keys[index - 1] : keys[index + 1];
       if (event.code === "KeyN") openNew();
-      else if (event.code === "KeyW" && index >= 0) closeTab(currentTab);
-      else if (["ArrowLeft", "ArrowRight"].includes(event.code) && adjacent) openSaved(adjacent);
+      else if (event.code === "KeyW" && saved.has(currentTab)) closeTab(currentTab);
+      else if (event.code === "ArrowLeft" || event.code === "ArrowRight") {
+        if (!switchTab(event.code === "ArrowLeft" ? -1 : 1)) return;
+      }
       else return;
       event.preventDefault();
       event.stopPropagation();
@@ -201,6 +207,7 @@
     return {
       paint,
       remember,
+      switchTab,
       heading,
       cancelNew() { choosingNew = false; },
       choose(event, link) {
@@ -299,5 +306,6 @@
     beginTabPage: hash => tabs?.begin(hash),
     completeTabPage: token => tabs?.complete(token),
     rememberTabPage: () => tabs?.remember(),
+    switchTab: dir => tabs?.switchTab(dir),
   };
 })();

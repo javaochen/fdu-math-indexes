@@ -330,7 +330,7 @@ async function main() {
   assert.notEqual(randomApp.element("#random-draw").onsubmit, submitBeforeArrow);
   const readingApp = await start({ hash: "#/fanhan/1.1" });
   await readingApp.key("ArrowRight");
-  assert.equal(readingApp.location.hash, "#/fanhan/1.2");
+  assert.equal(readingApp.location.hash, "#/fanhan/1.1/exercises");
   await randomApp.key("r");
   assert.equal(drawnKeys().length, 12, "The redraw shortcut must reuse the selected count");
   const poolSize = fanhan.count + fanhan.exercise_count;
