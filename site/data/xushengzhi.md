@@ -1205,3 +1205,1325 @@ Euclid 空间的任何子集 $A$ 具有 Lindelöf 性质：它的任何开覆盖
 **习题 22** @35
 
 设 $E,F,G$ 分别是线性空间 $X,Y,Z$ 的线性基。设映射 $A:X\to Y$ 和 $B:Y\to Z$ 都是线性的，它们的表示矩阵分别是 $[a_{vu}]_{F\times E}$ 和 $[b_{wv}]_{G\times F}$。证明复合 $BA:X\to Z$ 是线性的且其表示矩阵是 $\left[\sum_{v\in F}b_{wv}a_{vu}\right]_{G\times E}$。
+
+## 第2章 测度与可测性
+
+### 2.1 环与测度（p36–40）
+
+**定义 (基本空间)** @36
+
+设集类 $\mathcal A$ 的成员都是集合，且 $X=\bigcup_{A\in\mathcal A}A$。称 $X$ 为 $\mathcal A$ 的基本空间。
+
+**定义 (环与代数)** @36
+
+对于集合差运算与有限无交并运算封闭的集类 $\mathcal R$ 称为环。以基本空间 $X$ 为成员的环也称为代数。包含集类 $\mathcal A$ 的最小环记为 $\mathcal R(\mathcal A)$，称为 $\mathcal A$ 生成的环。幂集 $2^X$ 是 $X$ 上最大的代数。
+
+**命题 (环的基本性质)** @36
+
+若 $\mathcal R$ 是环，则 $\varnothing\in\mathcal R$，且 $\mathcal R$ 对有限并、交、差封闭。任意一族环的交仍是环。若 $\mathcal A\subseteq\mathcal F$，则 $\mathcal R(\mathcal A)\subseteq\mathcal R(\mathcal F)$。
+
+**例 (开集全体不是环)** @36
+
+实直线上开集全体为什么不是环？
+
+**例 (有限子集生成的环)** @37
+
+有限集全体组成的环 $\mathcal F(X)$ 由 $X$ 的单点集全体生成：$\mathcal R(\{\{x\}:x\in X\})=\mathcal F(X)$。
+
+**定义 (半环与初等分解)** @37
+
+集类 $\mathcal A$ 中有限个相互不交的成员 $E_1,\ldots,E_n$ 之并为 $E$ 时，称 $\{E_i:i\leq n\}$ 是 $E$ 相对于 $\mathcal A$ 的初等分解。若 $\mathcal A$ 对有限交封闭，且两个成员之差可表示为 $\mathcal A$ 中有限个相互不交成员之并，则称 $\mathcal A$ 为半环。
+
+(1) 若 $\mathcal A$ 是半环，则 $\mathcal R(\mathcal A)$ 中每个成员都可由 $\mathcal A$ 作初等分解。
+
+(2) 若 $\mathcal E$ 和 $\mathcal F$ 是半环，则 $\mathcal E*\mathcal F:=\{E\times F:E\in\mathcal E,\ F\in\mathcal F\}$ 是半环。
+
+**例 1 (由单点集生成有限子集环)** @37
+
+两个有限集的并与差仍是有限集，因此 $X$ 的有限子集全体构成由单点集生成的环。
+
+**例 2 (半开区间构成的半环)** @37
+
+以 $\mathbb R$ 为基本空间的集类$$\mathcal P_1=\{(a,b]:-\infty<a\leq b<+\infty\}$$是半环，其中$$ (a,b]\setminus(c,d]=(a,b\wedge c]\sqcup(a\vee d,b],\qquad (a,b]\cap(c,d]=(a\vee c,b\wedge d]. $$左端点大于右端点的区间理解为空集。环 $\mathcal R_1=\mathcal R(\mathcal P_1)$ 中成员可由 $\mathcal P_1$ 作初等分解；按区间数最少的约定，初等分解唯一。
+
+**例 3 (半环生成的环)** @37
+
+实直线上紧集全体 $\mathcal K$ 对并与交封闭，但不是半环。令 $\mathcal K_1=\{E\setminus F:E,F\in\mathcal K\}$，则 $\mathcal K_1$ 是半环且 $\mathcal R(\mathcal K)=\mathcal R(\mathcal K_1)$。因此 $\mathcal R(\mathcal K)$ 中每个成员都可表示为有限个紧集差的无交并。
+
+**定义 (测度)** @38
+
+设 $\mathcal R$ 是环。集函数 $\mu:\mathcal R\to[0,+\infty]$ 满足 $\mu(\varnothing)=0$，且对任意两两不交序列 $(E_n)\subseteq\mathcal R$，只要 $E=\bigcup_{n=1}^\infty E_n\in\mathcal R$，就有$$\mu(E)=\sum_{n=1}^\infty\mu(E_n),$$则称 $\mu$ 为 $\mathcal R$ 上的测度。
+
+**命题 (测度的基本性质)** @38
+
+以下集合均取自环 $\mathcal R$。测度有限可加，且满足分割测量性 $\mu(F)=\mu(F\cap E)+\mu(F\setminus E)$、单调性 $E\subseteq F\Rightarrow\mu(E)\leq\mu(F)$。
+
+**命题 (测度的可减性与次可加性)** @38
+
+若 $E\subseteq F$ 且 $\mu(E)<+\infty$，则 $\mu(F\setminus E)=\mu(F)-\mu(E)$。若 $(E_n)$ 覆盖 $E$，则 $\mu(E)\leq\sum_{n=1}^\infty\mu(E_n)$。
+
+**命题 (测度的连续性)** @38
+
+若 $(E_n)$ 递增至 $E$，则 $\mu(E_n)\to\mu(E)$。若 $(E_n)$ 递减至 $E$ 且某项测度有限，则也有 $\mu(E_n)\to\mu(E)$。
+
+**命题 (测度与序列极限)** @38
+
+若 $(E_n)$ 的下限集为 $E$，则 $\mu(E)\leq\liminf_{n\to\infty}\mu(E_n)$。若 $E$ 是 $(E_n)$ 的上限集，且某个尾部并集测度有限，则 $\limsup_{n\to\infty}\mu(E_n)\leq\mu(E)$。
+
+**引理 1 (Borel–Cantelli 引理)** @38
+
+设 $\mu$ 是环 $\mathcal R$ 上的测度，$(E_n)$ 是 $\mathcal R$ 中的序列且其上限集 $E=\limsup_{n\to\infty}E_n$ 属于 $\mathcal R$。若某个 $k$ 使 $\sum_{n\geq k}\mu(E_n)<+\infty$，则 $\mu(E)=0$。
+
+**定理 2 (测度的可列可加性判别)** @38
+
+若环上的非负集函数 $\mu:\mathcal R\to\overline{\mathbb R}$ 具有分割测量性与可列次可加性，则它具有可列可加性。
+
+**定义 (有限测度与 $\sigma$-有限测度)** @38
+
+取值恒为有限数的测度称为有限测度。环 $2^{\mathbb N}$ 上的计数测度不是有限测度，但它是 $\sigma$-有限测度；环 $2^{\mathbb R}$ 上的计数测度不是 $\sigma$-有限测度。代数上的 $\sigma$-有限测度也称为全 $\sigma$-有限测度。
+
+**定义 ($\sigma$-环与单调类)** @39
+
+对可列无交并与差运算封闭的集类 $\mathcal S$ 称为 $\sigma$-环。以基本空间 $X$ 为成员的 $\sigma$-环也称为 $\sigma$-代数。$X$ 上最大的 $\sigma$-代数为 $2^X$。包含 $\mathcal A$ 的最小 $\sigma$-环记为 $\mathcal S(\mathcal A)$。
+
+对集合列的极限运算封闭的集类称为单调类。包含 $\mathcal A$ 的最小单调类记为 $\mathcal M(\mathcal A)$。
+
+**定理 3 (单调类定理)** @39
+
+包含环 $\mathcal R$ 的单调类 $\mathcal M$ 必包含 $\mathcal R$ 生成的 $\sigma$-环 $\mathcal S(\mathcal R)$。特别地，环 $\mathcal R$ 生成的单调类 $\mathcal M(\mathcal R)$ 与 $\sigma$-环 $\mathcal S(\mathcal R)$ 相等。
+
+**定义 (外测度)** @39
+
+设 $\mu$ 是环 $\mathcal R$ 上的测度。对任意 $E\subseteq X$，定义外测度$$ \mu^*(E)=\inf\left\{\sum_{i=1}^\infty\mu(E_i): E_i\in\mathcal R,\ E\subseteq\bigcup_{i=1}^\infty E_i\right\}. $$外测度具有空集取零、非负、单调及可列次可加等性质；且对 $E\in\mathcal R$，$\mu^*(E)=\mu(E)$。
+
+**定义 (Carathéodory 可测集)** @40
+
+若 $E\subseteq X$ 满足对任意 $F\subseteq X$，$$\mu^*(F)=\mu^*(F\cap E)+\mu^*(F\setminus E),$$则称 $E$ 为 $\mu^*$-可测集，也称满足 Carathéodory 条件。
+
+**定理 4 (Carathéodory 判别)** @40
+
+设 $\mu$ 是环 $\mathcal R$ 上的测度，且 $E\in\mathcal H(\mathcal R)$。如果 $E$ 能分割测量 $\mathcal R$ 中所有成员，则 $E$ 满足 Carathéodory 条件：对任意 $F\in\mathcal H(\mathcal R)$，$$\mu^*(F)=\mu^*(F\cap E)+\mu^*(F\setminus E).$$
+
+**定理 5 (Carathéodory 测度延拓)** @40
+
+设 $\mu$ 是环 $\mathcal R$ 上的测度。全体 $\mu^*$-可测集组成一个包含 $\mathcal R$ 与一切 $\mu^*$-零集的 $\sigma$-环 $\mathcal R^*$；$\mu^*$ 限制在 $\mathcal R^*$ 上是 $\mu$ 的完全测度延拓。
+
+**定理 6 (可测集的逼近)** @40
+
+设 $\mu$ 是环 $\mathcal R$ 上的 $\sigma$-有限测度，且 $E$ 是 $\mu^*$-可测集，则 $\mathcal R$ 中有测度有限的递增序列覆盖 $E$。进而：
+
+(1) 有 $D,F\in\mathcal S(\mathcal R)$ 使 $D\subseteq E\subseteq F$ 且 $\mu^*(F\setminus D)=0$。
+
+(2) 若 $\mu^*(E)<+\infty$ 且 $\varepsilon>0$，则有 $F\in\mathcal R$ 使 $\mu^*(E\mathbin{\triangle}F)<\varepsilon$。
+
+**定理 7 (测度延拓唯一性)** @40
+
+环 $\mathcal R$ 上的 $\sigma$-有限测度在 $\mathcal S(\mathcal R)$ 上有唯一的测度延拓。
+
+#### 习题（p41–44）
+
+**习题 1** @41
+
+证明环 $\mathcal R$ 中有限个非空成员 $E_1,\ldots,E_n$ 可被 $\mathcal R$ 中至多 $2^n-1$ 个相互不交的成员初等分解。
+
+**习题 2** @41
+
+以下区间中哪些是开闭集——一个开集与一个闭集的交集？
+
+(1) $(-\infty,0),\ (0,1)$。
+
+(2) $(-\infty,0],\ (0,1]$。
+
+(3) $(1,+\infty),\ [0,1]$。
+
+(4) $[1,+\infty),\ [0,1)$。
+
+**习题 3** @41
+
+证明 $\mathbb R^n$ 的开闭集（一个开集与一个闭集之交）全体 $\mathcal A$ 是半环。它生成的环与开集全体 $\mathcal O_n$ 和闭集全体 $\mathcal F_n$ 生成的环都相等。
+
+**习题 4** @41
+
+集类 $\mathcal E$ 在集合 $A$ 上的迹 $\mathcal E\cap A=\{E\cap A\mid E\in\mathcal E\}$。证明：
+
+(1) $\mathcal E$ 是 ($\sigma$-)环时，$\mathcal E\cap A$ 也是 ($\sigma$-)环。
+
+(2) $\mathcal R(\mathcal E\cap A)=\mathcal R(\mathcal E)\cap A$。
+
+(3) $\mathcal S(\mathcal E\cap A)=\mathcal S(\mathcal E)\cap A$。
+
+**习题 5** @41
+
+(1) 设 $X$ 是无限集，证明 $\mathcal A$ 是 $X$ 上的代数但非 $\sigma$-代数，其中$$\mathcal A=\{E\subseteq X\mid E\text{ 或 }E^c\text{ 是有限集}\}.$$
+
+(2) 设 $X$ 不可数，证明 $\mathcal B$ 是 $\sigma$-代数（称为可数-余可数代数），其中$$\mathcal B=\{E\subseteq X\mid E\text{ 或 }E^c\text{ 是可数集}\}.$$
+
+**习题 6** @41
+
+设 $a$ 和 $b$ 是集合 $X$ 的一对元素。证明：同时包含 $a$ 和 $b$ 或同时不包含它们的 $X$ 中子集 $E$ 全体 $\mathcal A$ 是 $\sigma$-代数。
+
+**习题 7** @41
+
+设 $\mu$ 是环 $\mathcal R$ 上测度使 $\mu(E)<+\infty$，则 $F$ 是可数集，其中$$F=\{x\in E\mid\{x\}\in\mathcal R,\ \mu\{x\}>0\}.$$
+
+**习题 8** @41
+
+设 $(a_n)$ 是正数列使每个 $a_n=\sum_{i>n}a_i$。作 $2^{\mathbb Z_+}$ 上测度$$\mu(E)=\sum_{i\in E}a_i.$$证明 $\mu$ 的值域 $\{\mu(E)\mid E\subseteq\mathbb Z_+\}$ 是个区间。
+
+**习题 9** @41
+
+设 $(\mu_i)_{i\in J}$ 是环 $\mathcal R$ 上一簇测度，证明 $\sigma$ 是测度，其中$$\sigma(E)=\sum_{i\in J}\mu_i(E).$$当 $J$ 是定向集使 $i\le j$ 蕴含 $\mu_i\le\mu_j$ 时，证明如下的 $\mu$ 也是测度：$$\mu(E)=\sup_{i\in J}\mu_i(E).$$
+
+**习题 10** @42
+
+环 $\mathcal R$ 上取值恒为 $+\infty$ 的集函数 $\mu:\mathcal R\to\overline{\mathbb R}$ 满足非负性与可列次可加性。它是测度吗？
+
+**习题 11** @42
+
+设 $\mu$ 是环 $\mathcal R$ 上的测度。证明：$\mu$-零集全体$$\mathcal A=\{E\in\mathcal R\mid\mu(E)=0\}$$和 $\mu$-有限集全体$$\mathcal B=\{E\in\mathcal R\mid\mu(E)<+\infty\}$$都是环。
+
+**习题 12** @42
+
+任何环 $\mathcal R$ 上集函数 $\delta_x:E\mapsto\chi_E(x)$ 是测度——这称为 Dirac 测度。再命$$\delta_A(E)=\sum_{x\in A}\delta_x(E).$$证明 $\delta_A$ 也是测度。
+
+**习题 13** @42
+
+在 $2^{\mathbb N}$ 上定义集函数 $\mu$，它在有限集上取零；在无限集上取无穷大值。说明 $\mu$ 具有有限可加性，但无可列可加性。
+
+**习题 14** @42
+
+设 $\mu_1,\ldots,\mu_k$ 都是环 $\mathcal R$ 上 $\sigma$-有限测度。命 $\mu=\sum_{i=1}^k\mu_i$，得 $\mathcal R$ 上测度 $\mu$。证明 $\mu$ 是 $\sigma$-有限的。
+
+**习题 15** @42
+
+设 $\mu$ 是 $\sigma$-环 $\mathcal S$ 上的测度。证明 $\mu$-零集全体 $\mathcal S_0$ 和测度是 $\sigma$-有限的集全体 $\mathcal S_\sigma$ 都是 $\sigma$-环。
+
+**习题 16** @42
+
+环 $\mathcal R$ 上 $\sigma$-有限测度 $\mu$ 与 $\nu$ 在 $\mathcal S(\mathcal R)$ 上的测度延拓记为 $\widetilde\mu$ 与 $\widetilde\nu$。
+
+(1) 证明 $\mu+\nu$ 在 $\mathcal S(\mathcal R)$ 上有唯一测度延拓 $\widetilde\mu+\widetilde\nu$。
+
+(2) 当 $\mu\le\nu$ 时，证明 $\widetilde\mu\le\widetilde\nu$。
+
+**习题 17** @42
+
+设 $\mu$ 是环 $\mathcal R$ 的上测度。以下点集皆来自 $\mathcal H(\mathcal R)$。证明：
+
+(1) $\mathcal H(\mathcal R)$ 上有个等价关系：$E\sim F$ 表示 $\mu^*(E\triangle F)=0$。
+
+(2) 对于 $\mu^*$-可测集 $E$ 成立$$\mu^*(E\cup F)+\mu^*(E\cap F)=\mu^*(E)+\mu^*(F).$$
+
+(3) 如果 $(E_n)$ 是相互不交的 $\mu^*$-可测集列，其并记为 $E$，则$$\mu^*(F\cap E)=\mu^*(F\cap E_1)+\mu^*(F\cap E_2)+\cdots.$$
+
+(4) 设 $E\subseteq F$ 且 $\mu^*(E)=\mu^*(F)<+\infty$。如果 $E$ 是 $\mu^*$-可测集，则 $F$ 也是 $\mu^*$-可测集。
+
+(5) 设 $E$ 是某个 $\mu^*$-可测集 $F$ 的子集，则 $E$ 是 $\mu^*$-可测集当且仅当 $E$ 能分割测量 $F$ 的所有 $\mu^*$-可测子集。
+
+(6) 设 $E$ 是某个 $\mu^*$-可测集 $F$ 的子集。如果 $\mu^*(F)<+\infty$，则 $E$ 是 $\mu^*$-可测集当且仅当$$\mu^*(F)=\mu^*(E)+\mu^*(F\setminus E).$$
+
+(7) 设 $E\cup F$ 是 $\mu^*$-可测集。如果 $\mu^*(E)+\mu^*(F)=\mu^*(E\cup F)<+\infty$，则 $E$ 和 $F$ 都是 $\mu^*$-可测集。
+
+(8) 设 $\mu^*$-可测集列 $(A_n)$ 与 $\mu^*$-可测集列 $(B_n)$ 使 $A_n\subseteq E\subseteq B_n$ 且 $\lim_{n\to\infty}\mu^*(B_n\setminus A_n)=0$，则 $E$ 是 $\mu^*$-可测集。
+
+(9) 设 $E_1$ 和 $E_2$ 是不交的 $\mu^*$-可测集而 $A_i\subseteq E_i$，则$$\mu^*(A_1\cup A_2)=\mu^*(A_1)+\mu^*(A_2).$$
+
+(10) $\mu^*(E\cup F)+\mu^*(E\cap F)\le\mu^*(E)+\mu^*(F)$。
+
+(11) 如果 $(E_n)$ 递增至 $E$，则 $\lim_{n\to\infty}\mu^*(E_n)=\mu^*(E)$。
+
+(12) 满足以下条件的双射 $T:X\to X$ 将 $\mu^*$-可测集映射为 $\mu^*$-可测集：$$T(E)\in\mathcal H(\mathcal R)\iff E\in\mathcal H(\mathcal R),\qquad \mu^*(T(E))=\mu^*(E).$$
+
+(13) 若 $\delta>0$ 时有 $\mu^*$-可测集 $G$ 使 $\mu^*(E\triangle G)<\delta$，则 $E$ 是 $\mu^*$-可测集。
+
+**习题 18** @43
+
+集合 $X$ 由这样的数列 $x=(x_1,\ldots,x_n,\ldots)$ 组成：每个分量 $x_n$ 形如 $j/n^2$（$j=0,1,\ldots,n^2$）且 $\sum_{n=1}^{\infty}\sqrt{x_n}<+\infty$。在 $X$ 上规定等价关系 $\sim_n$ 使 $y\sim_n x$ 表示 $y_1=x_1,\ldots,y_n=x_n$。对应的等价类 $[x]_n$ 称为 $n$ 级集，由 $\{[x]_n\mid x\in X\}$ 生成的环记为 $\mathcal R_n$，定义其上测度 $\mu_n$ 使$$\mu_n([x]_n)=\prod_{i=1}^n\frac1{1+i^2}.$$证明：
+
+(1) $(\mathcal R_n)_{n\ge1}$ 是递增环列，它们并为一个环 $\mathcal R$。
+
+(2) $\mu_n$（$n\ge1$）可粘成 $\mathcal R$ 上一个具有有限可加性的集函数 $\mu$。
+
+(3) $\mu$ 不具有可列可加性。
+
+**习题 19** @43
+
+设 $\lambda$ 是基本空间 $X$ 上的 $\sigma$-环 $\mathcal S$ 上外测度，命$$\mathcal S^\#=\{E\subseteq X\mid \lambda(F)=\lambda(F\cap E)+\lambda(F\cap E^c):F\in\mathcal S\},$$则 $\mathcal S^\#$ 是 $\sigma$-代数（请注意 $\mathcal S^\#$ 中成员可不在 $\mathcal S$ 中）。
+
+**习题 20** @43
+
+设 $\mathcal R$ 是环，证明 $\widetilde{\mathcal R}$ 是包含 $\mathcal R$ 的一个代数，其中$$\widetilde{\mathcal R}=\{E\subseteq X\mid \forall F\in\mathcal R:\ E\cap F\in\mathcal R\}.$$证明：
+
+(1) 环 $\mathcal R$ 上任何测度 $\mu$ 在代数 $\widetilde{\mathcal R}$ 上有个测度延拓 $\widetilde\mu$ 使$$\widetilde\mu(E)=\sup\{\mu(E\cap F)\mid F\in\mathcal R\}.$$
+
+(2) $E\in\mathcal H(\mathcal R)$ 时，$\widetilde\mu^*(E)=\mu^*(E)$。
+
+(3) $E\in\widetilde{\mathcal R}^{\,*}$ 当且仅当 $F\in\mathcal R$ 时，$$\mu(F)=\mu^*(F\cap E)+\mu^*(F\cap E^c).$$
+
+**习题 21** @43
+
+不用单调类定理证明本节定理 7。
+
+**习题 22** @44
+
+设集类 $\mathcal S$ 的基本空间是 $X$，记 $\mathcal A=\{E,E^c\mid E\in\mathcal S\}$。当 $\mathcal S$ 是环时，证明 $\mathcal A$ 是代数。当 $\mathcal S$ 是 $\sigma$-环时，证明 $\mathcal A$ 是 $\sigma$-代数。
+
+**习题 23 (推广的 Borel-Cantelli 引理)** @44
+
+设 $\mu$ 是环 $\mathcal R$ 上测度而 $(E_n)$ 是 $\mathcal H(\mathcal R)$ 中序列使有 $k$ 满足$$\sum_{n\ge k}\mu^*(E_n)<+\infty,$$则 $\mu^*(\limsup_{n\to\infty}E_n)=0$。
+
+**习题 24** @44
+
+设集类 $\{A_i\mid i\in I\}$ 的基本空间是 $A$，作集类$$\mathcal P=\left\{\bigcap_{i\in I}E_i\mid E_i=A_i\text{ 或 }E_i=A\setminus A_i\right\}.$$说明 $\mathcal P$ 中成员相互不交且恒有$$A_i=\bigcup\{H\in\mathcal P\mid H\subseteq A_i\}.$$
+
+**习题 25** @44
+
+设 $E_1,\ldots,E_n$ 是半环 $\mathcal P$ 中有限个成员，则 $\mathcal P$ 中有相互不交的成员 $F_1,\ldots,F_l$ 使每个 $E_i$ 有初等分解 $\{F_j\mid F_j\subseteq E_i\}$。
+
+**习题 26** @44
+
+设 $\mathcal P$ 是半环而 $\nu:\mathcal P\to\overline{\mathbb R}$ 满足以下条件：
+
+(1) 空集是 $\nu$ 的零集：$\nu(\varnothing)=0$。
+
+(2) 非负性：$0\le\nu(E)\le+\infty$。
+
+(3) 有限可加性：$E$ 有初等分解 $\{E_i\}$ 时，$\nu(E)=\sum_{i=1}^n\nu(E_i)$。
+
+称 $\nu$ 是容度。它在环 $\mathcal R(\mathcal P)$ 上有唯一容度延拓。
+
+**习题 27** @44
+
+设 $\mathcal P$ 是半环。称 $\nu:\mathcal P\to\overline{\mathbb R}$ 为测度是指
+
+(1) 空集是 $\nu$ 的零集：$\nu(\varnothing)=0$。
+
+(2) 非负性：$0\le\nu(E)\le+\infty$。
+
+(3) 可列可加性：$E$ 有可测划分 $\{E_i\}$ 时，$\nu(E)=\sum_i\nu(E_i)$。
+
+此时 $\nu$ 在环 $\mathcal R(\mathcal P)$ 上有唯一测度延拓。
+
+**习题 28** @44
+
+设 $\mu$ 是环 $\mathcal R$ 上 $\sigma$-有限测度。将 $\mathcal R$ 中序列 $(F_n)$ 之并的全体记为 $\mathcal A$。证明：
+
+(1) $\mathcal A$ 对有限交运算和可列并运算封闭。
+
+(2) $\mathcal A$ 中每个成员 $F$ 是 $\mathcal R$ 中某个序列 $(F_n)$ 的无交并。此时记 $\mu(F)=\sum_{n=1}^\infty\mu(F_n)$，它与 $(F_n)$ 的取法无关。
+
+(3) $E\in\mathcal R^*$ 当且仅当对任何 $\delta>0$ 存在 $F\in\mathcal A$ 使 $\mu^*(E\triangle F)<\delta$。
+
+**习题 29** @44
+
+设集类 $\mathcal E$ 的基本空间为 $X$。将 $X$ 上包含集类 $\mathcal E$ 的所有代数之交 $\alpha(\mathcal E)$ 称为 $\mathcal E$ 生成的代数，它是包含 $\mathcal E$ 的最小代数。将 $X$ 上包含集类 $\mathcal E$ 的所有 $\sigma$-代数之交 $\sigma(\mathcal E)$ 称为 $\mathcal E$ 生成的 $\sigma$-代数，它是包含 $\mathcal E$ 的最小 $\sigma$-代数。
+
+证明$$\alpha(\mathcal E)=\{E,X\setminus E\mid E\in\mathcal R(\mathcal E)\},\qquad \sigma(\mathcal E)=\{E,X\setminus E\mid E\in\mathcal S(\mathcal E)\}.$$
+
+**习题 30** @44
+
+设 $\mu$ 是环 $\mathcal R$ 上 $\sigma$-有限测度。使 $\mathcal R\subseteq\mathcal M\subseteq\mathcal S(\mathcal R)$ 的集类 $\mathcal M$ 对递增序列和首项测度有限的递减序列的极限都封闭时，证明 $\mathcal M=\mathcal S(\mathcal R)$。
+
+**习题 31** @44
+
+说明习题 30 与单调类定理互为推论。
+
+## 第6章 赋范空间上的算子与几何
+
+### 6.1 有界线性算子（p174–178）
+
+#### §6.1 有界线性算子
+
+**定义 (线性算子)** @174
+
+设 $X,Y$ 是线性空间。映射 $T:X\to Y$ 称为线性算子，如果对任意 $x_1,x_2\in X$ 及标量 $a_1,a_2$，有$$T(a_1x_1+a_2x_2)=a_1Tx_1+a_2Tx_2.$$
+
+**例 (微分算子)** @174
+
+微分算子 $D:C^1(\mathbb R)\to C(\mathbb R)$，定义为 $Df=f'$，是线性算子。
+
+**定义 (算子范数)** @174
+
+设 $X,Y$ 是赋范空间，$T:X\to Y$ 是线性算子。其算子范数定义为$$\|T\|=\sup\{\|Tx\|:x\in X,\ \|x\|<1\},$$允许取值 $+\infty$。
+
+**命题 (算子范数的性质)** @174
+
+对任意 $x\in X$，有 $\|Tx\|\leq \|T\|\|x\|$；$\|T\|$ 是满足这一不等式的最小常数。若 $X\ne\{0\}$，则$$\|T\|=\sup_{\|x\|=1}\|Tx\|=\sup_{x\ne0}\frac{\|Tx\|}{\|x\|}.$$此外，$\|T\|=0$ 当且仅当 $T=0$；对标量 $a$ 及可复合的线性算子 $S,T$，有$$\|aT\|=|a|\|T\|,\qquad \|T_1+T_2\|\leq\|T_1\|+\|T_2\|,\qquad \|ST\|\leq\|S\|\|T\|.$$当 $X\ne\{0\}$ 时，恒等算子 $I:X\to X$ 满足 $\|I\|=1$。
+
+**定理 1 (F. Riesz)** @175
+
+设 $T:X\to Y$ 是赋范空间之间的线性算子。以下条件等价：
+
+1. $T$ 在某个 $x_0\in X$ 处连续；2. $T$ 一致连续；3. $T$ 将 $X$ 的有界子集映为 $Y$ 的有界子集；4. $T$ 的算子范数有限。
+
+满足这些条件的线性算子称为有界线性算子，也称连续线性算子。
+
+**例 1 (Fourier 变换)** @175
+
+令 $C_0(\mathbb R^n)$ 为在无穷远处趋于零的连续函数空间，赋予上确界范数。它是 Banach 空间。对 $f\in L^1(\mathbb R^n)$，定义$$F_{\pm}f(x)=\int_{\mathbb R^n}e^{\pm 2\pi i x\cdot y}f(y)\,dy.$$Riemann–Lebesgue 引理给出 $F_{\pm}f\in C_0(\mathbb R^n)$，且 $F_{\pm}:L^1(\mathbb R^n)\to C_0(\mathbb R^n)$ 的算子范数均为 $1$。其中 $F_-$ 为 Fourier 变换，$F_+$ 为其逆变换。
+
+**定理 2** @175
+
+设 $X$ 是赋范空间，$Y$ 是赋范空间（若 $Y$ 完备），则从 $X$ 到 $Y$ 的有界线性算子全体 $B(X,Y)$ 在算子范数下构成赋范空间（若 $Y$ 完备，则 $B(X,Y)$ 完备）。
+
+**定理 3** @176
+
+有限维赋范空间之间的每个线性算子都是有界的。对 $\mathbb K^n\to\mathbb K^m$ 的线性算子，取标准基后可用矩阵表示；算子复合对应矩阵乘法，恒等算子对应单位矩阵，可逆算子的逆对应逆矩阵。
+
+**例 2 (微分算子无界)** @176
+
+微分算子 $D:C^1[0,1]\to C[0,1]$ 无界。例如令 $f_t(x)=e^{-tx}$，则 $\|f_t\|=1$ 而 $\|f'_t\|=t$，故其像不有界。
+
+**构造 (商空间与自然投影)** @176
+
+设 $L$ 是线性空间 $X$ 的线性子空间。定义 $x\sim y$ 当且仅当 $x-y\in L$，记等价类为 $[x]=x+L$，并令 $X/L=\{[x]:x\in X\}$。商空间运算为 $[x]+[y]=[x+y]$、$a[x]=[ax]$。自然投影 $\pi:X\to X/L$，$\pi(x)=[x]$，是线性算子；$[x]=0$ 当且仅当 $x\in L$。特别地，$X/\{0\}$ 自然同构于 $X$，而 $X/X$ 是零空间。
+
+**定理 4 (商空间范数)** @176
+
+设 $L$ 是赋范空间 $X$ 的闭线性子空间。在 $X/L$ 上定义$$\|[x]\|=d(x,L)=\inf_{z\in L}\|x-z\|.$$则 $X/L$ 是赋范空间，自然投影 $\pi:X\to X/L$ 是有界线性算子，且将 $X$ 中以 $x$ 为中心、半径 $r$ 的开球映为 $X/L$ 中以 $[x]$ 为中心、半径 $r$ 的开球。若 $X$ 是 Banach 空间，则 $X/L$ 也是 Banach 空间。
+
+**定义 (核、值域与余核)** @176
+
+对线性算子 $A:X\to Y$，定义$$\ker A=A^{-1}(\{0\})=\{x\in X:Ax=0\},\quad \operatorname{ran}A=\{Ax:x\in X\},\quad \operatorname{cok}A=Y/\operatorname{ran}A.$$算子 $A$ 单射当且仅当 $\ker A=\{0\}$；$A$ 满射当且仅当 $\operatorname{ran}A=Y$，亦即 $\operatorname{cok}A$ 是零空间。
+
+**命题 (诱导算子)** @176
+
+设 $X_0,Y_0$ 分别是赋范空间 $X,Y$ 的闭线性子空间，且线性算子 $A:X\to Y$ 满足 $A(X_0)\subseteq Y_0$。则存在唯一线性算子 $A_0:X/X_0\to Y/Y_0$ 使得 $A_0\pi=\tau A$，其中 $\pi,\tau$ 是相应的自然投影。若 $A$ 有界，则 $A_0$ 有界。特别地，取 $X_0=\ker A$、$Y_0=\{0\}$ 时，诱导算子 $A_0:X/\ker A\to Y$ 是单射，且 $\|A\|=\|A_0\|$；此时 $A$ 有界当且仅当 $A_0$ 有界。
+
+**定义 (有下界算子)** @177
+
+线性算子 $T:X\to Y$ 称为有下界的，如果存在常数 $c>0$ 使得对一切 $x\in X$，有 $\|Tx\|\geq c\|x\|$。这样的 $T$ 是单射，且逆算子 $T^{-1}:T(X)\to X$ 有界。
+
+**命题 (拓扑同构与等距同构)** @177
+
+有界且有下界的线性算子把 $X$ 中的完备子集映为 $Y$ 中的完备子集，因而映为闭集；限制映射 $T:X\to T(X)$ 是拓扑同构。可逆线性算子 $T:X\to Y$ 是拓扑同构，当且仅当 $T$ 与 $T^{-1}$ 连续（等价地，$T$ 是有界的可逆线性满射）。若进一步 $\|Tx\|=\|x\|$ 对所有 $x\in X$ 成立，则 $T$ 是等距同构，且 $\|T\|=\|T^{-1}\|=1$。
+
+**例 3 (有下界但无界的算子)** @177
+
+将 $\ell_0$ 视为 $\ell_2$ 的子空间，定义 $T:\ell_0\to\ell_0$ 为 $(Tx)_n=nx_n$。该算子有下界，但不是有界算子。
+
+**例 4 (幂等算子)** @177
+
+若算子 $P:X\to X$ 满足 $P^2=P$，则$$\operatorname{ran}P=\ker(I-P),\qquad I-P\text{ 也是幂等算子},\qquad \ker P=\operatorname{ran}(I-P).$$并且 $\|P\|=0$ 或 $\|P\|\geq1$。若算子 $A:X\to Y$、$B:Y\to X$ 满足 $ABA=A$、$BAB=B$，则 $AB$ 与 $BA$ 都是幂等算子；若 $B=A^{-1}$，则 $B$ 是 $A$ 的广义逆。若幂等算子 $P_1,P_2$ 满足 $P_1P_2=P_2P_1=0$，则称它们正交。
+
+#### 习题（p177–178）
+
+**习题 1** @177
+
+在 $\mathbb C^n$ 上定义范数 $\|z\|=\max_{1\leq i\leq n}|z_i|$。求由矩阵 $[a_{ij}]_{n\times n}$ 定义的线性算子 $A:\mathbb C^n\to\mathbb C^n$，$z\mapsto[a_{ij}]_{n\times n}z$ 的范数。
+
+**习题 2** @177
+
+设 $1<p<+\infty$ 而 $x_0=0$。求线性算子 $S_\pm:\ell^p\to\ell^p$ 的范数，其中$$S_\pm(x_1,x_2,\ldots)=(x_{1\pm1},x_{2\pm1},\ldots).$$
+
+**习题 3** @178
+
+求线性算子 $T:L^1[0,1]\to C[0,1]$ 的范数，其中$$ (Tf)(x)=\int_0^x f(t)\,dt,\qquad f\in L^1[0,1].$$
+
+**习题 4** @178
+
+将习题 3 中的 $T$ 视为 $L^1[0,1]$ 到 $L^1[0,1]$ 的线性算子，求其范数。
+
+**习题 5** @178
+
+证明：赋范线性空间 $X$ 的非空子集 $L$ 是（闭）线性子空间当且仅当它是某个（有界）线性算子 $T:X\to Y$ 的核空间。
+
+**习题 6** @178
+
+设 $1<p<+\infty$。求线性算子 $T_p:\ell^p\to\ell^p$ 的范数，其中$$T_p(x_1,x_2,\ldots,x_n,\ldots)=(x_1,x_2/2,\ldots,x_n/n,\ldots).$$
+
+**习题 7** @178
+
+求线性算子 $M:A^2(\mathbb D)\to A^2(\mathbb D)$（使 $(Mf)(z)=z^nf(z)$）的范数。
+
+**习题 8** @178
+
+求线性算子 $B:C[0,1]\to C[0,1]$ 的范数，其中$$ (Bf)(x)=\frac1x\int_0^xf(s)\,ds.$$
+
+**习题 9** @178
+
+将多项式环 $\mathbb C[z]$ 视为 Bergman 空间 $A^2(\mathbb D)$ 的子空间。命 $Af=f'$，证明微分算子 $A:\mathbb C[z]\to\mathbb C[z]$ 既非有界也非下有界。
+
+**习题 10 (Banach–Mazur，1933)** @178
+
+设 $X$ 是可分 Banach 空间，则有满的有界线性算子 $T:\ell^1\to X$。
+
+**习题 11** @178
+
+证明：
+
+(1) $A:X\to Y$ 是拓扑同构时，$A^{-1}:Y\to X$ 是拓扑同构。
+
+(2) $A:X\to Y$ 和 $B:Y\to Z$ 是拓扑同构时，$BA$ 是拓扑同构。
+
+(3) $A_i:X_i\to Y_i$ 是拓扑同构时，$\prod_{i=1}^nA_i:\prod_{i=1}^nX_i\to\prod_{i=1}^nY_i$ 是拓扑同构。
+
+**习题 12** @178
+
+设 $X$ 和 $Y$ 是赋范空间使 $Y\times Y$ 与 $Y$ 拓扑同构，证明 $X\times Y^n$ 与 $X\times Y$ 拓扑同构。
+
+**习题 13** @178
+
+当 $n$ 是正整数时，命 $L_n=\{x\in c_0\mid x_i=0,\ i\leq n\}$。证明：
+
+(1) $c_0$ 的闭线性子空间 $L_1,L_2,\ldots$ 相互等距同构。
+
+(2) $c_0$ 的商空间 $c_0/L_1,c_0/L_2,\ldots$ 相互不拓扑同构。
+
+**习题 14** @178
+
+设 $(M,\mu)$ 是全有限测度空间。如果 $1\leq p<p'\leq+\infty$，命 $\eta(f)=f$，证明包含映射 $\eta:L^{p'}(M,\mu)\to L^p(M,\mu)$ 是有界线性算子。
+
+## 第7章 Hilbert 空间上的几何与算子
+
+### 7.4 投影算子（p229–233）
+
+#### §7.4 投影算子
+
+若 $\varphi$ 是可测集 $E$ 的特征函数，则乘法算子 $m_\varphi:L^2(M,\mu)\to L^2(M,\mu)$ 是投影算子，即自伴且幂等的算子；其值域为 $L^2(E,\mu)$。
+
+**定理 1** @229
+
+Hilbert 空间 $X$ 上的映射 $P:X\to X$ 是投影算子，当且仅当 $X$ 有唯一闭线性子空间 $L$，使任意 $x\in X$ 在 $L$ 上的直交投影是 $Px$。此时：
+
+(1) $P$ 的算子范数非零即为 $1$，因为 $\|P\|^2=\|P^*P\|=\|P\|$。
+
+(2) $P$ 的值域是 $L$（称为 $P$ 的投影子空间），也是 $I-P$ 的核空间。
+
+(3) $P$ 是正算子且 $0\leq P\leq I$。
+
+(4) $I-P$ 是 $L^\perp$ 对应的投影算子。
+
+Hilbert 空间的闭线性子空间与投影算子相互对应，可将闭线性子空间与其对应的投影算子视为同一对象。
+
+**例 1 (Bergman 投影)** @230
+
+Bergman 空间 $A^2(\mathbb D)$ 是 $L^2(\mathbb D)$ 的闭子空间，其对应的投影算子 $P:L^2(M)\to L^2(M)$ 也称为 Bergman 投影。当 $f\in L^2(M)$ 时，$$ (Pf)(z)=\langle Pf,K_z\rangle=\langle f,PK_z\rangle=\langle f,K_z\rangle =\int_M K(z,w)f(w)\,\mathfrak m(dw), $$其中 $\mathfrak m(dw)$ 是二维 Lebesgue 测度，$K$ 是 Bergman 核。
+
+#### 不变子空间 [@230]
+
+设 $A:X\to X$ 是线性算子，$L$ 是 $X$ 的线性子空间。若 $A(L)\subseteq L$，称 $L$ 是 $A$ 的不变子空间。以下结论成立：
+
+(1) $\{0\}$ 与 $X$ 是平凡不变子空间。
+
+(2) $\operatorname{ran}A$ 与 $\ker A$ 是 $A$ 的不变子空间。
+
+(4) 若 $A$ 有界，则不变子空间 $L$ 的闭包也是 $A$ 的不变子空间。
+
+(5) 一族不变子空间 $L_i$ 张成的线性子空间 $\operatorname{span}\{L_i:i\in J\}$ 与交集 $\bigcap_{i\in J}L_i$ 也是 $A$ 的不变子空间。
+
+(6) 设 $X$ 是 Hilbert 空间，$L$ 是其闭线性子空间，$P$ 是 $L$ 对应的投影算子而 $A$ 是有界线性算子，则 $L$ 是 $A$ 的不变子空间，当且仅当 $AP=PAP$。
+
+(7) 在 (6) 的条件下，$L$ 同时是 $A$ 与 $A^*$ 的不变子空间，当且仅当 $AP=PA$，也当且仅当 $L$ 与 $L^\perp$ 都是 $A$ 的不变子空间。此时称 $L$ 是 $A$ 的约化子空间。
+
+若 $L\supseteq M$，$M$ 是子空间，则 $M$ 在 $L$ 中的直交补记为$$L\ominus M=L\cap M^\perp.$$
+
+#### 投影算子的代数运算 [@230]
+
+设 $P,Q$ 是 Hilbert 空间 $H$ 上的两个投影算子，则：
+
+(1) $PQ$ 是投影算子，当且仅当 $PQ=QP$；此时 $\operatorname{ran}(PQ)=\operatorname{ran}P\cap\operatorname{ran}Q$。
+
+(2) $P+Q$ 是投影算子，当且仅当 $PQ=0$，当且仅当 $QP=0$，也当且仅当 $\operatorname{ran}P\perp\operatorname{ran}Q$。此时$$\operatorname{ran}(P+Q)=\operatorname{ran}P\oplus\operatorname{ran}Q,$$并记 $P\perp Q$。
+
+(3) $Q-P$ 是投影算子，当且仅当 $PQ=P$，当且仅当 $QP=P$，也当且仅当 $P\leq Q$，即 $\operatorname{ran}P\subseteq\operatorname{ran}Q$。此时$$\operatorname{ran}(Q-P)=\operatorname{ran}Q\ominus\operatorname{ran}P.$$
+
+#### 上确界与下确界 [@231]
+
+设 $P_i$（$i\in J$）是 Hilbert 空间 $H$ 上一族投影算子，对应的投影子空间为 $L_i$。若 $P_j\leq P$ 对每个 $j\in J$ 成立，则称 $P$ 是该族投影算子的上界；若 $P_j\geq Q$ 对每个 $j\in J$ 成立，则称 $Q$ 是下界。以下结论成立：
+
+(1) 该族有唯一最小上界 $P$，记为 $\sup_{j\in J}P_j$；其投影子空间是$$\overline{\operatorname{span}\bigcup_{i\in J}L_i}.$$
+
+(2) 该族有唯一最大下界 $P$，记为 $\inf_{j\in J}P_j$；其投影子空间是 $\bigcap_{i\in J}L_i$。
+
+(3) 对偶律为$$\sup_i(I-P_i)=I-\inf_iP_i,\qquad \inf_i(I-P_i)=I-\sup_iP_i.$$
+
+(4) 若 $(P_i)$ 递增，则它强算子收敛到投影算子 $\sup_iP_i$。
+
+(5) 若 $(P_i)$ 递减，则它强算子收敛到投影算子 $\inf_iP_i$。
+
+(6) 若 $L_i$ 两两正交，则它们的直交和为$$ \bigoplus_{i\in J}L_i =\left\{\sum_{i\in J}x_i:x_i\in L_i,\ \sum_{i\in J}\|x_i\|^2<+\infty\right\} =\overline{\operatorname{span}\bigcup_{i\in J}L_i}. $$级数 $\sum_{j\in J}P_j$ 强算子收敛到直交和 $\bigoplus_{j\in J}L_j$ 对应的投影算子 $\sup_jP_j$。若 $E_i$ 是 $L_i$ 的规范正交基，则 $\bigcup_{i\in J}E_i$ 是直交和的规范正交基。
+
+#### 张量积 [@231]
+
+设 $X,Y$ 是 Hilbert 空间。它们的代数张量积记为 $\operatorname{alg}(X\otimes Y)$。其上有唯一内积满足$$\langle x_1\otimes y_1,x_2\otimes y_2\rangle=\langle x_1,x_2\rangle\langle y_1,y_2\rangle.$$将 $\operatorname{alg}(X\otimes Y)$ 完备化所得的 Hilbert 空间记为 $X\otimes Y$。此外：
+
+(1) 若 $E,F$ 分别是 $X,Y$ 的直交系（基），则 $\{e\otimes f:e\in E,\ f\in F\}$ 是 $X\otimes Y$ 的直交系（基），且$$\dim(X\otimes Y)=\dim X\,\dim Y.$$
+
+(2) 若 $L,M$ 分别是 $X,Y$ 的闭线性子空间，对应投影算子分别为 $P,Q$，则 $L\otimes M$ 是 $X\otimes Y$ 的闭线性子空间，对应投影算子为 $P\otimes Q$。
+
+(3) 在酉同构意义下，$$L^2(M,\mu)\otimes L^2(N,\nu)=L^2(M\times N,\mu\otimes\nu),$$其中 $f\otimes g$ 对应于 $M\times N$ 上的函数 $(s,t)\mapsto f(s)g(t)$。
+
+(4) $L^2(\mathbb R^n)$ 有直交基 $\{h_\alpha:\alpha\in\mathbb Z_+^n\}$，其中$$h_\alpha(x)=h_{\alpha_1}(x_1)\cdots h_{\alpha_n}(x_n).$$
+
+#### 习题（p232–234）
+
+**习题 1** @232
+
+对于左右平移 $S_\pm:\ell^2\to\ell^2$（参见 §6.2 例 5），试证明 $S_+S_-=I$ 而 $S_-S_+=P$，其中 $P$ 是以 $\{x\in\ell^2\mid x_1=0\}$ 为投影子空间的投影算子。
+
+**习题 2** @232
+
+设 $U:X\to Y$ 是 Hilbert 空间之间有界线性算子，证明以下条件等价：
+
+(1) $U^*U$ 为投影算子（称为 $U$ 的初始投影，其投影子空间记为 $X_0$）。
+
+(2) $UU^*$ 为投影算子（称为 $U$ 的值域投影，其投影子空间记为 $Y_0$）。
+
+(3) $U=UU^*U$。
+
+(4) $U^*=U^*UU^*$。
+
+此时称 $U$ 是部分等距。限制 $U:X_0\to Y_0$ 是酉算子。
+
+**习题 3** @232
+
+设 $U:X\to Y$ 是实 Hilbert 空间之间映射。以下条件等价：
+
+(1) $U0=0$ 且 $U$ 是等距的：$\|Ux_1-Ux_2\|=\|x_1-x_2\|$ 恒成立。
+
+(2) $U$ 保持内积：$\langle Ux_1,Ux_2\rangle=\langle x_1,x_2\rangle$。
+
+(3) $U$ 是有界线性算子且 $U^*U=I$。此时称 $U$ 是等距算子。
+
+**习题 4** @232
+
+将 $\mathbb C$ 视为一维复 Hilbert 空间。令 $Uz=\bar z$，证明映射 $U:\mathbb C\to\mathbb C$ 满足习题 3 中条件 (1)，但 $U$ 不满足条件 (2)。
+
+**习题 5** @232
+
+设 $U:X\to Y$ 是复 Hilbert 空间之间的实线性算子。证明以下条件等价：
+
+(1) $U$ 保持范数（$\|Ux\|=\|x\|$ 恒成立）且 $U\sqrt{-1}x=\sqrt{-1}Ux$ 恒对。
+
+(2) $U$ 保持内积：$\langle Ux_1,Ux_2\rangle=\langle x_1,x_2\rangle$。
+
+(3) $U$ 是有界复线性算子且 $U^*U=I$。此时称 $U$ 是等距算子。
+
+**习题 6 (Wood 分解)** @232
+
+设 $H$ 是 Hilbert 空间，线性算子 $V:H\to H$ 是等距的。记 $L=H\ominus V(H)$ 及 $M=\bigcap\{V^n(H)\mid n\ge1\}$，则 $H$ 有直交分解$$ H=M\oplus L\oplus V(L)\oplus V^2(L)\oplus\cdots. $$进而 $M$ 约化 $V$ 而且限制 $(V:M\to M)$ 是酉算子。
+
+**习题 7** @232
+
+当 $0<s,t\le1$ 且 $f\in L^2(0,1]$ 时，令$$ (V_tf)(s)=\chi_{(0,t)}(s)\frac1{\sqrt t}f\left(\frac{s}{t}\right). $$当 $g\in L^2(0,1]$ 时，令 $(W_tg)(s)=\sqrt t\,g(st)$。证明：
+
+(1) $\|V_tf\|_2=\|f\|_2$ 且 $\|W_tg\|_2\le\|g\|_2$。
+
+(2) $V_t:L^2(0,1]\to L^2(0,1]$ 和 $W_t:L^2(0,1]\to L^2(0,1]$ 互为共轭。
+
+(3) $\lim_{t\to0}\|V_t^*g\|_2=0$。进而当 $0<t_0\le1$ 时，$$ \lim_{t\to t_0}\left(\|V_tf-V_{t_0}f\|_2+\|V_t^*g-V_{t_0}^*g\|_2\right)=0. $$
+
+(4) 如果 $L^2(0,1]$ 中序列 $(f_n)$ 满足 $\sum_{n=1}^{\infty}\|f_n\|_2^2<+\infty$，证明$$ \lim_{t\to t_0}\sum_{n=1}^{\infty}\left(\|V_tf_n-V_{t_0}f_n\|_2^2+\|V_t^*f_n-V_{t_0}^*f_n\|_2^2\right)=0. $$
+
+**习题 8** @233
+
+设 $P_i:X\to X$（$i\in J$）是一组相互直交的非零投影算子。证明：
+
+(1) $(c_i)_{i\in J}$ 是有界数数组时，$A=\sum_{i\in J}c_iP_i$ 是有界线性算子。
+
+(2) $\|A\|=\sup_{i\in J}|c_i|$ 且 $\operatorname{ran}A\subseteq\bigoplus_{i\in J}L_i$，其中 $L_i$ 是 $P_i$ 的投影子空间。
+
+(3) $A$ 可逆当且仅当 $\sum_{i\in J}P_i=I$ 且 $\inf_{i\in J}|c_i|>0$。此时求 $A^{-1}$。
+
+以下习题 9–12 供熟悉多复变的读者参考。
+
+**习题 9*** @233
+
+设 $M$ 是 $\mathbb C^n$ 中有界开集，其上取 Lebesgue 测度 $m(dz)$。将 $\mathbb C^n$ 中单位开球的 Lebesgue 测度记为 $\omega$。
+
+(1) 设 $1\le p\le+\infty$ 而 $f:M\to\mathbb C$ 是全纯函数，则$$ |f(z)|\le\frac{\|f\|_p}{(\omega d(z,\partial M)^{2n})^{1/p}}. $$
+
+(2) 使 $\|f\|_p$ 有限的全纯函数 $f$ 全体记为 $A^p(M)$，是 Banach 空间。当 $z\in M$ 时，赋值泛函 $f\mapsto f(z)$ 是 $A^p(M)$ 上的连续线性泛函。
+
+(3) 当 $z\in M$ 时，有 $K_z\in A^2(M)$ 使 $f\in A^2(M)$ 时 $f(z)=\langle f,K_z\rangle$。以 $A^2(M)$ 为投影子空间的投影算子 $P:L^2(M)\to L^2(M)$ 满足 $(Pg)(z)=\langle g,K_z\rangle$，$g\in L^2(M)$。
+
+**习题 10*** @233
+
+符号同习题 9。设可测函数 $\varphi:M\to\mathbb C$ 满足$$ \{\varphi f\mid f\in A^2(M)\}\subseteq L^2(M). $$令 $Tf=P(\varphi f)$，证明所谓的 Toeplitz 算子 $T:A^2(M)\to A^2(M)$ 是有界线性算子并且 $\|T\|\le\|\varphi\|_\infty$（注意此处 $\varphi$ 可能本性无界）。
+
+**习题 11*** @234
+
+对于非负整数数组 $\beta=(\beta_1,\ldots,\beta_n)$ 和全纯函数 $f:M\to\mathbb C$，记$$ (\partial^\beta f)(z)=\frac{\partial^{\beta_1+\cdots+\beta_n}f}{\partial z_1^{\beta_1}\cdots\partial z_n^{\beta_n}}(z). $$证明 Bergman 空间 $A^2(M)$ 上的线性泛函 $f\mapsto(\partial^\beta f)(a)$ 是连续的。
+
+**习题 12*** @234
+
+在 $\mathbb N^n$ 上取字典顺序：$\alpha<\beta$ 表示存在自然数 $k$ 使 $1\le k\le n$ 且 $i<k$ 时 $\alpha_i=\beta_i$ 而 $\alpha_k<\beta_k$。这使 $\mathbb N^n$ 成为一个良序集。设 $M$ 是 $\mathbb C^n$ 中非空有界开区域。固定点 $a\in M$，证明 Bergman 空间 $A^2(M)$ 有个规范正交基 $\{e_\alpha\mid\alpha\in\mathbb N^n\}$ 使 $\alpha<\beta$ 时，$\partial^\alpha e_\beta(a)=0$ 而 $\partial^\beta e_\beta(a)>0$。
+
+**习题 13** @234
+
+设 $T:H\to H$ 是复 Hilbert 空间上次正规算子——存在包含 $H$ 的 Hilbert 空间 $H'$ 及正规算子 $A:H'\to H'$ 使 $JT=AJ$。证明 $T$ 是亚正规算子：$T^*T\ge TT^*$。
+
+**习题 14** @234
+
+不用 Baire 纲定理证明 Hilbert 空间 $H$ 中弱有界集 $E$ 是有界的。
+
+**习题 15** @234
+
+不用 Baire 纲定理证明 Hilbert 空间情形的一致有界原理。
+
+**习题 16** @234
+
+不用 Baire 纲定理证明 Hilbert 空间情形的逆算子定理。
+
+## 第8章 线性算子谱理论
+
+### 8.1 正则点与谱点（p242–246）
+
+#### §8.1 正则点与谱点
+
+**定义 (正则点与谱点)** @242
+
+设 $A:X\to X$ 是复线性空间 $X$ 上的线性算子。
+
+(1) 使 $\lambda I-A$ 可逆的复数 $\lambda$ 称为 $A$ 的正则点，其全体组成 $A$ 的预解集 $\rho(A)$。命$$R(\lambda)=(\lambda I-A)^{-1},$$称为 $A$ 的预解式。
+
+(2) 使 $\lambda I-A$ 不可逆的复数 $\lambda$ 称为 $A$ 的谱点，其全体组成 $A$ 的谱 $\sigma(A)$。命$$r(A)=\sup\{|\lambda|:\lambda\in\sigma(A)\},$$称为 $A$ 的谱半径。
+
+(3) 若线性方程 $Ax=\lambda x$ 有非零解（即 $\lambda I-A$ 非单射），则称 $\lambda$ 为 $A$ 的特征值，非零解 $x$ 称为对应于 $\lambda$ 的特征向量。核空间 $\ker(\lambda I-A)$ 称为 $\lambda$ 对应的特征子空间，记为 $E_\lambda$。
+
+(4) 不同特征值 $\lambda_1,\ldots,\lambda_n$ 对应的特征向量 $x_1,\ldots,x_n$ 线性无关。
+
+复平面 $\mathbb C$ 是预解集 $\rho(A)$ 与谱 $\sigma(A)$ 的无交并。若 $X$ 维数有限，则 $A$ 的谱点只有有限个，且它们都是 $A$ 的特征值。
+
+**例 1 (微分算子的谱)** @242
+
+复平面上整函数全体记为 $\mathcal O(\mathbb C)$。考虑微分算子 $D:f\mapsto f'$。对任意复数 $\lambda$，命 $f_\lambda(z)=\exp(\lambda z)$，则 $Df_\lambda=\lambda f_\lambda$，所以每个复数都是 $D$ 的特征值。
+
+更一般地，任意复平面子集 $M$ 都可作为某个线性算子的谱：令 $X=\operatorname{span}\{f_\lambda:\lambda\in M\}$，将 $D$ 视为 $X$ 上的线性算子，则其特征值全体为 $M$。又如，在复函数全体 $\mathbb C^M$ 上定义 $(Af)(z)=zf(z)$，则 $\lambda$ 是 $A$ 的特征值当且仅当 $\lambda\in M$。
+
+**例 2 (乘法算子的谱与本性值域)** @243
+
+设 $1\leq p\leq+\infty$，$(M,\mu)$ 是全 $\sigma$-有限测度空间，$\varphi$ 是本性有界函数，考虑乘法算子$$m_\varphi:L^p(M,\mu)\to L^p(M,\mu),\qquad m_\varphi f=\varphi f.$$则：
+
+(1) $\lambda$ 是 $m_\varphi$ 的正则点当且仅当有 $r>0$ 使 $\mu(|\varphi-\lambda|<r)=0$。
+
+(2) $\lambda$ 是 $m_\varphi$ 的谱点当且仅当对所有 $r>0$，$\mu(|\varphi-\lambda|<r)>0$。
+
+(3) $\lambda$ 是 $m_\varphi$ 的特征值当且仅当 $\mu(\varphi=\lambda)>0$。
+
+设 $(M,\mu)$ 是测度空间而 $Y$ 是可分度量空间。对于 $f:M\to Y$，定义$$\operatorname{essran} f=\{y\in Y:\forall r>0,\ \mu^*(f^{-1}O(y,r))>0\}.$$称它为 $f$ 的本性值域。它是 $Y$ 的闭集，且 $\operatorname{essran}f\subseteq\overline{\operatorname{ran}f}$。此外：
+
+(1) 本性值域是使 $\mu^*(f^{-1}(Y\setminus E))=0$ 的最小闭集 $E$。
+
+(2) $f$ 与一个常值映射几乎处处相等，当且仅当 $\operatorname{essran}f$ 是单点集。
+
+(3) 当 $Y=\mathbb C$ 且 $f$ 可测时，$\|f\|_\infty=\sup\{|z|:z\in\operatorname{essran}f\}$。
+
+(4) 乘法算子 $m_\varphi:L^p(M,\mu)\to L^p(M,\mu)$ 的谱是 $\operatorname{essran}\varphi$。
+
+连续函数 $f:[a,b]\to\mathbb C$ 关于 Lebesgue 测度的本性值域是其值域；连续函数 $f:\mathbb T\to\mathbb C$ 关于弧长测度的本性值域也是其值域。因此，乘法算子 $U:L^2(\mathbb T)\to L^2(\mathbb T)$，$(Uf)(z)=zf(z)$，的谱为 $\mathbb T$。
+
+**例 3 (酉、自伴、正及投影算子的谱)** @244
+
+设 $A:H\to H$ 是复 Hilbert 空间 $H$ 上的有界线性算子，则：
+
+(1) 若 $A$ 是酉算子，则 $\sigma(A)\subseteq\mathbb T$。
+
+(2) 若 $A$ 是自伴算子，则 $\sigma(A)\subseteq[-\|A\|,\|A\|]$。
+
+(3) 若 $A$ 是正算子，则 $\sigma(A)\subseteq[0,\|A\|]$。
+
+(4) 若 $A$ 是投影算子，则 $\sigma(A)\subseteq\{0,1\}$；且 $\sigma(A)=\{0,1\}$ 当且仅当 $A\ne0$ 且 $A\ne I$。
+
+**定理 1 (相似算子的谱)** @244
+
+设线性算子 $A:X\to X$ 与 $B:Y\to Y$ 相似，即存在线性同构 $U:X\to Y$ 使 $UAU^{-1}=B$，则 $A$ 与 $B$ 有相同的谱点与相同的特征值。
+
+**定义 (代数中元素的谱)** @244
+
+设 $A$ 是有单位元的复代数，任取 $x\in A$。使 $\lambda-x$ 可逆的复数 $\lambda$ 称为 $x$ 的正则点，其全体 $\rho(x)$ 称为 $x$ 的预解集。命 $R(\lambda)=(\lambda-x)^{-1}$，称为 $x$ 的预解式。
+
+使 $\lambda-x$ 不可逆的复数 $\lambda$ 称为 $x$ 的谱点，其全体 $\sigma(x)$ 称为 $x$ 的谱。命 $r(x)=\sup\{|\lambda|:\lambda\in\sigma(x)\}$，称为 $x$ 的谱半径。若 $x$ 与 $y$ 相似，即存在可逆元 $z$ 使 $zxz^{-1}=y$，则 $\sigma(x)=\sigma(y)$。
+
+**定理 1 (Gelfand 谱半径公式)** @245
+
+有单位元的复 Banach 代数 $A$ 中任意元素 $x$ 的谱 $\sigma(x)$ 是复平面上的非空紧集，且$$r(x)=\lim_{n\to\infty}\|x^n\|^{1/n}.$$
+
+**例 4 (乘法算子的谱)** @245
+
+设 $X$ 为紧空间且 $f\in C(X)$。在 $C(X)$ 上定义乘法算子 $m_f:g\mapsto fg$，则$$\sigma(m_f)=f(X).$$
+
+**例 5 (自伴算子的谱半径)** @245
+
+若 $A$ 是自伴算子，则其谱半径 $r(A)=\|A\|$。
+
+**例 6 (Bergman 空间乘法算子的谱与幂零算子)** @245
+
+设 $M$ 是复平面上有界开集，$\varphi$ 是 $M$ 上有界全纯函数。乘法算子 $m_\varphi:A^2(M)\to A^2(M)$ 的谱为$$\sigma(m_\varphi)=\overline{\varphi(M)}.$$
+
+使 $\lim_{n\to\infty}\|x^n\|^{1/n}=0$ 的 $x$ 称为广义幂零元，它只以 $0$ 为谱点。例如积分算子 $V:C[0,1]\to C[0,1]$，$$ (Vf)(x)=\int_0^xf(t)\,dt,\qquad0\leq x\leq1,$$是广义幂零算子；事实上 $\|V^n\|\leq1/n!$。
+
+**定理 2 (Gelfand–Mazur)** @245
+
+可除复 Banach 代数与复数域等距同构。
+
+**定理 3 (交换 Banach 代数中的谱与特征)** @246
+
+设 $A$ 是有单位元的交换复 Banach 代数。任取 $x\in A$ 与 $\lambda\in\mathbb C$，则 $\lambda$ 是 $x$ 的谱点当且仅当有特征 $\varphi:A\to\mathbb C$ 使 $\varphi(x)=\lambda$。
+
+**定理 4 (Šilov)** @246
+
+设 $A$ 是 Banach 代数 $B$ 的闭子代数，并且它们有相同的单位元。当 $x\in A$ 时，$$\partial\sigma_A(x)\subseteq\partial\sigma_B(x).$$
+
+#### 习题（p246–248）
+
+**习题 1** @246
+
+设 $A:l^0\to l^0$ 是对角算子，即存在复数列 $(a_n)$ 使恒有$$ A(x_1,x_2,\ldots)=(a_1x_1,a_2x_2,\ldots). $$称复数列 $(a_n)$ 是 $A$ 的对角线。证明：
+
+(1) 对角算子的线性组合和复合都是对角算子。
+
+(2) 对角算子 $A$ 是恒等算子当且仅当其对角线都是 $1$。
+
+(3) 对角算子 $A$ 可逆当且仅当其对角线无零点，此时 $A^{-1}$ 是对角算子。
+
+(4) 对角算子 $A$ 的谱点与特征值恰是 $A$ 的对角线中的数。
+
+**习题 2** @246
+
+设 $A:l^2\to l^2$ 是对角算子，即存在复数列 $(a_n)$ 使恒有$$ A(x_1,x_2,\ldots)=(a_1x_1,a_2x_2,\ldots), $$则 $(a_n)$ 是有界数列且 $\|A\|=\sup_{n\ge1}|a_n|$。称 $(a_n)$ 是 $A$ 的对角线。证明：
+
+(1) 对角算子的线性组合和复合都是对角算子。
+
+(2) 对角算子 $A$ 是恒等算子当且仅当其对角线都是 $1$。
+
+(3) 对角算子 $A$ 可逆当且仅当其对角线下有界，此时 $A^{-1}$ 是对角算子。
+
+(4) 求对角算子 $A$ 的谱点和特征值。
+
+**习题 3** @246
+
+设 $H$ 是 Hilbert 空间而 $A:H\to H$ 是有界线性算子。如果 $H$ 有个规范正交基 $\{e_i\mid i\in J\}$ 使每个 $e_i$ 都是 $A$ 的特征向量，则称 $A$ 是可对角化的算子。设 $Ae_i=a_i e_i$。证明：
+
+(1) $(a_i)$ 是有界数组且 $\|A\|=\sup_{i\in J}|a_i|$。
+
+(2) $A$ 可逆当且仅当 $\inf_{i\in J}|a_i|>0$。此时 $A^{-1}$ 也是可对角化算子。
+
+(3) $\lambda$ 是 $A$ 的特征值当且仅当有 $i$ 使 $\lambda=a_i$。
+
+(4) $\lambda$ 是 $A$ 的谱点当且仅当 $\lambda$ 是集合 $\{a_i\mid i\in J\}$ 的聚点。
+
+**习题 4** @247
+
+设 $X$ 是 Euclid 空间 $\mathbb R^n$ 的 Lebesgue 可测集并在其上取 Lebesgue 测度 $m$。当 $x\in X$ 时，命$$ O(x,r)=\{y\in X:|y-x|<r\}. $$作 $\mathbb R^n$ 的子集$$ \overline X^e=\{x\in\mathbb R^n\mid \forall r>0:m(O(x,r))>0\}. $$这称为 $X$ 的本性闭包（参见 §2.2 习题 20）。下设 $X\subset\overline X^e$，证明：
+
+(1) 使 $\bar f=0$ 的连续函数 $f:X\to\mathbb C$ 满足 $f\equiv0$。
+
+(2) 使 $\bar g\le\bar h$ 的下半连续函数 $g:X\to\overline{\mathbb R}$ 和上半连续函数 $h:X\to\overline{\mathbb R}$ 满足$$ g(x)\le h(x),\qquad x\in X. $$
+
+(3) 当 $f$ 是 $X$ 上的连续函数时，$\operatorname{essran}f=\overline{\operatorname{ran}f}$。
+
+(4) 当 $f$ 是 $X$ 上的连续函数时，$$ \|f\|_\infty=\sup\{|f(x)|:x\in X\}. $$
+
+**习题 5** @247
+
+设 $\varphi:[0,1]\to\mathbb C$ 是连续函数，求乘法算子 $m_\varphi:C[0,1]\to C[0,1]$ 的谱点与特征值。
+
+**习题 6** @247
+
+求左移算子 $S_+:l^2\to l^2$ 的谱点与特征值。
+
+**习题 7** @247
+
+设 $\lambda_1,\ldots,\lambda_n$ 是线性算子 $A:X\to X$ 的互异特征值，$x_1,\ldots,x_n$ 是它们对应的特征向量。证明 $x_1,\ldots,x_n$ 线性无关。
+
+**习题 8** @247
+
+令$$ S(\ldots,x_{-1},[x_0],x_1,\ldots)=(\ldots,x_{-2},[x_{-1}],x_0,\ldots) $$（方括号所在的项为第零项），证明平移算子 $S:l^2(\mathbb Z)\to l^2(\mathbb Z)$ 是酉算子。求 $S$ 的谱。
+
+**习题 9 (Jacobson)** @247
+
+设 $A$ 是有单位的代数，对于 $x,y\in A$ 及非零数 $\lambda$，则 $\lambda-xy$ 可逆当且仅当 $\lambda-yx$ 可逆。换言之，$$ \rho(xy)\setminus\{0\}=\rho(yx)\setminus\{0\},\qquad \sigma(xy)\setminus\{0\}=\sigma(yx)\setminus\{0\}, $$从而 $r(xy)=r(yx)$。
+
+**习题 10** @247
+
+构造两个有界线性算子 $S$ 与 $T$ 使 $ST$ 与 $TS$ 的谱不同。
+
+**习题 11** @247
+
+设 $A$ 是有单位的复 Banach 代数，证明 $x,y\in A$ 时 $xy-yx\ne1$。
+
+**习题 12** @247
+
+（Reid 不等式）设 $A$ 和 $B$ 是 Hilbert 空间 $H$ 上有界线性算子，设 $A$ 是正算子而 $AB$ 是自伴算子，则 $x\in H$ 时，$$ |\langle ABx,x\rangle|\le r(B)\langle Ax,x\rangle. $$
+
+**习题 13*** @248
+
+设 $A$ 是有单位的复 Banach 代数。证明谱作为 $A$ 上多值函数上半连续：当 $V$ 是复平面上开集时，$$ \sigma^{-1}(V):=\{x\in A\mid\sigma(x)\subset V\} $$是 $A$ 中开集。
+
+**习题 14*** @248
+
+设 $A$ 是有单位的复 Banach 代数，证明谱半径作为函数 $r:A\to\mathbb R$ 上半连续。
+
+**习题 15** @248
+
+设 $A$ 是有单位的复 Banach 代数。如果有正实数 $c$ 使 $x,y\in A$ 时$$ \|x\|\|y\|\le c\|xy\|, $$证明 $A$ 与 $\mathbb C$ 等距同构。
+
+**习题 16** @248
+
+证明 Bergman 空间 $A^2(\mathbb D)$ 上乘法算子 $m_z$ 没有特征值。
+
+**习题 17** @248
+
+证明：对任何有理数 $r$，成立 $f(x)\equiv f(x+r)$ 的 Lebesgue 可测函数 $f:\mathbb R\to\mathbb C$ 与一个常数函数几乎处处相等。
+
+**习题 18 (P. R. Halmos, A. L. Shields)** @248
+
+Hilbert 空间 $X$ 上有界线性算子 $A$ 与一个函数 Hilbert 空间上乘法算子酉等价当且仅当 $A^*$ 的全体特征向量张成的线性子空间稠于 $X$。
+
+**习题 19** @248
+
+求函数 $f:\mathbb N\to\mathbb C$ 关于一维 Lebesgue 测度的本性值域。
+
+**习题 20** @248
+
+设 $x$ 和 $y$ 是有单位元的复 Banach 代数 $A$ 中两个交换元素，证明：$$ r(x+y)\le r(x)+r(y). $$
+
+**习题 21** @248
+
+当 $a\in l^1(\mathbb N)$ 且复数 $z$ 使 $|z|\le1$ 时，命$$ f(z)=\sum_{n\ge0}a_nz^n. $$证明 $a$ 在 $l^1(\mathbb N)$ 中可逆当且仅当 $f$ 无零点。此时有 $b\in l^1(\mathbb N)$ 使$$ 1/f(z)=\sum_n b_nz^n. $$
+
+**习题 22** @248
+
+设 $A$ 是线性空间 $X$ 上线性算子。如果 $\lambda$ 是 $A^n$ 的特征值，证明 $\lambda$ 的 $n$ 次方根中至少有一个是 $A$ 的特征值。
+
+**习题 23** @248
+
+设 $X$ 是复 Banach 空间而 $A:X\to X$ 是有界线性算子。如果 $\lambda\ne\mu$，证明 $A$ 相应于 $\lambda$ 的特征向量 $x$ 与 $A^*$ 相应于 $\mu$ 的特征向量 $f$ 正交：$f(x)=0$。
+
+**习题 24** @248
+
+设 $H$ 是复 Hilbert 空间而 $A:X\to X$ 是有界线性算子。如果 $\lambda\ne\overline\mu$，证明 $A$ 相应于 $\lambda$ 的特征向量 $x$ 与 $A^*$ 相应于 $\mu$ 的特征向量 $y$ 直交：$\langle x,y\rangle=0$。
+
+### 8.4 无界线性算子（p262–269）
+
+#### §8.4 无界线性算子
+
+**定义 (闭算子)** @262
+
+设 $A:X\rightharpoonup Y$ 是从线性空间 $X$ 到 $Y$ 的映射，定义域为 $\operatorname{dom}A\subseteq X$，图像为$$ \operatorname{gr}A=\{(x,Ax):x\in\operatorname{dom}A\}\subseteq X\times Y. $$称 $A$ 为闭算子，如果 $\operatorname{gr}A$ 是 $X\times Y$ 中的闭集。等价地，若 $x_n\in\operatorname{dom}A$、$x_n\to x$ 且 $Ax_n\to y$，则 $x\in\operatorname{dom}A$ 且 $Ax=y$。此定义不要求 $\operatorname{dom}A$ 是全空间。
+
+**例 1 (闭而无界的微分算子)** @262
+
+令 $D:C[0,1]\rightharpoonup C[0,1]$，$\operatorname{dom}D=C^1[0,1]$，且 $Df=f'$。则 $D$ 是闭算子，且其定义域在 $C[0,1]$ 中稠密。
+
+**命题 (算子图像的刻画)** @262
+
+令 $W$ 是 $X\times Y$ 的非空子集。记 $W_x=\{y:(x,y)\in W\}$、$W^y=\{x:(x,y)\in W\}$。则：
+
+(1) 存在映射 $A:X\rightharpoonup Y$ 使 $W=\operatorname{gr}A$，当且仅当每个 $W_x$ 都是单点集或空集。此时 $\operatorname{dom}A=\{x:W_x\ne\varnothing\}$，$\operatorname{ran}A=\{y:W^y\ne\varnothing\}$。
+
+(2) 存在线性算子 $A:X\rightharpoonup Y$ 使 $W=\operatorname{gr}A$，当且仅当 $W$ 是线性子空间且不含形如 $(0,y)$ 的非零向量。此时 $\ker A=W^0$。
+
+(3) 线性算子 $B$ 是 $A$ 的扩张，当且仅当 $\operatorname{gr}A\subseteq\operatorname{gr}B$，记作 $A\subseteq B$。
+
+(4) 若 $B$ 是 $A$ 的闭扩张，则 $\overline{\operatorname{gr}A}\subseteq\operatorname{gr}B$。若 $\overline{\operatorname{gr}A}$ 是某个映射的图像，则该映射是 $A$ 的最小闭扩张，记作 $\overline A$。
+
+(5) 若线性算子 $A$ 有最小闭扩张，则 $\overline A$ 也是线性算子；但 $A$ 的一般闭扩张不一定是线性算子。
+
+**定义 (稠定算子与共轭算子)** @262
+
+若 $\operatorname{dom}A$ 在线性空间 $X$ 中稠密，称 $A:X\rightharpoonup Y$ 为稠定算子。设 $A:X\rightharpoonup Y$ 是 Hilbert 空间之间的稠定算子。令$$ E=\{y\in Y:x\mapsto\langle Ax,y\rangle\text{ 在 }\operatorname{dom}A\text{ 上连续}\}. $$对每个 $y\in E$，存在唯一 $A^*y\in X$ 使 $\langle Ax,y\rangle=\langle x,A^*y\rangle$ 对所有 $x\in\operatorname{dom}A$ 成立。称 $A^*:Y\rightharpoonup X$ 为 $A$ 的共轭算子。它是闭算子，且$$ Y=\ker A^*\oplus\overline{\operatorname{ran}A}. $$
+
+**定理 1 (共轭算子的刻画)** @263
+
+设 $A:X\rightharpoonup Y$ 是 Hilbert 空间之间的线性算子。$A$ 稠定，当且仅当存在唯一线性算子 $A^*:Y\rightharpoonup X$ 满足：
+
+(1) 有正交分解 $Y\times X=\operatorname{gr}A^*\oplus\overline{\operatorname{rg}A}$，等价地，$X\times Y=\operatorname{rg}A^*\oplus\overline{\operatorname{gr}A}$，其中$$ \operatorname{rg}A=\{(-Ax,x):x\in\operatorname{dom}A\}. $$
+
+(2)$$ \operatorname{dom}A^*=\{y\in Y:\exists c\ge0,\ |\langle Ax,y\rangle|\le c\|x\|\text{ 对所有 }x\in\operatorname{dom}A\}, $$且 $\langle Ax,y\rangle=\langle x,A^*y\rangle$ 对 $x\in\operatorname{dom}A$、$y\in\operatorname{dom}A^*$ 成立。
+
+**例 2 (乘法算子的共轭)** @263
+
+在 $L^2(\mathbb R)$ 上令$$ (Af)(t)=tf(t),\qquad \operatorname{dom}A=\{f\in L^2(\mathbb R):tf(t)\in L^2(\mathbb R)\}. $$则 $A$ 是稠定的无界闭算子，且 $A^*=A$。
+
+**定理 2 (共轭算子的性质)** @263
+
+设 $A:X\rightharpoonup Y$ 是复 Hilbert 空间之间的稠定算子。
+
+(1) $A^*$ 稠定，当且仅当 $A$ 有闭扩张；此时 $A^{**}=\overline A$ 且 $A^{***}=A^*$。
+
+(2) $A$ 是闭算子，当且仅当 $A^*$ 稠定且 $A^{**}=A$。
+
+(3) $A$ 是闭算子时，$A$ 有界当且仅当 $\operatorname{dom}A=X$。
+
+若 $A$ 单射，以 $A^{-1}:Y\rightharpoonup X$ 表示定义域为 $\operatorname{ran}A$ 且满足 $A^{-1}(Ax)=x$ 的算子，则 $\operatorname{gr}A^{-1}=\operatorname{rg}A$，并且 $\operatorname{rg}A^{-1}=\operatorname{gr}(-A)$。若 $A$ 是稠定算子，则 $A^{-1}$ 稠定当且仅当 $\operatorname{ran}A$ 稠密。
+
+**定理 3 (闭算子的有界逆)** @263
+
+稠定算子 $A:X\rightharpoonup Y$ 是闭算子且有界可逆，当且仅当存在唯一有界线性算子 $B:Y\to X$ 使 $BA\subseteq I$ 且 $AB=I$。此时 $B=A^{-1}$，称为 $A$ 的有界逆。
+
+**命题 (共轭算子的代数性质)** @263
+
+设 $A:X\rightharpoonup Y$、$B:Y\rightharpoonup Z$ 是稠定算子，且 $BA$ 稠定。复合算子的定义域为 $\operatorname{dom}(BA)=A^{-1}(\operatorname{dom}B)$。若 $BA$ 与 $B$ 都是稠定算子，则 $A$ 稠定且 $A^*B^*\subseteq(BA)^*$。
+
+对标量 $\lambda$，$\lambda A$ 与 $A$ 定义域相同；若 $A$ 稠定，则 $(\lambda A)^*=\overline\lambda A^*$。$A_1\pm A_2$ 定义在共同定义域上；若它们稠定，则 $A_1^*\pm A_2^*\subseteq(A_1\pm A_2)^*$。
+
+**例 3 (微分算子与 Fourier 变换)** @264
+
+在 $L^2(\mathbb R)$ 上定义 $D f=f'/(2\pi i)$，初始定义域为 $C_c^\infty(\mathbb R)$。令 $F:L^2(\mathbb R)\to L^2(\mathbb R)$ 为 Fourier 酉算子，并令 $(Af)(x)=xf(x)$，其中 $A$ 如例2。则 $D\subseteq D^*$，且$$ D^*=F^*AF. $$因此 $D^*$ 是自伴算子。一般地，$A^*$ 自伴当且仅当 $\overline A=A^{**}$；此时称 $A$ 为本质自伴算子。
+
+**定理 4 (稠定闭正规算子)** @264
+
+设 $A:X\rightharpoonup Y$ 是稠定闭正规算子，则：
+
+(1) $A^*A$ 是自伴算子，且 $I+A^*A:X\to X$ 是逆有界正算子。
+
+(2) $AA^*$ 是自伴算子，且 $I+AA^*:Y\to Y$ 是逆有界正算子。
+
+(3) $\operatorname{gr}A$ 有稠密子空间 $L=\{(x,Ax):x\in\operatorname{dom}A^*A\}$。
+
+(4) 若 $A$ 与 $A^*$ 都单射，则 $A^{-1}$ 与 $(A^*)^{-1}$ 都是稠定闭算子，且 $(A^*)^{-1}=(A^{-1})^*$。
+
+闭算子 $A:H\rightharpoonup H$ 正规，当且仅当 $A^*A=AA^*$；此时 $A^*$ 也正规，$\operatorname{dom}A=\operatorname{dom}A^*$ 且 $\|Ax\|=\|A^*x\|$。
+
+**定理 5 (正交正规算子族的和)** @264
+
+设 $(A_i:H\rightharpoonup H)_{i\in J}$ 是一族有界正规算子，且 $i\ne j$ 时 $A_i^*A_j=A_iA_j^*=0$。令$$ L=\left\{x\in H:\sum_{i\in J}\|A_ix\|^2<+\infty\right\},\qquad Ax=\sum_{i\in J}A_ix\quad(x\in L). $$则 $A:H\rightharpoonup H$ 是正规算子，且对 $x\in L$ 有 $A^*x=\sum_{i\in J}A_i^*x$。此外，$$ \operatorname{dom}A^*A=\left\{x:\sum_{i\in J}\|A_i^*A_ix\|^2<+\infty\right\},\qquad A^*Ax=\sum_{i\in J}A_i^*A_ix. $$
+
+**例 4 (乘法算子是正规算子)** @265
+
+设 $(M,\mu)$ 是全 $\sigma$-有限测度空间，$\varphi$ 是可测函数。令$$ L=\{f\in L^2(M,\mu):\varphi f\in L^2(M,\mu)\},\qquad m_\varphi f=\varphi f. $$则 $m_\varphi:L^2(M,\mu)\rightharpoonup L^2(M,\mu)$ 是正规算子，且 $m_\varphi^*=m_{\overline\varphi}$。
+
+**例 5 (Fourier 变换下的微分算子)** @265
+
+令 $D:L^2(\mathbb R^n)\rightharpoonup L^2(\mathbb R^n)$ 在 $C_c^\infty(\mathbb R^n)$ 上由$$ D f=\left(\frac{\partial^\alpha f}{(2\pi i)^{|\alpha|}}\right)_{|\alpha|\le m} $$定义。令 $A$ 为在相应乘积 Hilbert 空间上的乘法算子 $(Af)(x)=x^\alpha f(x)$。则 $D\subseteq D^*$，$D^*$ 是自伴算子，故 $D$ 本质自伴。
+
+**例 6 (非自伴的微分算子)** @265
+
+在 $L^2(0,1)$ 上令 $D f=i f'$，初始定义域为 $C_c^\infty(0,1)$。则 $D\subseteq D^*$，但 $\overline D\ne D^*$，所以 $D$ 不是本质自伴算子。
+
+**定义 (对称与自伴算子)** @265
+
+稠定算子 $A:H\rightharpoonup H$ 称为对称算子，如果 $A\subseteq A^*$，等价地，对任意 $x,y\in\operatorname{dom}A$，有 $\langle Ax,y\rangle=\langle x,Ay\rangle$。若 $A=A^*$，称 $A$ 为自伴算子；若 $\overline A=A^*$，称 $A$ 为本质自伴算子。
+
+**定理 (Cayley 变换)** @266
+
+设 $H$ 是复 Hilbert 空间，$A:H\rightharpoonup H$ 是线性算子，$U:\operatorname{ran}(A+iI)\to\operatorname{ran}(A-iI)$ 是线性算子。以下条件等价：
+
+(1) $A$ 是对称算子且 $U=(A-iI)(A+iI)^{-1}$。
+
+(2) $U$ 是等距映射，$\overline{\operatorname{ran}(I-U)}=H$，且 $A=i(I+U)(I-U)^{-1}$。
+
+此时称 $A$ 与 $U$ 互为 Cayley 变换。令$$ m_+=\dim(\operatorname{ran}(A+iI))^\perp,\qquad m_-=\dim(\operatorname{ran}(A-iI))^\perp, $$称 $(m_+,m_-)$ 为 $A$ 的亏指数。并且：
+
+(3) $A$ 闭，当且仅当 $U$ 的定义域和值域都是闭的。
+
+(4) $A$ 自伴，当且仅当 $U:H\to H$ 是酉算子。
+
+(5) $A$ 有界且自伴，当且仅当 $I-U:H\to H$ 可逆。
+
+(6) $A$ 有自伴扩张，当且仅当 $m_+=m_-$。
+
+(7) $\overline A$ 与 $\overline U$ 互为 Cayley 变换。
+
+**定义 (预解集与谱)** @266
+
+设 $A:H\rightharpoonup H$ 是复 Hilbert 空间上的稠定算子。使 $\lambda I-A$ 有有界逆的复数 $\lambda$ 称为 $A$ 的正则点，其全体 $\rho(A)$ 称为预解集；其补集 $\sigma(A)$ 称为 $A$ 的谱。使 $Ax=\lambda x$ 有非零解的 $\lambda$ 称为特征值，相应的非零解称为特征向量，$\ker(\lambda I-A)$ 称为特征子空间。$\rho(A)$ 是开集，$\sigma(A)$ 是非空闭集。若 $\operatorname{dom}A=H$ 且 $A$ 有界，$\lambda I-A$ 可逆时其逆有界。
+
+**定理 6 (自伴算子的谱与 Cayley 变换)** @266
+
+复数 $\lambda$ 是自伴算子 $A:H\rightharpoonup H$ 的谱点，当且仅当$$ \frac{\lambda-i}{\lambda+i} $$是 $A$ 的 Cayley 变换 $U:H\to H$ 的非 $1$ 谱点。此时 $\lambda$ 是实数。
+
+**例 7 (微分算子的谱)** @266
+
+例2中的乘法算子 $A$ 与例3中的微分算子 $D$ 的谱都是 $\mathbb R$。它们的 Cayley 变换的谱为$$ \overline{\left\{\frac{t-i}{t+i}:t\in\mathbb R\right\}}=\mathbb T. $$
+
+#### 习题（p267–269）
+
+**习题 1** @267
+
+设 $X$ 和 $Y_1,\ldots,Y_n$ 都是度量空间。如果 $A_i:X\rightharpoonup Y_i$ 是闭算子且它们的定义域有公共交点，证明 $A:X\rightharpoonup Y_1\times\cdots\times Y_n$ 是闭算子，其中$$ \forall x\in\bigcap_{i=1}^n\operatorname{dom}A_i:\quad Ax=(A_1x,\ldots,A_nx). $$
+
+**习题 2*** @267
+
+作稠定算子$$ A:L^2(\mathbb R^n)\rightharpoonup\bigoplus_{|\alpha|\le m}L^2(\mathbb R^n) $$使 $\operatorname{dom}A=C_c^\infty(\mathbb R^n)$ 且当 $f\in C_c^\infty(\mathbb R^n)$ 时$$ Af=(\partial^\alpha f/(\sqrt{-1})^{|\alpha|})_{|\alpha|\le m}. $$试证明 $A$ 有闭扩张，其最小闭扩张的定义域记为 $W^m$ 并在 $W^m$ 上规定内积$$ \langle f,g\rangle_m=\langle Af,Ag\rangle. $$这使 $W^m$ 成为 Hilbert 空间，称为 Sobolev 空间。
+
+**习题 3** @267
+
+设 $A$ 是自伴算子而 $B$ 为 $A$ 的对称扩张，证明 $A=B$。
+
+**习题 4** @267
+
+设 $\{e_i\}$ 是 Hilbert 空间 $H$ 的规范直交基。对于复数簇 $(a_i)$，命$$ L=\{x\in H\mid \sum_{i\in J}|a_i\langle x,e_i\rangle|^2<+\infty\}. $$当 $x\in L$ 时，命 $Ax=\sum_i a_i\langle x,e_i\rangle$。证明：
+
+(1) $A$ 是稠定的正规算子，称 $A$ 可对角化。
+
+(2) $0$ 是 $A$ 的正规点当且仅当 $\inf_{i\in J}|a_i|>0$。
+
+(3) $\lambda$ 是 $A$ 的特征值当且仅当有 $i$ 使 $\lambda=a_i$。
+
+(4) 当 $a_i$（$i\in J$）互异时，$a_i$ 的特征子空间是一维的。
+
+**习题 5** @267
+
+设 $A:H\rightharpoonup H$ 是稠定闭算子，证明 $\lambda$ 是 $A$ 的正规点当且仅当 $\lambda I-A:\operatorname{dom}A\to H$ 可逆当且仅当 $\overline\lambda$ 是 $A^*$ 的正规点。
+
+**习题 6** @267
+
+设 $A:H\rightharpoonup H$ 是对称算子，$a$ 和 $b$ 是实数而 $c=a+\sqrt{-1}b$。证明：
+
+(1)$$ \|cx-Ax\|^2=\|ax-Ax\|^2+b^2\|x\|^2. $$
+
+(2) $A$ 是闭算子且 $b\ne0$ 时，$A-cI$ 有闭值域。
+
+(3) 对称算子 $A:H\rightharpoonup H$ 的最小闭扩张是对称算子。
+
+**习题 7** @267
+
+设 $A:H\rightharpoonup H$ 是单的对称闭算子，证明 $A^{-1}$ 是有界自伴算子（从而 $A$ 是自伴算子）。
+
+**习题 8** @268
+
+设 $A:H\rightharpoonup H$ 是复 Hilbert 空间上稠定算子。
+
+(1) $A$ 逆有界时，证明存在 $r>0$ 使 $\|B\|<r$ 时，$A+B$ 逆有界且$$ (A+B)^{-1}=\sum_{n=1}^{\infty}(-A^{-1}B)^nA^{-1}. $$
+
+(2) $\rho(A)$ 是开集，它非空时证明 $A$ 的预解式 $R$ 是 $\rho(A)$ 上的全纯函数。
+
+(3) 构造一个稠定闭算子使其谱为空集。
+
+**习题 9** @268
+
+设 $A:H\rightharpoonup H$ 是对称闭算子，证明 $\dim\ker(A^*-cI)$ 在 $\operatorname{Im}c>0$ 和 $\operatorname{Im}c<0$ 时分别是常值的。
+
+**习题 10** @268
+
+证明对称闭算子 $A:H\rightharpoonup H$ 的谱有且仅有以下 4 种可能：
+
+(1) $\sigma(A)=\mathbb C$。
+
+(2) $\sigma(A)=\{\lambda\in\mathbb C\mid\operatorname{Im}\lambda\ge0\}$。
+
+(3) $\sigma(A)\subseteq\mathbb R$。
+
+(4) $\sigma(A)=\{\lambda\in\mathbb C\mid\operatorname{Im}\lambda\le0\}$。
+
+**习题 11** @268
+
+设 $H$ 是 Hilbert 空间而 $A:H\rightharpoonup H$ 是对称闭算子，证明 (1) $A$ 是自伴算子当且仅当 (2) $\sigma(A)\subseteq\mathbb R$ 当且仅当 (3) $A^*\pm\sqrt{-1}I$ 都是单射。
+
+**习题 12** @268
+
+设对称闭算子 $A:H\rightharpoonup H$ 的谱不包含 $\mathbb R$，证明 $A$ 是自伴算子。
+
+**习题 13** @268
+
+对称算子的特征值都是实数且不同特征值对应的特征向量直交。
+
+**习题 14** @268
+
+陈述稠定闭算子的极分解。
+
+**习题 15** @268
+
+证明正规的对称算子 $A:X\rightharpoonup X$ 是自伴的。
+
+**习题 16 (Lindsay)** @268
+
+找个稠定算子 $A:l^2\rightharpoonup l^2$ 使 $\operatorname{gr}A$ 在 $l^2\times l^2$ 中稠密。此时 $A^*$ 有什么特征？
+
+**习题 17** @268
+
+当 $f\in L^2[0,1]$ 时，命 $(Af)(t)=tf(t)$。使导函数平方可积的绝对连续函数 $f:[0,1]\to\mathbb C$ 全体记为 $L$，对这样的 $f$ 命 $Df=f'$。试说明$$ D:L^2[0,1]\rightharpoonup L^2[0,1] $$是稠定算子且 $DA-AD\subset I$。
+
+**习题 18** @268
+
+证明 $L^2(\mathbb R)$ 有个规范直交基 $\{h_n\mid n=0,1,2,\ldots\}$，其中$$ h_n(x)=\frac{\sqrt[4]{2}\exp(\pi x^2)(\exp(-2\pi x^2))^{(n)}}{\sqrt{(4\pi)^n n!}}. $$
+
+**习题 19** @269
+
+设 $X$ 和 $Y$ 是内积空间而 $A:X\to Y$ 和 $B:Y\to X$ 是映射使$$ \langle Ax,y\rangle=\langle x,By\rangle,\qquad x\in X,\ y\in Y. $$称 $A$ 和 $B$ 互为形式共轭，记 $B=A^\#$. 说明 $A$ 和 $B$ 都是闭线性算子。
+
+**习题 20** @269
+
+以 $S$ 表示 Schwartz 空间 $S(\mathbb R)$，它作为 $L^2(\mathbb R)$ 的子空间而成为内积空间。设 $F:S\to S$ 是 Fourier 变换：$$ (Ff)(x)=\int_{\mathbb R}\exp(-2\pi\sqrt{-1}xy)f(y)\,dy. $$命$$ (Df)(x)=\sqrt{-1}f'(x),\qquad (Mf)(x)=xf(x), $$又命$$ (Af)(x)=-f''(x)+4\pi^2x^2f(x),\qquad (Bf)(x)=2\pi xf(x)+f'(x). $$这得 $S$ 上的微分算子 $D,M,B,A$（将 $M$ 视为零阶微分算子）。
+
+(1) 证明 $DM-MD=\sqrt{-1}I$，$DF=2\pi FM$ 且 $FD=-2\pi MF$。
+
+(2) 求 $D^\#,M^\#,B^\#$ 并证 $A=B^\#B+2\pi I$ 且 $BB^\#-B^\#B=4\pi I$。
+
+(3) 习题 18 中的 $h_n$ 满足 $Ah_n=(4n\pi+2\pi)h_n$。
+
+(4) Fourier 变换 $F$ 与算子 $A$ 可交换：$FA=AF$。
+
+**习题 21** @269
+
+符号同习题 20，但将 $D,M,A,B$ 视为 $L^2(\mathbb R)$ 上的稠定算子。
+
+(1) 说明 $A$ 和 $B$ 有闭延拓，将它们的闭延拓记为 $A_0$ 和 $B_0$。
+
+(2) 说明 $A_0=B_0^*B_0+2\pi I$ 且 $B_0B_0^*=B_0^*B_0+4\pi I$。
+
+(3) 证明 $A_0$ 是可对角化的算子（提示：参考习题 4、习题 18 和习题 20）。
+
+(4) 证明 $A_0$ 是满的正算子且 $A_0^{-1}:L^2(\mathbb R)\to L^2(\mathbb R)$ 是紧算子并求其谱。
+
+(5) 证明 Fourier 变换 $F$ 与算子 $A_0$ 可交换：$FA_0=A_0F$。
+
+(6) 习题 18 中的 $h_n$ 满足 $Fh_n=\sqrt{-1}^{\,n}h_n$。
+
+**习题 22*** @269
+
+设 $X$ 和 $Y_i:i\in J$ 都是拓扑空间。如果闭算子簇 $A_i:X\rightharpoonup Y_i$ 的公共定义域非空，证明 $A:X\rightharpoonup\prod_{i\in J}Y_i$ 是闭算子，其中$$ \forall x\in\bigcap_{i\in J}\operatorname{dom}A_i:\quad Ax=(A_ix)_{i\in J}. $$
+
+### 8.5 谱测度与积分（p270–275）
+
+#### §8.5 谱测度与积分
+
+**定义 (谱测度)** @270
+
+设集类 $\mathcal R$ 是以 $M$ 为基本空间的代数，$H$ 是复 Hilbert 空间。算子值集函数 $p:\mathcal R\to B(H)$ 满足下列条件时称为谱测度：
+
+(1) 对 $E\in\mathcal R$，$p(E)$ 是投影算子，且 $p(M)=I$。
+
+(2) 若 $\{E_n\}$ 是 $E$ 的可测划分，则$$ \sum_{n\ge1}p(E_n)=p(E)\quad\text{（强算子拓扑）}. $$
+
+谱测度还满足：
+
+(3) 对 $E,F\in\mathcal R$，$p(E)$ 与 $p(F)$ 交换，且 $p(E)p(F)=p(E\cap F)$。
+
+(4) 对 $x,y\in H$，$E\mapsto\langle p(E)x,y\rangle$ 是 $\mathcal R$ 上的复值测度。
+
+(5) $p$ 唯一延拓为 $\sigma$-代数 $\mathcal S(\mathcal R)$ 上的谱测度。
+
+若 $\mathcal S$ 是 $M$ 上的 $\sigma$-代数且 $p$ 是 $\mathcal S$ 上的谱测度，则称 $(M,\mathcal S,p)$ 为谱测度空间，简记为 $(M,p)$。
+
+**例 1 (由测度空间诱导的谱测度)** @270
+
+设 $(M,\mathcal S,\mu)$ 是完备 $\sigma$-有限测度空间。对 $E\in\mathcal S$，令 $p(E)$ 为 $L^2(E,\mu)$ 在 $L^2(M,\mu)$ 中的投影算子，则 $(M,\mathcal S,p)$ 是谱测度空间。
+
+**定义 (本性值域与本性上界)** @270
+
+设 $(M,p)$ 是谱测度空间，$f:M\to\mathbb C$ 是可测函数。令$$ \operatorname{essran}_p f=\{z\in\mathbb C:\forall r>0,\ p(f^{-1}O(z,r))\ne0\}, $$称为 $f$ 相对于 $p$ 的本性值域。定义$$ \|f\|_\infty=\sup_{z\in\operatorname{essran}_p f}|z|=\min\{c:p(|f|>c)=0\}, $$称为本性最大模。它是使 $p(f^{-1}(\mathbb C\setminus F))=0$ 成立的最小闭集 $F$。本性有界函数全体 $L^\infty(M,p)$ 按本性最大模构成 $C^*$-代数。
+
+**例 2 (简单函数的本性值域)** @271
+
+设 $\{E_i\}$ 是 $M$ 的可测划分，$f=\sum_i\lambda_i\chi_{E_i}$。则$$ \operatorname{essran}_p f=\overline{\{\lambda_i:p(E_i)\ne0\}},\qquad \|f\|_\infty=\sup\{|\lambda_i|:p(E_i)\ne0\}. $$简单函数全体在 $L^\infty(M,p)$ 中稠密。
+
+**定义 (有界函数的谱积分)** @271
+
+设 $f$ 是谱测度空间 $(M,p)$ 上的本性有界可测函数。存在唯一有界线性算子 $\int_M f(t)\,p(dt):H\to H$，满足$$ \left\langle\left(\int_M f(t)\,p(dt)\right)x,y\right\rangle =\int_M f(t)\,\langle p(dt)x,y\rangle,\qquad x,y\in H. $$该算子称为 $f$ 的谱积分，简记为 $\int_M f\,dp$。它是简单函数谱积分的算子范数极限，并满足：
+
+(1) $\int_M a\overline f\,dp=a\left(\int_M f\,dp\right)^*$。
+
+(2) $\int_M(f+g)\,dp=\int_Mf\,dp+\int_Mg\,dp$。
+
+(3) $\int_Mfg\,dp=(\int_Mf\,dp)(\int_Mg\,dp)$。
+
+(4) $\|\int_Mf\,dp\|=\|f\|_\infty$。
+
+(5) $\int_M\chi_E\,dp=p(E)$。
+
+**例 3 (谱积分与乘法算子)** @271
+
+在例1的谱测度空间中，对可测函数 $f$，谱积分 $\int_Mf\,dp$ 是乘法算子 $m_f:L^2(M,\mu)\rightharpoonup L^2(M,\mu)$，其定义域为$$ \{g\in L^2(M,\mu):gf\in L^2(M,\mu)\}. $$若 $f$ 本性有界，则该积分有界。若 $M$ 是紧集且 $p$ 定义在 $\mathcal B(M)$ 上，使 $p(E)=I$ 的最小闭集称为 $p$ 的支集，记作 $\operatorname{supp}p$。
+
+**定理 4 (正规算子的谱分解)** @273
+
+正规算子 $A:H\rightharpoonup H$ 的谱上存在唯一谱测度 $p$ 使$$ A=\int_{\sigma(A)}\lambda\,p(d\lambda). $$此时 $\operatorname{supp}p=\sigma(A)$。酉算子的谱测度支集包含在单位圆周 $\mathbb T$ 上。
+
+**例 4 (Fourier 变换的谱分解)** @273
+
+Fourier 变换 $F:L^2(\mathbb R^n)\to L^2(\mathbb R^n)$ 的谱点只有 $1,-1,i,-i$。令 $P_k$ 为特征值 $i^k$ 对应特征子空间的投影算子，则$$ F=\sum_{k=0}^{3}i^kP_k. $$
+
+**定义 (可测函数的谱积分)** @272
+
+设 $(M,p)$ 是谱测度空间，$f:M\to\mathbb C$ 是可测函数。存在唯一正规算子 $\int_M f(t)\,p(dt):H\rightharpoonup H$，其定义域为$$ \operatorname{dom}\int_M f(t)\,p(dt) =\left\{x\in H:\int_M|f(t)|^2\,\langle p(dt)x,x\rangle<+\infty\right\}, $$且对 $x,y$ 属于该定义域，$$ \left\langle\left(\int_M f(t)\,p(dt)\right)x,y\right\rangle =\int_M f(t)\,\langle p(dt)x,y\rangle. $$称该算子为 $f$ 的谱积分，记作 $\int_M f\,dp$。当 $g$ 本性有界时，它满足：
+
+(1) $\int_M(af+bg)\,dp=a\int_Mf\,dp+b\int_Mg\,dp$。
+
+(2) $\int_Mgf\,dp=(\int_Mg\,dp)(\int_Mf\,dp)$。
+
+(3) $(\int_Mf\,dp)^*=\int_M\overline f\,dp$。
+
+若 $f$ 是非负实值函数，则 $\int_Mf\,dp$ 是正自伴算子；在例2中，若 $f=\sum_n\lambda_n\chi_{E_n}$，则 $\int_Mf\,dp=\sum_n\lambda_np(E_n)$。
+
+**定理 5 (谱映射定理)** @273
+
+设 $A:H\rightharpoonup H$ 是正规算子，$f:\sigma(A)\to\mathbb C$ 是可测函数。则 $f(A)=\int_{\sigma(A)}f(\lambda)\,p(d\lambda)$ 是正规算子，其谱是 $f$ 相对于 $p$ 的本性值域。复数 $\lambda$ 是 $f(A)$ 的特征值，当且仅当 $p(f^{-1}(\lambda))$ 是非零投影；该投影的值域是对应的特征子空间。
+
+**例 5 (乘法算子的谱测度)** @273
+
+在 $L^2(\mathbb T)$ 上令 $(Af)(z)=zf(z)$。每个 $\lambda\in\mathbb T$ 都是 $A$ 的谱点，但不是特征值，其对应投影为零。因此 $A$ 不能写成离散谱分解 $\sum_{\lambda\in\mathbb T}\lambda P_\lambda$。对可测函数 $\varphi$，$\varphi(A)$ 是乘法算子 $f(z)\mapsto\varphi(z)f(z)$；特别地，$p(E)$ 是乘法算子 $f\mapsto\chi_Ef$，且 $p(\lambda E)=p(E)$。
+
+**定理 6 (谱测度的推前)** @274
+
+设$$ A=\int_M f(\lambda)\,p(d\lambda). $$则 $A$ 的谱测度为$$ q(E)=p(f^{-1}(E)). $$
+
+**例 6 (平方算子的谱测度)** @274
+
+若 $A=\int_M\lambda\,p(d\lambda)$，则 $A^2$ 的谱测度满足：对 $[0,+\infty)$ 中的 Borel 集 $E$，$$ q(E)=p(\sqrt E\cup(-\sqrt E)). $$
+
+**例 7 (Fourier 共轭的微分算子)** @274
+
+例2中乘法算子 $A$ 的谱测度为 $p(E)=\chi_E f$，即由 $\chi_E$ 诱导的乘法投影。若 $D=FAF^*$，其中 $F$ 是 Fourier 变换，则 $D$ 的谱测度为$$ q(E)=U_+p(E)U_-, $$其中 $U_+$、$U_-$ 是相应的平移乘法算子。
+
+**例 8 (圆周上的微分算子)** @274
+
+将 $L^2(\mathbb T)$ 认作 $L^2[0,2\pi)$。闭微分算子 $D$ 在 $C^\infty(\mathbb T)$ 上满足 $(Df)(\theta)=-i f'(\theta)$。每个整数 $n$ 是其特征值，对应特征子空间为 $\mathbb C e_n$，其中 $e_n(\theta)=e^{in\theta}$。于是$$ D=\sum_{n\in\mathbb Z}n\,\frac{|e_n\rangle\langle e_n|}{2\pi}, \qquad f(D)=\sum_{n\in\mathbb Z}f(n)\,\frac{|e_n\rangle\langle e_n|}{2\pi}\quad(f\in C_0(\mathbb R)). $$
+
+#### 习题（p274–275）
+
+**习题 1** @274
+
+如果 $A:H\to H$ 是自伴算子，证明 $\exp(-\sqrt{-1}A)$ 是酉算子。
+
+**习题 2** @274
+
+设 $A$ 是自伴算子，证明有个谱系 $(e_\lambda)_{\lambda\in\mathbb R}$ 使$$ A=\int_{\mathbb R}\lambda\,de_\lambda. $$
+
+**习题 3** @274
+
+设 $A$ 是复 Hilbert 空间 $H$ 上有界线性算子。证明：
+
+(1) 对任何多项式 $f$ 成立$$ Af(A^*A)=f(AA^*)A. $$
+
+(2) 对任何连续函数 $f:\mathbb R\to\mathbb C$ 成立$$ Af(A^*A)=f(AA^*)A. $$
+
+(3) 对任何 Borel 可测函数 $f:\mathbb R\to\mathbb C$ 成立$$ Af(A^*A)=f(AA^*)A. $$
+
+**习题 4** @274
+
+设 $A$ 是复 Hilbert 空间 $H$ 上自伴算子。如果 $B$ 是 $H$ 上与 $A$ 交换的有界线性算子，证明 $B$ 与 $A$ 的谱系 $e_t:t\in\mathbb R$ 可交换。
+
+**习题 5** @274
+
+在 $A:H\to H$ 是自伴算子时，利用酉算子的谱分解与 Cayley 谱变换求 $A$ 的谱分解。
+
+**习题 6** @274
+
+在定理 4 下，设 $A$ 有界。证明 $A$ 是紧算子当且仅当任何 $\varepsilon>0$ 使$$ p\{\lambda\in\sigma(A):|\lambda|\ge\varepsilon\} $$是有限秩算子。
+
+**习题 7** @275
+
+当 $t\in\mathbb R^n$ 时，$D:L^2(\mathbb R^n)\rightharpoonup L^2(\mathbb R^n)$ 是稠定算子 $\sqrt{-1}\sum_{i=1}^n t_i\partial_i$ 的自伴扩张。说明$$ \exp(\sqrt{-1}D)f=\lambda_t f, $$其中 $(\lambda_t f)(x)=f(x-t)$。
+
+**习题 8** @275
+
+正规算子 $A:H\to H$ 有闭值域当且仅当 $0$ 非 $\sigma(A)$ 的聚点。
+
+**习题 9** @275
+
+无限维 Hilbert 空间 $H$ 可分当且仅当 $H$ 上任意一簇相互直交的投影算子 $P_i:i\in J$ 中非零项有可数个。
+
+**习题 10** @275
+
+作凸集$$ E=\{A\in B(H)\mid 0\le A\le I\}, $$证明其端点都是投影算子。
+
+**习题 11** @275
+
+设 $A:X\to Y$ 是 Hilbert 空间之间的算子。证明 (1) $A$ 是 Fredholm 算子当且仅当 (2) $A^*$ 是 Fredholm 算子当且仅当 (3) 存在算子 $B:Y\to X$ 使 $I-BA$ 与 $I-AB$ 是有限秩投影算子。
+
+**习题 12** @275
+
+设 $A_0,A_1:X\to Y$ 都是 Fredholm 算子，证明 $\operatorname{ind}A_0=\operatorname{ind}A_1$ 当且仅当有可逆算子 $B$ 与 $T$ 使 $A_1,A_0B,TA_0$ 互为紧摄动。此时若 $X$ 与 $Y$ 都是复 Hilbert 空间，证明有 Fredholm 算子道路连接 $A_0$ 与 $A_1$。
+
+**习题 13 (Douglas)** @275
+
+设 $A:X\to Y$ 是 Banach 空间之间有界线性算子。如果 $A$ 是紧算子，证明 $\operatorname{ran}A$ 中的闭线性子空间 $L$ 都是有限维的。反命题在 $X$ 和 $Y$ 是 Hilbert 空间时成立。
+
+**习题 14** @275
+
+设 $X_0$ 和 $Y_0$ 分别是赋范空间 $X$ 和 $Y$ 的闭线性子空间，有界线性算子 $A:X\to Y$ 是 $A_0:X_0\to Y_0$ 的延拓。如果 $A_0$ 是紧算子，则 $A$ 也是紧算子。

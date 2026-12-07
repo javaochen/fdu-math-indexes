@@ -5,12 +5,12 @@
   const storageKey = "fa.studyMarks.v1";
   const priorities = { important: "重要", secondary: "次要" };
   const levels = {
-    untried: "未尝试",
-    stuck: "没找到起点",
-    partial: "完成一部分",
-    independent: "独立完成",
+    unknown: "不会",
+    unfamiliar: "不熟",
+    independent: "能默写",
   };
-  const quickLevels = { stuck: "卡住", partial: "部分", independent: "会了" };
+  const intents = { wanted: "想做" };
+  const markFields = { priority: priorities, intent: intents, level: levels };
   const $ = (id) => document.getElementById(id);
   const esc = (text) => String(text).replace(/[&<>"]/g, (char) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
@@ -18,7 +18,17 @@
   const dialog = $("study-dialog");
   const content = $("study-content");
   const pickBar = $("study-pick");
+  const view = $("view");
+  const quick = $("study-quick");
+  const choices = quick.querySelectorAll("[data-study-field]");
+  let quickAnchor = null;
+  let quickPinned = false;
+  let closeTimer;
+  let mountedIndex;
+  const indexPageSize = 4;
+  const catalogues = new Map();
   let books = new Map();
+  let bookDetails = [];
   const chaptersBySection = new Map();
   let records = new Map();
   let picking = null;
@@ -27,15 +37,19 @@
   let opener = null;
   let storageError = false;
   const scopedFilters = {
-    saved: { book: "", range: "", priority: "", level: "" },
-    page: { priority: "", level: "" },
+    saved: { book: "", range: "", priority: "", intent: "", level: "" },
+    page: { priority: "", intent: "", level: "" },
   };
   let scope = "saved";
   let filters = scopedFilters[scope];
 
   function readRecords() {
-    return new Map(JSON.parse(localStorage.getItem(storageKey) || "[]").filter(([key, record]) =>
+    const saved = new Map(JSON.parse(localStorage.getItem(storageKey) || "[]").filter(([key, record]) =>
       typeof key === "string" && key.includes("/") && record?.key === key && Array.isArray(record.blockers)));
+    for (const record of saved.values()) {
+      if (record.level === "stuck" || record.level === "partial") record.level = "unfamiliar";
+    }
+    return saved;
   }
 
   try { records = readRecords(); }
@@ -52,9 +66,9 @@
       catch (_) { storageError = true; }
     }
     for (const { key, label, page } of items) {
-      const record = { key, label, page, priority: "", level: "", blockers: [], ...records.get(key) };
+      const record = { key, label, page, priority: "", intent: "", level: "", blockers: [], ...records.get(key) };
       change(record);
-      if (record.priority || record.level || record.blockers.length) records.set(key, record);
+      if (record.priority || record.intent || record.level || record.blockers.length) records.set(key, record);
       else records.delete(key);
     }
     try {
@@ -62,6 +76,7 @@
       storageError = false;
     } catch (_) { storageError = true; }
     refreshButtons();
+    refreshIndex(true);
   }
 
   function itemHref(key) {
@@ -75,30 +90,37 @@
   }
 
   function labels(record) {
-    return record ? [priorities[record.priority], levels[record.level]].filter(Boolean).join(" · ") : "";
+    return record ? [priorities[record.priority], intents[record.intent], levels[record.level]].filter(Boolean).join(" · ") : "";
+  }
+
+  function levelOf(record) {
+    const level = record?.level;
+    return Object.hasOwn(levels, level) ? level : "unknown";
+  }
+
+  function matchesTags(record, filters) {
+    return (!filters.priority || filters.priority === record?.priority)
+      && (!filters.intent || filters.intent === record?.intent)
+      && (!filters.level || filters.level === levelOf(record));
   }
 
   function buttonText(key) {
     if (picking && picking.key !== key) return "设为卡点";
     const record = records.get(key);
-    return priorities[record?.priority] || (record?.blockers.length ? "有卡点" : "标记");
+    return priorities[record?.priority] || intents[record?.intent] || levels[record?.level]
+      || (record?.blockers.length ? "有卡点" : "标记");
+  }
+
+  function buttonLabel(key, label) {
+    return label + "：" + (picking ? buttonText(key) : labels(records.get(key)) || buttonText(key));
   }
 
   function button(key, item) {
     const label = [item.type, item.number, item.title].filter(Boolean).join(" ") || item.anchor;
     const text = buttonText(key);
     return `<button class="src-copy study-mark" type="button" data-study-key="${esc(key)}" data-study-label="${esc(label)}"
-      data-study-page="${esc(item.page || "")}" aria-label="${esc(label)}：${esc(text)}" aria-haspopup="dialog"${picking?.key === key ? " disabled" : ""}>${esc(text)}</button>`;
-  }
-
-  function levelButtons(key, item) {
-    const level = records.get(key)?.level;
-    const label = [item.type, item.number, item.title].filter(Boolean).join(" ");
-    return `<span class="study-levels" role="group" aria-label="${esc(label)}的掌握程度"${picking ? " hidden" : ""}>
-      ${Object.entries(quickLevels).map(([value, text]) => `<button class="src-copy" type="button"
-        data-study-level="${value}" aria-pressed="${value === level}" aria-label="${levels[value]}"
-        title="${levels[value]}">${text}</button>`).join("")}
-    </span>`;
+      data-study-page="${esc(item.page || "")}" aria-label="${esc(buttonLabel(key, label))}"
+      aria-controls="study-quick" aria-expanded="false"${!picking && records.has(key) ? " data-marked" : ""}${picking?.key === key ? " disabled" : ""}>${esc(text)}</button>`;
   }
 
   function refreshButtons() {
@@ -106,14 +128,61 @@
       const text = buttonText(node.dataset.studyKey);
       node.textContent = text;
       node.disabled = picking?.key === node.dataset.studyKey;
-      node.setAttribute("aria-label", `${node.dataset.studyLabel}：${text}`);
-      const group = node.closest(".item-head").querySelector(".study-levels");
-      if (!group) return;
-      group.hidden = !!picking;
-      group.querySelectorAll("[data-study-level]").forEach((choice) => {
-        choice.setAttribute("aria-pressed", String(choice.dataset.studyLevel === records.get(node.dataset.studyKey)?.level));
-      });
+      node.setAttribute("aria-label", buttonLabel(node.dataset.studyKey, node.dataset.studyLabel));
+      node.toggleAttribute("data-marked", !picking && records.has(node.dataset.studyKey));
     });
+    if (quickAnchor) {
+      refreshQuick();
+      positionQuick();
+    }
+  }
+
+  function refreshQuick() {
+    const record = records.get(quickAnchor.dataset.studyKey);
+    choices.forEach((choice) => {
+      const field = choice.dataset.studyField;
+      const value = field === "level" ? levelOf(record) : record?.[field];
+      choice.setAttribute("aria-pressed", String(value === choice.dataset.studyValue));
+    });
+  }
+
+  function positionQuick() {
+    const rect = quickAnchor.getBoundingClientRect();
+    const { clientWidth, clientHeight } = document.documentElement;
+    const left = Math.max(8, Math.min(rect.left - 4, clientWidth - quick.offsetWidth - 8));
+    const top = rect.bottom + quick.offsetHeight <= clientHeight - 8 ? rect.bottom : rect.top - quick.offsetHeight;
+    quick.style.left = left + "px";
+    quick.style.top = Math.max(4, top) + "px";
+  }
+
+  function hideQuick(restoreFocus = false) {
+    clearTimeout(closeTimer);
+    if (!quickAnchor) return;
+    const anchor = quickAnchor;
+    quickAnchor = null;
+    quickPinned = false;
+    anchor.setAttribute("aria-expanded", "false");
+    quick.hidden = true;
+    if (restoreFocus && anchor.isConnected) anchor.focus({ preventScroll: true });
+    refreshIndex();
+  }
+
+  function showQuick(anchor, pinned = false) {
+    clearTimeout(closeTimer);
+    if (quickAnchor !== anchor) hideQuick();
+    quickAnchor = anchor;
+    quickPinned ||= pinned;
+    anchor.setAttribute("aria-expanded", "true");
+    quick.setAttribute("aria-label", anchor.dataset.studyLabel + "的快速标记");
+    quick.hidden = false;
+    refreshQuick();
+    positionQuick();
+  }
+
+  function scheduleQuickClose(event) {
+    if (quickPinned || !quickAnchor || quickAnchor.contains(event.relatedTarget) || quick.contains(event.relatedTarget)) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => hideQuick(quick.contains(document.activeElement)), 140);
   }
 
   function itemLink(item) {
@@ -141,6 +210,178 @@
     return { key, label, page };
   }
 
+  function rangeOptions(book) {
+    const ranges = {};
+    for (const chapter of book?.chapters || []) {
+      ranges[`chapter-${chapter.no}`] = `第 ${chapter.no} 章　${chapter.title}`;
+      for (const section of chapter.sections) ranges[section.id] = `${section.id}　${section.title}`;
+    }
+    return ranges;
+  }
+
+  function cardTags(record) {
+    return [priorities[record?.priority], intents[record?.intent], levels[levelOf(record)]]
+      .filter(Boolean).map((label) => `<span>${esc(label)}</span>`).join("");
+  }
+
+  async function paintIndex(state) {
+    const request = ++state.request;
+    const isCurrent = () => state.panel.isConnected && request === state.request;
+    const { fields, cards, status, prev, next } = state;
+    const { book, range, kind, priority, intent, level } = Object.fromEntries(new FormData(fields));
+    state.book = book;
+    state.dirty = false;
+    let catalogue = [];
+    if (book) {
+      if (!catalogues.has(book)) {
+        const pending = state.load(bookDetails.find((meta) => meta.id === book));
+        catalogues.set(book, pending);
+        pending.catch(() => catalogues.delete(book));
+      }
+      if (state.loadedBook !== book) {
+        cards.innerHTML = "";
+        status.textContent = "正在加载条目…";
+        prev.disabled = next.disabled = true;
+        state.keys = [];
+      }
+      try {
+        catalogue = await catalogues.get(book);
+      } catch (_) {
+        if (isCurrent()) {
+          status.textContent = "条目加载失败。";
+          cards.innerHTML = '<button class="ghost-toggle" type="button" data-index-retry>重新加载</button>';
+        }
+        return;
+      }
+    } else {
+      catalogue = [...records.values()];
+    }
+    if (!isCurrent()) return;
+    state.loadedBook = book;
+    const matches = catalogue.filter(({ key }) => {
+      const exercise = key.split("/")[2] === "exercises";
+      return (!range || itemRanges(key).includes(`${book}/${range}`))
+        && (!kind || (kind === "exercises") === exercise)
+        && matchesTags(records.get(key), { priority, intent, level });
+    });
+    const pages = Math.ceil(matches.length / indexPageSize);
+    state.page = Math.max(0, Math.min(state.page, pages - 1));
+    prev.disabled = state.page === 0;
+    next.disabled = state.page + 1 >= pages;
+    status.textContent = pages
+      ? `${matches.length} 条 · 第 ${state.page + 1} / ${pages} 页`
+      : "没有符合筛选的条目";
+    const rows = matches.slice(state.page * indexPageSize, (state.page + 1) * indexPageSize);
+    if (rows.length && state.keys.length === rows.length && rows.every((row, i) => row.key === state.keys[i])) {
+      cards.querySelectorAll("[data-index-tags]").forEach((element, i) => {
+        element.innerHTML = cardTags(records.get(rows[i].key));
+      });
+      return;
+    }
+    if (!rows.length) {
+      state.keys = [];
+      cards.innerHTML = book ? "" : '<p class="empty">选择一本书可查看尚未标记的条目。</p>';
+      return;
+    }
+    const html = await Promise.all(rows.map(async (row) => {
+      let card = "";
+      try { card = await state.card(row); }
+      catch (_) { /* 保留原来记录的链接，便于直接打开来源页重试。 */ }
+      const label = recordLabel(row);
+      return `<section class="study-card card-item">
+        <div class="study-card-meta">
+          <a href="${esc(itemHref(row.key))}" aria-label="${esc(sourceLabel(row.key) + " · " + label)}">${esc(sourceLabel(row.key))}</a>
+          <div class="study-tags" data-index-tags>${cardTags(records.get(row.key))}</div>
+        </div>
+        ${card || `<p class="empty">${esc(label)} · 暂时无法加载卡片</p>`}
+      </section>`;
+    }));
+    if (!isCurrent()) return;
+    state.keys = rows.map((row) => row.key);
+    cards.innerHTML = html.join("");
+    state.rendered();
+  }
+
+  function recordLabel(row) {
+    return row.label || [row.item?.type, row.item?.number, row.item?.title].filter(Boolean).join(" ") || row.key.split("/").at(-1);
+  }
+
+  function refreshIndex(markChanged = false) {
+    if (!mountedIndex?.panel.isConnected) return;
+    mountedIndex.dirty ||= markChanged;
+    if (mountedIndex.dirty && !quickAnchor) paintIndex(mountedIndex);
+  }
+
+  function turnPage(direction) {
+    if (!mountedIndex?.panel.isConnected) return;
+    const state = mountedIndex;
+    if ((direction < 0 ? state.prev : state.next).disabled) return;
+    hideQuick();
+    state.page += direction;
+    paintIndex(state);
+  }
+
+  function mountIndex({ book, range, back, load, card, rendered }) {
+    hideQuick();
+    const meta = bookDetails.find((item) => item.id === book)
+      || (!records.size ? bookDetails.find((item) => item.count) : null);
+    const ranges = rangeOptions(meta);
+    view.innerHTML = `<section class="study-index">
+      <header class="study-index-heading"><h1>个人索引</h1>
+        <a class="ghost-toggle" href="${esc(back)}">返回上一页</a>
+        <button class="ghost-toggle" type="button" data-index-batch>批量管理</button>
+      </header>
+      <form class="study-index-filters">
+        <label>书籍<select name="book">${options(Object.fromEntries(books), meta?.id, "全部书籍 · 已标记")}</select></label>
+        <label>章、节<select name="range">${options(ranges, range, "全部章、节")}</select></label>
+        <label>内容<select name="kind">${options({ text: "正文", exercises: "习题" }, "", "全部内容")}</select></label>
+        <label>掌握程度<select name="level">${options(levels, "", "全部程度")}</select></label>
+        <label>重要性<select name="priority">${options(priorities, "", "全部重要性")}</select></label>
+        <label>练习意向<select name="intent">${options(intents, "", "全部练习意向")}</select></label>
+      </form>
+      <nav class="study-index-nav" aria-label="卡片分页">
+        <button class="card-nav" type="button" data-index-prev disabled>← 上一页</button>
+        <span role="status"></span>
+        <button class="card-nav" type="button" data-index-next disabled>下一页 →</button>
+      </nav>
+      <div class="study-index-cards"></div>
+    </section>`;
+    const panel = view.firstElementChild;
+    const state = mountedIndex = {
+      panel, load, card, rendered, book: meta?.id, page: 0, request: 0, keys: [],
+      fields: panel.querySelector("form"),
+      status: panel.querySelector("[role=status]"),
+      prev: panel.querySelector("[data-index-prev]"),
+      next: panel.querySelector("[data-index-next]"),
+      cards: panel.querySelector(".study-index-cards"),
+    };
+    const { fields } = state;
+    fields.elements.range.disabled = !meta;
+    fields.addEventListener("submit", (event) => event.preventDefault());
+    fields.addEventListener("change", (event) => {
+      if (event.target === fields.elements.book) {
+        const selected = bookDetails.find((item) => item.id === event.target.value);
+        fields.elements.range.innerHTML = options(rangeOptions(selected), "", "全部章、节");
+        fields.elements.range.disabled = !selected;
+      }
+      state.page = 0;
+      paintIndex(state);
+    });
+    state.prev.addEventListener("click", () => turnPage(-1));
+    state.next.addEventListener("click", () => turnPage(1));
+    state.cards.addEventListener("click", (event) => {
+      if (event.target.closest("[data-index-retry]")) paintIndex(state);
+    });
+    const batch = panel.querySelector("[data-index-batch]");
+    batch.addEventListener("click", () => {
+      scope = "page";
+      filters = scopedFilters[scope];
+      renderIndex();
+      open(batch);
+    });
+    return paintIndex(state);
+  }
+
   function indexItems() {
     if (scope === "saved") return [...records.values()];
     return [...document.querySelectorAll("#view [data-study-key]")].map((button) => {
@@ -154,8 +395,7 @@
       const [book] = record.key.split("/");
       return (!filters.book || filters.book === book)
         && (!filters.range || itemRanges(record.key).includes(filters.range))
-        && (!filters.priority || filters.priority === record.priority)
-        && (!filters.level || filters.level === record.level);
+        && matchesTags(record, filters);
     });
     const grouped = new Map();
     for (const record of matches) {
@@ -179,6 +419,7 @@
         </div>
         <div class="study-fields">
           <label>批量重要性<select name="priority">${options({ ...priorities, clear: "清除标记" }, "", "不修改")}</select></label>
+          <label>批量练习意向<select name="intent">${options({ ...intents, clear: "清除标记" }, "", "不修改")}</select></label>
           <label>批量掌握程度<select name="level">${options({ ...levels, clear: "清除标记" }, "", "不修改")}</select></label>
         </div>
         <div class="study-actions"><button type="submit" id="study-batch-apply" class="ghost-toggle active" disabled>应用到已选</button></div>
@@ -205,7 +446,7 @@
 
   function renderIndex() {
     editing = null;
-    $("study-title").textContent = "个人索引";
+    $("study-title").textContent = "批量管理";
     content.innerHTML = `${warning()}<div class="study-scopes" role="group" aria-label="条目范围">
       <button type="button" class="ghost-toggle${scope === "saved" ? " active" : ""}" data-study-scope="saved" aria-pressed="${scope === "saved"}">已标记</button>
       <button type="button" class="ghost-toggle${scope === "page" ? " active" : ""}" data-study-scope="page" aria-pressed="${scope === "page"}">本页条目</button>
@@ -214,6 +455,7 @@
       <label>书籍<select data-study-filter="book">${options(Object.fromEntries(books), filters.book, "全部书籍")}</select></label>
       <label>章、节<select id="study-range" data-study-filter="range"></select></label>` : ""}
       <label>重要性<select data-study-filter="priority">${options(priorities, filters.priority, "全部")}</select></label>
+      <label>练习意向<select data-study-filter="intent">${options(intents, filters.intent, "全部")}</select></label>
       <label>掌握程度<select data-study-filter="level">${options(levels, filters.level, "全部")}</select></label>
     </div><p id="study-batch-status" role="status" tabindex="-1"></p><div id="study-results"></div>`;
     if (scope === "saved") renderRangeOptions();
@@ -229,12 +471,13 @@
       <form id="study-form">
         <div class="study-fields">
           <label>重要性<select name="priority">${options(priorities, record?.priority, "未标记")}</select></label>
-          <label>掌握程度<select name="level">${options(levels, record?.level, "未标记")}</select></label>
+          <label>练习意向<select name="intent">${options(intents, record?.intent, "未标记")}</select></label>
+          <label>掌握程度<select name="level">${options({ unfamiliar: levels.unfamiliar, independent: levels.independent }, record?.level, levels.unknown)}</select></label>
         </div>
         <ul class="study-list">${(record?.blockers || []).map((blocker) => `<li><div>${itemLink(blocker)}</div>
           <button type="button" class="ghost-toggle" data-study-remove="${esc(blocker.key)}">移除卡点</button></li>`).join("")}</ul>
         <div class="study-actions">
-          <button type="button" class="ghost-toggle" data-study-index>个人索引</button>
+          <button type="button" class="ghost-toggle" data-study-index>批量管理</button>
           <button type="submit" class="ghost-toggle" value="pick">保存并选择卡点</button>
           <button type="submit" class="ghost-toggle active">保存</button>
         </div>
@@ -250,40 +493,92 @@
   }
 
   function setPicking(item) {
+    hideQuick();
     picking = item;
     pickBar.hidden = !item;
     $("study-pick-label").textContent = item ? `为「${item.label}」选择卡点` : "";
     refreshButtons();
   }
 
-  trigger.addEventListener("click", () => {
-    renderIndex();
-    open(trigger);
-  });
   $("study-pick-cancel").addEventListener("click", () => {
     setPicking(null);
     trigger.focus({ preventScroll: true });
   });
-  $("view").addEventListener("click", (event) => {
-    const choice = event.target.closest("[data-study-level]");
-    const button = choice ? choice.closest(".item-head").querySelector("[data-study-key]")
-      : event.target.closest("[data-study-key]");
+  view.addEventListener("pointerover", (event) => {
+    if (picking || quickPinned || event.pointerType !== "mouse") return;
+    const button = event.target.closest("[data-study-key]");
+    if (button) showQuick(button);
+  });
+  view.addEventListener("pointerout", (event) => {
+    if (event.pointerType === "mouse" && event.target.closest("[data-study-key]") === quickAnchor) scheduleQuickClose(event);
+  });
+  view.addEventListener("focusout", (event) => {
+    if (quickPinned && event.target === quickAnchor && !quick.contains(event.relatedTarget)) hideQuick();
+  });
+  quick.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  quick.addEventListener("pointerleave", scheduleQuickClose);
+  quick.addEventListener("keydown", (event) => event.stopPropagation());
+  quick.addEventListener("focusout", (event) => {
+    if (quickPinned && event.relatedTarget && !quick.contains(event.relatedTarget) && event.relatedTarget !== quickAnchor) hideQuick();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (quickAnchor && !quickAnchor.contains(event.target) && !quick.contains(event.target)) hideQuick();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!quickAnchor || event.key !== "Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    hideQuick(quick.contains(document.activeElement));
+  }, true);
+  window.addEventListener("scroll", () => {
+    if (quickAnchor && quickPinned && quickAnchor.isConnected) {
+      const rect = quickAnchor.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < document.documentElement.clientHeight) {
+        positionQuick();
+        return;
+      }
+    }
+    hideQuick();
+  }, { capture: true, passive: true });
+  window.addEventListener("resize", () => hideQuick());
+  new MutationObserver(() => {
+    if (quickAnchor && !quickAnchor.isConnected) hideQuick();
+  }).observe(view, { childList: true });
+  quick.addEventListener("click", (event) => {
+    const choice = event.target.closest("button");
+    if (!choice || !quickAnchor) return;
+    const anchor = quickAnchor;
+    const item = itemFromButton(anchor);
+    if (choice.hasAttribute("data-study-details")) {
+      hideQuick();
+      renderEditor(item);
+      open(anchor);
+      return;
+    }
+    const { studyField: field, studyValue: value } = choice.dataset;
+    updateRecord(item, (record) => {
+      record[field] = record[field] === value || value === "unknown" ? "" : value;
+    });
+    if (storageError) {
+      hideQuick();
+      renderEditor(item);
+      open(anchor);
+    }
+  });
+  view.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-study-key]");
     if (!button) return;
+    if (!picking) {
+      if (quickAnchor === button && quickPinned) {
+        hideQuick();
+      } else {
+        showQuick(button, true);
+        if (event.detail === 0) choices[0].focus({ preventScroll: true });
+      }
+      return;
+    }
     const item = itemFromButton(button);
     const { key } = item;
-    if (choice) {
-      const level = choice.dataset.studyLevel;
-      updateRecord(item, (record) => {
-        record.level = record.level === level ? "" : level;
-      });
-      if (storageError) { renderEditor(item); open(choice); }
-      return;
-    }
-    if (!picking) {
-      renderEditor(item);
-      open(button);
-      return;
-    }
     if (picking.key === key) return;
     const source = picking;
     updateRecord(source, (record) => {
@@ -301,7 +596,7 @@
     selectAll.checked = count === boxes.length;
     selectAll.indeterminate = count > 0 && count < boxes.length;
     $("study-selected").textContent = `已选 ${count} 条`;
-    $("study-batch-apply").disabled = !count || !(form.elements.priority.value || form.elements.level.value);
+    $("study-batch-apply").disabled = !count || !Object.keys(markFields).some((field) => form.elements[field].value);
   }
 
   content.addEventListener("change", (event) => {
@@ -343,14 +638,15 @@
   });
   content.addEventListener("submit", (event) => {
     event.preventDefault();
-    const { priority, level } = event.target.elements;
+    const changes = Object.keys(markFields).map((field) => [field, event.target.elements[field].value]);
     if (event.target.id === "study-batch") {
       const selected = new Set(new FormData(event.target).getAll("items"));
       const items = indexItems().filter((item) => selected.has(item.key));
-      if (!items.length || !(priority.value || level.value)) return;
+      if (!items.length || !changes.some(([, value]) => value)) return;
       updateRecords(items, (record) => {
-        if (priority.value) record.priority = priority.value === "clear" ? "" : priority.value;
-        if (level.value) record.level = level.value === "clear" ? "" : level.value;
+        for (const [field, value] of changes) {
+          if (value) record[field] = value === "clear" || value === "unknown" ? "" : value;
+        }
       });
       renderIndex();
       const status = $("study-batch-status");
@@ -360,8 +656,7 @@
     }
     const item = editing;
     updateRecord(item, (record) => {
-      record.priority = priority.value;
-      record.level = level.value;
+      for (const [field, value] of changes) record[field] = value;
       record.blockers = record.blockers.filter((blocker) => !removedBlockers.has(blocker.key));
     });
     if (event.submitter?.value === "pick") {
@@ -388,13 +683,17 @@
       storageError = false;
     } catch (_) { storageError = true; }
     refreshButtons();
+    refreshIndex(true);
     if (dialog.open && !editing) renderIndex();
   });
 
   window.StudyMarks = {
     button,
-    levelButtons,
+    mountIndex,
+    turnPage,
+    indexBook: () => mountedIndex?.book,
     setBooks(items) {
+      bookDetails = items;
       books = new Map(items.map((book) => [book.id, book.title]));
       for (const book of items) {
         for (const chapter of book.chapters || []) {

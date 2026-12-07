@@ -289,6 +289,7 @@
     const conn = navigator.connection;
     if (window.requestIdleCallback && !(conn && conn.saveData)) {
       window.requestIdleCallback(() => {
+        if (studyIndexRoute()) return;
         const active = bookFromHash(location.hash);
         (active ? loadSearchBook(active) : loadSearch()).catch(() => {});
       }, { timeout: 8000 });
@@ -653,7 +654,6 @@
           <button class="src-toggle" type="button" data-src-toggle="${esc(key)}"
             title="在渲染结果与 Markdown/LaTeX 源码之间切换">${showSrc ? "渲染" : "源码"}</button>
         </span>
-        ${window.StudyMarks ? window.StudyMarks.levelButtons(key, it) : ""}
       </div>`;
     const inner = showSrc ? srcBlock(key) : it.html;
     const hide = opts.hidden && (opts.force || !!it.title);
@@ -1500,6 +1500,51 @@
     }
   }
 
+  let indexBack = "#/";
+
+  function studyIndexRoute() {
+    return /^#\/?index(?:\/|$)/.test(location.hash);
+  }
+
+  async function loadStudyCatalogue(meta) {
+    const chapters = meta.chapters || [];
+    const hasExercises = chapters.some((ch) => ch.exercises?.status === "ready"
+      || ch.sections.some((sec) => sec.exercises?.status === "ready"));
+    const [book, exercises] = await Promise.all([
+      meta.count ? ensureBook(meta.id) : null,
+      hasExercises ? ensureExercises(meta.id) : {},
+    ]);
+    const sections = new Map((book?.sections || []).map((sec) => [sec.id, sec.items]));
+    const rows = [];
+    const add = (section, items, exercise = false) => {
+      const prefix = `${meta.id}/${section}${exercise ? "/exercises" : ""}`;
+      for (const item of items || []) rows.push({ key: `${prefix}/${item.anchor}`, item });
+    };
+    for (const chapter of chapters) {
+      for (const sec of chapter.sections) {
+        add(sec.id, sections.get(sec.id));
+        add(sec.id, exercises[sec.id]?.items, true);
+      }
+      const id = chapterExerciseId(chapter);
+      add(id, exercises[id]?.items, true);
+    }
+    return rows;
+  }
+
+  async function studyCard(row) {
+    const parts = row.key.split("/");
+    const [book, section, kind] = parts;
+    let item = row.item || INDEX.get(row.key)?.item;
+    if (!item && BOOKS.some((b) => b.id === book)) {
+      if (kind === "exercises") await ensureExercises(book);
+      else await ensureBook(book);
+      item = INDEX.get(row.key)?.item;
+    }
+    if (!item) return "";
+    const secId = kind === "exercises" ? `${section}/exercises` : section;
+    return itemHtml({ ...item, bookId: book, secId }, { foldable: true, folded: true });
+  }
+
   async function renderRoute() {
     const token = ++loadToken;
     updateDataLink();
@@ -1510,6 +1555,38 @@
       return;
     }
     const raw = location.hash.replace(/^#\/?/, "");
+    const indexLink = $("#study-index-btn");
+    if (studyIndexRoute() && window.StudyMarks) {
+      stopCardTimer();
+      setSelectMode(false);
+      setExerciseView(false);
+      document.body.classList.remove("home-mode", "card-mode");
+      setBookBackground(null);
+      current = null;
+      mode = "read";
+      document.querySelectorAll(".mode").forEach((button) => button.classList.remove("active"));
+      indexLink.setAttribute("aria-current", "page");
+      indexLink.href = location.hash;
+      $("#crumbs").textContent = "个人索引";
+      const [, book, range] = raw.split("/").map(decodeURIComponent);
+      await window.StudyMarks.mountIndex({
+        book, range, back: indexBack, load: loadStudyCatalogue, card: studyCard,
+        rendered: () => typesetLazy($("#view")),
+      });
+      return;
+    }
+    indexBack = location.hash || "#/";
+    if (indexLink && window.StudyMarks) {
+      if (indexLink.hasAttribute("aria-current")) {
+        document.querySelectorAll(".mode[data-mode]").forEach((button) =>
+          button.classList.toggle("active", button.dataset.mode === mode));
+      }
+      indexLink.removeAttribute("aria-current");
+      const entryBook = bookFromHash(location.hash);
+      const entrySection = entryBook && parseHash().secId;
+      indexLink.href = "#/index" + (entryBook ? `/${encodeURIComponent(entryBook)}` : "")
+        + (entrySection ? `/${encodeURIComponent(entrySection)}` : "");
+    }
     const sq = searchHashQuery();
     if (sq !== null) {
       if (!sq) { history.replaceState(null, "", "#/"); renderHome(); return; }
@@ -1718,6 +1795,20 @@
       if (exerciseView) return;
       const m = b.dataset.mode;
       if (!m) return;
+      if (studyIndexRoute()) {
+        if (m === "random") {
+          const book = BOOKS.find((meta) => meta.id === window.StudyMarks?.indexBook())
+            || BOOKS.find((meta) => meta.count);
+          const section = book?.chapters.flatMap((chapter) => chapter.sections)[0];
+          if (!section) return;
+          mode = "random";
+          b.classList.add("active");
+          location.hash = sectionUrl(book.id, section.id);
+        } else {
+          location.hash = indexBack;
+        }
+        return;
+      }
       window.PageJump?.rememberTabPage?.();
       mode = m;
       document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === m));
@@ -1763,7 +1854,7 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === " " && e.target.closest("[data-study-key], [data-study-level], #study-index-btn, #study-pick-cancel")) return;
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
       return;
@@ -1774,6 +1865,21 @@
       const selection = document.getSelection?.();
       if (!e.repeat && (!selection || selection.isCollapsed) && window.PageJump?.switchTab?.(dir)) e.preventDefault();
       return;
+    }
+    if (studyIndexRoute()) {
+      if (horizontal && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        if (!e.repeat) window.StudyMarks?.turnPage(dir);
+        return;
+      }
+      if (e.key === "Escape") {
+        location.hash = indexBack;
+        return;
+      }
+      if (e.key === "r") {
+        document.querySelector('[data-mode="random"]')?.click();
+        return;
+      }
     }
     if (e.key === "Escape") {
       $("#modal").hidden = true;
@@ -1868,7 +1974,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-index-btn, [data-study-key], [data-study-level]")) b.blur();
+    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, [data-study-key]")) b.blur();
   });
 
   const srcBtn = $("#src-btn");
