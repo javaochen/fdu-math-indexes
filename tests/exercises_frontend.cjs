@@ -278,6 +278,13 @@ async function main() {
   await exPickApp.document.events.click({ target: exCopy });
   await settle();
   assert.ok(exPickApp.clipboard.at(-1).startsWith("### 习题"), "Exercise pages must support multi-select copy");
+  await exPickApp.document.events.click({ target: exMode });
+  assert.equal(exPickApp.element("[data-pick-count]").textContent, "0");
+  await exPickApp.document.events.click({ target: exMode });
+  await exPickApp.document.events.click({ target: exPick });
+  await exPickApp.document.events.click({ target: exCopy });
+  assert.equal(exPickApp.clipboard.length, 2, "Copy must still work after exiting and re-entering multi-select");
+  assert.equal(exPickApp.clipboard[1], exPickApp.clipboard[0]);
 
   // 拆到小节后，“题号”仍列整章题目，并默认展开。
   const qApp = await start({ hash: "#/gailv/1.3/exercises" });

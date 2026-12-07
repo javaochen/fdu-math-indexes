@@ -153,12 +153,7 @@
 
   function setSelectMode(on) {
     selectMode = !!on;
-    if (!selectMode) {
-      selectedItems.clear();
-      pickPrefix = "";
-      pickItems = [];
-      pickSig = "";
-    }
+    if (!selectMode) selectedItems.clear();
     document.body.classList.toggle("select-mode", selectMode);
     document.querySelectorAll("[data-select-mode]").forEach((btn) =>
       btn.classList.toggle("active", selectMode));
