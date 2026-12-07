@@ -104,32 +104,57 @@
       && (!filters.level || filters.level === levelOf(record));
   }
 
-  function buttonText(key) {
+  function buttonText(key, showTags) {
     if (picking && picking.key !== key) return "设为卡点";
     const record = records.get(key);
-    return priorities[record?.priority] || intents[record?.intent] || levels[record?.level]
-      || (record?.blockers.length ? "有卡点" : "标记");
+    return (!showTags && (priorities[record?.priority] || intents[record?.intent] || levels[record?.level]
+      || (record?.blockers.length ? "有卡点" : ""))) || "标记";
   }
 
-  function buttonLabel(key, label) {
-    return label + "：" + (picking ? buttonText(key) : labels(records.get(key)) || buttonText(key));
+  function buttonLabel(key, label, text, showTags) {
+    return `${label}：${!picking && !showTags ? labels(records.get(key)) || text : text}`;
   }
 
-  function button(key, item) {
+  function studyTags(record) {
+    return [
+      { label: priorities[record?.priority] },
+      { label: intents[record?.intent] },
+      { label: levels[levelOf(record)], defaultLevel: levelOf(record) === "unknown" },
+    ].filter(({ label }) => label);
+  }
+
+  function inlineTags(key) {
+    const record = records.get(key);
+    const tags = studyTags(record);
+    if (record?.blockers.length) tags.push({ label: "有卡点" });
+    return tags.map(({ label, defaultLevel }) =>
+      `<span class="study-read-tag${defaultLevel ? " study-read-tag-default" : ""}">${esc(label)}</span>`).join("");
+  }
+
+  function button(key, item, showTags = false) {
     const label = [item.type, item.number, item.title].filter(Boolean).join(" ") || item.anchor;
-    const text = buttonText(key);
-    return `<button class="src-copy study-mark" type="button" data-study-key="${esc(key)}" data-study-label="${esc(label)}"
-      data-study-page="${esc(item.page || "")}" aria-label="${esc(buttonLabel(key, label))}"
-      aria-controls="study-quick" aria-expanded="false"${!picking && records.has(key) ? " data-marked" : ""}${picking?.key === key ? " disabled" : ""}>${esc(text)}</button>`;
+    const text = buttonText(key, showTags);
+    const tags = showTags ? `<span class="study-read-tags"${picking ? " hidden" : ""}>${inlineTags(key)}</span>` : "";
+    return `<span class="study-mark-controls">${tags}<button class="src-copy study-mark" type="button"
+      data-study-key="${esc(key)}" data-study-label="${esc(label)}" data-study-page="${esc(item.page || "")}"
+      aria-label="${esc(buttonLabel(key, label, text, showTags))}" aria-controls="study-quick" aria-expanded="false"${!showTags && !picking && records.has(key) ? " data-marked" : ""}
+      ${picking?.key === key ? "disabled" : ""}>${esc(text)}</button></span>`;
   }
 
   function refreshButtons() {
     document.querySelectorAll("[data-study-key]").forEach((node) => {
-      const text = buttonText(node.dataset.studyKey);
+      const key = node.dataset.studyKey;
+      const tags = node.previousElementSibling;
+      const showTags = !!tags;
+      const text = buttonText(key, showTags);
       node.textContent = text;
-      node.disabled = picking?.key === node.dataset.studyKey;
-      node.setAttribute("aria-label", buttonLabel(node.dataset.studyKey, node.dataset.studyLabel));
-      node.toggleAttribute("data-marked", !picking && records.has(node.dataset.studyKey));
+      node.disabled = picking?.key === key;
+      node.setAttribute("aria-label", buttonLabel(key, node.dataset.studyLabel, text, showTags));
+      node.toggleAttribute("data-marked", !showTags && !picking && records.has(key));
+      if (tags) {
+        tags.hidden = !!picking;
+        tags.innerHTML = inlineTags(key);
+      }
     });
     if (quickAnchor) {
       refreshQuick();
@@ -220,8 +245,7 @@
   }
 
   function cardTags(record) {
-    return [priorities[record?.priority], intents[record?.intent], levels[levelOf(record)]]
-      .filter(Boolean).map((label) => `<span>${esc(label)}</span>`).join("");
+    return studyTags(record).map(({ label }) => `<span>${esc(label)}</span>`).join("");
   }
 
   async function paintIndex(state) {

@@ -646,7 +646,7 @@
             title="选择该条">${selectedItems.has(key) ? "已选" : "选"}</button>
           ${opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
           <span class="pageref">p.${it.page}</span>
-          ${window.StudyMarks ? window.StudyMarks.button(key, it) : ""}
+          ${window.StudyMarks ? window.StudyMarks.button(key, it, opts.showStudyTags) : ""}
           ${foldable ? `<button class="src-toggle fold-btn" type="button" data-fold="${esc(key)}"
             title="展开/收起该条">${folded ? "展开" : "收起"}</button>` : ""}
           <button class="src-copy" type="button" data-copy-src="${esc(key)}"
@@ -879,7 +879,7 @@
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
     const itemNode = (it) => itemHtml({ ...it, bookId: b.id, secId: s.id },
-      { foldable: it.type === "定义", folded: !defsOpen && it.type === "定义" });
+      { foldable: it.type === "定义", folded: !defsOpen && it.type === "定义", showStudyTags: true });
     let body;
     if (!items.length) {
       body = `<div class="empty">这一节没有该类型的条目。</div>`;
@@ -1384,7 +1384,8 @@
       body = `<div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
           `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
-        <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
+        <div class="exercise-items">${items.map((it) =>
+          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
@@ -1448,7 +1449,8 @@
           }).join(" · ")}</span>` : ""}
         </div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(parseInt(row.it.number, 10)) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
-        <div class="exercise-items">${items.map((it) => itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` })).join("")}</div>`;
+        <div class="exercise-items">${items.map((it) =>
+          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
@@ -1660,6 +1662,7 @@
 
   /* ---------------- 交互 ---------------- */
   document.addEventListener("click", async (e) => {
+    if (e.target.closest(".study-read-tags")) return;
     if (e.target.closest("[data-exercise-retry]")) { route(); return; }
     const srcBtn = e.target.closest("[data-src-toggle]");
     if (srcBtn) {
