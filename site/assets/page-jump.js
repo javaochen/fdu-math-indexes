@@ -53,13 +53,26 @@
       return `${titles.get(parent)} · ${decodeURIComponent(key.slice(end + 1))}`;
     }
 
-    let saved = new Map();
-    try {
-      for (const [key, position] of JSON.parse(sessionStorage.getItem(storageKey) || "[]")) {
+    function readTabs(raw) {
+      const data = JSON.parse(raw || "null");
+      const entries = Array.isArray(data) ? data : data?.tabs;
+      const tabs = new Map();
+      for (const entry of Array.isArray(entries) ? entries : []) {
+        if (!Array.isArray(entry)) continue;
+        const [key, position] = entry;
         if (typeof key === "string" && key === pageKey(key) && titleFor(key) && Number.isFinite(position?.top)) {
-          saved.set(key, position);
+          tabs.set(key, position);
         }
       }
+      return { tabs, active: tabs.has(data?.active) ? data.active : tabs.keys().next().value };
+    }
+
+    let saved = new Map();
+    let lastActive;
+    let rawTabs;
+    try { rawTabs = localStorage.getItem(storageKey); } catch (_) { /* Try session storage below. */ }
+    try {
+      ({ tabs: saved, active: lastActive } = readTabs(rawTabs ?? sessionStorage.getItem(storageKey)));
     } catch (_) { /* Keep working when storage is unavailable. */ }
     let current = "#/";
     let ready = false;
@@ -77,7 +90,12 @@
     }
 
     function persist() {
-      try { sessionStorage.setItem(storageKey, JSON.stringify([...saved])); } catch (_) { /* In-memory tabs remain usable. */ }
+      if (!saved.has(lastActive)) lastActive = saved.keys().next().value;
+      const state = JSON.stringify({ active: lastActive, tabs: [...saved] });
+      try { localStorage.setItem(storageKey, state); }
+      catch (_) {
+        try { sessionStorage.setItem(storageKey, state); } catch (_) { /* In-memory tabs remain usable. */ }
+      }
     }
 
     function readingPosition() {
@@ -183,6 +201,13 @@
     list.addEventListener("click", handleTabClick);
     barList.addEventListener("click", handleTabClick);
     window.addEventListener("pagehide", remember);
+    window.addEventListener("storage", (event) => {
+      if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
+      try {
+        ({ tabs: saved, active: lastActive } = readTabs(event.newValue));
+        paint();
+      } catch (_) { /* Ignore malformed external changes. */ }
+    });
     function switchTab(dir) {
       const keys = [...saved.keys()];
       const next = keys[keys.indexOf(currentTab) + dir];
@@ -208,6 +233,11 @@
       paint,
       remember,
       switchTab,
+      restore() {
+        if (!lastActive) return "";
+        restoring = lastActive;
+        return tabHref(lastActive);
+      },
       heading,
       cancelNew() { choosingNew = false; },
       choose(event, link) {
@@ -245,6 +275,7 @@
             saved.set(nextTab, position);
           }
           currentTab = nextTab;
+          lastActive = nextTab;
           persist();
         }
         paint();
@@ -306,6 +337,7 @@
     beginTabPage: hash => tabs?.begin(hash),
     completeTabPage: token => tabs?.complete(token),
     rememberTabPage: () => tabs?.remember(),
+    restoreLastTab: () => tabs?.restore(),
     switchTab: dir => tabs?.switchTab(dir),
   };
 })();

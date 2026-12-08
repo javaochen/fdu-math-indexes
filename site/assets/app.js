@@ -1585,9 +1585,7 @@
       }
       indexLink.removeAttribute("aria-current");
       const entryBook = bookFromHash(location.hash);
-      const entrySection = entryBook && parseHash().secId;
-      indexLink.href = "#/index" + (entryBook ? `/${encodeURIComponent(entryBook)}` : "")
-        + (entrySection ? `/${encodeURIComponent(entrySection)}` : "");
+      indexLink.href = "#/index" + (entryBook ? `/${encodeURIComponent(entryBook)}` : "");
     }
     const sq = searchHashQuery();
     if (sq !== null) {
@@ -1957,6 +1955,7 @@
     document.querySelectorAll("[data-theme-opt]").forEach((b) => b.classList.toggle("active", b.dataset.themeOpt === t));
   }
   function applyCardSize(s) {
+    if (!["s", "m", "l", "xl"].includes(s)) s = "l";
     document.documentElement.dataset.cardSize = s;
     try { localStorage.setItem("fa.cardSize", s); } catch (_) { /* 忽略 */ }
     document.querySelectorAll("[data-card-size]").forEach((b) => b.classList.toggle("active", b.dataset.cardSize === s));
@@ -2047,6 +2046,10 @@
       if (qb) {
         const b = BOOKS.find((x) => x.id === qb);
         if (b && !location.hash) { location.hash = `#/${b.id}`; return; }
+      }
+      if (!location.hash && mode === "read") {
+        const savedPage = window.PageJump?.restoreLastTab?.();
+        if (savedPage) history.replaceState(null, "", savedPage);
       }
       route();
     })
