@@ -98,6 +98,8 @@ $$ (x_1+\cdots+x_r)^n=\sum_{n_1+\cdots+n_r=n,\ n_i\ge 0}\binom{n}{n_1\,n_2\,\cdo
 
 (b) 固定 $n_1,n_2,\cdots,n_r$，在它们的所有排列中，可区分的排列有多少种？
 
+**校注**（第 25 页）：(a) 中多项式的变量应与向量的 $r$ 个分量对应，读作 $(x_1+\cdots+x_r)^n$。
+
 **习题 3** @25
 
 设 $T_n$ 是集合 $\{1,2,\cdots,n\}$ 不同划分的数目，如 $T_1=1$，$T_2=2$。证明
@@ -119,6 +121,8 @@ $$T_{n+1}=1+\sum_{k=1}^n\binom{n}{k}T_k.$$
 (a) 排成一排的 $2n$ 个座位；
 
 (b) 围绕一圆桌的 $2n$ 个座位。
+
+**校注**（第 26 页）：原书确为 $k$ 对夫妇、$2n$ 个座位，因此须有 $k\leq n$。(b) 计数前需约定整体旋转是否视为同一种坐法。
 
 **习题 7** @26
 
@@ -438,7 +442,7 @@ $$\mathbb P(A\cup B\cup C)=\frac12(\mathbb P(A)+\mathbb P(B)+\mathbb P(C)).$$
 
 向一个画着等距离平行线的平面上任意地投一个边长为 $a,b,c$ 的三角形，平行线间的距离为 $l$，其中 $a,b,c<l$，求三角形与平行线相交的概率。
 
-### 1.5 随机取个自然数（*）（p23–30）
+### 1.5 随机取个自然数（*）（p23–25）
 
 **注 (为什么“任取一个自然数”没有古典概率)** @23
 
@@ -1195,6 +1199,8 @@ $$\mathbb P(\xi_1=n_1,\cdots,\xi_r=n_r\mid\xi_1+\cdots+\xi_r=n)=1\Big/\binom{n-1
 **习题 22** @66
 
 在 $n$ 次重复 Bernoulli 试验中，$\xi_i$ 是第 $i$ 次试验中成功的指标 $(0\leqslant i\leqslant n)$。求在 $\xi_1+\cdots+\xi_n=r$，$r\leqslant n$ 的条件下，$\xi_i$ 的分布律。
+
+**校注**（第 66 页）：试验按 $1,\ldots,n$ 编号，原书的 $0\leqslant i\leqslant n$ 应读作 $1\leqslant i\leqslant n$。
 
 ### 3.3 全概率公式与 Bayes 公式（p58–67）
 
@@ -2048,6 +2054,8 @@ $$x\mapsto f(\phi^{-1}(x))\cdot\frac{\mathrm{d}\phi^{-1}(x)}{\mathrm{d}x}.$$
 
 举例说明如果 $\phi$ 仅是递增且可导的，那么 $\phi(\xi)$ 未必是连续型的。问如果 $\phi$ 是严格递增且可导的，结论将是怎么样的？
 
+**校注**（第 108–109 页）：题设允许 $\phi$ 严格递减，密度公式中的逆函数导数须取绝对值。即在 $\phi$ 的值域内用 $f(\phi^{-1}(x))\left|(\phi^{-1})'(x)\right|$，值域外取 $0$。
+
 **习题 7** @109
 
 设 $\xi$ 的密度函数是
@@ -2294,7 +2302,7 @@ $$\mathbb{P}(X\in S)\leqslant\frac{1}{1+\inf\{x\Sigma^{-1}x^{\mathrm{T}}:x\in S\
 
 设随机变量 $(\xi,\eta)$ 独立且都有连续的密度，如果 $(\xi,\eta)$ 的分布是旋转不变的，证明：它们服从正态分布。
 
-### 6.3 随机向量的函数的分布（p118–133）
+### 6.3 随机向量的函数的分布（p118–129）
 
 **命题 (独立随机变量和的分布与卷积)** @119
 
@@ -2383,6 +2391,8 @@ $$\mathbb{P}(X\in S)\leqslant\frac{1}{1+\inf\{x\Sigma^{-1}x^{\mathrm{T}}:x\in S\
 **习题 5** @130
 
 设 $(X,Y)$ 是 $2$ 维随机向量，如果对任何 $2$ 阶正交矩阵 $Q$，$(X,Y)Q$ 与 $(X,Y)$ 有相同的分布（或说 $(X,Y)$ 有正交不变的分布），且 $\mathbb{P}(X=0,Y=0)=0$，证明：$\mathbb{P}(Y=0)=1$。这样随机变量 $\dfrac{X}{Y}$ 与 $\dfrac{X}{|Y|}$ 有意义，证明它们有相同分布并求它们共同的分布。
+
+**校注**（第 130 页）：原书的 $\mathbb{P}(Y=0)=1$ 应读作 $\mathbb{P}(Y=0)=0$，这样后面的两个比值才几乎处处有定义。
 
 **习题 7** @130
 
@@ -2752,7 +2762,7 @@ $$\alpha_1(X,Y):=\mathbb{E}(|X-Y|\wedge1)$$
 
 设有可积的随机变量 $\xi,\xi_1,\xi_2,\cdots$，证明：如果 $\xi_n\xrightarrow{\mathrm{a.s.}}\xi$ 且 $\mathbb{E}|\xi_n|\to\mathbb{E}|\xi|$，那么 $\xi_n\xrightarrow{L^1}\xi$。
 
-### 7.5 依分布收敛（p147–155）
+### 7.5 依分布收敛（p147–151）
 
 **注 (Bernoulli 大数定律)** @147
 
@@ -3122,7 +3132,7 @@ $$\varphi_m(t)=\left(1-\frac{|t|}{m}\right)\varphi(t)1_{\{|t|<m\}}.$$
 
 验证 (1) $p_m$ 是分布密度函数；(2) $\varphi_m$ 是 $p_m$ 的特征函数；(3) $\varphi_m$ 点点收敛于 $\varphi$。）
 
-### 8.3 连续性定理（p163–168）
+### 8.3 连续性定理（p163–164）
 
 由 Helly–Bray 定理，$F_n\xrightarrow{w}F$ 蕴含 $\hat F_n$ 点点收敛于 $\hat F$。连续性定理断言逆命题在极限函数于零点连续时也成立，从而映射 $F\mapsto\hat F$ 及其逆映射都是连续的。（$\xrightarrow{w}$ 表示弱收敛。）
 
@@ -3600,7 +3610,7 @@ $$\mathbb{E}(\xi|\eta)=\int_{\mathbb{R}}sf_{\xi|\eta}(s|\eta)\,\mathrm{d}s.$$
 
 **习题 19** @200
 
-设连续型可积随机变量 $X$ 的密度函数为 $f$，写出 $\mathbb{E}(X||X|)$。
+设连续型可积随机变量 $X$ 的密度函数为 $f$，写出 $\mathbb{E}(X\mid |X|)$。
 
 **习题 20** @200
 
@@ -3616,7 +3626,7 @@ $$\mathbb{E}(X_j|X_k)=\left(\frac{\sum_ic_{ji}c_{ki}}{\sum_ic_{ki}^2}\right)X_k.
 
 设 $\xi$ 是可积随机变量，$\mathscr{G}$ 是 $\mathscr{F}$ 的子 $\sigma$-域，证明：$|\mathbb{E}(\xi|\mathscr{G})|\leqslant\mathbb{E}(|\xi||\mathscr{G})$。
 
-### 10.4 鞅与鞅基本定理（*）（p196–201）
+### 10.4 鞅与鞅基本定理（*）（p196–198）
 
 **定义 10.4.1 (鞅的定义)** @197
 

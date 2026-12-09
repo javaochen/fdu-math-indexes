@@ -564,171 +564,315 @@ $$ \operatorname{Cov}(Y_i,Y_j)=\sigma^2\sum_{k=1}^{n}a_{ik}a_{jk}. $$
 
 此处 $\chi^2_{n-1}$ 表示自由度为 $n-1$ 的卡方分布，它是通过 $n-1$ 个相互独立的标准正态随机变量平方和的分布来定义的（参见定义 2.4.1）。
 
-### 2.3 次序统计量的分布（p28–31）
+### 2.3 次序统计量的分布（p28–32）
 
-#### 2.3 次序统计量的分布 @28
-
-**定义 (次序统计量)** @28
-
-设 $X_1,\ldots,X_n$ 是来自分布函数 $F$ 的 i.i.d. 样本，将其按从小到大排列为$$ X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)}. $$称 $X_{(1)},\ldots,X_{(n)}$ 为次序统计量。它们的任意子集（例如 $X_{(i)}$ 及 $(X_{(i)},X_{(j)})$）也称次序统计量。若 $F$ 有密度，样本值相等的概率为零，因而几乎处处有严格次序。
+本节导出在 $F$ 有密度时单个次序统计量的分布、次序统计量的联合分布和极差的分布。$F$ 有密度的情形 $X_{(1)}<X_{(2)}<\cdots<X_{(n)}$ 几乎处处成立。
 
 #### 2.3.1 单个次序统计量的分布 @28
 
-设总体分布有密度 $f$，记 $F_m(x)=P(X_{(m)}<x)$。事件 $X_{(m)}<x$ 等价于样本中至少有 $m$ 个观测小于 $x$。每个观测小于 $x$ 的概率为 $F(x)$，故该计数服从参数为 $n,F(x)$ 的二项分布，从而$$ F_m(x)=\sum_{i=m}^{n}\binom ni F(x)^i[1-F(x)]^{n-i}. $$利用二项和恒等式求导，得到第 $m$ 个次序统计量的密度$$ f_m(x)=m\binom nm [F(x)]^{m-1}[1-F(x)]^{n-m}f(x). \tag{2.3.1} $$特别地，样本最小值和最大值分别满足$$ F_1(x)=1-[1-F(x)]^n,\qquad f_1(x)=n[1-F(x)]^{n-1}f(x), \tag{2.3.2} $$以及$$ F_n(x)=[F(x)]^n,\qquad f_n(x)=n[F(x)]^{n-1}f(x). \tag{2.3.3} $$
+**命题 (第 $m$ 个次序统计量的分布函数)** @28
+
+设 $X_1,X_2,\cdots,X_n$ i.i.d. $\sim F$，$f$ 为 $F$ 的密度，$1\le m\le n$。因为$$ F_m(x)=P(X_{(m)}<x)=P(X_1,X_2,\cdots,X_n\text{ 中至少有 }m\text{ 个}<x)=\sum_{i=m}^nP(X_1,X_2,\cdots,X_n\text{ 恰有 }i\text{ 个}<x). $$若记 $A_i=\{X_i<x\}$，$i=1,2,\cdots,n$，则 $P(A_i)=F(x)$，故 $\{X_1,\cdots,X_n\text{ 中恰有 }i\text{ 个}<x\}=\{A_1,\cdots,A_n\text{ 中恰有 }i\text{ 个发生}\}$，其概率可用二项分布 $b(n,F(x))$ 表示。因此$$ F_m(x)=\sum_{i=m}^n\binom ni(F(x))^i(1-F(x))^{n-i}. $$
+
+**引理 (二项和的积分恒等式)** @28
+
+对 $0\le p\le1$，$$ \sum_{i=m}^n\binom ni p^i(1-p)^{n-i}=m\binom nm\int_0^pt^{m-1}(1-t)^{n-m}\,dt. $$利用这一恒等式（见本章习题 6）可将 $F_m(x)$ 写成$$ F_m(x)=m\binom nm\int_0^{F(x)}t^{m-1}(1-t)^{n-m}\,dt. $$
+
+**命题 (第 $m$ 个次序统计量的密度)** @29
+
+对上式求导，得 $X_{(m)}$ 的密度函数$$ f_m(x)=F_m'(x)=m\binom nm(F(x))^{m-1}(1-F(x))^{n-m}f(x). \tag{2.3.1} $$
+
+**命题 (最小与最大次序统计量)** @29
+
+当 $m=1$ 时，样本极小值 $X_{(1)}$ 的分布函数和密度函数为$$ F_1(x)=P(X_{(1)}<x)=1-(1-F(x))^n,\qquad f_1(x)=n(1-F(x))^{n-1}f(x). \tag{2.3.2} $$当 $m=n$ 时，样本极大值 $X_{(n)}$ 的分布函数和密度函数为$$ F_n(x)=P(X_{(n)}<x)=(F(x))^n,\qquad f_n(x)=n(F(x))^{n-1}f(x). \tag{2.3.3} $$
 
 #### 2.3.2 次序统计量的联合分布 @29
 
-#### 全部次序统计量的联合密度
+#### 1 . $n$ 个次序统计量 $(X_{(1)},\cdots,X_{(n)})$ 的联合分布 @29
 
-当 $y_1<y_2<\cdots<y_n$ 时，样本有 $n!$ 种排列能产生给定的有序观测值。因此 $(X_{(1)},\ldots,X_{(n)})$ 的联合密度为$$ g(y_1,\ldots,y_n)= \begin{cases} n!\prod_{k=1}^n f(y_k),&y_1<\cdots<y_n,\\ 0,&\text{其他}. \end{cases} \tag{2.3.4} $$
+**命题 (全部次序统计量的联合分布)** @29
 
-#### 两个次序统计量的联合密度
+令 $y_i=x_{(i)}$，$i=1,\cdots,n$，则$$ G(y_1,y_2,\cdots,y_n)=P(X_{(1)}<y_1,X_{(2)}<y_2,\cdots,X_{(n)}<y_n)= \begin{cases} n!P(X_{j_1}<y_1,X_{j_2}<y_2,\cdots,X_{j_n}<y_n), & y_1<y_2<\cdots<y_n,\\ 0, & \text{其他}, \end{cases} $$其中 $X_{j_1}<\cdots<X_{j_n}$，$(j_1,\cdots,j_n)$ 是 $(1,\cdots,n)$ 的任一排列。$n$ 个次序统计量的联合密度为$$ g(y_1,y_2,\cdots,y_n)= \begin{cases} n!f(y_1)f(y_2)\cdots f(y_n), & y_1<y_2<\cdots<y_n,\\ 0, & \text{其他}. \end{cases} \tag{2.3.4} $$
 
-设 $i<j$，则 $(X_{(i)},X_{(j)})$ 的联合密度为$$ f_{ij}(x,y)= \begin{cases} \displaystyle\frac{n!}{(i-1)!(j-i-1)!(n-j)!} [F(x)]^{i-1}[F(y)-F(x)]^{j-i-1}\\ \qquad\displaystyle\times[1-F(y)]^{n-j}f(x)f(y),&x<y,\\ 0,&\text{其他}. \end{cases} \tag{2.3.6} $$这里 $x<y$ 的三个区间分别容纳 $i-1$ 个小于 $x$ 的观测、$j-i-1$ 个位于 $x$ 与 $y$ 之间的观测，以及 $n-j$ 个大于 $y$ 的观测。更高维次序统计量的联合分布可用同样的计数方法求出。
+#### 2 . 两个次序统计量 $(X_{(i)},X_{(j)})$ 的联合分布 @29
+
+**引理 (区域上的乘积积分)** @29
+
+设 $F$ 和 $f$ 分别为 r.v. $X$ 的分布函数和密度函数，则（见本章习题 7）$$ \int\cdots\int_{a<x_1<\cdots<x_n<b}f(x_1)\cdots f(x_n)\,dx_1\cdots dx_n=\frac{1}{n!}[F(b)-F(a)]^n. \tag{2.3.5} $$
+
+**定理 2.3.1 (两个次序统计量的联合密度)** @29
+
+设 $X_1,\cdots,X_n$ i.i.d. $\sim F$，$F$ 有密度 $f$。记 $\boldsymbol X=(X_1,\cdots,X_n)$，则 $\boldsymbol X$ 的次序统计量 $(X_{(1)},\cdots,X_{(n)})$ 中的任意两个 $(X_{(i)},X_{(j)})$（$i<j$）的联合密度为$$ f_{ij}(x,y)= \begin{cases} \dfrac{n!}{(i-1)!(j-i-1)!(n-j)!}(F(x))^{i-1}(F(y)-F(x))^{j-i-1}\times(1-F(y))^{n-j}f(x)f(y), & x<y,\\[6pt] 0, & \text{其他}, \end{cases} \tag{2.3.6} $$此处 $x=x_{(i)}$，$y=x_{(j)}$。
+
+**注 ($r$ 个次序统计量的联合分布)** @30
+
+用类似方法可求 $r$（$r>2$）个次序统计量 $(X_{(i_1)},\cdots,X_{(i_r)})$（$i_1<i_2<\cdots<i_k$）的联合分布。
 
 #### 2.3.3 极差的分布 @30
 
-样本极差为$$ R=X_{(n)}-X_{(1)}. $$先令 $V=X_{(j)}-X_{(i)}$（$j>i$），并作变换 $V=X_{(j)}-X_{(i)}$、$Z=X_{(i)}$。变换的 Jacobian 绝对值为 $1$，故 $(V,Z)$ 的联合密度由式 (2.3.6) 换元得到；对 $Z$ 积分可得 $V$ 的密度。取 $i=1,j=n$ 即得到极差的分布。一般总体下，其密度可写为$$ g_R(r)=\int_{-\infty}^{\infty}g_{1n}(r,z)\,dz, $$其中$$ g_{1n}(r,z)= \begin{cases} \displaystyle\frac{n!}{(n-2)!}[F(z+r)-F(z)]^{n-2}f(z+r)f(z),&r>0,\\ 0,&r\le 0. \end{cases} $$
+**构造 (差的变换)** @30
+
+样本极差定义为 $R=X_{(n)}-X_{(1)}$。为求其分布，先求 $V=X_{(j)}-X_{(i)}$（$j>i$）的分布，取 $j=n$、$i=1$ 即可得到极差的分布。作变换$$ \begin{cases}V=X_{(j)}-X_{(i)},\\ Z=X_{(i)},\end{cases} \Longleftrightarrow \begin{cases}X_{(i)}=Z,\\ X_{(j)}=V+Z.\end{cases} $$变换的 Jacobi 行列式为 $J=\left|\dfrac{\partial(X_{(i)},X_{(j)})}{\partial(V,Z)}\right|=1$。将式 (2.3.6) 中的 $x$ 用 $z$ 代替、$y$ 用 $v+z$ 代替，再乘上 $|J|$，得 $(V,Z)$ 的联合密度$$ g_{ij}(v,z)= \begin{cases} \dfrac{n!}{(i-1)!(j-i-1)!(n-j)!}(F(z))^{i-1}(F(v+z)-F(z))^{j-i-1}\times(1-F(v+z))^{n-j}f(z)f(v+z), & v>0,\\[6pt] 0, & \text{其他}. \end{cases} \tag{2.3.7} $$
+
+**命题 ($V$ 与极差的密度)** @31
+
+$V$ 的密度为$$ g_V(v)=\int_{-\infty}^{\infty}g_{ij}(v,z)\,dz. $$特别地，在式 (2.3.7) 中取 $i=1$、$j=n$，得到 $(R,Z)$ 的联合密度$$ g_{1n}(r,z)= \begin{cases} \dfrac{n!}{(n-2)!}(F(r+z)-F(z))^{n-2}f(r+z)f(z), & r>0,\\ 0, & r\le0, \end{cases} \tag{2.3.8} $$而 $R=X_{(n)}-X_{(1)}$ 的边缘密度为 $g_R(r)=\int_{-\infty}^{\infty}g_{1n}(r,z)\,dz$。
 
 #### 2.3.4 均匀分布情形 @31
 
-若 $X_1,\ldots,X_n$ 独立同分布于 $U(0,1)$，将 $F(x)=x$、$f(x)=1$（$0<x<1$）代入前述公式，可得$$ f_m(x)=m\binom nm x^{m-1}(1-x)^{n-m},\qquad 0<x<1. \tag{2.3.9} $$两个次序统计量的联合密度为$$ f_{ij}(x,y)= \begin{cases} \displaystyle\frac{n!}{(i-1)!(j-i-1)!(n-j)!} x^{i-1}(y-x)^{j-i-1}(1-y)^{n-j},&0<x<y<1,\\ 0,&\text{其他}. \end{cases} \tag{2.3.10} $$全部次序统计量的联合密度为$$ g(x_{(1)},\ldots,x_{(n)})= \begin{cases} n!,&0<x_{(1)}<\cdots<x_{(n)}<1,\\ 0,&\text{其他}. \end{cases} \tag{2.3.11} $$对 $V=X_{(j)}-X_{(i)}$ 积分可得$$ g_{ij}(v)= \begin{cases} \displaystyle\frac{n!}{(j-i-1)!(n-j+i)!}v^{j-i-1}(1-v)^{n-j+i},&0<v<1,\\ 0,&\text{其他}. \end{cases} \tag{2.3.13} $$因此均匀总体的样本极差密度为$$ g_R(r)= \begin{cases} n(n-1)r^{n-2}(1-r),&0<r<1,\\ 0,&\text{其他}. \end{cases} \tag{2.3.14} $$
+**命题 ($U(0,1)$ 样本的次序统计量)** @31
 
-### 2.4 $\chi^2$ 分布、$t$ 分布和 $F$ 分布（p32–42）
+设 $X_1,X_2,\cdots,X_n$ i.i.d. $\sim U(0,1)$，其分布函数和密度函数分别为$$ F(x)=\begin{cases}0,&x\le0,\\ x,&0<x\le1,\\ 1,&x>1,\end{cases} \qquad f(x)=\begin{cases}1,&0<x\le1,\\ 0,&\text{其他}.\end{cases} $$由式 (2.3.1) 知 $X_{(m)}$ 的密度为$$ f_m(x)=m\binom nm x^{m-1}(1-x)^{n-m}I_{(0,1)}(x). \tag{2.3.9} $$由式 (2.3.6) 知 $(X_{(i)},X_{(j)})$（$i<j$）的联合密度为$$ f_{ij}(x,y)= \begin{cases} \dfrac{n!}{(i-1)!(j-i-1)!(n-j)!}x^{i-1}(y-x)^{j-i-1}(1-y)^{n-j}, & 0<x<y<1,\\[6pt] 0, & \text{其他}, \end{cases} \tag{2.3.10} $$由式 (2.3.4) 知 $(X_{(1)},X_{(2)},\cdots,X_{(n)})$ 的联合密度为$$ f(x_{(1)},x_{(2)},\cdots,x_{(n)})= \begin{cases} n!, & 0<x_{(1)}<\cdots<x_{(n)}<1,\\ 0, & \text{其他}. \end{cases} \tag{2.3.11} $$
 
-#### 2.4 $\chi^2$ 分布、$t$ 分布和 $F$ 分布 @32
+**命题 ($U(0,1)$ 中差与极差的分布)** @32
 
-正态总体下许多统计量的抽样分布可由三个分布描述：$\chi^2$ 分布、$t$ 分布和 $F$ 分布。它们之间的联系是后续区间估计与假设检验的基础。
+在式 (2.3.7) 中令 $F(z)=z$（$0<z<1$）、$F(v+z)=v+z$（$0<v+z<1$），得到 $(V,Z)$ 的联合密度$$ g_{ij}(v,z)= \begin{cases} \dfrac{n!}{(i-1)!(j-i-1)!(n-j)!}z^{i-1}v^{j-i-1}[1-(v+z)]^{n-j}, & 0<z<1,\ 0<v+z<1,\\[6pt] 0, & \text{其他}. \end{cases} \tag{2.3.12} $$此时通过计算积分 $\int_0^{1-v}g_{ij}(v,z)\,dz$ 得 $V=X_{(j)}-X_{(i)}$ 的边缘密度$$ g_{ij}(v)= \begin{cases} \dfrac{n!}{(j-i-1)!(n-j+i)!}v^{j-i-1}(1-v)^{n-j+i}, & 0<v<1,\\ 0, & \text{其他}. \end{cases} \tag{2.3.13} $$特别地，极差 $R=X_{(n)}-X_{(1)}$ 的密度函数 $g_R(r)=g_{1n}(r)$，将式 (2.3.13) 中的 $v$ 换成 $r$、$j$ 和 $i$ 分别用 $n$ 和 $1$ 代替，得$$ g_R(r)= \begin{cases} n(n-1)r^{n-2}(1-r), & 0<r<1,\\ 0, & \text{其他}. \end{cases} \tag{2.3.14} $$
+
+### 2.4 $\chi^2$ 分布、$t$ 分布和 $F$ 分布（p32–43）
+
+能求出统计量的抽样分布的确切而且具有简单表达式的情形并不多，一般都较难。所幸的是，在总体分布为正态情形，许多重要统计量的抽样分布可以求得，这些多与下面讨论的三个分布有密切关系。
 
 #### 2.4.1 $\chi^2$ 分布 @32
 
 **定义 2.4.1** @32
 
-若 $X_1,\ldots,X_n$ 相互独立且均服从标准正态分布，称$$ \xi=\sum_{i=1}^n X_i^2 $$服从自由度为 $n$ 的 $\chi^2$ 分布，记为 $\xi\sim\chi_n^2$。
+设 $X_1,X_2,\cdots,X_n$ i.i.d. $\sim N(0,1)$，则称$$ \xi=\sum_{i=1}^nX_i^2 $$是自由度为 $n$ 的 $\chi^2$ 变量，其分布称为自由度为 $n$ 的 $\chi^2$ 分布，记为 $\xi\sim\chi_n^2$。
 
 **定理 2.4.1** @32
 
-若 $\xi\sim\chi_n^2$，其密度为$$ g_n(x)= \begin{cases} \displaystyle\frac{1}{2^{n/2}\Gamma(n/2)}x^{n/2-1}e^{-x/2},&x>0,\\ 0,&x\le 0. \end{cases} \tag{2.4.1} $$因此 $\chi_n^2$ 是形状参数为 $n/2$、尺度参数为 $2$ 的 Gamma 分布。其均值和方差分别为 $n$ 和 $2n$，特征函数为 $(1-2it)^{-n/2}$。若 $Z_1, Z_2$ 独立，分别服从自由度 $n_1,n_2$ 的卡方分布，则 $Z_1+Z_2\sim\chi^2_{n_1+n_2}$。
+设随机变量 $\xi$ 是自由度 $n$ 的 $\chi^2$ 随机变量，则其概率密度函数为$$ g_n(x)= \begin{cases} \dfrac{1}{2^{n/2}\Gamma(n/2)}x^{n/2-1}e^{-x/2}, & x>0,\\ 0, & x\le0. \end{cases} \tag{2.4.1} $$
 
-若 $X_1,\ldots,X_n$ 独立且服从 $N(a,\sigma^2)$，则标准化后有$$ \frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}, $$其中 $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$；并且 $\bar X$ 与 $S^2$ 独立（亦见 2.2 节）。
+**注 ($\chi_n^2$ 密度的形状)** @34
 
-#### 非中心 $\chi^2$ 分布
+$\chi_n^2$ 密度函数的支撑集为 $(0,+\infty)$。自由度 $n$ 越大，$\chi_n^2$ 的密度曲线越趋于对称（由中心极限定理，$n\to\infty$ 时它趋于正态分布）；$n$ 越小，曲线越不对称。当 $n=1,2$ 时曲线是单调下降趋于 $0$；当 $n\ge3$ 时曲线有单峰，从 $0$ 开始先单调上升，在一定位置达到峰值，然后单调下降趋于 $0$。
 
-若 $X_i$ 相互独立且 $X_i\sim N(a_i,1)$，令 $Y=\sum_{i=1}^nX_i^2$、$\delta=(\sum_i a_i^2)^{1/2}$，则称 $Y$ 服从自由度 $n$、非中心参数 $\delta$ 的非中心 $\chi^2$ 分布，记为 $Y\sim\chi^2_{n,\delta}$。当 $\delta=0$ 时即为中心 $\chi^2$ 分布。其密度可表示为中心卡方密度的混合：$$ g(x)=e^{-\delta^2/2}\sum_{i=0}^{\infty} \frac{(\delta^2/2)^i}{i!}g_{n+2i}(x),\qquad x>0. $$其均值和方差为 $n+\delta^2$ 与 $2n+4\delta^2$。若相互独立的 $Y_i\sim\chi^2_{n_i,\delta_i}$，则 $\sum_iY_i\sim\chi^2_{\sum_i n_i,\sqrt{\sum_i\delta_i^2}}$。
+**定义 (上侧 $\alpha$ 分位数)** @34
+
+设 $\xi\sim\chi_n^2$，$0<\alpha<1$，令 $P(\xi>c)=\alpha$，则称 $c=\chi_n^2(\alpha)$ 为 $\chi_n^2$ 分布的**上侧 $\alpha$ 分位数**。当 $\alpha$ 和 $n$ 给定时，可查附表 3 求出 $\chi_n^2(\alpha)$ 之值，如 $\chi_{10}^2(0.01)=23.209$，$\chi_5^2(0.05)=12.592$ 等。
+
+**注 2.4.1 ($\chi^2$ 分布与 $\Gamma$ 分布的关系)** @34
+
+记 $\Gamma(\alpha,\lambda)$ 为具有密度函数$$ p(x;\alpha,\lambda)= \begin{cases} \dfrac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}, & x>0,\\ 0, & x\le0 \end{cases} $$的概率分布，则自由度为 $n$ 的 $\chi^2$ 分布与 $\Gamma$ 分布的关系为 $\xi=\sum\limits_{i=1}^nX_i^2\sim\Gamma(n/2,1/2)$。也可以利用这一关系给出 $\chi^2$ 分布的定义：若 r.v. $\xi$ 的概率密度函数为 $\Gamma(n/2,1/2)$，则称 $\xi$ 为服从自由度为 $n$ 的 $\chi^2$ 分布。另一方面，若 $Y\sim\Gamma(\alpha,\lambda)$，则 $Z=2\lambda Y\sim\chi_{2\alpha}^2$。
+
+**命题 ($\chi^2$ 变量的性质)** @35
+
+(1) 设 r.v. $\xi\sim\chi_n^2$，则 $\xi$ 的特征函数为 $\varphi(t)=(1-2it)^{-n/2}$；
+
+(2) r.v. $\xi$ 的均值和方差分别为 $E(\xi)=n$，$D(\xi)=2n$；
+
+(3) 设 $Z_1\sim\chi_{n_1}^2$，$Z_2\sim\chi_{n_2}^2$ 且 $Z_1$ 和 $Z_2$ 独立，则 $Z_1+Z_2\sim\chi_{n_1+n_2}^2$。
+
+上述 (1)、(2) 的证明留给读者作练习。(3) 可用特征函数证明，也可从定义出发：由 $Z_1=X_1^2+\cdots+X_{n_1}^2$（$X_1,\cdots,X_{n_1}$ i.i.d. $\sim N(0,1)$）、$Z_2=X_{n_1+1}^2+\cdots+X_{n_1+n_2}^2$（$X_{n_1+1},\cdots,X_{n_1+n_2}$ i.i.d. $\sim N(0,1)$）及 $Z_1,Z_2$ 的独立性可知 $X_1,\cdots,X_{n_1},X_{n_1+1},\cdots,X_{n_1+n_2}$ i.i.d. $\sim N(0,1)$，故 $Z_1+Z_2=\sum_{i=1}^{n_1+n_2}X_i^2\sim\chi_{n_1+n_2}^2$。
+
+**注 ($\chi^2$ 分布的推广)** @35
+
+若 $Z_i\sim\chi_{n_i}^2$，$i=1,2,\cdots,k$ 且 $Z_1,Z_2,\cdots,Z_k$ 相互独立，则 $\sum\limits_{i=1}^kZ_i\sim\chi_{n_1+\cdots+n_k}^2$。
+
+#### *非中心 $\chi^2$ 分布简介 @35
+
+**定义 2.4.2 (非中心 $\chi^2$ 分布)** @35
+
+设随机变量 $X_1,X_2,\cdots,X_n$ 相互独立，$X_i\sim N(a_i,1)$，$a_i$（$i=1,\cdots,n$）不全为 $0$。记 $Y=\sum\limits_{i=1}^nX_i^2$，则称 $Y$ 的分布是自由度为 $n$ 和非中心参数为 $\delta=\sqrt{\sum\limits_{i=1}^na_i^2}$ 的**非中心 $\chi^2$ 分布**，记为 $Y\sim\chi_{n,\delta}^2$。特别当 $\delta=0$ 时称为中心的 $\chi^2$ 分布，即前面所述的 $\chi_n^2$ 分布。
+
+**命题 (非中心 $\chi^2$ 的密度)** @36
+
+若 $Y\sim\chi_{n,\delta}^2$，则其密度函数为$$ g(x)= \begin{cases} e^{-\delta^2/2}\sum\limits_{i=0}^{\infty}\dfrac{1}{i!}\left(\dfrac{\delta^2}{2}\right)^i\dfrac{x^{i+n/2-1}}{2^{i+n/2}\Gamma(n/2+i)}e^{-x/2}, & x>0,\\[8pt] 0, & x\le0 \end{cases} = \begin{cases} e^{-\delta^2/2}\sum\limits_{i=0}^{\infty}\dfrac{(\delta^2/2)^i}{i!}\chi^2(x,2i+n), & x>0,\\[8pt] 0, & x\le0, \end{cases} \tag{2.4.4} $$此处 $\chi^2(x,2i+n)$ 表示自由度为 $2i+n$ 的 $\chi^2$ 密度函数。
+
+**注 (密度 (2.4.4) 的推导思路)** @36
+
+推导方法为：① 作正交变换使 $X_1^2+\cdots+X_n^2=Y_1^2+Z$，其中 $Y_1\sim N(\delta,1)$，$Z\sim\chi_{n-1}^2$；② 利用求 r.v. 和的分布公式求出 $Y_1^2+Z$ 的密度函数，此即 $Y=\sum\limits_{i=1}^nX_i^2$ 的密度函数。
+
+**命题 (非中心 $\chi^2$ 的性质)** @36
+
+(1) 若 $Y\sim\chi_{n,\delta}^2$，则 $Y$ 的特征函数为 $\varphi(t)=(1-2it)^{-n/2}e^{\frac{i\delta^2t}{1-2it}}$；
+
+(2) 若 $Y\sim\chi_{n,\delta}^2$，则 $E(Y)=n+\delta^2$，$D(Y)=2n+4\delta^2$；
+
+(3) 若 $Y_1,\cdots,Y_k$ 相互独立，$Y_i\sim\chi_{n_i,\delta_i}^2$，$i=1,2,\cdots,k$，则 $\sum\limits_{i=1}^kY_i\sim\chi_{n,\delta}^2$，此处 $n=\sum\limits_{i=1}^kn_i$，$\delta=\sqrt{\delta_1^2+\delta_2^2+\cdots+\delta_k^2}$。
 
 #### 2.4.2 $t$ 分布 @36
 
 **定义 2.4.3** @36
 
-若 $X\sim N(0,1)$、$Y\sim\chi_n^2$ 且二者独立，则称$$ T=\frac{X}{\sqrt{Y/n}} $$服从自由度为 $n$ 的 $t$ 分布，记为 $T\sim t_n$。
+设 r.v. $X\sim N(0,1)$，$Y\sim\chi_n^2$ 且 $X$ 和 $Y$ 独立，则称$$ T=\frac{X}{\sqrt{Y/n}} $$是自由度为 $n$ 的 $t$ 变量，其分布称为自由度为 $n$ 的 $t$ 分布，记为 $T\sim t_n$。
 
 **定理 2.4.2** @36
 
-若 $T\sim t_n$，其密度为$$ t_n(x)=\frac{\Gamma((n+1)/2)}{\Gamma(n/2)\sqrt{n\pi}} \left(1+\frac{x^2}{n}\right)^{-(n+1)/2},\qquad -\infty<x<\infty. \tag{2.4.5} $$该密度关于零对称；$n=1$ 时为 Cauchy 分布，$n\to\infty$ 时趋于标准正态密度。若 $T\sim t_n$，则 $E(T)=0$（$n>1$），且 $D(T)=n/(n-2)$（$n>2$）。由于分布对称，常以 $t_n(\alpha/2)$ 表示满足 $P(|T|>t_n(\alpha/2))=\alpha$ 的双侧临界值。
+设随机变量 $T\sim t_n$，则其密度函数为$$ t_n(x)=\frac{\Gamma\left(\frac{n+1}{2}\right)}{\Gamma\left(\frac n2\right)\sqrt{n\pi}}\left(1+\frac{x^2}{n}\right)^{-(n+1)/2},\qquad -\infty<x<\infty. \tag{2.4.5} $$
 
-**注 (非中心 $t$ 分布)** @38
+**注 ($t_n$ 密度与正态密度的比较)** @37
 
-若 $X\sim N(\delta,1)$、$Y\sim\chi_n^2$ 且独立，则 $Z=X/\sqrt{Y/n}$ 服从自由度 $n$、非中心参数 $\delta$ 的非中心 $t$ 分布，记为 $t_{n,\delta}$；$\delta=0$ 时退化为中心 $t_n$。当 $n\to\infty$ 时，$Z$ 依分布收敛于 $N(\delta,1)$。
+$t_n$ 的密度函数与标准正态分布 $N(0,1)$ 密度很相似，它们都是关于原点对称、单峰的偶函数，在 $x=0$ 处达到极大。但 $t_n$ 的峰值低于 $N(0,1)$ 的峰值，$t_n$ 的密度函数尾部都要比 $N(0,1)$ 的两侧尾部粗一些。容易证明：$\lim\limits_{n\to\infty}t_n(x)=\varphi(x)$，此处 $\varphi(x)$ 是 $N(0,1)$ 变量的密度函数。
+
+**定义 (双侧 $\alpha$ 分位数)** @37
+
+设 $T\sim t_n$，$0<\alpha<1$，令 $P(|T|>c)=\alpha$，则称 $c=t_n(\alpha/2)$ 为自由度为 $n$ 的 $t$ 分布的**双侧上 $\alpha$ 分位数**。当 $\alpha$ 和 $n$ 给定时，可查附表 2 求出 $t_n(\alpha)$、$t_n(\alpha/2)$ 等，例如 $t_{12}(0.05)=1.782$，$t_9(0.025)=2.262$ 等。
+
+**命题 ($t$ 变量的性质)** @38
+
+(1) 若 r.v. $T\sim t_n$，则 $E(T^r)$ 只有当 $r<n$（$n>1$）时存在，且$$ E(T^r)= \begin{cases} n^{\frac r2}\dfrac{\Gamma\left(\frac{r+1}{2}\right)\Gamma\left(\frac{n-r}{2}\right)}{\Gamma\left(\frac n2\right)\Gamma\left(\frac12\right)}, & r\text{ 为偶数},\\[8pt] 0, & r\text{ 为奇数}. \end{cases} $$特别当 $n\ge2$ 时 $E(T)=0$；当 $n\ge3$ 时 $D(T)=n/(n-2)$。
+
+(2) 当 $n=1$ 时 $t$ 分布就是柯西（Cauchy）分布，此时式 (2.4.5) 变为$$ t_1(x)=\frac{1}{\pi(1+x^2)},\qquad -\infty<x<+\infty. $$
+
+(3) 当 $n\to\infty$ 时，$t$ 变量的极限分布为 $N(0,1)$。
+
+#### *非中心 $t$ 分布简介 @38
+
+**定义 2.4.4 (非中心 $t$ 分布)** @38
+
+设 r.v. $X\sim N(\delta,1)$，$Y\sim\chi_n^2$ 且 $X$ 和 $Y$ 独立，则称$$ Z=\frac{X}{\sqrt{Y/n}} $$的分布是自由度为 $n$ 和非中心参数为 $\delta$ 的**非中心 $t$ 分布**，记为 $Z\sim t_{n,\delta}$。特别当 $\delta=0$ 时的分布称为中心的 $t$ 分布，即前面所述的 $t_n$ 分布。
+
+**命题 (非中心 $t$ 的密度)** @38
+
+非中心 $t$ 分布的密度函数为$$ t_{n,\delta}(x)=\frac{n^{n/2}}{\sqrt\pi\,\Gamma(n/2)}\cdot\frac{e^{-\delta^2/2}}{(n+x^2)^{\frac{n+1}{2}}}\sum_{i=0}^{\infty}\Gamma\left(\frac{n+i+1}{2}\right)\frac{(\delta x)^i}{i!}\left(\frac{2}{n+x^2}\right)^{i/2},\qquad -\infty<x<+\infty. \tag{2.4.6} $$其推导也是利用求 r.v. 商的密度函数公式，经过较复杂的计算可得。
+
+**命题 (非中心 $t$ 的性质)** @38
+
+(1) 若 $Z_n\sim t_{n,\delta}$，则 $Z_n\xrightarrow{\mathscr{L}}N(\delta,1)$；
+
+(2) 若 $Z_n\sim t_{n,\delta}$，则$$ E(Z_n)=\delta\left(\frac n2\right)^{\frac12}\frac{\Gamma\left(\frac{n-1}{2}\right)}{\Gamma\left(\frac n2\right)},\quad n\ge2; $$$$ D(Z_n)=\frac{n(1+\delta^2)}{n-2}-\frac{\delta^2n}{2}\left(\frac{\Gamma\left(\frac{n-1}{2}\right)}{\Gamma\left(\frac n2\right)}\right)^2,\quad n\ge3. $$
 
 #### 2.4.3 $F$ 分布 @39
 
 **定义 2.4.5** @39
 
-若 $X\sim\chi_m^2$、$Y\sim\chi_n^2$ 且相互独立，则$$ F=\frac{X/m}{Y/n} $$服从自由度为 $m,n$（分子自由度在前）的 $F$ 分布，记为 $F\sim F_{m,n}$。
+设 r.v. $X\sim\chi_m^2$，$Y\sim\chi_n^2$ 且 $X$ 和 $Y$ 独立，则称$$ F=\frac{X/m}{Y/n} $$是自由度为 $m$ 和 $n$（注意分子的自由度在前）的 $F$ 变量，其分布称为自由度是 $m$ 和 $n$ 的 $F$ 分布，记为 $F\sim F_{m,n}$。
 
 **定理 2.4.3** @39
 
-若 $Z\sim F_{m,n}$，其密度为$$ f_{m,n}(x)= \begin{cases} \displaystyle\frac{\Gamma((m+n)/2)}{\Gamma(m/2)\Gamma(n/2)} m^{m/2}n^{n/2}x^{m/2-1}(n+mx)^{-(m+n)/2},&x>0,\\ 0,&\text{其他}. \end{cases} \tag{2.4.7} $$分子、分母自由度不可互换；倒数关系为 $Z\sim F_{m,n}$ 时 $1/Z\sim F_{n,m}$。若 $T\sim t_n$，则 $T^2\sim F_{1,n}$。此外，若 $F_{m,n}(\alpha)$ 表示上侧概率为 $\alpha$ 的分位数，则$$ F_{m,n}(1-\alpha)=\frac{1}{F_{n,m}(\alpha)}. $$若 $n>2$，$E(Z)=n/(n-2)$；若 $n>4$，$D(Z)=2n^2(m+n-2)/[m(n-2)^2(n-4)]$。
+若 r.v. $Z\sim F_{m,n}$，则其密度函数为$$ f_{m,n}(x)= \begin{cases} \dfrac{\Gamma\left(\frac{m+n}{2}\right)}{\Gamma\left(\frac m2\right)\Gamma\left(\frac n2\right)}m^{\frac m2}n^{\frac n2}x^{\frac m2-1}(n+mx)^{-\frac{m+n}{2}}, & x>0,\\ 0, & \text{其他}. \end{cases} \tag{2.4.7} $$
 
-**注 (非中心 $F$ 分布)** @40
+**注 (自由度的次序与密度形状)** @39
 
-若 $X\sim\chi^2_{m,\delta}$、$Y\sim\chi_n^2$ 且相互独立，则 $(X/m)/(Y/n)$ 服从自由度 $m,n$、非中心参数 $\delta$ 的非中心 $F$ 分布。中心情形 $\delta=0$ 即为 $F_{m,n}$；若 $T\sim t_{n,\delta}$，则 $T^2\sim F_{1,n,\delta}$。
+$F$ 分布的密度函数如图 2.4.5 所示。注意 $F$ 分布的自由度 $m$ 和 $n$ 是有顺序的：当 $m\ne n$ 时，若将自由度 $m$ 和 $n$ 的顺序颠倒一下，得到的是两个不同的 $F$ 分布。由图 2.4.5 看到，对给定 $m=10$、$n$ 取不同值时密度曲线 $f_{m,n}(x)$ 的图形是偏态的，$n$ 越小偏态越严重。
+
+**定义 (上侧 $\alpha$ 分位数)** @39
+
+设 $F\sim F_{m,n}$，$0<\alpha<1$，令 $P(F>c)=\alpha$，则称 $c=F_{m,n}(\alpha)$ 为 $F$ 分布的**上侧 $\alpha$ 分位数**。当 $m$、$n$ 和 $\alpha$ 给定时，可通过查附表 4 求出 $F_{m,n}(\alpha)$ 之值，例如 $F_{4,10}(0.05)=3.48$，$F_{10,15}(0.01)=3.80$ 等。
+
+**命题 ($F$ 变量的性质)** @40
+
+(1) 若 $Z\sim F_{m,n}$，则 $1/Z\sim F_{n,m}$。
+
+(2) 若 $Z\sim F_{m,n}$，则对 $r>0$ 有$$ E(Z^r)=\left(\frac nm\right)^r\frac{\Gamma\left(\frac m2+r\right)\Gamma\left(\frac n2-r\right)}{\Gamma\left(\frac n2\right)\Gamma\left(\frac m2\right)},\qquad 2r<n. $$特别地，$$ E(Z)=\frac{n}{n-2},\qquad n>2, $$$$ D(Z)=\frac{2n^2(m+n-2)}{m(n-2)^2(n-4)},\qquad n>4. $$
+
+(3) 若 $T\sim t_n$，则 $T^2\sim F_{1,n}$。
+
+(4) $F_{m,n}(1-\alpha)=1/F_{n,m}(\alpha)$。
+
+以上性质中 (1) 和 (3) 是显然的，(2) 和 (4) 的证明留给读者作为练习。性质 (4) 在区间估计和假设检验问题中会常常用到：当 $\alpha$ 为较小的数，如 $\alpha=0.05$ 或 $\alpha=0.01$，$m,n$ 给定时，从已有的 $F$ 分布表上查不到 $F_{m,n}(1-0.05)$ 和 $F_{m,n}(1-0.01)$ 之值，但可利用性质 (4) 由 $F_{n,m}(0.05)$ 和 $F_{n,m}(0.01)$ 求得。
+
+#### *非中心 $F$ 分布简介 @40
+
+**定义 2.4.6 (非中心 $F$ 分布)** @40
+
+设 r.v. $X\sim\chi_{m,\delta}^2$，$Y\sim\chi_n^2$ 且 $X$ 和 $Y$ 独立，则称$$ Z=\frac{X/m}{Y/n} $$的分布是自由度为 $m,n$ 和非中心参数为 $\delta$ 的**非中心 $F$ 分布**，记为 $Z\sim F_{m,n;\delta}$。当 $\delta=0$ 时，称 $Z$ 的分布为中心的 $F$ 分布，即前面定义的 $F_{m,n}$。
+
+**命题 (非中心 $F$ 的密度)** @41
+
+若 $Z\sim F_{m,n;\delta}$，则 $Z$ 的密度函数为$$ f_{m,n;\delta}(x)= \begin{cases} \dfrac{m^{\frac m2}n^{\frac n2}}{\Gamma\left(\frac n2\right)}e^{-\frac{\delta^2}{2}}x^{\frac m2-1}\sum\limits_{k=0}^{\infty}\dfrac{\left(\frac{\delta^2mx}{2}\right)^k}{k!\,\Gamma\left(\frac m2+k\right)}\dfrac{\Gamma\left(\frac{m+n}{2}+k\right)}{(mx+n)^{\frac{m+n}{2}+k}}, & x>0,\\[10pt] 0, & \text{其他}. \end{cases} \tag{2.4.8} $$
+
+**命题 (非中心 $F$ 的性质)** @41
+
+(1) 若 $X\sim t_{n,\delta}$，则 $X^2\sim F_{1,n;\delta}$。
+
+(2) 若 $Z_n\sim F_{m,n;\delta}$，$n=1,2,\cdots$，$\delta$ 固定，则当 $n\to\infty$ 时 $Z_n\xrightarrow{\mathscr{L}}\chi_{m,\delta}^2/m$。
+
+(3) 若 $Z\sim F_{m,n;\delta}$，则$$ E(Z)=\frac{n(m+\delta)}{m(n-2)},\qquad n>2, $$$$ D(Z)=\frac{2n^2}{m^2(n-2)^2(n-4)}\left[(m+\delta^2)^2+(n-2)(m+2\delta^2)\right],\qquad n>4. $$
 
 #### 2.4.4 几个重要推论 @41
 
-以下结论常用于正态总体的假设检验和区间估计。
+下面几个推论在正态总体假设检验和区间估计问题中有着重要应用。
 
-#### 推论 2.4.1
+**推论 2.4.1** @41
 
-若 $X_1,\ldots,X_n$ 相互独立且 $X_i\sim N(a_i,\sigma_i^2)$，则$$ \sum_{i=1}^n\left(\frac{X_i-a_i}{\sigma_i}\right)^2\sim\chi_n^2. $$特别地，若 $X_i\sim N(a,\sigma^2)$，则 $\sum_i(X_i-a)^2/\sigma^2\sim\chi_n^2$。
+设 $X_1,X_2,\cdots,X_n$ 相互独立，$X_i\sim N(a_i,\sigma_i^2)$，$i=1,2,\cdots,n$，则$$ \sum_{i=1}^n\left(\frac{X_i-a_i}{\sigma_i}\right)^2\sim\chi_n^2. $$特别当 $a_i=a$，$\sigma_i^2=\sigma^2$，$i=1,\cdots,n$ 时 $\sum\limits_{i=1}^n(X_i-a)^2/\sigma^2\sim\chi_n^2$。
 
-#### 推论 2.4.2
+**推论 2.4.2** @41
 
-若 $X_1,\ldots,X_n$ 是来自 $N(a,\sigma^2)$ 的简单样本，则$$ T=\frac{\sqrt n(\bar X-a)}{S}\sim t_{n-1}. $$
+设 $X_1,X_2,\cdots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，则$$ T=\frac{\sqrt n(\bar X-a)}{S}\sim t_{n-1}. $$
 
-#### 推论 2.4.3
+**推论 2.4.3** @42
 
-若 $X_1,\ldots,X_m$ 与 $Y_1,\ldots,Y_n$ 分别是来自 $N(a_1,\sigma^2)$ 和 $N(a_2,\sigma^2)$ 的独立样本，定义合并方差$$ S_w^2=\frac{(m-1)S_1^2+(n-1)S_2^2}{m+n-2}, $$则$$ \frac{(\bar X-\bar Y)-(a_1-a_2)}{S_w} \sqrt{\frac{mn}{m+n}}\sim t_{m+n-2}. $$
+设 $X_1,X_2,\cdots,X_m$ i.i.d. $\sim N(a_1,\sigma^2)$，$Y_1,Y_2,\cdots,Y_n$ i.i.d. $\sim N(a_2,\sigma^2)$，且样本 $X_1,X_2,\cdots,X_m$ 与 $Y_1,Y_2,\cdots,Y_n$ 独立，则$$ T=\frac{(\bar X-\bar Y)-(a_1-a_2)}{S_w}\cdot\sqrt{\frac{mn}{n+m}}\sim t_{n+m-2}, $$其中 $(n+m-2)S_w^2=(m-1)S_1^2+(n-1)S_2^2$，此处$$ S_1^2=\frac{1}{m-1}\sum_{i=1}^m(X_i-\bar X)^2,\qquad S_2^2=\frac{1}{n-1}\sum_{j=1}^n(Y_j-\bar Y)^2. $$
 
-#### 推论 2.4.4
+**推论 2.4.4** @42
 
-若上述两总体的方差分别为 $\sigma_1^2,\sigma_2^2$，则$$ \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{m-1,n-1}. $$
+设 $X_1,X_2,\cdots,X_m$ i.i.d. $\sim N(a_1,\sigma_1^2)$，$Y_1,Y_2,\cdots,Y_n$ i.i.d. $\sim N(a_2,\sigma_2^2)$，且样本 $X_1,X_2,\cdots,X_m$ 和 $Y_1,Y_2,\cdots,Y_n$ 独立，则$$ F=\frac{S_1^2}{S_2^2}\cdot\frac{\sigma_2^2}{\sigma_1^2}\sim F_{m-1,n-1}, $$此处 $S_1^2$ 和 $S_2^2$ 定义如推论 2.4.3 所示。
 
-### 2.5 统计量的极限分布（p43–44）
+**命题 (指数分布与 $\chi_2^2$ 的关系)** @43
+
+若 $X\sim\mathrm{Exp}(\lambda)$，密度为 $f(x)=\lambda e^{-\lambda x}I_{(0,\infty)}(x)$，则 $2\lambda X\sim\chi_2^2$。
+
+**推论 2.4.5** @43
+
+设 $X_1,X_2,\cdots,X_n$ i.i.d. 服从指数分布 $f(x,\lambda)=\lambda e^{-\lambda x}I_{(0,\infty)}(x)$，则有$$ 2\lambda n\bar X=2\lambda\sum_{i=1}^nX_i\sim\chi_{2n}^2. $$由命题及 $X_1,\cdots,X_n$ 的相互独立性、$\chi^2$ 分布的可加性即可得到。
+
+### 2.5 统计量的极限分布（p43–45）
 
 #### 2.5.1 定义 @43
 
-统计量的精确分布往往难以求出，因而需要研究样本量增大时的分布极限。
-
 **定义 2.5.1 (统计量的极限分布)** @43
 
-当样本容量 $n$ 趋于无穷时，若一个统计量的分布趋于某一确定分布，则称该分布为统计量的极限分布，也称大样本分布。样本量充分大时，可用极限分布近似统计量的分布。
+当样本容量 $n$ 趋向无穷时，统计量的分布趋于一确定分布，则后者的分布称为统计量的**极限分布**，也常称为**大样本分布**。
 
-极限分布可用于近似难以求得的有限样本分布，也可用来研究相合性、渐近正态性等大样本性质。
+当样本容量 $n$ 充分大时，极限分布可作为统计量的近似分布。
+
+**注 (研究极限分布的意义)** @43
+
+(1) 为了获得统计推断方法的优良性，常常要知道统计量的分布；但统计量的精确分布一般很难求得，建立统计量的极限分布提供了一种近似方法，总比什么方法没有要好。
+
+(2) 有时统计量的精确分布虽可求出，但表达式过于复杂，使用不方便；若极限分布较简单，宁可使用极限分布。
+
+(3) 有些统计推断方法的优良性本身就是研究其极限性质，如相合性、渐近正态性等。
 
 **定义 2.5.2 (大样本性质与小样本性质)** @44
 
-当样本容量 $n\to\infty$ 时，统计量或统计推断方法的性质称为**大样本性质**（large sample properties）；当样本量固定时讨论的性质称为**小样本性质**（small sample properties）。两者的区别在于所讨论问题是否考察 $n\to\infty$，而不在于样本量具体数值的大小。
+当样本容量 $n\to\infty$ 时，一个统计量或统计推断方法的性质称为**大样本性质**（large sample properties）；当样本大小固定时，统计量或统计推断方法的性质称为**小样本性质**（small sample properties）。
+
+大样本性质和小样本性质的差别不在于样本个数的多少，而在于所讨论的问题是在样本容量 $n\to\infty$ 时去考虑，还是在样本容量 $n$ 固定时去研究。关于大样本性质的研究构成了数理统计一个很重要的部分，称为统计大样本理论。有些统计分支中，如非参数统计，大样本理论占据了主导地位。
 
 #### 2.5.2 几个例子 @44
 
-**例 2.5.1 (样本均值的大样本性质)** @44
+**例 2.5.1 (样本均值的大样本性质与小样本性质)** @44
 
-设 $X_1,\ldots,X_n$ i.i.d.，总体均值为 $a_F$、方差为 $\sigma_F^2$，其中 $0<\sigma_F^2<\infty$，样本均值为 $\bar X=n^{-1}\sum_iX_i$。
+设 $X_1,\cdots,X_n$ i.i.d. $\sim F$，其中总体 $F$ 有均值 $a_F$ 和方差 $\sigma_F^2$。设 $0<\sigma_F^2<\infty$，$\bar X_n=\sum\limits_{i=1}^nX_i/n$ 为样本均值，试讨论 $\bar X_n$ 的大样本性质和小样本性质。
 
-由强大数定律，$$ \bar X\xrightarrow{\mathrm{a.s.}}a_F, \tag{2.5.1} $$即 $\bar X$ 强相合于总体均值。由 Lindeberg 中心极限定理，$$ \frac{\sqrt n(\bar X-a_F)}{\sigma_F}\xrightarrow{\mathcal D}N(0,1). \tag{2.5.2} $$因此样本均值具有渐近正态性。另一方面，对任意有限 $n$，$E(\bar X)=a_F$，故样本均值也是总体均值的无偏估计。
+**例 2.5.2 (Bernoulli 参数的学生化统计量)** @44
 
-**例 2.5.2 (Bernoulli 参数的渐近正态性)** @44
-
-设 $X\sim b(1,p)$，$X_1,\ldots,X_n$ 为简单样本，则 $\bar X$ 是 $p$ 的估计。由中心极限定理和 Slutsky 引理，$$ \frac{\sqrt n(\bar X-p)}{\sqrt{\bar X(1-\bar X)}} \xrightarrow{\mathcal D}N(0,1). $$这里以一致估计量 $\bar X$ 代替标准误中的未知参数 $p$。
+设 $X\sim b(1,p)$，令 $X_1,\cdots,X_n$ 为自总体 $X$ 中抽取的简单样本。试证 $\sqrt n(\bar X-p)\big/\sqrt{\bar X(1-\bar X)}$ 的极限分布为 $N(0,1)$。
 
 **引理 2.5.1 (Slutsky 引理)** @45
 
-设 $\{X_n\}$、$\{Y_n\}$ 为随机变量序列。若 $X_n\xrightarrow{\mathcal D}X$，且 $Y_n\xrightarrow{P}c$（$c$ 为常数），则$$ X_n+Y_n\xrightarrow{\mathcal D}X+c,\qquad X_nY_n\xrightarrow{\mathcal D}cX, $$并且当 $c\ne0$ 时$$ \frac{X_n}{Y_n}\xrightarrow{\mathcal D}\frac{X}{c}. $$
-
-该引理可用于例 2.5.2：由大数定律 $\bar X\xrightarrow{P}p$，从而 $\sqrt{p(1-p)/[\bar X(1-\bar X)]}\xrightarrow{P}1$；结合中心极限定理即可得到所述学生化统计量的极限分布。
+令 $\{X_n\}$ 和 $\{Y_n\}$ 是两个随机变量的序列，满足当 $n\to\infty$ 时 $X_n\xrightarrow{\mathscr{L}}X$，$Y_n\xrightarrow{P}c$，$-\infty<c<\infty$ 为常数，则有 ① $X_n\pm Y_n\xrightarrow{\mathscr{L}}X\pm c$，② $X_nY_n\xrightarrow{\mathscr{L}}cX$，③ $X_n/Y_n\xrightarrow{\mathscr{L}}X/c$（$c\ne0$）。
 
 **例 2.5.3 (样本中位数的极限分布)** @45
 
-设总体有密度 $f$，其中位数 $\xi_{1/2}$ 满足 $\int_{-\infty}^{\xi_{1/2}}f(x)\,dx=1/2$，并假设 $f$ 在 $\xi_{1/2}$ 处连续且非零。记样本中位数为 $m_{1/2}$，则$$ 2\sqrt n\,f(\xi_{1/2})(m_{1/2}-\xi_{1/2}) \xrightarrow{\mathcal D}N(0,1). \tag{2.5.3} $$所以当 $n$ 较大时，样本中位数可用均值为 $\xi_{1/2}$、方差为 $1/[4n f^2(\xi_{1/2})]$ 的正态分布近似。
+本例原书标星号，属选读内容。设总体 $X$ 有密度 $f$，$X_1,\cdots,X_n$ i.i.d. $\sim X$。令总体 $X$ 的中位数为 $\xi_{1/2}$，即 $\xi_{1/2}$ 满足 $\int_{-\infty}^{\xi_{1/2}}f(x)\,dx=1/2$，且假定 $f$ 在 $\xi_{1/2}$ 点连续非 $0$（由此可知 $\xi_{1/2}$ 为 $f$ 唯一的中位数）。设 $m_{1/2}$ 为样本中位数，则当 $n\to\infty$ 时有$$ 2\sqrt nf(\xi_{1/2})(m_{1/2}-\xi_{1/2})\xrightarrow{\mathscr{L}}N(0,1), \tag{2.5.3} $$此处样本中位数 $m_{1/2}$ 的定义由式 (1.3.1) 给出。此例表明当 $n$ 充分大时，样本中位数 $m_{1/2}$ 的分布可用 $N\left(\xi_{1/2},1/[4nf^2(\xi_{1/2})]\right)$ 来近似。
 
-### 2.6 指数族（p45–49）
+### 2.6 指数族（p45–50）
+
+在统计理论问题中，许多统计推断方法的优良性，对一类范围广泛的统计模型（亦称为分布族）有较满意的结果。这类分布族称为**指数型分布族**（简称**指数族**）。常见的分布，如正态分布、二项分布、Poisson 分布、负二项分布、指数分布和 Gamma 分布等都属于这类分布族，这些表面上看来各不相同的分布族，其实都可以统一在一种包罗更广的一类称为指数族的模式中。本节介绍指数族的定义及简单性质。
+
+本节原书标星号，属选读内容。
 
 #### 2.6.1 定义与例子 @46
 
 **定义 2.6.1 (指数族)** @46
 
-设 $\mathscr{F}=\{f(x,\theta):\theta\in\Theta\}$ 是定义在样本空间 $\mathscr{X}$ 上的分布族，其中 $\Theta$ 为参数空间。若其概率函数 $f(x,\theta)$ 可表示成如下形式：
+设 $\mathscr{F}=\{f(x,\theta):\theta\in\Theta\}$ 是定义在样本空间 $\mathscr{X}$ 上的分布族，其中 $\Theta$ 为参数空间。若其概率函数 $f(x,\theta)$ 可表示成如下形式：$$ f(x,\theta)=C(\theta)\exp\left\{\sum_{i=1}^kQ_i(\theta)T_i(x)\right\}h(x), \tag{2.6.1} $$则称此分布族为**指数型分布族**（简称**指数族**，exponential family），其中 $k$ 为正整数，$C(\theta)>0$ 和 $Q_i(\theta)$（$i=1,2,\cdots,k$）都是定义在参数空间 $\Theta$ 上的函数，$h(x)>0$ 和 $T_i(x)$（$i=1,2,\cdots,k$）都是定义在样本空间 $\mathscr{X}$ 上的函数。
 
-$$ f(x,\theta)=C(\theta)\exp\left\{\sum_{i=1}^{k}Q_i(\theta)T_i(x)\right\}h(x), \tag{2.6.1} $$
+**命题 (指数族的支撑集与 $\theta$ 无关)** @46
 
-则称此分布族为**指数型分布族**（简称**指数族**，exponential family），其中 $k$ 为正整数，$C(\theta)>0$ 和 $Q_i(\theta)$（$i=1,2,\cdots,k$）都是定义在参数空间 $\Theta$ 上的函数，$h(x)>0$ 和 $T_i(x)$（$i=1,2,\cdots,k$）都是定义在样本空间 $\mathscr{X}$ 上的函数。
-
-**命题 (指数族的共同支撑集)** @46
-
-指数族的一个重要性质是族中所有分布具有共同的支撑集（$G(x)$ 称为概率函数 $f(x,\theta)$ 的支撑集，若 $G(x)=\{x:f(x,\theta)>0\}$）。由定义可见指数族的支撑集
-
-$$ \{x:f(x,\theta)>0\}=\{x:h(x)>0\} $$
-
-与 $\theta$ 无关。任一分布族若其支撑集与 $\theta$ 有关，则族中分布不再具有共同支撑集，因而必不是指数族。
+指数族的一个重要性质是族中的所有分布具有共同的支撑集（$G(x)$ 称为概率函数 $f(x,\theta)$ 的支撑集，若 $G(x)=\{x:f(x,\theta)>0\}$）。由定义可见指数族的支撑集$$ \{x:f(x,\theta)>0\}=\{x:h(x)>0\} $$与 $\theta$ 无关。任一分布族若其支撑集与 $\theta$ 有关，则族中分布不再具有共同支撑集，因而必不是指数族。
 
 **例 2.6.1 (正态样本分布族是指数族)** @46
 
-设 $\boldsymbol{X}=(X_1,\cdots,X_n)$ 为从正态分布 $N(\mu,\sigma^2)$ 中抽取的简单样本，则样本分布族是指数族。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从正态分布 $N(\mu,\sigma^2)$ 中抽取的简单样本，则样本分布族是指数族。特别当样本容量 $n=1$ 时，正态分布族 $\{N(\mu,\sigma^2):-\infty<\mu<\infty,\sigma^2>0\}$ 也是指数族，这说明样本分布族是否为指数族，不依赖于样本大小 $n$。
 
 **例 2.6.2 (Gamma 样本分布族是指数族)** @47
 
-设 $\boldsymbol{X}=(X_1,\cdots,X_n)$ 为从 Gamma 分布 $\Gamma(\gamma,\lambda)$ 中抽取的简单样本，则样本分布族是指数族。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 Gamma 分布 $\Gamma(\gamma,\lambda)$ 中抽取的简单样本，则样本分布族是指数族。与例 2.6.1 末尾的说明相似，当样本容量 $n=1$ 时 Gamma 分布族 $\{\Gamma(\gamma,\lambda):\gamma>0,\lambda>0\}$ 仍是指数族。
 
 **例 2.6.3 (二项分布族是指数族)** @47
 
@@ -740,21 +884,13 @@ Poisson 分布族 $\{P(\theta):\theta>0\}$ 是指数族。
 
 **例 2.6.5 (均匀分布族与双参数指数分布族不是指数族)** @48
 
-均匀分布族 $\{U(0,\theta),\theta>0\}$ 和双参数指数分布族不是指数族。但若 $\mu$ 已知，如 $\mu=0$，则单参数指数分布族 $\mathrm{Exp}(1/\sigma)$ 属于指数族。
+均匀分布族 $\{U(0,\theta),\theta>0\}$ 和双参数指数分布族不是指数族。双参数指数分布族的密度函数为$$ p(x;\mu,\sigma)=\frac1\sigma\exp\left\{-\frac{x-\mu}{\sigma}\right\}I_{[x>\mu]},\qquad -\infty<\mu<+\infty,\ \sigma>0, \tag{2.6.9} $$其中 $\mu$ 和 $\sigma$ 为两个参数。这两个族的支撑集都与未知参数有关，故由命题 (指数族的支撑集与 $\theta$ 无关) 即知它们不是指数族。但若 $\mu$ 已知，如 $\mu=0$，则单参数指数分布族 $\mathrm{Exp}(1/\sigma)$ 属于指数族。
 
 #### 2.6.2 指数族的自然形式及自然参数空间 @48
 
 **定义 2.6.2 (自然形式与自然参数空间)** @48
 
-如果指数族有下列形式：
-
-$$ f(x,\theta)=C^*(\theta)\exp\left\{\sum_{i=1}^{k}\theta_iT_i(x)\right\}h(x), \tag{2.6.10} $$
-
-则称它为指数族的**自然形式**（natural form）。此时集合
-
-$$ \Theta^*=\left\{(\theta_1,\theta_2,\cdots,\theta_k):\int_{\mathscr{X}}\exp\left\{\sum_{i=1}^{k}\theta_iT_i(x)\right\}h(x)\,dx<\infty\right\} \tag{2.6.11} $$
-
-称为**自然参数空间**（natural parametric space）。
+在指数族的定义 $C(\theta)\exp\left\{\sum\limits_{i=1}^kQ_i(\theta)T_i(x)\right\}h(x)$ 中，若用 $\varphi_i$ 代替 $Q_i(\theta)$，而将 $C(\theta)$ 表成 $\varphi$ 的函数 $C^*(\varphi)$，$\varphi=(\varphi_1,\varphi_2,\cdots,\varphi_k)$，则指数族的表达式变为 $C^*(\varphi)\exp\left\{\sum\limits_{i=1}^k\varphi_iT_i(x)\right\}h(x)$。再改 $\varphi_i$ 为 $\theta_i$，$i=1,2,\cdots,k$，如果指数族有下列形式：$$ f(x,\theta)=C^*(\theta)\exp\left\{\sum_{i=1}^k\theta_iT_i(x)\right\}h(x), \tag{2.6.10} $$则称它为指数族的**自然形式**（natural form）。此时集合$$ \Theta^*=\left\{(\theta_1,\theta_2,\cdots,\theta_k):\int_{\mathscr{X}}\exp\left\{\sum_{i=1}^k\theta_iT_i(x)\right\}h(x)\,dx<\infty\right\} \tag{2.6.11} $$称为**自然参数空间**（natural parametric space）。
 
 **例 2.6.6 (正态样本分布族的自然形式)** @48
 
@@ -772,69 +908,99 @@ $$ \Theta^*=\left\{(\theta_1,\theta_2,\cdots,\theta_k):\int_{\mathscr{X}}\exp\le
 
 **定理 2.6.2 (积分号下求导)** @49
 
-设指数族的自然形式中，自然参数空间有内点，其内点集为 $\Theta_0$。设 $g(x)$ 为任一实函数，使得积分
+设指数族的自然形式中，自然参数空间有内点，其内点集为 $\Theta_0$。设 $g(x)$ 为任一实函数，使得积分$$ G(\theta)=\int_{\mathscr{X}}g(x)\exp\left\{\sum_{j=1}^k\theta_jT_j(x)\right\}h(x)\,dx $$在 $\Theta_0$ 内存在有限，则 $G(\theta)$ 的任意阶偏导数在 $\Theta_0$ 内存在且可在积分号下求得，即$$ \frac{\partial^mG(\theta)}{\partial\theta_1^{m_1}\cdots\partial\theta_k^{m_k}}=\int_{\mathscr{X}}\frac{\partial^m}{\partial\theta_1^{m_1}\cdots\partial\theta_k^{m_k}}\left[g(x)\exp\left\{\sum_{j=1}^k\theta_jT_j(x)\right\}h(x)\right]dx, $$其中 $\sum\limits_{j=1}^km_j=m$，即对 $G(\theta)$ 关于 $\theta$ 的任意阶偏导数可在积分下求得。此定理一般的叙述及其证明见文献 [1] 第 21 页定理 1.2.1。
 
-$$ G(\theta)=\int_{\mathscr{X}}g(x)\exp\left\{\sum_{j=1}^{k}\theta_jT_j(x)\right\}h(x)\,dx $$
+### 2.7 充分统计量（p50–58）
 
-在 $\Theta_0$ 内存在有限，则 $G(\theta)$ 的任意阶偏导数在 $\Theta_0$ 内存在且可在积分号下求得，即
-
-$$ \frac{\partial^mG(\theta)}{\partial\theta_1^{m_1}\cdots\partial\theta_k^{m_k}}=\int_{\mathscr{X}}\frac{\partial^m}{\partial\theta_1^{m_1}\cdots\partial\theta_k^{m_k}}\left[g(x)\exp\left\{\sum_{j=1}^{k}\theta_jT_j(x)\right\}h(x)\right]dx, $$
-
-其中 $\sum_{j=1}^{k}m_j=m$，即对 $G(\theta)$ 关于 $\theta$ 的任意阶偏导数可在积分下求得。
-
-### 2.7 充分统计量（p50–57）
+统计量的充分性是数理统计的一个基本概念，它由 R. A. Fisher 在其 1922 年的奠基性工作中提出。统计量是对样本的简化，希望达到：① 简化的程度高；② 信息的损失少。一个统计量能集中样本中信息的多少，与统计量的具体形式有关，也依赖于问题的统计模型。最好的情况是统计量把样本中的全部信息都集中起来，也就是说信息无损失，称这样的统计量为充分统计量。
 
 #### 2.7.1 引言与定义 @50
 
-统计量是对样本的简化。理想情况下，简化后仍保留样本中关于未知参数的全部信息，这种统计量称为**充分统计量**（sufficient statistic）。
+**注 (0-1 样本中统计量的信息)** @50
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 0-1 分布中抽取的简单样本，即 $P(X_i=1)=\theta$，$P(X_i=0)=1-\theta$，$0<\theta<1$。记 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$，则样本 $\boldsymbol X$ 的分布为$$ P_\theta(\boldsymbol X=\boldsymbol x)=P_\theta(X_1=x_1,\cdots,X_n=x_n)=\theta^t(1-\theta)^{n-t}, \tag{2.7.1} $$其中 $t=\sum\limits_{i=1}^nx_i$；而 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i\sim$ 二项分布 $b(n,\theta)$，故有$$ P_\theta(T(\boldsymbol X)=t)=\binom nt\theta^t(1-\theta)^{n-t},\qquad t=0,1,2,\cdots,n,\ 0<\theta<1. \tag{2.7.2} $$可见基于式 (2.7.2) 推断参数 $\theta$ 和基于式 (2.7.1) 推断参数 $\theta$ 的效果是相同的，因此 $T(\boldsymbol X)$ 为充分统计量。关于样本 $\boldsymbol X=(X_1,X_2,\cdots,X_n)$ 的信息可以设想成$$ \{\text{样本 }\boldsymbol X\text{ 中的信息}\}=\{T(\boldsymbol X)\text{ 中所含样本的信息}\}+\{\text{在知道 }T(\boldsymbol X)\text{ 后样本 }\boldsymbol X\text{ 尚含有的剩余信息}\}. $$故 $T(\boldsymbol X)$ 为充分统计量的要求归结为：要求后一项信息为 $0$。用统计的语言来描述，即要求 $P_\theta(\boldsymbol X\in A\mid T=t)$ 与 $\theta$ 无关，其中 $A$ 为任一事件。
 
 **定义 2.7.1 (充分统计量)** @51
 
-设样本 $X$ 的分布为 $\{f(\theta,x):\theta\in\Theta\}$，$T=T(X)$ 为统计量。若给定 $T$ 后，样本 $X$ 的条件分布与参数 $\theta$ 无关，则称 $T$ 为 $\theta$ 的充分统计量。
+设样本 $\boldsymbol X$ 的分布族为 $\{f(\theta,\boldsymbol x),\theta\in\Theta\}$，$\Theta$ 是参数空间。令 $T=T(\boldsymbol X)$ 为一统计量，若在已知 $T$ 的条件下，样本 $\boldsymbol X$ 的条件分布与参数 $\theta$ 无关，则称 $T(\boldsymbol X)$ 为 $\theta$ 的**充分统计量**（sufficient statistic）。
 
-离散情形可用条件概率，连续情形可用条件密度表达这一条件。直观上，样本信息可分解为 $T$ 中包含的信息，以及给定 $T$ 后样本剩余的信息；充分性要求后者不再包含关于 $\theta$ 的信息。
+实际应用时条件分布用条件概率（离散情形）或条件密度（连续情形）来代替。
+
+**例 2.7.1 (0-1 分布的样本和)** @51
+
+设 $\boldsymbol X=(X_1,X_2,\cdots,X_n)$ 为从 0-1 分布中抽取的简单样本，试证 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$ 为 $\theta$ 的充分统计量。
+
+**例 2.7.2 (正态均值的样本均值)** @52
+
+设 $\boldsymbol X=(X_1,X_2,\cdots,X_n)$ 为从正态总体 $N(\theta,1)$ 中抽取的简单样本，试证 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i/n=\bar X$ 为 $\theta$ 的充分统计量。
+
+**例 2.7.3 (指数分布样本的样本和)** @53
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从指数分布 $\mathrm{Exp}(\theta)$ 中抽取的简单样本，其密度函数为 $f(x,\theta)=\theta e^{-\theta x}I_{[x>0]}$，试证 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$ 为 $\theta$ 的充分统计量。
+
+**例 2.7.4 (单个观测不是充分统计量)** @53
+
+在例 2.7.2 中，令 $T(\boldsymbol X)=X_1$，则 $T(\boldsymbol X)$ 不是充分统计量。这是因为 $T(\boldsymbol X)$ 只使用了一个观测值 $X_1$，把其余观测值 $X_2,\cdots,X_n$ 全丢掉了，它当然不能把 $X_1,X_2,\cdots,X_n$ 的全部信息集中起来。
 
 #### 2.7.2 充分性的判别准则——因子分解定理 @54
 
-#### 定理 2.7.1 (因子分解定理)
+因子分解定理是由 R. A. Fisher 在 20 世纪 20 年代提出来的，它的最一般形式和严格数学证明是 Halmos 和 Savage 在 1949 年作出来的。
 
-样本的联合分布（密度或概率函数）为 $f(\theta,x)$，$T=T(x)$ 为统计量。则 $T$ 充分的充要条件是存在非负函数 $g,h$，使$$ f(\theta,x)=g(T(x),\theta)h(x), \tag{2.7.5} $$其中 $h(x)$ 不依赖于 $\theta$。即参数与样本的关系只通过 $T(x)$ 进入似然函数。
+**定理 2.7.1 (因子分解定理)** @54
 
-**证明要点.** 若上式成立，在给定 $T=t$ 时，样本的条件分布中与 $\theta$ 有关的因子 $g(t,\theta)$ 会在归一化时约去，因此条件分布不依赖 $\theta$。反之，若条件分布与 $\theta$ 无关，则由联合分布等于条件分布乘以 $T$ 的边缘分布，可将 $f(\theta,x)$ 写成上述乘积形式。$\square$
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 的概率函数 $f(\boldsymbol x,\theta)$ 依赖于参数 $\theta$，$T=T(\boldsymbol X)$ 是一个统计量，则 $T$ 为充分统计量的充要条件是 $f(\boldsymbol x,\theta)$ 可以分解为$$ f(\boldsymbol x,\theta)=g(t(\boldsymbol x),\theta)h(\boldsymbol x) \tag{2.7.5} $$的形状。注意此处函数 $h(\boldsymbol x)=h(x_1,\cdots,x_n)$ 不依赖于 $\theta$，$t(\boldsymbol x)$ 为 $T(\boldsymbol X)$ 的观测值。
 
-#### 推论 2.7.1
+这里概率函数是指：若 $\boldsymbol X$ 为连续型，则 $f(\boldsymbol x,\theta)$ 是其密度函数；若 $\boldsymbol X$ 为离散型，则 $f(\boldsymbol x,\theta)=P_\theta(X_1=x_1,\cdots,X_n=x_n)$，即样本 $\boldsymbol X$ 的概率分布。
 
-若 $T$ 是充分统计量，且 $S=\varphi(T)$ 是单值可逆变换，则 $S$ 也是充分统计量。
+**推论 2.7.1** @56
 
-#### 例 2.7.5 (正态总体未知均值与方差)
+设 $T=T(\boldsymbol X)$ 为 $\theta$ 的充分统计量，$S=\varphi(T)$ 是单值可逆函数，则 $S=\varphi(T)$ 也是 $\theta$ 的充分统计量。
 
-若 $X_1,\ldots,X_n$ 是来自 $N(a,\sigma^2)$ 的简单样本，令 $\theta=(a,\sigma^2)$。联合密度可整理为只通过 $\sum_iX_i$ 与 $\sum_iX_i^2$ 依赖参数的形式，因此$$ T(X)=\left(\sum_{i=1}^nX_i,\sum_{i=1}^nX_i^2\right) $$是 $\theta$ 的充分统计量。由于该统计量与 $(\bar X,S^2)$ 一一对应，$(\bar X,S^2)$ 也充分。
+利用因子分解定理也不难证明推论 2.7.1，这留给读者作为练习。利用这一推论可知若 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$ 是充分统计量，则 $\bar X$ 也是充分统计量。
 
-#### 例 2.7.6 (Bernoulli 样本)
+**例 2.7.5 (正态总体的样本均值与样本方差)** @56
 
-若 $X_i\sim b(1,\theta)$ 独立同分布，则联合概率为$$ f(\theta,x)=\theta^{\sum_i x_i}(1-\theta)^{n-\sum_i x_i}, $$故 $T(X)=\sum_iX_i$ 为 $\theta$ 的充分统计量。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从正态总体 $N(a,\sigma^2)$ 中抽取的简单样本，令 $\theta=(a,\sigma^2)$，试证 $(\bar X,S^2)$ 为 $\theta$ 的充分统计量，此处 $\bar X$、$S^2$ 分别为样本均值和样本方差。
 
-#### 例 2.7.7 (均匀分布 $U(0,\theta)$)
+**例 2.7.6 (Bernoulli 样本的样本和)** @56
 
-若 $X_i$ 是来自 $U(0,\theta)$ 的简单样本，则联合密度为$$ f(\theta,x)=\theta^{-n}I\{0<x_{(1)},\ x_{(n)}<\theta\}. $$样本最大值 $X_{(n)}$ 是 $\theta$ 的充分统计量。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体 $b(1,\theta)$ 中抽取的简单样本，试证 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$ 是 $\theta$ 的充分统计量。
 
-#### 例 2.7.8 (样本均值并非总是充分)
+**例 2.7.7 (均匀分布样本的最大值)** @57
 
-若 $X_i$ 独立同分布于 $U(\theta-1/2,\theta+1/2)$，样本联合密度的参数依赖通过样本最小值和最大值出现。由因子分解定理，$(X_{(1)},X_{(n)})$ 充分；样本均值 $\bar X$ 不能单独将联合密度分解成 $g(\bar X,\theta)h(x)$，因此不是充分统计量。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从均匀分布 $U(0,\theta)$ 中抽取的简单样本，试证 $T(\boldsymbol X)=X_{(n)}=\max\{X_1,\cdots,X_n\}$ 为 $\theta$ 的充分统计量。
 
-#### 例 2.7.9 (指数族)
+**例 2.7.8 (对称均匀分布中样本均值不充分)** @57
 
-若样本联合密度具有指数族形式$$ f(\theta,x)=C(\theta)\exp\!\left\{\sum_{j=1}^k Q_j(\theta)T_j(x)\right\}h(x), $$则 $T(X)=(T_1(X),\ldots,T_k(X))$ 是充分统计量。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从均匀分布 $U(\theta-1/2,\theta+1/2)$ 中抽取的简单样本，其中 $-\infty<\theta<+\infty$，$\theta$ 是区间 $[\theta-1/2,\theta+1/2]$ 的中点，也是总体分布的均值。利用因子分解定理，验证样本均值 $\bar X$ 不是充分统计量。
 
-#### 例 2.7.10 (次序统计量的充分性)
+**例 2.7.9 (指数族的自然统计量)** @57
 
-若总体分布属于一维分布族且其密度关于参数不受额外限制，样本联合密度为各观测密度的乘积。将样本值排列为次序统计量后，乘积中的参数依赖只由次序统计量组承载，因此 $(X_{(1)},\ldots,X_{(n)})$ 为充分统计量。
+若 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从指数族 (2.6.1) 中抽取的简单样本，试证 $T(\boldsymbol X)=(T_1(\boldsymbol X),\cdots,T_k(\boldsymbol X))$ 为充分统计量。
+
+**例 2.7.10 (次序统计量的充分性)** @57
+
+本例原书标星号，属选读内容。设 $\mathscr{F}=\{F\}$ 为一维分布族，这里对分布函数 $F$ 没有任何限制。设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从某个 $F$ 中抽出的简单样本，$T(\boldsymbol X)=(X_{(1)},X_{(2)},\cdots,X_{(n)})$ 为次序统计量，试证次序统计量 $T(\boldsymbol X)$ 是充分的。
+
+#### *2.7.3 极小充分统计量 @58
+
+本节原书标星号，属选读内容。一个分布族 $\mathscr{F}$ 的充分统计量往往不止一个，那么在使用中应该如何挑选呢？统计量是由样本加工而来的，对样本的加工显然可以提出两条要求：① 在加工中，样本所含参数 $\theta$ 的信息损失越少越好；若加工中此种信息毫无损失，那就是充分性的要求；② 加工中，所得统计量越简化越好，简化的程度可以用统计量的维数来衡量，也可以用函数关系来表示。例如，对一个二维统计量 $T_1(\boldsymbol X)=\left(\sum\limits_{i=1}^mX_i,\sum\limits_{i=m+1}^nX_i\right)$，再进一步加工得到一维统计量 $T_2=\sum\limits_{i=1}^nX_i$，直观上容易看出，$T_2$ 比 $T_1$ 简化，而且可以看出，$T_2$ 是 $T_1$ 的函数。一般来说，若 $T$ 与 $S$ 是两个统计量且 $T$ 是 $S$ 的函数，即 $T=q(S)$，那么由函数的定义可知 $T$ 比 $S$ 简化。
+
+**定义 2.7.2 (极小充分统计量)** @58
+
+设 $T$ 是分布族 $\mathscr{F}$ 的充分统计量，若对 $\mathscr{F}$ 的任一充分统计量 $S(\boldsymbol X)$，存在一个函数 $q_S(\cdot)$ 使得 $T(\boldsymbol X)=q_S(S(\boldsymbol X))$，则称 $T(\boldsymbol X)$ 是此分布族的**极小充分统计量**。
+
+虽然这定义表面上看来颇复杂，实质上是一个简单的概念：先把样本加工成 $S(\boldsymbol X)$，然后通过 $T=q_S(S)$ 的方式，再将半成品 $S(\boldsymbol X)$ 加工成 $T(\boldsymbol X)$。这两步加工中信息都没有损失。
+
+**命题 (完全统计量必是极小充分的)** @58
+
+常用的出现在前面例子中的充分统计量都是极小的，它们常可用因子分解定理求出。可以证明：一个完全统计量（统计量完全性的概念见 2.8 节）必是极小充分的，反之不必对（见文献 [17]）。
 
 ### 2.8 完全统计量（p58–63）
 
 #### 2.8.1 定义和例子 @58
 
-这个概念与正交函数理论中的完全性概念相似，但其统计背景不像充分统计量那样好说明。以后会通过有关问题看出这个概念的意义。
+本节原书标星号，属选读内容。这个概念与正交函数理论中的完全性概念相似，但其统计背景不像充分统计量那样好说明。以后会通过有关问题看出这个概念的意义。
 
 **定义 2.8.1 (完全统计量)** @58
 
@@ -1480,113 +1646,545 @@ Fisher 的信仰推断法（fiducial inference）从样本分布出发，在观�
 
 ### 6.1 引言（p232–232）
 
-**注 (非参数检验的适用情形)** @232
+**定义 (参数型统计问题)** @232
 
-经典统计问题通常假定总体分布属于已知分布族，例如正态、指数或 Poisson 分布；但实际问题中，分布形式有时未知，或无法合理假定属于某个参数分布族。此时可采用非参数统计方法。
+样本分布族的数学形式已知（如正态、指数、Poisson 分布等），但其中包含有限个未知实参数的统计问题，称为**参数型**的。最典型的情形是关于正态分布族的均值、方差的估计和检验问题。
 
-非参数方法的特点包括：不要求总体分布属于特定参数族；适用条件相对宽；可利用样本的次序、符号或秩等信息构造检验。相应地，在模型假设确实成立时，非参数检验的效率可能低于针对特定分布设计的参数检验。参数方法与非参数方法各有适用情形，应依据问题背景和可接受的假设选择。
+**定义 (非参数型统计问题)** @232
 
-本章依次讨论符号检验及符号秩和检验、Wilcoxon 两样本秩和检验、拟合优度检验、列联表中的独立性与齐一性检验，以及其他非参数检验方法。
+实际问题中，总体分布族未给出数学形式，只作了某些一般假定（例如只假定总体分布连续或对称），对其数学形式一无所知，这类统计问题称为**非参数型**的。
 
-### 6.2 符号检验及符号秩和检验（p233–240）
+**定义 (非参数方法)** @232
 
-#### 6.2.1 符号检验 @233
+如果关于总体分布族事先有比较多的信息，那么把统计推断问题放在参数型的范围内讨论是恰当的；如果事先关于总体分布族只有很少信息，就需要一种与总体分布族的具体数学形式无关的统计推断方法，这种方法称为**非参数方法**。
 
-设 $X_1,\ldots,X_n$ 是来自连续分布的简单随机样本，检验总体中位数是否为给定值 $\theta_0$。令 $Z_i=X_i-\theta_0$，只记录符号$$ S_i=\begin{cases}+,&Z_i>0,\\-,&Z_i<0,\\0,&Z_i=0.\end{cases} $$在连续分布下 $P(Z_i=0)=0$。原假设为总体中位数等于 $\theta_0$ 时，正号和负号出现的概率均为 $1/2$，故正号数 $N_+$ 服从 $b(n,1/2)$。
+**注 (非参数方法的特点)** @232
 
-小样本时可直接利用二项分布确定拒绝域。双侧检验取两端尾部，使第一类错误概率不超过给定水平；单侧检验则依据备择方向选取相应尾部。符号检验不使用观测值的大小信息，只利用其位于假设中位数哪一侧。
+(1) **适用面广而针对性较差**。这是由于非参数方法对总体分布族没有提出太多的假设。但是，如果对特定的统计推断问题，参数模型适合该问题，且存在一个具有优良性质的参数型统计方法，则二者相比，非参数统计方法一般效率较低。
 
-**注 (大样本方法)** @237
+(2) **大样本理论在非参数统计中起着极其重要的作用**。这是因为对总体分布族知之甚少，很难指望导出有关统计量的精确分布，迫使考虑用统计量的极限分布近似代替其精确分布。
 
-在原假设下，$E(N_+)=n/2$、$\operatorname{Var}(N_+)=n/4$。样本量较大时，标准化统计量$$ \frac{N_+-n/2}{\sqrt n/2} \overset{H_0}{\approx}N(0,1), $$可用于构造近似拒绝域。
+(3) **只能使用样本中的"一般"信息**，如位置、次序关系等。这也是由于对总体分布族所知甚少之故。
+
+(4) **非参数方法具有稳健性**，即当真实模型与设定的理论模型有一定偏离时，能维持较好的性质。这是由于非参数方法对模型限制小，故本身就具有稳健性（robustness）。
+
+参数型统计方法往往较易使用、针对性强、常常具有更好的性质。所以参数和非参数方法是针对不同情况提出来的，它们各有优点，是互为补充的。
+
+### 6.2 符号检验及符号秩和检验（p233–241）
+
+#### 6.2.1 符号检验法 @233
+
+**例 6.2.1 (两种酒的成对比较)** @233
+
+为比较甲、乙两种酒的优劣，找 $N$ 个人去品尝。同一个人品尝两种酒后，请他们分别给两种酒评分；每个品尝人对两种酒的评分结果构成一个对子，正好是一个成对比较的模型。
+
+以 $X_i$ 记第 $i$ 个品尝人对甲酒的评分，$Y_i$ 记对乙酒的评分，记 $Z_i=X_i-Y_i$，$i=1,\cdots,N$。如果假定 $Z_i\sim N(\mu,\sigma^2)$，则甲、乙两酒是否有优劣的问题转化为 $H_0:\mu=0\leftrightarrow H_1:\mu\ne0$ 的一样本 $t$ 检验问题。但在一些情况下，不见得有根据假定 $Z_i$ 服从正态分布，这时上述方法就失效了。
+
+对每一个品尝人的评分给出一个符号$$ S_i= \begin{cases} +, & Z_i>0,\\ -, & Z_i<0,\\ 0, & Z_i=0, \end{cases} \tag{6.2.1} $$即品尝人给以"+"号表示他认为"甲酒优于乙酒"，另两个符号的意义类推。
+
+**定义 (符号检验)** @233
+
+得到 $N$ 个符号 $S_1,\cdots,S_N$ 后，检验问题$$ H_0:\ \text{甲乙两种酒一样好}\ \leftrightarrow\ H_1:\ \text{甲乙两种酒不一样} \tag{6.2.2} $$就建立在试验结果的这 $N$ 个符号的基础上，故称为**符号检验**（sign test）。从统计模型而言，符号检验不过是二项分布参数检验的一个特例。
+
+**命题 (符号检验与二项分布)** @233
+
+记 $N$ 个试验结果中"+"号的个数为 $n_+$，"−"号的个数为 $n_-$，其余为 0，记 $n=n_++n_-$。如果 $H_0$ 成立，即甲乙两种酒一样好，则在 $n$ 个非 0 结果中出现"+"或"−"的机会相同，即每个非 0 试验结果中出现"+"号的概率 $\theta=1/2$，故 $n_+$ 的分布服从 $b(n,1/2)$。
+
+若记 $X=n_+$，则所提问题转化为：$X\sim b(n,\theta)$，$0\le\theta\le1$，要检验$$ H_0:\ \theta=\frac{1}{2}\ \leftrightarrow\ H_1:\ \theta\ne\frac{1}{2}. \tag{6.2.3} $$
+
+**命题 (小样本否定域与 $p$ 值)** @234
+
+水平为 $\alpha$ 的检验的否定域为$$ \{X=n_+\ge c\ \text{或}\ X\le d\}, $$其中 $c$ 和 $d$ 的值由$$ \sum_{k=c}^{n}\binom{n}{k}\left(\frac{1}{2}\right)^{n}\le\frac{\alpha}{2},\qquad d=n-c $$确定；$c$ 的值已制成表，见附表 10。
+
+一个更恰当的方法是计算检验的 $p$ 值。设由符号算得的 $X=n_+$ 的具体值为 $x_0$，记 $x_0'=\min\{x_0,n-x_0\}$，则检验的 $p$ 值为$$ p=\sum_{i=0}^{x_0'}\binom{n}{i}\left(\frac{1}{2}\right)^{n}+\sum_{i=n-x_0'}^{n}\binom{n}{i}\left(\frac{1}{2}\right)^{n}. \tag{6.2.4} $$若 $n$ 为偶数而 $x_0=n/2$，则取 $p$ 值为 $1$。$p$ 值越接近 $1$，则 $H_0$ 越可信：给定水平 $\alpha$，当 $p<\alpha$ 时否定 $H_0$，当 $p\ge\alpha$ 时接受 $H_0$。
+
+**命题 (大样本方法)** @234
+
+对检验问题 (6.2.2) 或等价地对检验问题 (6.2.3)，若 $n$ 很大，则可用大样本方法：由二项分布的中心极限定理可知，当 $H_0$ 成立且 $n\to\infty$ 时$$ U=\frac{X-E(X)}{\sqrt{D(X)}}=\frac{X-n/2}{\sqrt{n/4}}=\frac{2X-n}{\sqrt{n}}\xrightarrow{\mathscr{L}}N(0,1). $$因此检验问题 (6.2.2) 水平近似为 $\alpha$ 的检验的否定域是$$ \{X:\ |U|>u_{\alpha/2}\}, \tag{6.2.5} $$其中 $u_{\alpha/2}$ 为标准正态分布的上侧 $\alpha/2$ 分位数。
+
+**例 6.2.2 (饮料配方的市场调查)** @235
+
+一种饮料有传统配方（甲）及修改配方（乙）两个品种，都在市场上出售。制造商为了了解公众的反映，寄出大量征求意见函，结果回收 10000 份，其中认为传统配方优于修改配方的有 5150 人，认为修改配方优于传统配方的有 4850 人。根据这一调查结果，可作出怎样的结论？
+
+**例 6.2.3 (两个化验室的成对数据)** @235
+
+工厂的两个化验室每天同时从工厂的冷却水中取样，测量水中的含氯量一次。表 6.2.1 是 $n=11$ 天的记录。
+
+| $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 || --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- || $x_i$ | 1.15 | 1.86 | 0.76 | 1.82 | 1.14 | 1.65 | 1.92 | 1.01 | 1.12 | 0.90 | 1.40 || $y_i$ | 1.00 | 1.90 | 0.90 | 1.80 | 1.20 | 1.70 | 1.95 | 1.02 | 1.23 | 0.97 | 1.52 |
+
+其中 $x_i$ 表示化验室 A 的测量记录，$y_i$ 表示化验室 B 的测量记录。问两个化验室测定的结果之间有无显著差异（取 $\alpha=0.10$）？
+
+**例 6.2.4 (维尼纶纤度的中位数检验)** @237
+
+检验某种维尼纶的纤度，测得 100 个数据见表 6.2.2。
+
+| 编号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 || --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- || 纤度 | 1.26 | 1.29 | 1.32 | 1.35 | 1.38 | 1.41 | 1.44 | 1.47 | 1.50 | 1.53 || 频数 | 1 | 4 | 7 | 22 | 23 | 25 | 10 | 6 | 1 | 1 |
+
+试问该维尼纶纤度的中位数 $m_e$ 是否为 $1.40$（$\alpha=0.05$）？
 
 #### 6.2.2 符号秩和检验 @238
 
-对关于位置参数的对称总体，可利用样本相对假设值的差的符号和绝对大小。令 $Z_i=X_i-\theta_0$，删去零差后，将 $|Z_i|$ 从小到大排序并赋予秩 $R_i$。定义正差的秩和$$ W^+=\sum_{Z_i>0}R_i. $$在原假设下，差值符号相互独立且正负概率均为 $1/2$，故 $W^+$ 的分布可由符号的所有可能组合求出。小样本检验使用其精确分布；双侧检验在分布两端取拒绝域。
+**例 6.2.5 (续 6.2.1：品酒评分的秩)** @238
 
-无并列绝对差且无零差时，秩为 $1,\ldots,n$，因此$$ E(W^+)=\frac{n(n+1)}4,\qquad \operatorname{Var}(W^+)=\frac{n(n+1)(2n+1)}{24}. $$样本量较大时，$W^+$ 可用正态分布近似。存在零差或并列绝对差时，应按相应规则处理有效样本量和秩。
+仍看例 6.2.1，设想请了 13 个人品尝甲、乙两种酒，评分结果见表 6.2.3。
 
-#### 大样本方法 @240
+| 品酒人 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 || --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- || 甲（$x_i$） | 55 | 32 | 41 | 50.5 | 60 | 48 | 39 | 45 | 48 | 46 | 52.2 | 45 | 44 || 乙（$y_i$） | 35 | 37 | 43.1 | 55 | 34 | 50.3 | 43 | 46.1 | 51 | 47.3 | 55 | 46.5 | 44 || 符号（$z_i$） | + | − | − | − | + | − | − | − | − | − | − | − | 0 |
 
-### 6.3 Wilcoxon两样本秩和检验（p241–246）
+此处 $z_i=x_i-y_i$。试问甲乙两种酒是否一样好？
 
-在两总体比较问题中，若样本不服从正态分布，或不希望依赖正态性假设，可使用非参数检验。Wilcoxon 两样本秩和检验用于比较两个总体的位置差异，适用于独立样本。
+**定义 6.2.1 (秩)** @238
 
-#### 6.3.1 引言及定义 @241
+设 $X_1,\cdots,X_n$ 为两两不相等的一组样本，将其按大小排列为 $X_{(1)}<\cdots<X_{(n)}$。若 $X_i=X_{(R_i)}$，则称 $X_i$ 在样本 $(X_1,\cdots,X_n)$ 中的**秩**为 $R_i$。
 
-设 $X_1,\ldots,X_m$ 与 $Y_1,\ldots,Y_n$ 分别为来自分布 $F_1$、$F_2$ 的独立简单随机样本。两样本检验的基本形式为$$ H_0:F_1=F_2\qquad\text{对} \qquad H_1:F_1\ne F_2. $$实际问题中也常在位置平移模型 $F_2(x)=F_1(x-\theta)$ 下检验 $H_0:\theta=0$。
+**定义 6.2.2 (秩统计量与秩检验)** @239
 
-将两组样本合并并按从小到大排列为$$ Z_1<Z_2<\cdots<Z_N,\qquad N=m+n. $$令 $R_i$ 为 $Y_i$ 在合并样本中的秩，秩和统计量定义为$$ W=R_1+\cdots+R_n. $$在 $H_0$ 下，两组样本来自同一连续分布，$Y$ 样本所占的秩在 $1,\ldots,N$ 中对称分布，故 $W$ 的分布不依赖共同分布的具体形式。
+设 $X_1,\cdots,X_n$ 为来自单个总体的样本，或来自多个总体样本的合样本，则 $\boldsymbol{R}=(R_1,R_2,\cdots,R_n)$ 称为 $(X_1,\cdots,X_n)$ 的**秩统计量**（rank statistics），其中 $R_i$ 为 $X_i$ 的秩。由 $\boldsymbol{R}$ 导出的统计量也称为秩统计量。基于秩统计量的检验方法称为**秩检验**（rank test）。
 
-#### 6.3.2 Wilcoxon两样本秩和检验——小样本方法 @243
+**定义 (Wilcoxon 符号秩和统计量)** @239
 
-在原假设下，从 $N$ 个秩中等可能地选出 $n$ 个分给 $Y$ 样本，因此可由秩的组合枚举得到 $W$ 的精确分布。双侧检验时，在 $W$ 的分布两端选择临界域，使第一类错误概率不超过给定显著性水平；单侧检验则根据备择假设选取相应一侧的临界域。
+记 $Z_i=X_i-Y_i$，令$$ \bar V_i= \begin{cases} 1, & Z_i>0,\\ 0, & \text{其他}, \end{cases} $$$R_i$ 为 $|Z_i|$ 在 $(|Z_1|,\cdots,|Z_n|)$ 中的秩，则 Wilcoxon 符号秩和（the sum of Wilcoxon signed rank）检验统计量定义为$$ W^+=\sum_{i=1}^{n}\bar V_iR_i. \tag{6.2.8} $$
 
-若两个分布满足位置平移关系，$Y$ 总体相对 $X$ 总体向右移动时，$Y$ 样本更倾向取得较大的秩和；向左移动则相反。因此秩和可用于检验位置参数是否为零以及确定差异方向。
+**命题 (符号秩和检验的否定域)** @240
 
-**注 (大样本近似)** @245
+当 $H_0$（甲、乙两种酒一样好）成立时，$W^+$ 应当不大不小，检验的否定域是$$ \{W^+\le d\ \text{或}\ W^+\ge c\}, \tag{6.2.9} $$此处 $d$ 和 $c$ 取决于 $n$（本例中 $n=12$）及指定的检验水平 $\alpha$，即当给定 $\alpha$ 时，$c,d$ 分别由$$ P(W^+\le d\mid H_0)\le\frac{\alpha}{2},\qquad P(W^+\ge c\mid H_0)\le\frac{\alpha}{2} $$决定。$c$ 可查附表 11，而 $d=n(n+1)/2-c$。
 
-当 $m,n$ 较大时，$W$ 可用正态分布近似。无并列值时，原假设下$$ E(W)=\frac{n(N+1)}2,\qquad \operatorname{Var}(W)=\frac{mn(N+1)}{12}. $$据此将 $W$ 标准化并与标准正态临界值比较。存在并列观测时，方差需作并列秩修正；实际检验按教材给出的统计量和临界值表计算。
+**注 6.2.1 (符号检验与符号秩和检验的比较)** @240
 
-若令 $W^*=W-\frac{n(N+1)}2$，则标准化统计量$$ \frac{W^*}{\sqrt{mn(N+1)/12}} \overset{H_0}{\approx}N(0,1). $$因此双侧备择 $H_1:\theta\ne0$ 的近似拒绝域为 $|W^*|>u_{\alpha/2}\sqrt{mn(N+1)/12}$；单侧备择按秩和偏大的方向选择上侧或下侧拒绝域。
+例 6.2.1 和例 6.2.5 的同一个检验问题，用符号检验和符号秩和检验得到两种不同的结论：按符号检验否定 $H_0$，即认为甲、乙两酒有优劣之分且乙优于甲；按符号秩和检验接受 $H_0$，即表明无充分证据否定"甲、乙两酒一样好"。
+
+同一批数据用不同方法得到不同结论并不奇怪，正如用样本均值与用中位数估计正态总体均值，两者结果不同。两种检验法哪一种好不能一概而论，必须给出判定准则，这属于数理统计理论问题。可以指出：符号检验全然不看数值而只看符号；基于正态假定的 $t$ 检验则要看数值；$W^+$ 检验介于二者之间，它既不忽视数值，也不全看数值（数值只用于决定秩，而不用其本身值）。
+
+**命题 (符号秩和检验的大样本方法)** @240
+
+可以证明$$ E(W^+)=\frac{n(n+1)}{4},\qquad D(W^+)=\frac{1}{24}n(n+1)(2n+1). $$与 6.3 节的秩和统计量 $W$ 类似，当 $H_0$ 成立且 $n\to\infty$ 时，$W^+$ 的标准化随机变量$$ W_*^+=\frac{W^+-n(n+1)/4}{\sqrt{n(n+1)(2n+1)/24}}\xrightarrow{\mathscr{L}}N(0,1). \tag{6.2.10} $$
+
+故水平近似为 $\alpha$ 的双侧 $W^+$ 检验的否定域为$$ \{|W_*^+|>u_{\alpha/2}\}. $$
+
+**例 6.2.6 (两种工艺啤酒的比较)** @241
+
+设某工厂甲、乙两种不同工艺生产的啤酒，找了 100 名品酒师品尝，将两种啤酒得分之差的绝对值按大小排序，获得乙种啤酒的符号秩和 $W^+=2200$。问这两种啤酒是否有显著差异（$\alpha=0.10$）？
+
+### 6.3 Wilcoxon两样本秩和检验（p241–247）
+
+**定义 (两样本问题)** @241
+
+设 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 分别是从具有分布 $F_1$ 和 $F_2$ 的一维总体中抽取的简单样本，且假定样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 独立。要检验的假设为$$ H_0:F_1=F_2\ \leftrightarrow\ H_1:F_1\ne F_2. \tag{6.3.1} $$数理统计学中习惯上称这个检验问题为"两样本问题"。
+
+**注 (两样本问题的三种情形)** @241
+
+(1) 若根据实际背景有理由假定 $F_1$ 和 $F_2$ 为具有相同方差的正态分布，即$$ F_1\sim N(a,\sigma^2),\qquad F_2\sim N(b,\sigma^2), $$其中 $a,b$ 和 $\sigma^2$ 皆未知，$-\infty<a,b<+\infty$，$\sigma^2>0$，则检验问题转化为$$ H_0':a=b\ \leftrightarrow\ H_1':a\ne b. \tag{6.3.2} $$此时总体分布只依赖于 3 个未知参数，检验问题 (6.3.1) 归结为检验这些参数是否满足 (6.3.2)，属于参数型假设检验问题，即 5.2 节的两样本 $t$ 检验。
+
+(2) 若对 $F_1$ 和 $F_2$ 完全未知，则不能使用通常的两样本 $t$ 检验，一种处理方法是斯米尔诺夫检验，将在 6.6 节讨论。此时总体分布不能用有限个实参数刻画，称为非参数检验问题。
+
+(3) 中间情形：设 $X$ 是某种工艺下的质量指标，$Y$ 是另一种工艺下的质量指标；改变工艺只使分布发生平移，即 $Y$ 的分布为 $F(x-\theta)$，$\theta$ 为未知位置参数。此时"$X,Y$ 同分布"相当于"$\theta=0$"，检验式 (6.3.1) 归结为$$ H_0:\theta=0\ \leftrightarrow\ H_1:\theta\ne0. \tag{6.3.3} $$这一模型比正态模型广，但比斯米尔诺夫检验的模型窄。虽然表面上像参数检验，但总体分布 $F$ 未知，按非参数统计问题的定义，(6.3.3) 应视为非参数检验问题。此外，若 $F_2(x)=F_1(x/\sigma)$，$\sigma>0$ 为未知刻度参数，则检验问题转化为$$ H_0^*:\sigma=1\ \leftrightarrow\ H_1^*:\sigma\ne1. \tag{6.3.4} $$
+
+**定义 6.3.1 (Wilcoxon 两样本秩和统计量)** @242
+
+设 $X_1,\cdots,X_m,Y_1,\cdots,Y_n$ 这 $m+n$ 个值两两不相同，把它们按大小排列，结果为$$ Z_1<Z_2<\cdots<Z_N,\qquad N=m+n. \tag{6.3.5} $$显然每个 $Y_i$ 必为式 (6.3.5) 中的某一个。若 $Y_i=Z_{R_i}$，则 $Y_i$ 在合样本 $X_1,\cdots,X_m,Y_1,\cdots,Y_n$ 中的秩为 $R_i$。而 $Y_1,\cdots,Y_n$ 的秩和为$$ W=R_1+\cdots+R_n, \tag{6.3.6} $$它称为 **Wilcoxon 两样本秩和统计量**。这是 Wilcoxon 在 1945 年的一项工作中引进的。
+
+**命题 (小样本否定域)** @243
+
+设 $X_1,\cdots,X_m$ i.i.d. $\sim F(x)$，$Y_1,\cdots,Y_n$ i.i.d. $\sim F(x-\theta)$，且合样本独立，要检验式 (6.3.3)。每个 $R_i$ 都可取 $1,2,\cdots,N$ 之一；若 $H_0$ 成立，则全部样本来自同一总体，每个都不占特殊位置，不会取较小或较大的值，$W$ 所取之值应集中在平均数 $n(N+1)/2$ 附近。故得到检验：$$ \text{当 } W\le d \text{ 或 } W\ge c \text{ 时，否定 } H_0. \tag{6.3.7} $$当 $H_0$ 成立时，合样本独立同分布，由对称性知 $(R_1,\cdots,R_n)$ 的联合分布为$$ P(R_1=r_1,\cdots,R_n=r_n)= \begin{cases} \dfrac{1}{N(N-1)\cdots(N-n+1)}, & r_1,\cdots,r_n\le N \text{ 为互不相同的自然数},\\[2pt] 0, & \text{其他}. \end{cases} $$由此可写出 $W$ 的分布，从而由$$ \alpha=P(W\le d\ \text{或}\ W\ge c\mid H_0) $$定出 $c$ 和 $d$。对较小的 $m,n$ 已制成表，见附表 12。
+
+**命题 (单侧检验)** @243
+
+若检验$$ H_0':\theta\le0\ \leftrightarrow\ H_1':\theta>0, \tag{6.3.8} $$则检验为：当 $W\ge c$ 时否定 $H_0'$。若检验$$ H_0'':\theta\ge0\ \leftrightarrow\ H_1'':\theta<0, \tag{6.3.9} $$则检验为：当 $W\le d$ 时否定 $H_0''$。三类检验列成表 6.3.1。
+
+| $H_0$ | $H_1$ | 否定域 || --- | --- | --- || $\theta=0$ | $\theta\ne0$ | $W\le d$ 或 $W\ge c$ || $\theta\le0$ | $\theta>0$ | $W\ge c$ || $\theta\ge0$ | $\theta<0$ | $W\le d$ |
+
+**注 (临界值的求法)** @244
+
+(1) 分别记 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 在合样本中的秩和为 $W_1$ 和 $W_2$，则$$ W_1+W_2=1+2+\cdots+(m+n)=\frac{(m+n)(m+n+1)}{2} $$是一个常数。因此，用 $W_1$ 作为检验统计量与用 $W_2$ 作为检验统计量是一回事，故不失一般性假设 $n\le m$。
+
+(2) 附表 12 中只给出了 $P(W\ge c)\le\alpha$ 的临界值 $c$。对 $P(W\le d)\le\alpha$ 的临界值 $d$，可以证明 $P(W\le d)=P(W\ge n(m+n+1)-d)$。即若记 $c=n(m+n+1)-d$，先对给定的 $\alpha,m,n$ 求出 $P(W\ge c)\le\alpha$ 的临界值 $c$，然后由 $d=n(m+n+1)-c$ 算出 $d$。
+
+**例 6.3.1 (羊毛含脂率)** @244
+
+某种羊毛在进行某种工艺处理之前和之后，各随机抽取一个容量为 5 的样本，测得其含脂率如下：
+
+处理前：$0.20,\ 0.24,\ 0.66,\ 0.42,\ 0.12$；
+
+处理后：$0.13,\ 0.07,\ 0.21,\ 0.08,\ 0.19$。
+
+问处理后含脂率是否下降（$\alpha=0.05$）？
+
+**命题 (大样本方法)** @245
+
+当 $m,n$ 较大时，$W$ 的精确分布计算很复杂，对给定的 $\alpha$ 没有现成的表可查到否定域的临界值，因此依靠极限定理。容易求得$$ E(W)=\frac{n(m+n+1)}{2}=\frac{n(N+1)}{2},\qquad D(W)=\frac{mn(m+n+1)}{12}=\frac{mn(N+1)}{12}. $$记$$ W^*=\frac{W-E(W)}{\sqrt{D(W)}}=\frac{W-n(N+1)/2}{\sqrt{mn(N+1)/12}}. $$可以证明，在原假设 $H_0:\theta=0$ 之下，当 $m,n\to\infty$ 时有$$ W^*=\frac{W-n(N+1)/2}{\sqrt{mn(N+1)/12}}\xrightarrow{\mathscr{L}}N(0,1). $$因此检验问题 (6.3.3) 的水平近似为 $\alpha$ 的否定域为$$ D=\{(X,Y):\ |W^*|>u_{\alpha/2}\}. $$类似可得检验问题 (6.3.8) 和 (6.3.9) 的水平近似为 $\alpha$ 的否定域，见表 6.3.3。
+
+| $H_0$ | $H_1$ | 否定域 || --- | --- | --- || $\theta=0$ | $\theta\ne0$ | $|W^*|\ge u_{\alpha/2}$ || $\theta\le0$ | $\theta>0$ | $W^*\ge u_{\alpha}$ || $\theta\ge0$ | $\theta<0$ | $W^*\le-u_{\alpha}$ |
+
+**例 6.3.2 (两台机床的精度)** @246
+
+设甲、乙两台机床精度相同，用它们加工同样的产品。从这两台机床加工的产品中分别随机地抽取 100 件和 80 件，测得这些产品的直径（单位：mm），将合样本按大小排序，获得机床乙加工的 80 件产品的秩和为 $W=6540$。试问甲、乙两台机床加工产品的直径有无显著差异（$\alpha=0.01$）？
+
+**注 (秩检验的效率)** @246
+
+有人可能会觉得，这种秩和检验的效率不会高，因为它只利用了样本中的大小关系而完全忽略了其具体数值，其实不然。近代关于秩检验的大样本理论证明了，一般秩检验至少在样本容量较大时，与传统的参数检验相比并不逊色。拿 Wilcoxon 两样本秩和检验与两样本 $t$ 检验相比较，即使在随机误差分布 $F$ 为正态时，Wilcoxon 检验的效率相对于 $t$ 检验也达到 $3/\pi\approx0.95$（当样本容量较大时）。对别的分布，这个相对效率可任意大，且总不会低于 $0.864$。
+
+**定义 (结)** @247
+
+以上假定了合样本 $X_1,\cdots,X_m,Y_1,\cdots,Y_n$ 彼此不同，因而 $Y_i$ 的秩 $R_i$ 可唯一确定。若假定 $F$ 处处连续，这一事实以概率 $1$ 成立，此时不存在问题。当 $F$ 不连续时，合样本中可能出现相同的值，例如$$ x_2<x_1=x_4<x_5<x_3, $$习惯上把取相同值的几个变量称为一个**结**（tie）。
+
+**注 (结内取平均秩)** @247
+
+结外的 $x_i$ 的秩唯一确定，如上述例子中 $x_2$、$x_5$ 和 $x_3$ 的秩分别为 $1$、$4$ 和 $5$。结内的 $x_i$ 的秩就不清楚了，此时取这些相继秩数的平均值作为结内各个 $x_i$ 的秩：如上述例子中 $x_1$ 和 $x_4$ 占有秩 $2$ 和 $3$，取 $2.5$ 分别作为 $x_1$ 和 $x_4$ 的秩。对所有的结作处理之后，按前面所述的方法讨论两样本秩和检验问题。
 
 ### 6.4 拟合优度检验（p247–257）
 
 #### 6.4.1 引言 @247
 
-设 $X_1,\ldots,X_n$ 是来自总体分布 $F$ 的简单随机样本，检验总体分布是否为给定的理论分布 $F_0$：$$ H_0:\ F\text{ 为 }F_0. $$拟合优度检验通过衡量样本与理论分布之间的偏离程度作判断。偏离越大，越不支持原假设。可将拟合优度统计量 $D$ 的上尾概率$$ p(d_0)=P(D\ge d_0\mid H_0) $$作为拟合优度的度量；$p(d_0)$ 越小，样本与原假设分布的差异越显著。
+**定义 (拟合优度检验的提法)** @247
 
-#### 6.4.2 Pearson $\chi^2$检验：理论分布完全已知 @248
+设有一个一维或多维随机变量 $X$，$X_1,\cdots,X_n$ 为从总体 $X$ 中抽取的简单样本，$F$ 是一已知的分布函数。要利用样本 $X_1,\cdots,X_n$ 去检验假设$$ H_0:\ \text{r.v. } X \text{ 的分布为 } F, \tag{6.4.1} $$其中 $F$ 常称为**理论分布**。
 
-设总体取有限个值 $a_1,\ldots,a_r$，其理论概率 $p_1,\ldots,p_r$ 已知，且 $\sum_i p_i=1$。记样本中取值 $a_i$ 的观察频数为 $v_i$，则理论频数为 $np_i$。Pearson 统计量为$$ K_n=\sum_{i=1}^r\frac{(v_i-np_i)^2}{np_i}. $$在原假设成立且样本量充分大时，$K_n$ 近似服从自由度 $r-1$ 的 $\chi^2$ 分布。若 $K_n$ 大于 $\chi^2_{r-1}(\alpha)$ 上侧临界值，则在显著性水平 $\alpha$ 下拒绝原假设。
+**定义 (拟合优度)** @247
 
-连续型分布的拟合优度检验可将取值范围划分为 $r$ 个互不相交的区间，统计每个区间内的观察频数，并按理论分布计算相应概率，再应用同一统计量。若分布含有由样本估计的参数，自由度需相应扣除参数估计带来的限制。
+设 $D=D(X_1,\cdots,X_n;F)$ 为反映实际数据与理论分布 $F$ 偏差的量。对具体样本算出 $D$ 之值，记为 $d_0$，称条件概率$$ p(d_0)=P(D\ge d_0\mid H_0) $$为在选定的偏离指标 $D$ 之下，样本与理论分布的**拟合优度**（goodness of fit）。$p(d_0)$ 越接近 $1$，样本与理论分布拟合得越好，原假设 (6.4.1) 越可信；越接近 $0$ 则 $H_0$ 越不可信。
 
-#### 6.4.3 Pearson $\chi^2$检验：理论分布带有未知参数的情形 @251
+**命题 (由拟合优度给出的检验)** @248
 
-当理论分布属于含未知参数的分布族时，先由样本估计参数，再计算各组的理论概率和期望频数，构造 Pearson 统计量。其渐近自由度等于组数减去一个约束，再减去由样本估计的参数个数。分组过细会导致期望频数过小，影响 $\chi^2$ 近似；实际使用时应合理合并组别并核对适用条件。
+给定检验水平 $0<\alpha<1$ 后，检验问题 (6.4.1) 的一个检验为$$ \text{当 } p(d_0)<\alpha \text{ 时否定 } H_0,\qquad \text{当 } p(d_0)\ge\alpha \text{ 时接受 } H_0. \tag{6.4.2} $$拟合优度 $p(d_0)$ 越大，则接受 $H_0$ 的结论越可靠。这种类型的检验称为**拟合优度检验**（goodness of fit test）。
 
-**注 (估计未知参数与实际检验)** @253
+**注 (两类著名的拟合优度检验)** @248
 
-当分布含有未知参数时，可先求参数的极大似然估计，再代入各组理论概率和期望频数构造统计量。参数估计会改变拟合优度统计量的自由度；在正则条件下，估计了 $s$ 个参数时，渐近自由度相应为 $r-1-s$。据此比较统计量与相应临界值，或计算其上尾概率完成检验。
+由于 $D$ 可以用种种不同的方式定义，可以有种种不同的拟合优度检验，其中最著名的是 K. Pearson 在 1900 年提出的 $\chi^2$ 检验（称为 Pearson $\chi^2$ 检验）和柯尔莫哥洛夫在 1933 年提出的一种检验。本节讨论前者，后者将在 6.6 节介绍。
 
-#### 6.4.4 定理 6.4.1 的证明 @256
+#### 6.4.2 Pearson $\chi^2$ 检验：理论分布完全已知的情况 @248
 
-定理 6.4.1 给出 Pearson 统计量在原假设下的渐近卡方分布。证明将各类别频数标准化，并利用多项分布的特征函数及其极限，说明标准化频数向量渐近服从正态分布；Pearson 统计量可写成该向量的二次型，进而得到自由度为 $r-1$ 的卡方极限分布。
+#### 1 . 随机变量 $X$ 为离散型，且只取有限个不同值 @248
+
+**定义 (离散情形的检验问题)** @248
+
+设 $X_1,\cdots,X_n$ 为从总体 $X$ 中抽取的简单样本，$X$ 只取有限个不同值 $a_1,\cdots,a_r$，理论分布为$$ F:\ \begin{pmatrix} a_1 & a_2 & \cdots & a_r\\ p_1 & p_2 & \cdots & p_r\end{pmatrix}, $$其中 $p_1,p_2,\cdots,p_r$ 已知，且 $\sum\limits_{i=1}^r p_i=1$。检验问题 (6.4.1) 写成$$ H_0:\ P(X=a_i)=p_i,\qquad i=1,2,\cdots,r. \tag{6.4.3} $$
+
+**定义 (观察频数与理论频数)** @248
+
+样本 $X_1,\cdots,X_n$ 中等于 $a_i$ 的个数记为 $\nu_i$，$i=1,2,\cdots,r$，则 $\nu_i$ 称为 $a_i$ 的**观察频数**，有 $\sum\limits_{i=1}^r\nu_i=n$；而 $np_i$ 称为 $a_i$ 的**理论频数**（$\nu_i/n$ 为样本中取值为 $a_i$ 的频率，其极限为 $p_i$，故 $n$ 充分大时 $\nu_i/n\approx p_i$，因此极限情形的频数为 $np_i$）。
+
+**定义 (Pearson $\chi^2$ 统计量)** @248
+
+$\sum\limits_{i=1}^r c_i(\nu_i/n-p_i)^2$ 可作为样本与理论分布偏差的一种度量，取平方是为了防止正负抵消。K. Pearson 取 $c_i=n/p_i$，得$$ K_n=K_n(X_1,\cdots,X_n;F)=\sum_{i=1}^r\frac{(\nu_i-np_i)^2}{np_i}. \tag{6.4.4} $$
+
+**定理 6.4.1 (K. Pearson)** @248
+
+设 $K_n$ 由 (6.4.4) 给出，则在 $H_0$ 成立的条件下，当样本容量 $n\to\infty$ 时有$$ K_n\xrightarrow{\mathscr{L}}\chi^2_{r-1}, $$即 $K_n$ 的分布收敛于自由度为 $r-1$ 的 $\chi^2$ 分布。
+
+**命题 (水平近似为 $\alpha$ 的检验)** @249
+
+当 $n$ 充分大时，可近似地认为检验统计量 $K_n$ 的分布就是 $\chi^2_{r-1}$。于是得到检验问题 (6.4.3) 的水平近似为 $\alpha$ 的检验：$$ \text{当 } K_n>\chi^2_{r-1}(\alpha) \text{ 时否定 } H_0,\text{ 否则就接受 } H_0. \tag{6.4.5} $$
+
+**命题 (拟合优度的计算)** @249
+
+记 $k_0$ 为一组具体样本按 (6.4.4) 算出的 $K_n$ 之值，计算概率$$ p(k_0)=P(K_n\ge k_0\mid H_0)\approx P(\chi^2_{r-1}\ge k_0), \tag{6.4.6} $$近似等号成立是由于 $n$ 充分大时 $K_n\sim\chi^2_{r-1}$ 近似成立。若 $p(k_0)$ 较大，如 $0.80$，表明 $H_0$ 成立时 $K_n$ 落在 $[k_0,+\infty)$ 的可能性有 $80\%$，一次抽样中出现 $k_0$ 这么大的偏差不足为奇，故可认为样本与理论分布拟合较好；若 $p(k_0)$ 较小，如 $0.01$，则表明原假设下出现这么大偏差的概率只有 $1\%$，是小概率事件，说明样本与理论分布不一致。
+
+**例 6.4.1 (孟德尔豌豆杂交试验)** @249
+
+孟德尔（Mendel）在试验中按颜色和形状把豌豆分成四类：黄而圆的、青而圆的、黄而有角的、青而有角的，分别记这些类为 $A_i$，$i=1,2,3,4$。按孟德尔理论，这四类豌豆个数之比为 $9:3:3:1$。他对杂交试验的豌豆进行了 556 次观察，观察到这四类豌豆频数分别为 $315$、$108$、$101$、$32$。要检验以上 $9:3:3:1$ 规律是否成立。
+
+#### 2 . 理论分布为任一确定分布的情形 @250
+
+**构造 (一般分布的分组检验)** @250
+
+这一情形包括理论分布为离散型随机变量但取可列个值的情形，或理论分布为连续分布的情形。设 $X_1,\cdots,X_n$ 是从总体 $X$ 中抽取的简单样本，要检验$$ H_0:\ \text{r.v. } X \text{ 的分布为 } F, \tag{6.4.7} $$其中 $F$ 为一已知分布。具体做法如下（设 $X$ 为一维）。
+
+第一步：取 $r-1$ 个常数 $a_1,\cdots,a_{r-1}$，满足 $a_0=-\infty<a_1<a_2<\cdots<a_{r-1}<+\infty=a_r$，将实轴 $(-\infty,+\infty)$ 分成 $r$ 个子区间$$ I_1=(-\infty,a_1),\quad I_2=[a_1,a_2),\quad\cdots,\quad I_j=[a_{j-1},a_j),\quad\cdots,\quad I_r=[a_{r-1},+\infty). \tag{6.4.8} $$若 r.v. $X$ 是 $m$ 维的（$m>1$），则将 $R_m$ 分解为 $r$ 个彼此无公共点的区域 $I_1,\cdots,I_r$。
+
+第二步：计算 $r$ 个事件在 $H_0$ 成立下的概率$$ p_j=P_F(X\in I_j)=F(a_j)-F(a_{j-1}),\qquad j=1,2,\cdots,r, \tag{6.4.9} $$此处 $F(a_0)=0$，$F(a_r)=1$，则检验问题 (6.4.7) 转化为$$ H_0:\ P(X\in I_j)=p_j,\qquad j=1,2,\cdots,r. \tag{6.4.10} $$
+
+第三步：令 $\nu_j$ 为 $X_1,\cdots,X_n$ 落入 (6.4.8) 中区间 $I_j$ 的观察频数，$j=1,2,\cdots,r$，计算检验统计量$$ K_n=\sum_{j=1}^r\frac{(\nu_j-np_j)^2}{np_j} \tag{6.4.11} $$的值。在 $H_0$ 成立时，当 $n\to\infty$，定理 6.4.1 仍成立。
+
+**注 (分组的两点注意)** @251
+
+最后，若记 $k_0$ 为由 $K_n$ 算出的具体值，按 (6.4.6) 算出拟合优度 $p(k_0)$，再根据 $p(k_0)$ 的值和检验水平 $\alpha$ 对检验问题 (6.4.7) 作出结论。但要注意两点：
+
+(1) 第一步中分组的大小（即 $r$ 选多大）取决于 $n$ 的大小。一种经验法则认为 $a_1,\cdots,a_{r-1}$ 的选择应使理论频数 $np_i$ 和观察频数 $\nu_i$（$i=1,2,\cdots,r$）都不小于 $5$ 为宜；否则将相邻子区间合并，直到满足上述要求为止。
+
+(2) 式 (6.4.8) 中的 $a_1,\cdots,a_r$ 必须不依赖于样本，即不能根据样本 $X_1,\cdots,X_n$ 的位置去选择它们，而必须事先定好，只有这样定理 6.4.1 的结论才有效。
+
+#### 6.4.3 Pearson $\chi^2$ 检验：理论分布带有未知参数的情形 @251
+
+**定义 (带未知参数的检验问题)** @251
+
+设 r.v. $X$ 的分布属于一个确定的分布族 $\{F(x;\theta_1,\cdots,\theta_s):(\theta_1,\cdots,\theta_s)\in\Theta\}$，其中 $\Theta$ 为参数空间。令 $X_1,\cdots,X_n$ 为自总体 $X$ 中抽取的简单样本，要检验假设$$ H_0:\ \text{存在 } (\theta_1^0,\cdots,\theta_s^0)\in\Theta,\text{ 使 } X \text{ 的分布为 } F(x;\theta_1^0,\cdots,\theta_s^0). \tag{6.4.12} $$例如有一批数据 $X_1,\cdots,X_n$，要检验它是否来自 $N(a,\sigma^2)$（$a,\sigma^2$ 未知），就属于这一情形。
+
+**构造 (化为分组概率的形式)** @251
+
+取 $I_1,\cdots,I_r$ 如 (6.4.8) 所示，把 (6.4.9) 改为$$ p_j(\theta_1,\cdots,\theta_s)=P(X\in I_j)=F(a_j;\theta_1,\cdots,\theta_s)-F(a_{j-1};\theta_1,\cdots,\theta_s),\qquad j=1,2,\cdots,r, \tag{6.4.13} $$其中 $a_0=-\infty$，$a_r=+\infty$。因此检验问题 (6.4.12) 转化为$$ H_0:\ \text{存在 }(\theta_1^0,\cdots,\theta_s^0)\in\Theta,\text{ 使得 } P(X\in I_j)=p_j(\theta_1^0,\cdots,\theta_s^0),\qquad j=1,2,\cdots,r, \tag{6.4.14} $$其中对 $p_j(\theta_1,\cdots,\theta_s)$ 作如下假定：
+
+(1) 对任何 $(\theta_1,\cdots,\theta_s)\in\Theta$，$p_j=p_j(\theta_1,\cdots,\theta_s)>0$，$j=1,2,\cdots,r$，且 $\sum\limits_{j=1}^r p_j=1$；
+
+(2) 对任何 $1\le j\le r$，$p_j(\theta_1,\cdots,\theta_s)$ 对 $\theta_1,\cdots,\theta_s$ 有一阶连续偏导数。
+
+算出样本落入 $I_j$ 的观察频数 $\nu_j$，可写出$$ K_n(\theta_1,\cdots,\theta_s)=\sum_{j=1}^r\frac{(\nu_j-np_j(\theta_1,\cdots,\theta_s))^2}{np_j(\theta_1,\cdots,\theta_s)}. \tag{6.4.15} $$
+
+**命题 (用参数估计值代入)** @252
+
+由于 $\theta_1,\cdots,\theta_s$ 未知，(6.4.15) 中的 $K_n(\theta_1,\cdots,\theta_s)$ 还不能作为检验统计量。按某种估计方法，用样本 $X_1,\cdots,X_n$ 估出 $\hat\theta_j=\hat\theta_j(X_1,\cdots,X_n)$，以之取代 (6.4.15) 中的 $\theta_j$，$j=1,2,\cdots,s$，则检验问题 (6.4.12) 可表为 $H_0$：r.v. $X$ 的分布为 $F(x;\hat\theta_1,\cdots,\hat\theta_s)$，检验统计量为$$ K_n^*=K_n^*(\hat\theta_1,\cdots,\hat\theta_s)=\sum_{j=1}^r\frac{(\nu_j-np_j(\hat\theta_1,\cdots,\hat\theta_s))^2}{np_j(\hat\theta_1,\cdots,\hat\theta_s)}. \tag{6.4.16} $$
+
+**命题 (分组数据的极大似然估计)** @252
+
+用极大似然方法对 $\theta_1,\cdots,\theta_s$ 作估计。$\nu_j$ 为样本 $X_1,\cdots,X_n$ 落入 $I_j$ 的个数，$j=1,2,\cdots,r$，则似然函数为$$ L=\frac{n!}{\nu_1!\cdots\nu_r!}(p_1(\theta_1,\cdots,\theta_s))^{\nu_1}\cdots(p_r(\theta_1,\cdots,\theta_s))^{\nu_r}, $$对 $\log L$ 关于 $\theta_i$ 求导，得方程组$$ \sum_{j=1}^r\frac{\nu_j}{p_j(\theta_1,\cdots,\theta_s)}\cdot\frac{\partial p_j(\theta_1,\cdots,\theta_s)}{\partial\theta_i}=0,\qquad i=1,2,\cdots,s. \tag{6.4.17} $$解这一方程组得$$ \hat\theta_i=\hat\theta_i(X_1,\cdots,X_n),\qquad i=1,2,\cdots,s. \tag{6.4.18} $$
+
+**定理 6.4.2 (R. A. Fisher)** @252
+
+设 $(\theta_1^0,\cdots,\theta_s^0)$ 为参数空间 $\Theta$ 的内点，使 $X$ 的分布为 $F(x;\theta_1^0,\cdots,\theta_s^0)$。$(\hat\theta_1,\cdots,\hat\theta_s)$ 为式 (6.4.17) 的相合解，检验统计量 $K_n^*$ 由 (6.4.16) 给出，则在原假设 (6.4.12) 成立下，当 $n\to\infty$ 时有$$ K_n^*\xrightarrow{\mathscr{L}}\chi^2_{r-1-s}. $$
+
+**注 (Pearson 与 Fisher 关于自由度的分歧)** @252
+
+Pearson 在 1900 年的工作中认为，在理论分布带未知参数的情形下定理 6.4.1 的结论仍成立，即若假设 (6.4.12) 成立，当 $n\to\infty$ 时 $K_n^*$ 的分布收敛于 $\chi^2_{r-1}$。Fisher 在 20 世纪 20 年代发现 Pearson 推理中的疏忽，指出 $K_n^*$ 极限分布的自由度不是 $r-1$，而应为 $r-1-s$，而且对 $\theta_j$（$j=1,\cdots,s$）的估计量的大样本性质还有所要求。
+
+**命题 (检验与拟合优度)** @252
+
+利用定理 6.4.2 可得检验问题 (6.4.12) 的水平近似为 $\alpha$ 的大样本检验：$$ \text{若 } K_n^*>\chi^2_{r-1-s}(\alpha) \text{ 则否定 } H_0,\text{ 否则接受 } H_0. \tag{6.4.19} $$设有了样本后，记 $k_0^*$ 为按 (6.4.16) 算出的 $K_n^*$ 的具体值，则拟合优度为$$ p(k_0^*)=P(K_n^*>k_0^*\mid H_0)\approx P(\chi^2_{r-1-s}>k_0^*). \tag{6.4.20} $$对给定的检验水平 $\alpha$，当 $p(k_0^*)<\alpha$ 时否定 $H_0$，当 $p(k_0^*)\ge\alpha$ 时接受 $H_0$。
+
+**注 6.4.1 (用未分组样本的 MLE 代替)** @253
+
+解方程组 (6.4.17) 并不容易。一个常用的做法是：对分布 $F(x;\theta_1,\cdots,\theta_s)$，直接由样本 $X_1,\cdots,X_n$（而不是由 $\nu_1,\cdots,\nu_r$）求出参数 $\theta_1,\cdots,\theta_s$ 的 MLE。例如 $F$ 为正态分布 $N(a,\sigma^2)$ 时，$a$ 和 $\sigma^2$ 的 MLE 为 $\bar X$ 和 $S_n^2=\sum\limits_{i=1}^n(X_i-\bar X)^2/n$，用 $\hat\theta_1^*=\bar X$、$\hat\theta_2^*=S_n^2$ 代替 (6.4.18) 中的 $\hat\theta_i$，可大大简化计算。然而在理论上可以证明：若用 $\theta_1,\cdots,\theta_s$ 的基于样本 $X_1,\cdots,X_n$ 的 MLE $\hat\theta_1^*,\cdots,\hat\theta_s^*$ 代替 (6.4.15) 中的 $\theta_1,\cdots,\theta_s$，而不用式 (6.4.17) 之解 $\hat\theta_1,\cdots,\hat\theta_s$，记 $\hat p_j^*=\hat p_j^*(\hat\theta_1^*,\cdots,\hat\theta_s^*)$，则所算出的检验统计量为$$ \tilde K_n^*=\sum_{j=1}^r\frac{(\nu_j-n\hat p_j^*)^2}{n\hat p_j^*}. $$$\tilde K_n^*$ 不一定有极限分布 $\chi^2_{r-1-s}$。确切地说，当 $n$ 充分大时，真正的拟合优度 $p(\tilde k_0^*)=P(\tilde K_n^*>\tilde k_0^*\mid H_0)$ 介于 $P(\chi^2_{r-1-s}\ge\tilde k_0^*)$ 和 $P(\chi^2_{r-1}\ge\tilde k_0^*)$ 之间（后者较大）。按定理 6.4.2 算出的值为前者，按定理 6.4.1 算出的值为后者。因此，用极大似然估计 $(\hat\theta_1^*,\cdots,\hat\theta_s^*)$ 而不用 (6.4.17) 之解 $(\hat\theta_1,\cdots,\hat\theta_s)$，相当于把失掉的自由度 $s$ 挽回一部分，但 $\tilde K_n^*$ 的极限分布不再是 $\chi^2_{r-1-s}$。下面例中用极大似然估计代替 (6.4.17) 的解，仍用定理 6.4.2 的结果作为其极限分布，因为这是一个近似结果，虽有差别但差别不大。
+
+**例 6.4.2 (细纱机断头数是否服从 Poisson 分布)** @253
+
+在某细纱机上进行断头测定，试验锭子总数为 443，测得断头总次数为 308 次，各锭子的断头次数记录见表 6.4.1。
+
+| 每锭断头数 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 || --- | --- | --- | --- | --- | --- | --- | --- | --- | --- || 锭数（实测） | 263 | 112 | 38 | 19 | 5 | 1 | 1 | 0 | 4 |
+
+问锭子的断头数是否服从 Poisson 分布（$\alpha=0.05$）。
+
+**例 6.4.3 (混凝土抗压强度是否为正态分布)** @254
+
+研究混凝土抗压强度的分布，200 件混凝土制件的抗压强度（单位：kg/cm²）分组见表 6.4.3。
+
+| 压强区间 | 190—200 | 200—210 | 210—220 | 220—230 | 230—240 | 240—250 || --- | --- | --- | --- | --- | --- | --- || 频数 $\nu_i$ | 10 | 26 | 56 | 64 | 30 | 14 |
+
+设 $X_1,\cdots,X_{200}$ 为从总体 $F(x)$ 中抽取的简单样本，$F(x)$ 为压强分布函数，问 $F(x)$ 是否为正态分布（取 $\alpha=0.05$）。
+
+#### *6.4.4 定理 6.4.1 的证明 @256
+
+下列命题由定理 6.4.1 证明中的中间断言整理，原书未编号。
+
+**命题 ($r=2$ 情形归结为二项分布的中心极限定理)** @256
+
+在假设 (6.4.3) 成立时，$(\nu_1,\nu_2,\cdots,\nu_r)$ 服从多项分布$$ P(\nu_1=n_1,\cdots,\nu_r=n_r)=\frac{n!}{n_1!\cdots n_r!}p_1^{n_1}\cdots p_r^{n_r}, $$其中 $n_i$（$i=1,\cdots,r$）为非负整数，$\sum\limits_{i=1}^r n_i=n$。$r=2$ 时 $(\nu_1,\nu_2)$ 服从二项分布，且$$ K_n=\frac{(\nu_1-np_1)^2}{np_1}+\frac{(\nu_2-np_2)^2}{np_2}=\left(\frac{\nu_1-np_1}{\sqrt{np_1p_2}}\right)^2. $$由棣莫弗–拉普拉斯极限定理，$\dfrac{\nu_1-np_1}{\sqrt{np_1p_2}}\xrightarrow{\mathscr{L}}N(0,1)$，故 $K_n\xrightarrow{\mathscr{L}}\chi^2_1$。可见 $\chi^2$ 统计量的极限定理是二项分布的中心极限定理在多项分布中的推广。
+
+**命题 (多项分布的特征函数)** @256
+
+令$$ Y_j=\frac{\nu_j-np_j}{\sqrt{np_j}},\qquad j=1,2,\cdots,r, $$则 $K_n=\sum\limits_{j=1}^rY_j^2$，且 $\sum\limits_{j=1}^r\sqrt{p_j}Y_j=0$。由于 $(\nu_1,\cdots,\nu_r)$ 的特征函数（下式中 $i^2=-1$）为$$ g(t_1,\cdots,t_r)=E\left(e^{it_1\nu_1+\cdots+it_r\nu_r}\right)=(p_1e^{it_1}+\cdots+p_re^{it_r})^n, $$所以 $(Y_1,\cdots,Y_r)$ 的特征函数为$$ \varphi(t_1,\cdots,t_r)=\exp\left\{-i\sqrt n\sum_{j=1}^r\sqrt{p_j}t_j\right\}g\left(\frac{t_1}{\sqrt{np_1}},\cdots,\frac{t_r}{\sqrt{np_r}}\right). $$
+
+**命题 (极限特征函数与二次型 $Q$)** @257
+
+对上式两边取对数，并利用泰勒展开 $e^x=1+x+\frac{x^2}{2}+o(x^2)$、$\log(1+x)=x-\frac{x^2}{2}+o(x^2)$，得$$ \log\varphi(t_1,\cdots,t_r)=-\frac12\sum_{j=1}^rt_j^2+\frac12\left(\sum_{j=1}^rt_j\sqrt{p_j}\right)^2+o(n^{-\frac12}). $$设 $\boldsymbol T=(t_1,\cdots,t_r)'$，$\boldsymbol\alpha=(\sqrt{p_1},\cdots,\sqrt{p_r})'$，则 $\boldsymbol\alpha'\boldsymbol\alpha=1$，于是有$$ \lim_{n\to\infty}\varphi(t_1,\cdots,t_r)=\exp\left\{-\frac12Q(t_1,\cdots,t_r)\right\}, \tag{6.4.23} $$其中二次型$$ Q(t_1,\cdots,t_r)=\sum_{j=1}^rt_j^2-\left(\sum_{j=1}^rt_j\sqrt{p_j}\right)^2=\boldsymbol T'\boldsymbol T-(\boldsymbol T'\boldsymbol\alpha)^2, \tag{6.4.24} $$此处二次型的矩阵为 $A=I-\boldsymbol\alpha\boldsymbol\alpha'$，其中 $I$ 为 $r$ 阶单位阵。
+
+**命题 (正交变换化 $K_n$ 为 $r-1$ 个平方和)** @257
+
+作正交变换$$ \boldsymbol Z=(Z_1,\cdots,Z_r)'=B\boldsymbol Y, \tag{6.4.25} $$其中 $B$ 为正交阵，其第一行为 $\boldsymbol\alpha'$，则有$$ Z_1=\boldsymbol\alpha'\boldsymbol Y=\sum_{j=1}^r\sqrt{p_j}Y_j=0. $$故由变换的正交性，有$$ K_n=\sum_{j=1}^rY_j^2=\boldsymbol Y'\boldsymbol Y=\boldsymbol Z'\boldsymbol Z=\sum_{i=2}^rZ_i^2. \tag{6.4.26} $$注意到 $B\boldsymbol\alpha=(1,0,\cdots,0)'$，故由 (6.4.24) 可得 $Q(B'\boldsymbol u)=\sum\limits_{j=2}^ru_j^2$，从而$$ \lim_{n\to\infty}\psi(\boldsymbol u)=\exp\left\{-\frac12(u_2^2+\cdots+u_r^2)\right\}, $$其中 $\psi$ 为 $\boldsymbol Z$ 的特征函数。由特征函数的连续性定理，$(Z_2,\cdots,Z_r)'$ 的分布弱收敛到相互独立的标准正态分布 $N(0,1)$。因此$$ K_n=\sum_{j=2}^rZ_j^2\xrightarrow{\mathscr{L}}\chi^2_{r-1}. $$
 
 ### 6.5 列联表中的独立性和齐一性检验（p258–264）
 
-#### 6.5.1 列联表中的独立性检验——$\chi^2$检验的应用 @258
+#### 6.5.1 列联表中的独立性检验——$\chi^2$ 检验的应用 @258
 
-**注 (列联表中的独立性检验)** @258
+#### 1 . 问题的提法 @258
 
-将两个分类属性 $A,B$ 的观测结果按类别交叉整理，得到列联表。以 $2\times2$ 表为例，记四格频数为 $n_{11},n_{12},n_{21},n_{22}$，行、列边际频数分别记为 $n_{i\cdot}$、$n_{\cdot j}$，总样本量为 $n$。
+**定义 ($r\times s$ 列联表)** @258
 
-检验两个属性是否独立：$$ H_0:A\text{ 与 }B\text{ 独立},\qquad H_1:A\text{ 与 }B\text{ 不独立}. $$在独立假设下，格子 $(i,j)$ 的理论概率为边际概率乘积，故理论频数为$$ e_{ij}=\frac{n_{i\cdot}n_{\cdot j}}{n}. $$Pearson 统计量为$$ X^2=\sum_i\sum_j\frac{(n_{ij}-e_{ij})^2}{e_{ij}}. $$在原假设下，样本量充分大且理论频数条件适当时，$X^2$ 近似服从自由度 $(r-1)(s-1)$ 的 $\chi^2$ 分布；若统计量大于相应上侧临界值，则拒绝独立性假设。
+设总体内每一个体可按两个属性 $A$ 和 $B$ 分类。属性 $A,B$ 分别有 $r$ 和 $s$ 个水平，记为 $A_1,\cdots,A_r$ 和 $B_1,\cdots,B_s$。从总体中抽取容量为 $n$ 的随机样本，第 $i$ 个个体的指标状况为 $(A_{r_i},B_{s_i})$，$i=1,2,\cdots,n$。
+
+形式地引进随机向量 $\boldsymbol X=(X^{(1)},X^{(2)})$，$X^{(1)}$ 和 $X^{(2)}$ 分别记同一个体上 $A$、$B$ 指标的级（或称水平），而第 $i$ 个个体的观察结果记为 $\boldsymbol X_i=(X_i^{(1)},X_i^{(2)})$，$X_i=(r_i,s_i)$，$i=1,2,\cdots,n$。以 $n_{ij}$ 记 $X_1,\cdots,X_n$ 中取 $(i,j)$ 为值的个数，将 $n$ 个观察结果列成表 6.5.2，这表称为 $r\times s$ **列联表**（contingency table）。表中$$ n_{i\cdot}=\sum_j n_{ij},\qquad n_{\cdot j}=\sum_i n_{ij},\qquad n=\sum_i n_{i\cdot}=\sum_j n_{\cdot j}, $$要检验$$ H_0:\ X^{(1)} \text{ 和 } X^{(2)} \text{ 独立}. \tag{6.5.1} $$
+
+**注 (吸烟与肺癌的 $2\times2$ 表)** @258
+
+最简单的例子是总体为某地区特定的一群人，每个人可按他是否吸烟分类，也可按他是否患肺癌分类，目的是要说明患肺癌是否与吸烟有关。从中随机抽出 $n$ 个人作调查，结果得表 6.5.1：行为「吸烟」「不吸烟」，列为「患肺癌」「未患肺癌」，四格频数为 $n_{11},n_{12},n_{21},n_{22}$，其中 $n_{11}$ 为 $n$ 个人中既吸烟又患肺癌的人数等。要依据这表中的资料来推断患肺癌是否与吸烟有关。
+
+#### 2 . 检验方法 @259
+
+**命题 (独立性假设的等价形式)** @259
+
+记$$ P(X^{(1)}=i,X^{(2)}=j)=p_{ij},\qquad i=1,\cdots,r;\ j=1,\cdots,s, $$满足 $\sum\limits_i\sum\limits_j p_{ij}=1$。若 $X^{(1)}$ 和 $X^{(2)}$ 独立，则对一切 $(i,j)$ 有$$ P(X^{(1)}=i,X^{(2)}=j)=P(X^{(1)}=i)P(X^{(2)}=j)=p_{i\cdot}p_{\cdot j}, $$其中 $p_{i\cdot}=\sum\limits_j p_{ij}$，$p_{\cdot j}=\sum\limits_i p_{ij}$，且有 $\sum\limits_i p_{i\cdot}=1$，$\sum\limits_j p_{\cdot j}=1$。因此检验问题 (6.5.1) 转化为$$ H_0:\ P(X^{(1)}=i,X^{(2)}=j)=p_{i\cdot}p_{\cdot j},\qquad i=1,\cdots,r;\ j=1,\cdots,s, \tag{6.5.2} $$并满足限制条件$$ \sum_i p_{i\cdot}=1,\qquad \sum_j p_{\cdot j}=1. \tag{6.5.3} $$
+
+**命题 (未知参数个数与极大似然估计)** @260
+
+将 $p_{i\cdot}$ 和 $p_{\cdot j}$ 视为参数，由 (6.5.3) 可知独立的未知参数为 $s+r-2$ 个。因此检验问题变成理论分布含有未知参数的情形。若 $H_0$ 成立，则似然函数为$$ L=c\prod_{i=1}^r\prod_{j=1}^s(p_{i\cdot}p_{\cdot j})^{n_{ij}}=c\left(\prod_{i=1}^rp_{i\cdot}^{n_{i\cdot}}\right)\left(\prod_{j=1}^sp_{\cdot j}^{n_{\cdot j}}\right), $$其中 $c=n!\Big/\left(\prod\limits_i\prod\limits_j n_{ij}!\right)$。取对数得 $\log L$，并在约束条件 (6.5.3) 下求极值，可求得 $p_{i\cdot}$ 和 $p_{\cdot j}$ 的 MLE 为$$ \hat p_{i\cdot}^*=\frac{n_{i\cdot}}{n},\quad i=1,2,\cdots,r;\qquad \hat p_{\cdot j}^*=\frac{n_{\cdot j}}{n},\quad j=1,2,\cdots,s. $$
+
+**命题 (独立性检验的 $\chi^2$ 统计量)** @260
+
+算出 $\chi^2$ 统计量之值$$ K_n^*=\sum_{i=1}^r\sum_{j=1}^s\frac{(n_{ij}-n\hat p_{i\cdot}^*\hat p_{\cdot j}^*)^2}{n\hat p_{i\cdot}^*\hat p_{\cdot j}^*}=n\sum_{i=1}^r\sum_{j=1}^s\frac{(n_{ij}-n_{i\cdot}n_{\cdot j}/n)^2}{n_{i\cdot}n_{\cdot j}}=n\left(\sum_{i=1}^r\sum_{j=1}^s\frac{n_{ij}^2}{n_{i\cdot}n_{\cdot j}}-1\right). \tag{6.5.4} $$由定理 6.4.2 可知，当 $H_0$ 成立且 $n\to\infty$ 时有$$ K_n^*\xrightarrow{\mathscr{L}}\chi^2_{rs-1-(r+s-2)}=\chi^2_{(r-1)(s-1)}. $$对检验水平 $\alpha$，查表求出 $\chi^2_{(r-1)(s-1)}(\alpha)$，得水平近似为 $\alpha$ 的检验：$$ \text{若 } K_n^*>\chi^2_{(r-1)(s-1)}(\alpha) \text{ 时，否定 } H_0,\text{ 否则就接受 } H_0. \tag{6.5.5} $$若记 $k_0^*$ 为由样本算得 $K_n^*$ 的具体值，则检验的拟合优度为$$ p(k_0^*)=P(K_n^*\ge k_0^*\mid H_0)\approx P(\chi^2_{(r-1)(s-1)}\ge k_0^*), $$对给定的检验水平 $\alpha$，当 $p(k_0^*)<\alpha$ 时否定 $H_0$，当 $p(k_0^*)\ge\alpha$ 时接受 $H_0$。
+
+**注 6.5.1 ($2\times2$ 表的简化公式)** @260
+
+在 $r=s=2$ 这个特例情形，即 $2\times2$ 列联表情形，简单的代数计算可证明，式 (6.5.4) 可简化为$$ K_n^*=\frac{n(n_{11}n_{22}-n_{12}n_{21})^2}{n_{1\cdot}n_{2\cdot}n_{\cdot1}n_{\cdot2}}. \tag{6.5.6} $$
+
+**注 (连续指标与多重列联表)** @261
+
+指标也可能是连续取值，而不是分成 $n$ 个离散的级别。例如 $A$ 指标是一个人每日的运动量，$B$ 指标是其体重，这时类似于式 (6.4.8)，可以把指标的取值范围分成若干个区间，然后按离散型的情形处理。所考虑的指标也可以多于 $2$，这时每个个体按 $3$ 个或 $3$ 个以上属性进行分类，就会有三重（亦称三维）或三重以上列联表，统称为多重列联表。多重列联表独立性的检验方法与二重列联表是类似的，只是更复杂一些。
+
+**例 6.5.1 (色盲是否与性别有关)** @261
+
+为研究色盲是否与性别有关，调查 1000 人，结果见表 6.5.3。
+
+| | 男 | 女 | $\sum$ || --- | --- | --- | --- || 正常 | 442 | 514 | 956 || 色盲 | 38 | 6 | 44 || $\sum$ | 480 | 520 | 1000 |
+
+问色盲是否与性别有关（$\alpha=0.01$）。
 
 #### 6.5.2 列联表中的齐一性检验 @261
 
-若从 $r$ 个总体分别抽取独立样本，观察同一分类变量的 $s$ 个类别频数，可用 $r\times s$ 列联表检验各总体的类别分布是否相同。原假设为$$ H_0:p_{1j}=p_{2j}=\cdots=p_{rj},\qquad j=1,\ldots,s. $$在原假设下，第 $i$ 行第 $j$ 列的期望频数仍由行、列边际频数给出：$$ e_{ij}=\frac{n_{i\cdot}n_{\cdot j}}{n}. $$可使用同一 Pearson 统计量 $X^2=\sum_{i,j}(n_{ij}-e_{ij})^2/e_{ij}$，其渐近自由度为 $(r-1)(s-1)$。齐一性检验与独立性检验的计算形式相同，差别在于抽样设计和所检验的统计问题不同。
+#### 1 . 问题的提法 @261
 
-### 6.6 其他的非参数检验方法（p265–271）
+**定义 (齐一性检验)** @261
 
-本节介绍总体分布检验及正态性检验中的若干方法，包括 Kolmogorov 检验、W 检验和 D 检验。与 Pearson $\chi^2$ 检验相比，这些方法可直接利用样本的次序统计量或经验分布函数。
+设有 $r$ 个生产同一产品的工厂，产品分为 $s$ 个等级。第 $i$ 个工厂的 $j$ 等品率为 $p_i(j)$，$j=1,2,\cdots,s$；$i=1,2,\cdots,r$。「$r$ 个工厂产品质量相同」理解为等级品率都相同。于是「$r$ 个工厂产品质量齐一」这个假设可表示为$$ H_0:\ p_1(j)=p_2(j)=\cdots=p_r(j),\qquad j=1,2,\cdots,s. \tag{6.5.7} $$现从第 $i$ 个工厂的产品中抽出 $n_{i\cdot}$ 个，记录其中的 $j$ 等品有 $n_{ij}$ 个，$j=1,2,\cdots,s$；$i=1,2,\cdots,r$，要依据观察结果 $n_{ij}$ 检验假设 (6.5.7)。
 
-#### 6.6.1 Kolmogorov检验 @265
+**注 (齐一性检验的一般形式)** @262
 
-**注 (Kolmogorov检验)** @265
+把这个问题一般化：设有 $r$ 个总体 $X^{(1)},\cdots,X^{(r)}$，它们可能的取值都相同，为 $a_1,\cdots,a_s$，且第 $i$ 个总体 $X^{(i)}$ 取值为 $a_j$ 的概率记为 $p_i(j)$，$j=1,2,\cdots,s$；$i=1,2,\cdots,r$，则要求检验假设「这 $r$ 个总体具有相同分布」，可写成 (6.5.7) 的形式。从第 $i$ 个总体中抽取大小为 $n_{i\cdot}$ 的样本，其中取值为 $a_j$ 的有 $n_{ij}$ 个，$j=1,\cdots,s$；$i=1,\cdots,r$，可得表 6.5.4。此表与表 6.5.2 完全相似，因此也称为 $r\times s$ 列联表。但要注意二者有一显著的不同：在表 6.5.4 中诸 $n_{i\cdot}$ 是事先选定之数，它没有随机性；而表 6.5.2 中它与抽样结果有关，因而 $n_{i\cdot}$ 是随机的。
 
-设 $X_1,\ldots,X_n$ 是来自连续分布 $F(x)$ 的简单随机样本，检验$$ H_0:F(x)=F_0(x). $$样本经验分布函数为$$ F_n(x)=\begin{cases} 0,&x<X_{(1)},\\ k/n,&X_{(k)}\le x<X_{(k+1)},\quad k=1,\ldots,n-1,\\ 1,&x\ge X_{(n)}. \end{cases} $$Kolmogorov 统计量定义为经验分布函数与假设分布函数之间的最大绝对偏差：$$ D_n=\sup_{-\infty<x<\infty}|F_n(x)-F_0(x)|. $$在 $H_0$ 成立时，$D_n$ 的分布不依赖于 $F_0$ 的具体形式，可据其临界值进行检验。若 $D_n$ 大于给定显著性水平对应的临界值，则拒绝 $H_0$。
+#### 2 . 检验的制定 @262
 
-计算时可利用次序统计量 $X_{(1)}\le\cdots\le X_{(n)}$，比较 $F_0(X_{(i)})$ 与经验分布函数在跳跃点前后的值，取最大偏差。该检验主要适用于完全指定的连续分布；若参数由样本估计，临界分布通常需要调整。
+**命题 (分布完全已知时的检验)** @262
+
+若分布完全已知，即$$ p_1(j)=\cdots=p_r(j)=p_j^0,\qquad j=1,2,\cdots,s, $$而 $p_1^0,\cdots,p_s^0$ 皆已知且满足 $\sum\limits_{j=1}^sp_j^0=1$，这时$$ K=K_n=\sum_{i=1}^r\sum_{j=1}^s\frac{(n_{ij}-n_{i\cdot}p_j^0)^2}{n_{i\cdot}p_j^0}, $$则由定理 6.4.1 可知，当 $H_0$ 成立且 $n_{i\cdot}\to\infty$（$i=1,\cdots,r$）时有$$ K_n\xrightarrow{\mathscr{L}}\chi^2_{(s-1)r}. $$检验问题 (6.5.7) 的水平近似为 $\alpha$ 的检验为$$ \text{当 } K>\chi^2_{(s-1)r}(\alpha) \text{ 时否定 } H_0,\text{ 否则接受 } H_0. \tag{6.5.8} $$也可计算检验的拟合优度 $p(k_0)=P(K\ge k_0\mid H_0)\approx P(\chi^2_{(s-1)r}\ge k_0)$，按拟合优度 $p(k_0)$ 的大小作出结论，此处 $k_0$ 是由样本算得 $K$ 的具体值。
+
+**命题 (分布含未知参数时的检验)** @263
+
+若分布未知，即$$ p_1(j)=\cdots=p_r(j)=p_j,\qquad j=1,2,\cdots,s, $$而 $p_1,\cdots,p_s$ 皆未知。这时首先对 $p_1,\cdots,p_s$ 求出其 MLE：若 $H_0$ 成立，似然函数为$$ L=c\cdot p_1^{n_{\cdot1}}p_2^{n_{\cdot2}}\cdots p_s^{n_{\cdot s}},\qquad \sum_{j=1}^sp_j=1. $$通过 $\dfrac{\partial\log L}{\partial p_j}=0$，$j=1,2,\cdots,s$，可解得$$ \hat p_j^*=\frac{n_{\cdot j}}{n},\qquad j=1,2,\cdots,s. $$算出$$ \hat K_{ni}^*=\sum_{j=1}^s\frac{(n_{ij}-n_{i\cdot}\hat p_j^*)^2}{n_{i\cdot}\hat p_j^*}=n\sum_{j=1}^s\frac{(n_{ij}-n_{i\cdot}n_{\cdot j}/n)^2}{n_{i\cdot}n_{\cdot j}},\qquad i=1,\cdots,r, $$故总的 $\hat K_n^*$ 为$$ \hat K^*=\hat K_n^*=\sum_{i=1}^r\hat K_{ni}^*=n\sum_{i=1}^r\sum_{j=1}^s\frac{(n_{ij}-n_{i\cdot}n_{\cdot j}/n)^2}{n_{i\cdot}n_{\cdot j}}=n\left(\sum_{i=1}^r\sum_{j=1}^s\frac{n_{ij}^2}{n_{i\cdot}n_{\cdot j}}-1\right). \tag{6.5.9} $$在齐一性问题中，第 $i$ 个总体中抽取的样本 $n_{i\cdot}$ 是事先给定的，它没有随机性；而在独立性问题中 $n_{i\cdot}$ 并未事先指定，是随机变量。有了这个重要差别，定理 6.4.2 就不能直接用于齐一性检验问题，必须从头研究 $\hat K_n^*$ 的分布。经过复杂的论证可以证明：在齐一性问题中若假设 (6.5.7) 成立，则当 $n_{i\cdot}\to\infty$（$i=1,2,\cdots,r$）时，$\hat K_n^*$ 的极限分布仍为 $\chi^2_{(r-1)(s-1)}$。故检验问题 (6.5.7) 的水平近似为 $\alpha$ 的检验为$$ \text{当 } \hat K^*>\chi^2_{(r-1)(s-1)}(\alpha) \text{ 时否定 } H_0,\text{ 否则就接受 } H_0. \tag{6.5.10} $$若记 $\hat k^*$ 为由样本算得 $\hat K^*$ 的具体值，则检验的拟合优度为$$ p(\hat k^*)=P(\hat K^*\ge\hat k^*\mid H_0)\approx P(\chi^2_{(r-1)(s-1)}\ge\hat k^*), $$对给定的检验水平 $\alpha$，当 $p(\hat k^*)<\alpha$ 时否定 $H_0$，当 $p(\hat k^*)\ge\alpha$ 时接受 $H_0$。
+
+**注 (齐一性与独立性检验的异同)** @264
+
+齐一性和独立性检验虽然在计算方法上是一样的，但所依据的统计模型和极限定理是有差别的。
+
+若指标取值不是离散的而是连续的，若记 $F_i$ 为第 $i$ 个总体中指标的分布，则式 (6.5.7) 可写成$$ H_0:\ F_1\equiv F_2\equiv\cdots\equiv F_r. $$这种问题称为**多样本问题**，有多种检验方法，$\chi^2$ 方法是其中一种。为此，像式 (6.4.8) 那样把指标的值域分组以实现离散化，并将 $n_{ij}$ 定义为第 $i$ 个总体所抽出的样本中、其指标值落在 $I_j$ 内的个数，然后用列联表的方式去处理。
+
+**例 6.5.2 (三个班次产品质量是否齐一)** @264
+
+设一工厂分三班生产，产品分成 $1,2,\cdots,6$ 等 $6$ 个等级。要检验三个班产品质量是否相同。为此在甲、乙和丙三班中分别抽取 $83$、$95$ 和 $83$ 个产品来检查，结果见表 6.5.5（取 $\alpha=0.01$）。
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | $\sum$ || --- | --- | --- | --- | --- | --- | --- | --- || 甲 | 11 | 23 | 8 | 5 | 18 | 18 | 83 || 乙 | 17 | 29 | 10 | 17 | 7 | 15 | 95 || 丙 | 6 | 21 | 8 | 24 | 15 | 9 | 83 || $\sum$ | 34 | 73 | 26 | 46 | 40 | 42 | 261 |
+
+### 6.6 其他的非参数检验方法（p265–272）
+
+关于总体分布的检验，除了 Pearson 的 $\chi^2$ 检验方法外，柯尔莫哥洛夫在 1933 年还提出了一种检验方法。关于多样本检验问题（即检验多组样本是否来自同一总体），除了 6.5 节列联表中的齐一性问题，还有两个总体情形下的斯米尔诺夫检验。检验一组样本是否服从正态分布在应用上也有十分重要的意义，除 Pearson $\chi^2$ 检验或柯尔莫哥洛夫检验外，本节还要介绍关于总体分布正态性的 $W$ 检验和 $D$ 检验。
+
+#### 6.6.1 柯尔莫哥洛夫检验 @265
+
+**定义 (经验分布函数与柯氏距离)** @265
+
+设 r.v. $X$ 的分布函数 $F(x)$ 未知，$X_1,\cdots,X_n$ 为从 $F$ 中抽取的简单随机样本，$F_0(x)$ 为给定的某个分布函数。要研究检验问题$$ H_0:\ F(x)=F_0(x). \tag{6.6.1} $$从样本出发求出 $F(x)$ 的经验分布函数$$ F_n(x)=\begin{cases} 0, & x\le X_{(1)},\\ \dfrac{k}{n}, & X_{(k)}<x\le X_{(k+1)},\quad k=1,2,\cdots,n-1,\\ 1, & x>X_{(n)}, \end{cases} \tag{6.6.2} $$其中 $X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)}$ 是样本的次序统计量。令检验统计量为$$ D_n=\sup_{-\infty<x<+\infty}|F_n(x)-F_0(x)|, \tag{6.6.3} $$$D_n$ 常称为 $F_n$ 与 $F_0$ 之间的**柯氏距离**。
+
+**注 (由 Glivenko–Cantelli 定理看检验的合理性)** @265
+
+由定理 1.3.1（Glivenko–Cantelli 定理）可知：如果 $H_0$ 成立，则 $P\left(\lim\limits_{n\to\infty}D_n=0\right)=1$。换言之，如果 $H_0$ 成立且 $n$ 较大，$D_n$ 的值倾向于取小值；如果 $D_n$ 的值太大，则倾向于否定 $H_0$。即检验可叙述为：当 $D_n\ge c$ 时否定 $H_0$，$c$ 为临界值，待定。
+
+**定义 (柯氏拟合优度)** @266
+
+在有了具体样本后，计算出 $D_n$ 的具体值 $D_0$，则概率$$ p(D_0)=P(D_n>D_0\mid H_0) \tag{6.6.4} $$就是在柯氏距离下，样本 $X_1,\cdots,X_n$ 与理论分布 $F_0(x)$ 的拟合优度。若指定一个阈值 $\alpha$（亦称检验水平），则需定出一个常数 $D_{n,\alpha}$，使得$$ p(D_{n,\alpha})=P(D_n>D_{n,\alpha}\mid H_0)=\alpha, \tag{6.6.5} $$则当 $D_n>D_{n,\alpha}$ 时否定 $H_0$，不然就接受 $H_0$，这就是柯氏拟合优度检验。当 $n$ 较小时，$D_{n,\alpha}$ 已制成表，见附表 13。
+
+**定理 6.6.1 (柯尔莫哥洛夫)** @266
+
+若理论分布 $F_0(x)$ 在 $-\infty<x<+\infty$ 处处连续，则当原假设 $H_0$ 成立时有$$ \lim_{n\to\infty}P\left(D_n\le\frac{\lambda}{\sqrt n}\right)=K(\lambda)= \begin{cases} \sum\limits_{k=-\infty}^{\infty}(-1)^ke^{-2k^2\lambda^2}, & \lambda>0,\\[4pt] 0, & \lambda\le0. \end{cases} \tag{6.6.6} $$
+
+**命题 (临界值 $D_{n,\alpha}$ 的近似求法)** @266
+
+由定理 6.6.1，在 $n$ 较大时可近似地决定检验的临界值 $D_{n,\alpha}=\lambda/\sqrt n$；当 $D_n>D_{n,\alpha}$ 时否定 $H_0$。一般当给定 $\alpha$ 时查附表 14 获得 $\lambda$，再由 $D_{n,\alpha}=\lambda/\sqrt n$ 求出临界值：例如 $\alpha=0.05$ 时，由 $K(\lambda)=1-\alpha=0.95$ 查得 $\lambda=1.358$，故 $D_{n,\alpha}=1.358/\sqrt n$；若 $\alpha=0.01$，由 $K(\lambda)=1-\alpha=0.99$ 查出 $\lambda=1.628$，故 $D_{n,\alpha}=1.628/\sqrt n$。
+
+**命题 (检验的步骤)** @266
+
+柯尔莫哥洛夫检验适用于理论分布 $F_0(x)$ 为完全已知的连续分布的情形。检验步骤如下：
+
+(1) 将样本观察值 $x_1,\cdots,x_n$ 按大小排列为 $x_{(1)}\le x_{(2)}\le\cdots\le x_{(n)}$；
+
+(2) 计算 $D_n$ 的值$$ D_n=\max_i\{\delta_i,\ i=1,2,\cdots,n\}, $$其中$$ \delta_i=\max\left\{\left|F_0(x_{(i)})-\frac{i-1}{n}\right|,\ \left|F_0(x_{(i)})-\frac{i}{n}\right|\right\},\qquad i=1,2,\cdots,n; \tag{6.6.7} $$
+
+(3) 给出检验水平 $\alpha$：在 $n\le100$ 时查附表 13，在 $n>100$ 时查附表 14，得到检验的临界值 $D_{n,\alpha}$；
+
+(4) 若 $D_n>D_{n,\alpha}$ 则否定 $H_0$，认为数据与已知的理论分布 $F_0(x)$ 不符；若 $D_n\le D_{n,\alpha}$ 则不足以否定 $H_0$。
+
+**注 ($\delta_i$ 只须在次序统计量处计算)** @267
+
+$\delta_i$ 由式 (6.6.7) 计算的理由是：由于 $F_0(x)$ 是单调非降函数，$F_n(x)$ 是单调非降的阶梯函数，所以偏差 $|F_n(x)-F_0(x)|$ 的上确界可在 $n$ 个点 $x_{(i)}$ 处找到。因此 $\delta_i$（$i=1,2,\cdots,n$）可由式 (6.6.7) 获得。
+
+**例 6.6.1 (10 个数是否来自 $U(0,1)$)** @267
+
+在水平 $0.10$ 下，是否可以认为下列 10 个数：$$ 0.034,\ 0.0437,\ 0.863,\ 0.964,\ 0.366,\ 0.469,\ 0.637,\ 0.632,\ 0.804,\ 0.261 $$是来自均匀分布 $U(0,1)$ 的随机数（取 $\alpha=0.10$）。
+
+**注 (与 Pearson $\chi^2$ 检验的比较)** @267
+
+在总体 $X$ 为一维且理论分布为完全已知的连续分布时，柯尔莫哥洛夫检验优于 $\chi^2$ 检验。这是因为：① Pearson $\chi^2$ 统计量之值依赖于把 $(-\infty,+\infty)$ 分为 $r$ 个区间的具体分法，包括 $r$ 的选取和区间的位置，柯氏距离 $\sup|F_n-F_0|$ 则没有这个依赖性；② 一般说来柯氏方法鉴别力强，也就是说，在 $F_0$ 不是总体 $X$ 的分布时，用柯氏检验法较容易发现。
+
+另一方面，Pearson $\chi^2$ 检验也有它的优点：① 当总体 $X$ 是多维时，处理方法与一维一样，极限分布的形式也与维数无关；② 尤其重要的是，对于理论分布包含未知参数时，$\chi^2$ 检验容易处理，但柯氏方法处理起来很难。
 
 #### 6.6.2 斯米尔诺夫检验 @268
 
-设 $X_{11},\ldots,X_{1n_1}$ 与 $X_{21},\ldots,X_{2n_2}$ 分别来自两个连续分布 $F_1$ 与 $F_2$ 的独立简单随机样本，检验$$ H_0:F_1(x)=F_2(x),\qquad -\infty<x<+\infty. $$记两组样本的经验分布函数为 $F_{1n_1}(x)$、$F_{2n_2}(x)$，定义单侧和双侧统计量$$ D^+_{n_1,n_2}=\sup_x\{F_{1n_1}(x)-F_{2n_2}(x)\},\qquad D_{n_1,n_2}=\sup_x|F_{1n_1}(x)-F_{2n_2}(x)|. $$在原假设下，适当标准化后的统计量有与共同分布无关的极限分布。通过临界值可检验两总体分布是否相同，也可构造单侧分布比较检验。
+**定义 (单边与双边斯米尔诺夫统计量)** @268
 
-#### 6.6.3 正态性检验 @269
+设 $X_{i1},\cdots,X_{in_i}$ 为抽自具有一维连续分布总体 $F_i$ 的简单随机样本，$i=1,2$，且合样本独立。设 $F_1(x)$，$F_2(x)$ 是未知的两个连续函数。考虑检验问题$$ H_0:\ F_1(x)=F_2(x),\qquad -\infty<x<+\infty. \tag{6.6.8} $$设 $F_{1n_1}(x)$ 和 $F_{2n_2}(x)$ 分别记这两组样本的经验分布函数，令$$ D_{n_1,n_2}^+=\sup_{-\infty<x<+\infty}\left(F_{1n_1}(x)-F_{2n_2}(x)\right), $$$$ D_{n_1,n_2}=\sup_{-\infty<x<+\infty}\left|F_{1n_1}(x)-F_{2n_2}(x)\right|, $$$D_{n_1,n_2}^+$ 和 $D_{n_1,n_2}$ 分别称为单边和双边的**斯米尔诺夫检验统计量**。
 
-实际问题中常需检验总体是否服从正态分布。小样本时，Pearson $\chi^2$ 检验通常需要分组，检验结果可能受分组方式影响；正态性 W 检验和 D 检验针对正态分布构造，可用于检验$$ H_0:X\sim N(\mu,\sigma^2) \quad\text{对}\quad H_1:X\text{ 不服从正态分布}. $$书中以 W 检验（Wilk 检验）和样本统计量与正态分布理论分位数的拟合为例，介绍正态性检验的构造。其统计量的临界值随样本量变化，应依据相应表格判定。
+**定理 6.6.2 (斯米尔诺夫)** @268
+
+设原假设 (6.6.8) 成立，则有$$ \lim_{\substack{n_1\to\infty\\ n_2\to\infty}}P\left(\sqrt{\frac{n_1n_2}{n_1+n_2}}D_{n_1,n_2}^+\le x\right)= \begin{cases} 1-e^{-2x^2}, & x>0,\\ 0, & x\le0, \end{cases} $$$$ \lim_{\substack{n_1\to\infty\\ n_2\to\infty}}P\left(\sqrt{\frac{n_1n_2}{n_1+n_2}}D_{n_1,n_2}\le x\right)=K(x), $$其中 $K(x)$ 与式 (6.6.6) 同。
+
+**命题 (斯米尔诺夫检验)** @268
+
+若要检验的原假设是式 (6.6.8)，取 $D_{n_1,n_2}$ 作为检验统计量，则当 $D_{n_1,n_2}>D_{n_1,n_2;\alpha}$ 时否定 $H_0$。临界值$$ D_{n_1,n_2;\alpha}=\frac{\lambda}{\sqrt{n_1n_2/(n_1+n_2)}}, $$其中 $\lambda$ 的值可由附表 14 查出。这就是斯米尔诺夫检验。
+
+若假设检验问题为$$ H_0:\ F_1(x)\le F_2(x)\leftrightarrow H_1:\ F_1(x)>F_2(x),\qquad x\in(-\infty,\infty), $$则用 $D_{n_1,n_2}^+$ 作为检验统计量。
+
+#### *6.6.3 正态性检验 @269
+
+**注 (为什么单独讨论正态性检验)** @269
+
+在实际工作中常常要检验一个随机变量是否服从正态分布，这称为**正态性检验**。前面介绍的 Pearson $\chi^2$ 检验、柯氏检验法等当然可以使用，但这类方法是通用的、适用面广，因而针对性不强；它们都没有充分利用原假设成立时的信息，检验功效不高。对正态分布往往可以找到针对这类特定分布功效较高的检验。下面介绍两种基于次序统计量的正态性检验：小样本的 $W$ 检验和大样本（$50<n\le1000$）的 $D$ 检验，它们可以克服上述缺点，提高检验的功效。这两个方法已被列入我国统计方法的国家标准 GB 4882–85 之中。
+
+#### 1 . W 检验（Wilk 检验） @269
+
+**定义 (次序统计量的直线模型)** @269
+
+考虑检验问题$$ H_0:\ X \text{ 服从正态分布}\leftrightarrow H_1:\ X \text{ 不服从正态分布}. \tag{6.6.9} $$设 $X_1,\cdots,X_n$ 为来自正态总体 $X\sim N(\mu,\sigma^2)$ 的样本，$X_{(1)}\le\cdots\le X_{(n)}$ 为其次序统计量。设 $Y_i=(X_i-\mu)/\sigma$，$i=1,2,\cdots,n$，则 $Y_1,\cdots,Y_n$ i.i.d. $\sim N(0,1)$。令$$ Y_{(i)}=\frac{X_{(i)}-\mu}{\sigma},\qquad e_i=X_{(i)}-E(X_{(i)}),\qquad m_i=E(Y_{(i)}),\quad i=1,2,\cdots,n. $$注意 $m_1,\cdots,m_n$ 是与 $\mu,\sigma^2$ 无关的确定的数。显然有$$ X_{(i)}=\mu+\sigma m_i+e_i,\qquad i=1,2,\cdots,n, \tag{6.6.10} $$其中 $\boldsymbol e=(e_1,\cdots,e_n)'$ 是均值为 $0$、协方差阵为 $V$ 的 $n$ 维向量。
+
+**命题 (相关系数平方 $R^2$ 与线性关系的判别)** @269
+
+作直角坐标系，横轴表示 $X_{(i)}$，纵轴表示 $m_i$。由 (6.6.10) 可见，在这个坐标系中 $(X_{(1)},m_1),(X_{(2)},m_2),\cdots,(X_{(n)},m_n)$ 应该大致成一条直线，微小的差别是由随机误差 $e_i$ 造成的。判别 $n$ 个点是否近似在一条直线上，可以计算 $\boldsymbol X=(X_{(1)},\cdots,X_{(n)})'$ 和 $\boldsymbol m=(m_1,\cdots,m_n)'$ 之间的相关系数 $R$：$$ R^2=\frac{\left(\sum\limits_{i=1}^n(X_{(i)}-\bar X)(m_i-\bar m)\right)^2}{\sum\limits_{i=1}^n(X_{(i)}-\bar X)^2\sum\limits_{i=1}^n(m_i-\bar m)^2}. $$显然 $0\le R^2\le1$，$R^2$ 越接近 $1$，$\boldsymbol X$ 与 $\boldsymbol m$ 的线性关系越明显。因此当 $H_0$ 成立、诸 $X_i$ 服从 $N(\mu,\sigma^2)$ 时，$R^2$ 接近 $1$。可见当 $R^2<c$（$c$ 为较小的正数，待定）时倾向于否定 $H_0$。
+
+**命题 ($m_i$ 的对称性与 $R^2$ 的简化)** @270
+
+由于 $N(0,1)$ 是对称分布，所以 $(Y_{(1)},\cdots,Y_{(n)})$ 与 $(-Y_{(n)},\cdots,-Y_{(1)})$ 有相同的联合分布，从而 $Y_{(k)}$ 与 $-Y_{(n+1-k)}$ 同分布，故$$ m_k=-m_{n+1-k},\quad k=1,\cdots,n,\qquad \bar m=\sum_{i=1}^nm_i/n=0, $$于是$$ R^2=\frac{\left(\sum\limits_{i=1}^nm_iX_{(i)}\right)^2}{\sum\limits_{i=1}^n(X_{(i)}-\bar X)^2\sum\limits_{i=1}^nm_i^2}=\frac{\left[\sum\limits_{i=1}^{[n/2]}b_i(X_{(n+1-i)}-X_{(i)})\right]^2}{\sum\limits_{i=1}^n(X_{(i)}-\bar X)^2}, \tag{6.6.11} $$其中 $b_i=m_{n+1-i}/\|m\|$，此处 $\|m\|^2=\sum\limits_{i=1}^nm_i^2$。因此 $W=R^2$ 可作为检验统计量。
+
+**定义 (Shapiro–Wilk 统计量)** @270
+
+夏皮洛（Shapiro）和威尔克（Wilk）对式 (6.6.11) 作了修正，得到检验统计量$$ W=\frac{\left\{\sum\limits_{i=1}^{[n/2]}a_i(X_{(n+1-i)}-X_{(i)})\right\}^2}{\sum\limits_{i=1}^n(X_{(i)}-\bar X)^2}. \tag{6.6.12} $$在 $n\le50$ 时，$\{a_i:\ i\le[n/2]\}$ 的值已制成表，详见附表 15。式 (6.6.12) 可以用来简化统计量 $W$ 的计算。
+
+**命题 ($W$ 的零分布与否定域)** @270
+
+检验统计量 $W$ 的一个重要性质是：在正态假设 $H_0$ 成立时，$W$ 的分布仅与样本容量 $n$ 有关。因而在讨论有关统计量 $W$ 的问题时无妨假定样本来自 $N(0,1)$ 分布。
+
+$W$ 是 $n$ 个数对之间的相关系数的平方，因此 $0\le W\le1$。在正态假设 $H_0$ 下，这 $n$ 个数对之间基本上存在线性关系，故 $W$ 取值应接近于 $1$。因此，给定检验水平 $\alpha$ 后，检验问题 (6.6.9) 的 $W$ 检验是$$ \text{当 } W\le W_\alpha \text{ 时否定 } H_0,\text{ 否则接受 } H_0, \tag{6.6.13} $$其中 $W$ 按式 (6.6.12) 计算，临界值 $W_\alpha$ 可由附表 16 查出。附表 16 是根据 $W$ 的分布仅与样本容量 $n$ 有关这一性质、利用随机模拟法编制而成的。
+
+**例 6.6.2 (煤灰砖抗压强度是否服从正态分布)** @270
+
+为了检验一批煤灰砖中各块砖的抗压强度是否服从正态分布，从中随机取 10 块测得抗压强度（由小到大排列）为$$ 57,\ 66,\ 74,\ 77,\ 81,\ 87,\ 91,\ 95,\ 97,\ 109. $$试检验这些数据是否与正态分布相符（$\alpha=0.05$）。
+
+#### 2 . D 检验 @271
+
+**定义 (D 统计量)** @271
+
+检验问题和样本仍如 $W$ 检验中所述。$W$ 检验是有效的，可惜它只适用于样本容量 $3\le n\le50$ 的样本；当 $n>50$ 时很难计算附表 15 中相应的值。为此人们提出了 $D$ 检验：达戈斯蒂诺（D'Agostino）建议在 $n>50$ 时用$$ D=\sum_{i=1}^n\left(i-\frac{n+1}{2}\right)X_{(i)}\bigg/\left[n^3\sum_{i=1}^n(X_i-\bar X)^2\right]^{1/2} \tag{6.6.14} $$作为检验统计量，由此导出的检验方法称为 $D$ 检验。
+
+**命题 ($D$ 的矩与标准化)** @271
+
+在正态假设 $H_0$ 成立时，$D$ 的分布仅与样本容量 $n$ 有关，且$$ E(D)\approx0.28209479,\qquad \sqrt{\operatorname{Var}(D)}\approx\frac{0.02998598}{\sqrt n}, $$其中 $\operatorname{Var}(D)$ 表示 $D$ 的方差。将 $D$ 标准化得$$ Y=\frac{\sqrt n\,(D-0.28209479)}{0.02998598}, $$则当正态性假定 $H_0$ 成立且 $n\to\infty$ 时有 $Y\xrightarrow{\mathscr{L}}N(0,1)$。
+
+**命题 ($D$ 检验的否定域)** @272
+
+统计量 $Y$ 趋向于标准正态分布的速度很慢，以致 $n=1000$ 时 $Y$ 的分布与标准正态分布仍有不可忽略的偏差，故 D'Agostino 用随机模拟法获得 $Y$ 的分位数（见附表 17）。大量模拟表明，在 $H_0$ 成立时 $Y$ 的值集中在零左右，在正态性假定不成立时 $Y$ 的值不是偏小就是偏大。因此检验问题 (6.6.9) 水平为 $\alpha$ 的 $D$ 检验是$$ \text{当 } Y\le Y_{\alpha/2} \text{ 或 } Y\ge Y_{1-\alpha/2} \text{ 时，否定 } H_0;\text{ 否则就接受 } H_0, \tag{6.6.15} $$其中 $Y_{\alpha/2}$ 和 $Y_{1-\alpha/2}$ 分别是 $Y$ 的 $\alpha/2$ 和 $1-\alpha/2$ 分位数，其值可从附表 17 查出。
+
+**注 6.6.1 (正态概率纸检验法)** @272
+
+用正态概率纸检验正态性是简便易行的方法，所以不少实际工作者喜欢使用这个方法。但是，由于这种方法靠的是人的视觉，不少场合下得出的结论会因人而异，是一种定性的方法。因此，在可能的情形下应尽量采用定量的方法，如前面介绍的 $W$ 检验和 $D$ 检验方法来克服这一缺点。用正态概率纸检验正态性的具体步骤如下：
+
+(1) 把从总体中获得的容量为 $n$ 的样本按大小排列成次序统计量$$ x_{(1)}\le x_{(2)}\le\cdots\le x_{(n)}. $$
+
+(2) 将数对 $(x_{(i)},i/(n+1))$（$i=1,\cdots,n$）点在正态概率纸上。
+
+(3) 目测这些点的位置，看它们是否近似成一条直线。如果这些点与直线偏离较小，则接受正态性假设，否则就拒绝正态性假设。
+
+现在统计软件的使用已很方便。可以用统计软件（如 R）将数据输入计算机后作出正态性检验的 Q-Q 图，如果 Q-Q 图上的点近似在一条直线附近，则可认为样本来自正态总体。
 
 ## 第7章 Bayes方法和统计决策理论
 
@@ -1860,6 +2458,6 @@ Bayes 点估计的精度可用后验均方误差（PMSE）衡量。对估计量 
 
 **例 7.6.2 (二项分布参数的 Minimax 估计可容许)** @323
 
-设随机变量 $X\sim b(n,\theta)$，$\theta\sim \mathrm{Be}(a,b)$，损失函数 $L(d,\theta)=(d-\theta)^2$。证明参数 $\theta$ 的 Minimax 估计$$\delta_{\sqrt n/2,\sqrt n/2}(x)=\frac{x+\sqrt n/2}{n+\sqrt n} \tag{7.6.3}$$是可容许的。
+设随机变量 $X\sim b(n,\theta)$，$\theta\sim \mathrm{Be}(a,b)$，损失函数 $L(d,\theta)=(d-\theta)^2$。试证参数 $\theta$ 的 Minimax 估计$$\delta_{\sqrt n/2,\sqrt n/2}(x)=\frac{x+\sqrt n/2}{n+\sqrt n} \tag{7.6.3}$$是可容许的。
 
 > 本书尚未录入习题。
