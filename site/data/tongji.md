@@ -1116,223 +1116,791 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 
 #### 3.1.1 参数估计问题 @70
 
-数理统计的任务是用样本推断总体。参数估计是统计推断的重要形式：设总体分布属于参数分布族 $\mathcal F=\{f(x,\theta):\theta\in\Theta\}$，其中分布形式已知而参数 $\theta$ 未知，给定来自总体的简单随机样本 $X_1,\ldots,X_n$，希望利用样本估计未知参数或其函数 $g(\theta)$。
+数理统计的任务是用样本推断总体。参数估计是统计推断的重要形式：设总体分布族 $\mathcal F=\{f(x,\theta),\ \theta\in\Theta\}$，$\Theta$ 为参数空间，$f(x,\theta)$ 的分布形式已知而参数 $\theta$ 未知；$X_1,\ldots,X_n$ 是从 $\mathcal F$ 中抽出的简单随机样本，要用样本对 $\theta$ 或其函数 $g(\theta)$ 作出估计。在参数分布族的场合，把参数理解为定义在参数空间 $\Theta$ 上的实值函数 $g(\theta)$，特例是 $g(\theta)=\theta$。例如 $X_1,\ldots,X_n$ i.i.d. $\sim N(\mu,\sigma^2)$，记 $\theta=(\mu,\sigma^2)$，用样本估计 $\mu$、$\sigma^2$ 或其函数 $g(\theta)=\mu/\sigma^2$，就是这类问题。
 
-若分布族本身未知，但总体均值、方差、中位数等特征量作为参数，也可将其视为非参数分布族下的参数估计问题。参数估计分为点估计与区间估计：点估计用一个样本函数给出参数的数值估计；区间估计用样本函数构成的区间估计参数的取值范围。本章主要讨论点估计。
+有时总体分布族 $\mathcal F=\{F\}$ 是非参数分布族，$F$ 的分布形式未知，但其均值、方差等都是刻画总体数字特征的数量，也都是参数。此时把参数理解为分布族 $\mathcal F$ 上的泛函 $g(F)$，如总体均值、方差或中位数，希望用样本对 $g(F)$ 作出估计，这也属于参数估计问题。例如从某城市居民中抽取一部分，对其年收入作调查，获得样本 $X_1,\ldots,X_n$，要对该城市居民的年人均收入作出估计。
+
+参数估计（parameter estimation）问题常有两类：点估计和区间估计。点估计就是用样本函数的一个具体数值去估计一个未知参数；区间估计就是用样本函数的两个值构成的区间去估计未知参数的取值范围。例如在某市居民年人均收入的调查中，估计其为 18250 元是一个点估计；估计其在 16350 元到 19850 元之间是一个区间估计。两者是互为补充的参数估计形式。本章主要讨论点估计，区间估计在第 4 章讨论。
 
 #### 3.1.2 点估计 @70
 
-**定义 3.1.1 (点估计)** @70
+**定义 3.1.1** @70
 
-设 $X=(X_1,\ldots,X_n)$ 为来自某总体的样本，$g(\theta)$ 是参数函数。以样本函数 $\hat g(X)$ 作为 $g(\theta)$ 的估计，称为点估计。
+设 $X=(X_1,\ldots,X_n)$ 为从某个总体中抽取的样本，$\hat g(X)=\hat g(X_1,\ldots,X_n)$ 是样本的函数，用 $\hat g(X)$ 作为 $g(\theta)$ 的估计，称为点估计（point estimation）。
 
-同一参数通常可构造多种点估计。例如，对总体均值可考虑样本均值、样本两端次序统计量的平均或样本中位数。要选择哪一种，需要先给出评价估计优劣的准则。
+本章将首先讨论点估计的方法。对同一个未知参数 $\theta$（为方便计，此处以 $g(\theta)=\theta$ 为例），估计量可以有很多。例如设 $X_1,\ldots,X_n$ 是取自某总体 $F\in\mathcal F$ 的一组简单样本，对此总体的均值 $\theta=E_F(X)$ 可以给出几个估计量$$ \hat\theta_1=\bar X=\frac1n(X_1+\cdots+X_n),\qquad \hat\theta_2=\frac12\left(X_{(1)}+X_{(n)}\right),\qquad \hat\theta_3=m_{1/2}, $$其中 $X_{(1)}$ 和 $X_{(n)}$ 为样本最小和最大次序统计量，$m_{1/2}$ 为样本中位数。还可给出其他的估计量。这就产生了一个问题：采用哪一个估计量作为 $\theta$ 的点估计较好？这涉及评价一个估计量优劣的标准问题。标准不同，回答也不同。在经典估计理论中，用来评价估计量好坏的标准有：无偏性、有效性、相合性和渐近正态性等。
 
 #### 3.1.3 点估计的优良性准则 @71
 
 #### 1 . 无偏性 @71
 
-无偏性要求估计量的期望等于被估计参数。
+在评价估计量好坏时，一般总希望估计量 $\hat\theta(X)$ 的平均值与 $\theta$ 越接近越好，即 $E(\hat\theta(X))-\theta$ 越小越好。由于 $\hat\theta(X)$ 是随机变量，其值有时比 $\theta$ 的真值大，有时小，希望 $\hat\theta(X)$ 在大量重复使用时，在平均意义下与 $\theta$ 的偏差很小。期望值 $E(\hat\theta(X))-\theta=0$ 时就得到无偏性的概念。将其一般化，用 $g(\theta)$ 代替 $\theta$，用 $\hat g(X)$ 代替 $\hat\theta(X)$，得到如下定义。
 
-**定义 3.1.2 (无偏估计)** @71
+**定义 3.1.2** @71
 
-若对一切 $\theta\in\Theta$，$$ E_\theta[\hat g(X)]=g(\theta), $$则称 $\hat g(X)$ 为 $g(\theta)$ 的无偏估计。若估计量的期望不等于目标参数，但当 $n\to\infty$ 时趋于目标参数，则称其渐近无偏。
+设 $X=(X_1,\ldots,X_n)$ 为从总体 $\{f(x,\theta),\ \theta\in\Theta\}$ 中抽取的样本，$g(\theta)$ 是定义于参数空间 $\Theta$ 上的已知函数，$\hat g(X)=\hat g(X_1,\ldots,X_n)$ 是 $g(\theta)$ 的一个估计量。如果$$ E_\theta(\hat g(X))=g(\theta),\qquad \theta\in\Theta, $$则称 $\hat g(X)$ 为 $g(\theta)$ 的一个无偏估计（unbiased estimation）。记 $\hat g(X)=\hat g_n(X)$，若 $E_\theta(\hat g_n(X))\neq g(\theta)$，但$$ \lim_{n\to\infty}E_\theta(\hat g_n(X))=g(\theta),\qquad \theta\in\Theta, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的渐近无偏估计（asymptotically unbiased estimation）。
 
-无偏性表示估计没有系统偏差。在大量独立重复使用时，平均估计值等于目标参数；它不意味着单次估计值必然接近参数，也不排除随机误差。
+无偏性的含义有两个。第一个含义是无系统偏差：$\hat g(X)$ 是随机变量，用它估计 $g(\theta)$ 时对某些样本偏低、对另一些偏高，无偏性表明这些正负偏差在概率上平均起来其值为 0。即无偏性相当于要求没有系统误差，而随机误差总是存在的，大量重复使用无偏估计量时正负相抵。
 
-**例 3.1.1.** 若 $X_1,\ldots,X_n$ 独立同分布，均值为 $\mu$、方差为 $\sigma^2$，则 $\bar X$ 是 $\mu$ 的无偏估计，样本方差$$ S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2 $$是 $\sigma^2$ 的无偏估计。
+第二个含义是：估计量大量重复使用时给出接近真值 $g(\theta)$ 的估计。设第 $i$ 次抽样的样本为 $X^{(i)}$，估计值为 $\hat g(X^{(i)})$，共作 $m$ 次，$X^{(1)},\ldots,X^{(m)}$ 独立同分布，若 $\hat g(X)$ 无偏，按大数定律有$$ P\left(\lim_{m\to\infty}\frac1m\sum_{i=1}^m\hat g(X^{(i)})=g(\theta)\right)=1. $$故尽管一次估计结果 $\hat g(X^{(i)})$ 不一定恰好等于 $g(\theta)$，多次估计的算术平均值可以任意接近 $g(\theta)$。若估计量只使用一次，无偏性这个概念就失去意义；在长期重复使用的场合，无偏性保证平均说来不吃亏。
+
+**例 3.1.1** @72
+
+设 $X_1,\ldots,X_n$ 是取自期望为 $\mu$、方差为 $\sigma^2$ 的总体的一个样本。试证样本均值 $\bar X$ 是 $\mu$ 的无偏估计，样本方差$$ S^2=\sum_{i=1}^n(X_i-\bar X)^2/(n-1) $$是 $\sigma^2$ 的无偏估计。
 
 #### 2 . 有效性 @73
 
-同一参数可能有多个无偏估计。比较其精度时，方差较小者通常更好。
+在应用中，同一个参数的无偏估计常常不止一个，选用哪一个更好？这就要讨论估计量的有效性（efficiency）。设 $\hat\theta_1$ 和 $\hat\theta_2$ 为 $\theta$ 的两个无偏估计，由无偏性可知它们的一阶原点矩相等，比较它们的二阶中心矩——方差，方差越小越好；从稳健的角度看，方差小意味着风险小、质量稳定。
 
-**定义 3.1.3 (有效估计)** @73
+**定义 3.1.3** @73
 
-设 $\hat g_1(X)$、$\hat g_2(X)$ 是 $g(\theta)$ 的两个无偏估计。若对所有 $\theta\in\Theta$，$$ D_\theta(\hat g_1(X))\le D_\theta(\hat g_2(X)), $$且至少对一个参数值严格不等，则称 $\hat g_1$ 比 $\hat g_2$ 有效。
+设 $\hat g_1(X)=\hat g_1(X_1,\ldots,X_n)$ 和 $\hat g_2(X)=\hat g_2(X_1,\ldots,X_n)$ 为 $g(\theta)$ 的两个不同无偏估计量，若$$ D_\theta(\hat g_1(X))\le D_\theta(\hat g_2(X)),\qquad \text{一切 }\theta\in\Theta, $$且至少存在一个 $\theta\in\Theta$ 使得严格不等号成立，则称估计量 $\hat g_1(X)$ 比 $\hat g_2(X)$ 有效。
 
-例如，若总体均值为 $\mu$、方差为 $\sigma^2$，则 $X_1$ 与 $\bar X$ 都是 $\mu$ 的无偏估计，但 $D(X_1)=\sigma^2$、$D(\bar X)=\sigma^2/n$，故当 $n>1$ 时样本均值更有效。
+由这个定义可以看出，在均值相等的条件下，方差越小的估计量越有效。例如 $X_1,\ldots,X_n$ 是取自总体 $F$ 的一个简单样本，设总体均值 $\mu$ 和总体方差 $\sigma^2$ 都存在，则 $\hat\theta_1=X_1$ 和 $\hat\theta_2=\bar X$ 都是总体均值 $\mu$ 的无偏估计量，它们的方差分别是$$ D(\hat\theta_1)=\sigma^2,\qquad D(\hat\theta_2)=\frac1n\sigma^2. $$后者方差更小，可见 $\bar X$ 比 $X_1$ 更有效，且 $n$ 越大，$\bar X$ 对 $\mu$ 的估计就越有效。这就是在物体的称重问题中，为什么要将物体称 $n$ 次、用其平均值作为物重的理由。
 
 #### 3 . 相合性 @73
 
-随着样本容量增加，估计量应以高概率接近目标参数。
+随着样本容量 $n$ 的增加，估计量 $\hat g(X)=\hat g(X_1,\ldots,X_n)$ 与被估计参数 $g(\theta)$ 的偏差应越来越小，这是一个良好估计量应具有的性质。否则无论做多少次试验，也不能把 $g(\theta)$ 估计到任意指定的精确程度，这样的估计量显然不可取。
 
-**定义 3.1.4 (相合估计)** @74
+**定义 3.1.4** @74
 
-设 $\hat g_n(X)$ 是 $g(\theta)$ 的估计量序列。若对任意 $\theta\in\Theta$ 及 $\varepsilon>0$，$$ \lim_{n\to\infty}P_\theta\{|\hat g_n(X)-g(\theta)|\ge\varepsilon\}=0, $$则称其为弱相合估计。若对任意 $\theta$，$P_\theta(\lim_{n\to\infty}\hat g_n(X)=g(\theta))=1$，则称为强相合估计。若对某个 $r>0$，$$ \lim_{n\to\infty}E_\theta|\hat g_n(X)-g(\theta)|^r=0, $$则称为 $r$ 阶矩相合；$r=2$ 时称均方相合。
+设对每个自然数 $n$，$\hat g_n(X)=\hat g_n(X_1,\ldots,X_n)$ 是 $g(\theta)$ 一个估计量。若 $\hat g_n(X)$ 依概率收敛到 $g(\theta)$，即对任何 $\theta\in\Theta$ 及 $\varepsilon>0$ 有$$ \lim_{n\to\infty}P_\theta\left(|\hat g_n(X)-g(\theta)|\ge\varepsilon\right)=0, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的弱相合估计（weakly consistent estimation）。若对任何 $\theta\in\Theta$ 有$$ P_\theta\left(\lim_{n\to\infty}\hat g_n(X)=g(\theta)\right)=1, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的强相合估计（strongly consistent estimation）。若 $r>0$ 和对任何 $\theta\in\Theta$，有$$ \lim_{n\to\infty}E_\theta|\hat g_n(X)-g(\theta)|^r=0, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的 $r$ 阶矩相合估计（consistent estimation in $r$'th mean）。当 $r=2$ 时称为均方相合估计（consistent estimation in quadratic mean）。
 
-强相合蕴含弱相合；$r$ 阶矩相合蕴含弱相合。强相合与矩相合之间一般没有直接的包含关系。
+估计量的相合性是对大样本问题提出的要求，是估计量的一种大样本性质。由概率论中关于这几种收敛性的关系，可知上述三种相合性有如下关系：强相合 $\Rightarrow$ 弱相合，反之不必对；对任何 $r>0$ 有：$r$ 阶矩相合 $\Rightarrow$ 弱相合，反之不必对；又强相合与 $r$ 阶矩相合之间没有包含关系。
 
-#### 4 . 渐近正态性
+估计量的大样本性质还有渐近正态性，将在本章后面有关小节中给出定义。
 
-除上述准则外，估计量的大样本性质还包括渐近正态性，后文将进一步讨论。
+**例 3.1.2** @74
 
-### 3.2 矩估计（p75–83）
+设 $\boldsymbol X=(X_1,\ldots,X_n)$ 为从均匀分布 $U(0,\theta)$ 中抽取的简单样本，$\theta$ 为未知参数。试证$$ T(\boldsymbol X)=\left(\prod_{i=1}^n X_i\right)^{1/n} $$是 $g(\theta)=\theta e^{-1}$ 的强相合估计。
+
+### 3.2 矩估计（p75–84）
 
 #### 3.2.1 矩法和矩估计量 @75
 
-设 $X_1,\ldots,X_n$ 是来自总体 $F$ 的简单随机样本。总体 $k$ 阶原点矩为 $\alpha_k=E(X^k)$，样本对应的 $k$ 阶原点矩为$$ a_{nk}=\frac1n\sum_{i=1}^nX_i^k,\qquad k=1,2,\ldots. $$矩估计法以样本矩代替相应总体矩。若参数向量 $\theta=(\theta_1,\ldots,\theta_p)$ 可由前 $p$ 个总体矩方程确定，则以样本矩代入后求解，所得解称为矩估计量。
+设 $X_1,\ldots,X_n$ 是从总体 $F$ 中抽取的简单随机样本。这时，样本矩可用来估计 $F$ 的相应的总体矩。即样本 $k$ 阶原点矩$$ a_{nk}=\frac1n\sum_{i=1}^n X_i^k,\qquad k=1,2,\cdots \tag{3.2.1} $$是总体 $k$ 阶原点矩 $\alpha_k=E(X^k)$ 的“自然”的矩估计量。特别总体均值 $\alpha_1=E(X)$ 的“自然”的矩估计量是样本均值 $a_{n1}=\bar X$。
 
-也可使用中心矩。总体 $k$ 阶中心矩 $\mu_k=E[(X-E X)^k]$ 的样本对应量为$$ m_{nk}=\frac1n\sum_{i=1}^n(X_i-\bar X)^k. $$样本中心矩不一定无偏；在需要时可乘修正因子得到无偏估计。例如总体方差的矩估计为 $m_{n2}$，其无偏修正为$$ S^2=\frac{n}{n-1}m_{n2}=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2. $$
+样本 $k$ 阶中心矩$$ m_{nk}=\frac1n\sum_{i=1}^n(X_i-\bar X)^k,\qquad k=2,3,\cdots \tag{3.2.2} $$是总体 $k$ 阶中心矩 $\mu_k=E[X-E(X)]^k$ 的“自然”的矩估计量。特别总体方差 $\mu_2=E(X-EX)^2$ 的“自然”的矩估计量是 $m_{n2}=S_n^2=\sum\limits_{i=1}^n(X_i-\bar X)^2/n$，它与样本方差 $S^2=\sum\limits_{i=1}^n(X_i-\bar X)^2/(n-1)$ 只差一个常数因子。
+
+用 $a_{nk}$、$m_{nk}$ 分别估计 $\alpha_k$ 和 $\mu_k$ 是一种基于直观的方法，它的依据是 $a_{nk}$ 是 $\alpha_k$ 的无偏估计，即$$ Ea_{nk}=\frac1n\sum_{i=1}^n E(X_i^k)=\frac1n\sum_{i=1}^n\alpha_k=\alpha_k. \tag{3.2.3} $$但用 $m_{nk}$ 估计 $\mu_k$ 一般不是无偏的，当样本大小 $n$ 较大时偏差不显著，且必要时可作一些修正，使之成为无偏估计。
+
+**例 3.2.1** @75
+
+设 $\mu_2=\sigma^2$ 是总体 $X$ 的方差，令 $X_1,\ldots,X_n$ i.i.d. $\sim X$，试证 $S_n^2=m_{n2}$ 不是 $\sigma^2$ 的无偏估计。
+
+事实上$$ E(S_n^2)=\frac{n-1}{n}\sigma^2, \tag{3.2.4} $$故 $m_{n2}$ 不是 $\sigma^2$ 的无偏估计，且系统地偏低。将其修正为$$ m_{n2}^*=\frac{n}{n-1}m_{n2}=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2=S^2, \tag{3.2.5} $$即得 $\sigma^2$ 的无偏估计 $S^2$，这就是样本方差取 $S^2$ 而不取 $m_{n2}$ 的理由。当 $k\ge4$ 时，$\mu_k$ 不能通过这样简单的修正得到无偏估计。
+
+一般地，样本的 $k$ 阶中心矩可以用样本的原点矩表出（令 $a_{n0}=1$）：$$ m_{nk}=\sum_{r=0}^k(-1)^{k-r}\binom{k}{r}a_{nr}a_{n1}^{k-r}. \tag{3.2.6} $$
+
+下面给出矩法及矩估计量的定义。
+
+**定义 3.2.1** @76
+
+设有总体分布族 $\{f(x,\theta),\ \theta\in\Theta\}$，$\Theta$ 是参数空间，$g(\theta)$ 是定义在 $\Theta$ 上参数 $\theta$ 的函数，它可以表示为总体分布的某些矩的函数，即$$ g(\theta)=G(\alpha_1,\cdots,\alpha_k;\mu_2,\cdots,\mu_s). \tag{3.2.7} $$设 $\boldsymbol X=(X_1,\ldots,X_n)$ 是从上述分布族中抽取的简单样本，将式 (3.2.7) 中的 $\alpha_i$ 和 $\mu_j$ 分别用它们“自然”的矩估计量 $a_{ni}$ 和 $m_{nj}$ 代替，得$$ \hat g(\boldsymbol X)=G(a_{n1},\cdots,a_{nk};m_{n2},\cdots,m_{ns}), \tag{3.2.8} $$则 $\hat g(\boldsymbol X)$ 作为 $g(\theta)$ 的估计量，称为 $g(\theta)$ 的矩估计量（moment estimate）。这种求矩估计量的方法称为矩法（moment method of estimation）。
 
 #### 3.2.2 若干例子 @76
 
-**注 (Bernoulli分布)** @76
+**例 3.2.2** @76
 
-若 $X_i\sim\operatorname{Bernoulli}(p)$，则 $E(X)=p$。令总体一阶矩等于样本一阶矩，得矩估计 $\hat p=\bar X$。
+设 $X_1,\ldots,X_n$ 是从具有成功概率 $\theta$ 的两点分布总体 $b(1,\theta)$ 中抽取的简单样本，求 $\theta$ 和 $g(\theta)=\theta(1-\theta)$ 的矩估计量。
 
-**注 (两参数均匀分布)** @76
+所求为 $\hat\theta(X_1,\ldots,X_n)=\bar X$，$\hat g(X_1,\cdots,X_n)=\bar X(1-\bar X)$。
 
-若 $X_i\sim U(\theta_1,\theta_2)$，则 $E(X)=(\theta_1+\theta_2)/2$、$\operatorname{Var}(X)=(\theta_2-\theta_1)^2/12$。以 $\bar X$ 和样本二阶中心矩 $m_{n2}$ 代入，得$$ \hat\theta_1=\bar X-\sqrt{3m_{n2}},\qquad \hat\theta_2=\bar X+\sqrt{3m_{n2}}. $$
+**例 3.2.3** @76
 
-**注 (一般矩估计)** @77
+设 $X_1,\ldots,X_n$ i.i.d. $\sim$ 均匀分布 $U(\theta_1,\theta_2)$，参数 $\theta=(\theta_1,\theta_2)$，其中 $-\infty<\theta_1<\theta_2<+\infty$。求 $\theta_1$ 和 $\theta_2$ 的矩估计量。
 
-若 $g(\theta)$ 可表示为总体矩的函数，将相应的样本矩代入即可得到矩估计。多参数情形通过联立矩方程确定参数；方程可能没有解析解，此时可数值求解。
+所求矩估计量为$$ \hat\theta_1(X_1,\cdots,X_n)=\bar X-\sqrt{3m_{n2}}=\bar X-\sqrt3\,S_n,\qquad \hat\theta_2(X_1,\cdots,X_n)=\bar X+\sqrt{3m_{n2}}=\bar X+\sqrt3\,S_n, $$其中 $S_n^2$ 由式 (3.2.4) 给出（亦可用 $S$ 代替 $S_n$，此处 $S^2$ 由式 (3.2.5) 给出）。
 
-例如 Maxwell 型密度 $f(x;\theta)=2\sqrt{\theta/\pi}\,e^{-\theta x^2}$（$x>0$）满足 $E(X)=1/\sqrt{\pi\theta}$、$E(X^2)=1/(2\theta)$。由一阶矩或二阶原点矩分别得到 $1/\theta$ 的矩估计 $\pi\bar X^2$ 和 $2n^{-1}\sum_iX_i^2$；同一参数函数可以有不同的矩估计，需比较其性质。
+**例 3.2.4** @77
 
-**注 (矩估计的线性组合)** @78
+设总体分布有概率密度$$ f(x,\theta)=\begin{cases} 2\sqrt{\dfrac{\theta}{\pi}}\,\exp\{-\theta x^2\}, & x>0,\\[2mm] 0, & x\le0, \end{cases} $$其中 $\theta>0$ 为未知参数。这个分布称为 Maxwell 分布，在气体分子动力学中有应用。设 $\boldsymbol X=(X_1,\ldots,X_n)$ 为抽自此总体的简单随机样本，求 $g(\theta)=1/\theta$ 的矩估计量。
 
-若目标参数是总体原点矩的线性组合，使用相同线性组合的样本原点矩可直接得到无偏估计；一般的非线性矩函数，其代入估计不一定无偏。
+由一阶和二阶原点矩分别可得矩估计$$ \hat g_1(\boldsymbol X)=\pi\bar X^2,\qquad \hat g_2(\boldsymbol X)=2a_{n2}=\frac2n\sum_{i=1}^nX_i^2. $$由此可见矩估计不唯一：基于 $a_{n2}$ 的估计在 $g(\theta)$ 的无偏估计类中方差最小，而 $\hat g_1(\boldsymbol X)$ 不是 $g(\theta)$ 的无偏估计。
+
+**例 3.2.5** @77
+
+设 $X_1,\ldots,X_n$ 为从总体 $X$ 中抽取的 i.i.d. 样本，求总体 $X$ 的变异系数、偏度和峰度$$ \nu=\frac{\sqrt{\mu_2}}{\alpha_1},\qquad \beta_1=\frac{\mu_3}{\mu_2^{3/2}},\qquad \beta_2=\frac{\mu_4}{\mu_2^2}-3 $$的矩估计量。
+
+将上述表达式中的 $\alpha_1$、$\mu_2$、$\mu_3$ 和 $\mu_4$ 分别用它们的矩估计 $a_{n1}$、$m_{n2}$、$m_{n3}$ 和 $m_{n4}$ 代替，得到 $\nu$、$\beta_1$、$\beta_2$ 的矩估计，即样本变异系数、样本偏度和样本峰度$$ \hat\nu(X_1,\cdots,X_n)=\frac{\sqrt{m_{n2}}}{a_{n1}},\qquad \hat\beta_1(X_1,\cdots,X_n)=\frac{m_{n3}}{m_{n2}^{3/2}},\qquad \hat\beta_2(X_1,\cdots,X_n)=\frac{m_{n4}}{m_{n2}^2}-3. $$
+
+**例 3.2.6** @78
+
+设总体分布有概率密度$$ f(x,\theta)=\begin{cases} \dfrac{\theta_2}{\Gamma\left((1+\theta_1)/\theta_2\right)}\,x^{\theta_1}\exp\{-x^{\theta_2}\}, & x>0,\\[2mm] 0, & x\le0, \end{cases} $$参数 $\theta=(\theta_1,\theta_2)$ 的变化范围 $-1<\theta_1<\infty$，$\theta_2>0$。设 $\boldsymbol X=(X_1,\ldots,X_n)$ 为抽自此总体的简单随机样本，求 $\theta_1$ 和 $\theta_2$ 的矩估计量。
+
+总体分布的前两阶矩为$$ \alpha_1=\Gamma\left(\frac{2+\theta_1}{\theta_2}\right)\Big/\Gamma\left(\frac{1+\theta_1}{\theta_2}\right),\qquad \alpha_2=\Gamma\left(\frac{3+\theta_1}{\theta_2}\right)\Big/\Gamma\left(\frac{1+\theta_1}{\theta_2}\right). \tag{3.2.9} $$矩估计量 $\hat\theta_1$、$\hat\theta_2$ 由方程组$$ a_{n1}=\Gamma\left(\frac{2+\hat\theta_1}{\hat\theta_2}\right)\Big/\Gamma\left(\frac{1+\hat\theta_1}{\hat\theta_2}\right),\qquad a_{n2}=\Gamma\left(\frac{3+\hat\theta_1}{\hat\theta_2}\right)\Big/\Gamma\left(\frac{1+\hat\theta_1}{\hat\theta_2}\right) $$确定。此方程组无简单解析解，只能用数值方法，说明并非所有矩估计都有解析表达式；矩估计方法也适用于多维样本。
+
+**例 3.2.7** @78
+
+设 $(X_i,Y_i)$，$i=1,2,\cdots,n$ 为从一个二维总体中抽取的简单随机样本，求总体分布的协方差 $\sigma_{12}$ 和相关系数 $\rho$ 的矩估计。
+
+按定义 $\sigma_{12}$ 的矩估计量是样本协方差，即$$ m_{12}=\frac1n\sum_{i=1}^n(X_i-\bar X)(Y_i-\bar Y), \tag{3.2.10} $$其中 $\bar X=\sum\limits_{i=1}^nX_i/n$，$\bar Y=\sum\limits_{j=1}^nY_j/n$；而 $\rho$ 的矩估计量是样本相关系数，即$$ r=\frac{\sum\limits_{i=1}^n(X_i-\bar X)(Y_i-\bar Y)} {\sqrt{\sum\limits_{i=1}^n(X_i-\bar X)^2\sum\limits_{j=1}^n(Y_j-\bar Y)^2}}. \tag{3.2.11} $$
 
 #### 3.2.3 矩估计的无偏性和渐近无偏性 @79
 
-样本原点矩 $a_{nk}=n^{-1}\sum_iX_i^k$ 是总体原点矩 $\alpha_k=E(X^k)$ 的无偏估计。样本中心矩通常不是总体中心矩的无偏估计；例如$$ E(m_{n2})=\frac{n-1}{n}\mu_2, $$故总体方差的无偏估计为 $S^2=\frac n{n-1}m_{n2}$。三阶中心矩也需修正，$E(m_{n3})=(n-1)(n-2)\mu_3/n^2$。一般而言，矩估计作为总体矩的非线性函数时未必无偏，但在矩存在等条件下通常渐近无偏。
+矩法的特点是直观性强，用此法获得估计量简便、易行，且不要求事先知道总体的分布，在一定条件下矩估计量还具有相合性和渐近正态性。它的缺点是：在参数分布族场合，没有充分利用提供的有关参数的信息，小样本性质不突出；此外，矩估计量不具唯一性。
+
+下面研究矩估计的三方面的性质：小样本性质有无偏性，大样本性质有相合性和渐近正态性。估计量的无偏性和渐近无偏性的定义在 3.1 节中已给出，下面讨论矩估计的无偏性和渐近无偏性。
+
+（1）样本 $k$ 阶原点矩 $a_{nk}$ 是总体 $k$ 阶原点矩 $\alpha_k$（$k=1,2,\cdots$）的无偏估计，式 (3.2.3) 已给出了证明。
+
+（2）对 $k\ge2$，样本 $k$ 阶中心矩不是总体 $k$ 阶中心矩的无偏估计。
+
+（i）由例 3.2.1 可知$$ E(m_{n2})=\frac{n-1}{n}\mu_2, $$将其修正得 $S^2=\dfrac{n}{n-1}m_{n2}=\dfrac{1}{n-1}\sum\limits_{i=1}^n(X_i-\bar X)^2$，它是 $\mu_2$ 的无偏估计。
+
+（ii）经过计算可知样本 3 阶中心矩 $m_{n3}$ 也不是总体 3 阶中心矩 $\mu_3$ 的无偏估计，事实上$$ E(m_{n3})=\frac{(n-1)(n-2)}{n^2}\mu_3, \tag{3.2.12} $$将其修正得 $m_{n3}^*=\dfrac{n^2}{(n-1)(n-2)}m_{n3}$，它是 $\mu_3$ 的无偏估计。
+
+（iii）更进一步，可以证明对 $\nu\ge4$ 有$$ E(m_{n\nu})=\mu_\nu+O\left(\frac1n\right), \tag{3.2.13} $$因此对 $\nu\ge4$，$m_{n\nu}$ 也不是总体 $\nu$ 阶中心矩 $\mu_\nu$ 的无偏估计。
+
+（3）当待估函数 $g(\theta)$ 为总体分布一些矩的函数，即$$ g(\theta)=G(\alpha_1,\cdots,\alpha_k;\mu_2,\cdots,\mu_s) \tag{3.2.14} $$时，矩估计$$ \hat g(X_1,\cdots,X_n)=G(a_{n1},\cdots,a_{nk};m_{n2},\cdots,m_{ns}) \tag{3.2.15} $$一般不是 $g(\theta)$ 的无偏估计，例 3.2.4 就是一例。但若 $g(\theta)$ 为若干总体原点矩的线性组合，即$$ g(\theta)=h(\alpha_1,\cdots,\alpha_m)=\sum_{i=1}^m c_i\alpha_i $$时，其矩估计$$ \hat g(X_1,\cdots,X_n)=\sum_{i=1}^m c_i a_{ni} $$是 $g(\theta)$ 的无偏估计。
+
+（4）矩估计一般具有渐近无偏性。由前面第 2 段可见 $m_{n\nu}$（$\nu\ge2$）是总体 $\nu$ 阶中心矩 $\mu_\nu$ 的渐近无偏估计，如$$ \lim_{n\to\infty}E(m_{n3})=\lim_{n\to\infty}\frac{(n-1)(n-2)}{n^2}\mu_3=\mu_3. $$当待估参数函数 $g(\theta)$ 是式 (3.2.14) 形式时，其矩估计 (3.2.15) 是否具有渐近无偏性？可以证明对函数 $G$ 加上适当的条件，这个结论是对的。
+
+**例 3.2.8** @80
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim$ 指数分布 $\mathrm{Exp}(\lambda)$，其密度为 $f(x,\lambda)=\lambda e^{-\lambda x}I_{[x>0]}$。求 $\lambda$ 的矩估计量 $\hat\lambda$，并讨论它的无偏性。
+
+所求矩估计量为 $\hat\lambda(X_1,\cdots,X_n)=1/\bar X$。由于 $\sum\limits_{i=1}^nX_i\sim\Gamma(n,\lambda)$，有$$ E(\hat\lambda)=\frac{n}{n-1}\lambda, $$故 $\hat\lambda$ 不是 $\lambda$ 的无偏估计，但是渐近无偏的。略作修正得 $\lambda$ 的无偏估计$$ \hat\lambda^*(X_1,\cdots,X_n)=\frac{n-1}{n}\cdot\frac{1}{\bar X}. $$
 
 #### 3.2.4 矩估计的相合性 @81
 
-由大数定律，样本原点矩和中心矩在相应矩存在时收敛到总体矩。若矩方程的解对这些总体矩连续，则由连续映射定理，矩估计相合，即随样本量增加依概率收敛到真参数。
+估计量的几种相合性的定义已在 3.1 节中给出。一般说来，矩估计在较一般的条件下具有相合性。此处给出矩估计的强相合性，显然相应的矩估计的弱相合性也成立。
 
-#### 3.2.5 矩估计的渐近正态性 @82
+（1）样本 $k$ 阶原点矩是总体 $k$ 阶原点矩的强相合估计。设 $X_1,\ldots,X_n$ 是从总体 $F$ 中抽取的简单随机样本，$a_{nk}$ 为样本的 $k$ 阶原点矩，$\alpha_k$ 为总体的 $k$ 阶原点矩。由独立同分布场合的柯尔莫哥洛夫强大数定律可知 $a_{nk}\xrightarrow{\text{a.s.}}\alpha_k$，$k=1,2,\cdots$，即$$ P\left(\lim_{n\to\infty}a_{nk}=\alpha_k\right)=1,\qquad k=1,2,\cdots. $$
 
-在矩存在、矩函数可微且参数可由相应总体矩局部确定等正则条件下，矩估计是渐近正态估计（CAN）：$$ \sqrt n\{\hat g_n-g(\theta)\}\xrightarrow{\mathcal D}N(0,b^2). $$其渐近方差由总体矩向量的协方差矩阵及矩函数的梯度通过 Delta 方法得到。多参数情形相应使用协方差矩阵和 Jacobian 矩阵；参数估计的渐近方差可据此比较。
+（2）样本 $k$ 阶中心矩是总体 $k$ 阶中心矩的强相合估计。由于$$ \mu_k=\sum_{r=0}^k(-1)^{k-r}\binom{k}{r}\alpha_r\alpha_1^{k-r}=f(\alpha_1,\alpha_2,\cdots,\alpha_k), $$显见 $f(\cdot)$ 是其变元的连续函数。由 $a_{ni}\xrightarrow{\text{a.s.}}\alpha_i$，$i=1,\ldots,k$，利用下面的引理 3.2.1 及式 (3.2.6) 得$$ m_{nk}=f(a_{n1},\cdots,a_{nk})\xrightarrow{\text{a.s.}}f(\alpha_1,\cdots,\alpha_k)=\mu_k,\qquad k=2,3,\cdots. $$
 
-### 3.3 极大似然估计（p84–95）
+**引理 3.2.1** @81
+
+设函数 $f(y_1,\ldots,y_k)$ 在 $(c_1,c_2,\ldots,c_k)$ 处连续，若 $y_{n1}\xrightarrow{\text{a.s.}}c_1,\ldots,y_{nk}\xrightarrow{\text{a.s.}}c_k$，则 $f(y_{n1},\ldots,y_{nk})\xrightarrow{\text{a.s.}}f(c_1,c_2,\ldots,c_k)$。
+
+（3）设 $g(\theta)$ 有式 (3.2.14) 的形式，其矩估计为式 (3.2.15)，关于此类矩估计的强相合性有下述定理。
+
+**定理 3.2.1** @82
+
+设 $\boldsymbol X=(X_1,\ldots,X_n)$ 为从总体 $F$ 中抽取的简单随机样本，待估函数 $g(\theta)=G(\alpha_1,\cdots,\alpha_k;\mu_2,\cdots,\mu_s)$，其矩估计量为 $\hat g_n(\boldsymbol X)=G(a_{n1},\cdots,a_{nk};m_{n2},\cdots,m_{ns})$，且 $G$ 为其变元的连续函数，则 $\hat g_n(\boldsymbol X)$ 为 $g(\theta)$ 之强相合估计。
+
+由这一定理可得出一些常见估计的相合性。例如，正态总体 $N(a,\sigma^2)$ 中，样本均值 $\bar X$ 和样本方差 $S^2$ 分别是 $a$ 和 $\sigma^2$ 的强相合估计；也不难证明 $S^2$ 是 $\sigma^2$ 的均方相合估计。其实对任何 $r>0$，$S^2$ 是 $\sigma^2$ 的 $r$ 阶矩相合估计。例 3.2.5 中定义的偏度、峰度和变异系数的矩估计都是强相合的。
+
+**例 3.2.9** @82
+
+试证例 3.2.3 中 $\theta_1$ 和 $\theta_2$ 的矩估计量分别是 $\theta_1$ 和 $\theta_2$ 的强相合估计。
+
+#### *3.2.5 矩估计的渐近正态性 @82
+
+本节原书标星号，属选读内容。
+
+本段将在很一般的条件下，给出矩估计是相合渐近正态估计。下面首先给出定义。
+
+**定义 3.2.2** @82
+
+设 $\boldsymbol X=(X_1,\ldots,X_n)$ 是从总体 $\{f(x,\theta),\ \theta\in\Theta\}$ 中抽取的简单样本，$\hat g_n(\boldsymbol X)$ 是 $g(\theta)$ 的矩估计量。若存在与样本大小 $n$ 有关的、定义于参数空间 $\Theta$ 上的函数 $A_n(\theta)$ 和 $B_n(\theta)$，其中 $B_n(\theta)$ 在 $\Theta$ 上处处大于 0，使当 $n\to\infty$ 时$$ \frac{\hat g_n(\boldsymbol X)-A_n(\theta)}{B_n(\theta)}\xrightarrow{\mathscr L}N(0,1), $$且 $\hat g_n(\boldsymbol X)$ 为 $g(\theta)$ 的弱相合估计，则称 $\hat g_n(\boldsymbol X)$ 为 $g(\theta)$ 的相合渐近正态估计（consistent asymptotic normal estimation，CAN 估计）。
+
+就是说，CAN 估计是既相合、其分布又渐近服从正态分布的那种估计。本段提出两个重要结果，即在很一般的条件下，矩估计为 CAN 估计。
+
+（1）设样本 $X_1,\ldots,X_n$ 为从总体 $\{f(x,\theta),\ \theta\in\Theta\}$ 中抽取的简单样本，$g(\theta)$ 是定义在参数空间 $\Theta$ 上的实函数，它可以表示为 $g(\theta)=G(\alpha_1,\cdots,\alpha_k)$（若 $G$ 是 $\alpha_1,\cdots,\alpha_k,\mu_2,\cdots,\mu_s$ 的函数，不妨令 $s\le k$，可将 $\mu_j$ 用 $\alpha_1,\alpha_2,\cdots,\alpha_s$ 表出，则 $G$ 仍可表示为 $\alpha_1,\cdots,\alpha_k$ 的函数），而 $\hat g(\boldsymbol X)=G(a_{n1},\cdots,a_{nk})$ 为 $g(\theta)$ 的矩估计。再设总体的 $2k$ 阶原点矩存在，且 $G$ 对其各变元的一阶偏导数存在、连续，令$$ b_{ij}=\alpha_{i+j}-\alpha_i\alpha_j,\quad i,j=1,2,\cdots,k;\qquad \boldsymbol B=(b_{ij})\ \text{为}\ k\times k\ \text{的方阵}; $$$$ d_i=\frac{\partial G(\alpha_1,\cdots,\alpha_k)}{\partial\alpha_i},\quad i=1,2,\cdots,k;\qquad \boldsymbol d=(d_1,\cdots,d_k)'; $$$$ b^2=\boldsymbol d'\boldsymbol B\boldsymbol d. $$
+
+**定理 3.2.2** @83
+
+在上述记号和条件下，$\hat g_n(\boldsymbol X)$ 为 $g(\theta)$ 的 CAN 估计，即 $\hat g_n(\boldsymbol X)$ 为 $g(\theta)$ 的弱相合估计，且有$$ \sqrt n\left(\hat g_n(\boldsymbol X)-G(\alpha_1,\cdots,\alpha_k)\right)\xrightarrow{\mathscr L}N(0,b^2),\qquad n\to\infty. $$
+
+（2）在一些情况下，$g(\theta)$ 可表示为一两个中心矩的函数，还可能包含总体均值 $\alpha_1$，$g(\theta)$ 的表达式较简单。若将中心矩用原点矩表出，$g(\theta)$ 的表达式则显得复杂，因此有必要给出这种情形下渐近正态性的结果。一般地，将 $g(\theta)$ 表达成如下形式：$$ g(\theta)=H(\alpha_1,\mu_{t_2},\cdots,\mu_{t_r}), \tag{3.2.16} $$其矩估计量为 $H(\bar X,m_{nt_2},\cdots,m_{nt_r})$，使用与定理 3.2.2 基本相同的证明方法，可得如下结果。
+
+**定理 3.2.3** @83
+
+设式 (3.2.16) 中的函数 $H$ 在点 $(\alpha_1,\mu_{t_2},\cdots,\mu_{t_r})$ 的邻域内有一阶偏导数，且此偏导数在点 $(\alpha_1,\mu_{t_2},\cdots,\mu_{t_r})$ 处连续，则有$$ \sqrt n\left(H(\bar X,m_{nt_2},\cdots,m_{nt_r})-H(\alpha_1,\mu_{t_2},\cdots,\mu_{t_r})\right) \xrightarrow{\mathscr L}N(0,b^2). \tag{3.2.17} $$此处$$ b^2=\sum_{i=1}^r\sum_{j=1}^r\sigma_{ij}H_iH_j, \tag{3.2.18} $$其中$$ H_1=\frac{\partial H}{\partial\alpha_1},\qquad H_i=\frac{\partial H}{\partial\mu_{t_i}},\qquad i=2,3,\cdots,r; $$$$ \sigma_{11}=\mu_2,\qquad \sigma_{1i}=\sigma_{i1}=\mu_{t_i+1}-t_i\mu_{t_i-1}\mu_2,\qquad i=2,\cdots,r; $$$$ \sigma_{ij}=\mu_{t_i+t_j}-t_i\mu_{t_i-1}\mu_{t_j+1}-t_j\mu_{t_j-1}\mu_{t_i+1}-\mu_{t_i}\mu_{t_j} +t_it_j\mu_2\mu_{t_i-1}\mu_{t_j-1},\qquad i,j=2,3,\cdots,r. $$以上系数的定义在原书中续至第 84 页。如果 $g(\theta)$ 有 $H(\mu_{t_2},\cdots,\mu_{t_r})$ 的形状，即与 $\alpha_1$ 无关，则式 (3.2.17) 仍成立，只需把式 (3.2.18) 所确定的 $b^2$ 改为 $\sum\limits_{i=2}^r\sum\limits_{j=2}^r\sigma_{ij}H_iH_j$ 即可。
+
+**例 3.2.10** @84
+
+继续考虑例 3.2.5。被估计的量 $g(\theta)$ 为偏度 $\beta_1$、峰度 $\beta_2$ 和变异系数 $\nu$，其矩估计量由例 3.2.5 可知为$$ \hat\beta_1=\frac{m_{n3}}{m_{n2}^{3/2}},\qquad \hat\beta_2=\frac{m_{n4}}{m_{n2}^2}-3,\qquad \hat\nu=\frac{\sqrt{m_{n2}}}{\bar X}. $$讨论它们的渐近正态性。按定理 3.2.3，$$ \sqrt n(\hat\beta_1-\beta_1)\xrightarrow{\mathscr L}N(0,6),\quad \sqrt n(\hat\beta_2-\beta_2)\xrightarrow{\mathscr L}N(0,24),\quad \sqrt n(\hat\nu-\nu)\xrightarrow{\mathscr L}N\!\left(0,\frac{\nu^2}{2}+\nu^4\right). $$
+
+### 3.3 极大似然估计（p84–96）
 
 #### 3.3.1 引言及定义 @84
 
-设样本 $X=(X_1,\ldots,X_n)$ 来自分布族 $\mathcal F=\{f(x,\theta):\theta\in\Theta\}$。固定观测 $x$ 后，把样本联合密度（或概率函数）视为 $\theta$ 的函数，称为似然函数：$$ L(\theta;x)=f(x,\theta),\qquad \theta\in\Theta. $$独立同分布样本时，$L(\theta;x)=\prod_{i=1}^n f(x_i,\theta)$。它与关于 $x$ 的概率函数表达式相同，但参数与样本的角色不同。
+极大似然法是在参数分布族场合下常用的参数估计方法。设有一参数分布族 $\mathscr{F}=\{f(\boldsymbol x,\theta):\theta\in\Theta\}$，其中 $\Theta$ 为参数空间。令 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 $\mathscr{F}$ 中抽取的简单随机样本，$f(\boldsymbol x,\theta)=f(x_1,\cdots,x_n,\theta)$ 为样本 $\boldsymbol X$ 的概率函数：当总体分布为连续型时，$f(\boldsymbol x,\theta)$ 表示样本 $\boldsymbol X$ 的密度函数；当总体分布为离散形时，$f(\boldsymbol x,\theta)$ 为样本 $\boldsymbol X$ 的概率分布，即 $f(\boldsymbol x,\theta)=P_\theta(X_1=x_1,\cdots,X_n=x_n)$。
 
-**定义 3.3.1 (似然函数)** @84
+**定义 3.3.1** @84
 
-给定样本观测 $x$，函数 $L(\theta;x)$ 称为关于参数 $\theta$ 的似然函数。
+设 $f(\boldsymbol x,\theta)=f(x_1,\cdots,x_n,\theta)$ 为样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 的概率函数。当 $\boldsymbol x$ 固定时，把 $f(\boldsymbol x,\theta)$ 看成 $\theta$ 的函数，称为似然函数（likelihood function），记为
 
-**定义 3.3.2 (极大似然估计)** @86
+$$ L(\theta,\boldsymbol x)=f(\boldsymbol x,\theta),\qquad \theta\in\Theta,\ \boldsymbol x\in\mathscr{X}, \tag{3.3.1} $$
 
-使似然函数达到最大值的参数值$$ \hat\theta=\arg\max_{\theta\in\Theta}L(\theta;x) $$称为参数的极大似然估计（MLE）。若最大值不唯一，MLE 可为集合值；若参数空间有边界，也须比较边界点处的似然。
+其中 $\Theta$ 为参数空间，$\mathscr{X}$ 为样本空间。称 $\log L(\theta,\boldsymbol x)$ 为对数似然函数，记为 $l(\theta,\boldsymbol x)$。
+
+**注 3.3.1** @85
+
+似然函数和概率函数是同一表达式 (3.3.1)，但表示两种不同含意。当把 $\theta$ 固定，将其看成定义在样本空间 $\mathscr{X}$ 上的函数时，称为概率函数；当把 $\boldsymbol x$ 固定，将其看成定义在参数空间 $\Theta$ 上的函数时，称为似然函数。这是两个不同的概念。
+
+**例 3.3.1** @85
+
+设罐子里有许多黑球和红球。假定已知它们的比例是 $1:3$，但不知道是黑球多还是红球多，也就是说抽出一个黑球的概率或者是 $1/4$ 或者是 $3/4$。如果放回地从罐子中抽 $n$ 个球，要根据抽样数据，说明抽到黑球的概率是 $1/4$，还是 $3/4$。
+
+按极大似然原理，当 $L(\theta_1,\boldsymbol x)>L(\theta_2,\boldsymbol x)$ 时认为样本来自总体 $f(\boldsymbol x,\theta_1)$，反之认为来自 $f(\boldsymbol x,\theta_2)$；$n=3$ 时，$\sum_{i=1}^3x_i$ 取 $0,1$ 判断为 $1/4$，取 $2,3$ 判断为 $3/4$。
+
+**定义 3.3.2** @86
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从参数分布族 $\mathscr{F}=\{f(\boldsymbol x,\theta):\theta\in\Theta\}$ 中抽取的简单随机样本，$L(\theta,\boldsymbol x)$ 是似然函数。若存在统计量 $\hat\theta^*=\hat\theta^*(\boldsymbol X)$，满足条件
+
+$$ L(\hat\theta^*,\boldsymbol x)=\sup_{\theta\in\Theta}L(\theta,\boldsymbol x),\qquad \boldsymbol x\in\mathscr{X}, \tag{3.3.2} $$
+
+或等价地使得
+
+$$ l(\hat\theta^*,\boldsymbol x)=\sup_{\theta\in\Theta}l(\theta,\boldsymbol x),\qquad \boldsymbol x\in\mathscr{X}, \tag{3.3.3} $$
+
+则称 $\hat\theta^*(\boldsymbol X)$ 为 $\theta$ 的极大似然估计（maximum likelihood estimation，MLE）。若待估函数是 $g(\theta)$，则定义 $g(\hat\theta^*(\boldsymbol X))$ 为 $g(\theta)$ 的 MLE。
 
 #### 3.3.2 极大似然估计的求法及例 @86
 
-#### 用微积分求极值
+获得参数 $\theta$ 的极大似然估计有下列两种方法。
 
-对数函数单调，最大化 $L(\theta;x)$ 等价于最大化对数似然 $\ell(\theta;x)=\log L(\theta;x)$。若参数空间内点处可微，似然方程$$ \frac{\partial\ell(\theta;x)}{\partial\theta_j}=0 $$给出候选解；还需检查极值条件、参数空间边界及解是否唯一。对单参数指数族$$ f(x,\theta)=C(\theta)\exp\{Q(\theta)T(x)\}h(x), $$似然方程可化为样本统计量 $\sum_iT(X_i)$ 的方程。
+#### 1 . 用微积分中求极值的方法 @87
 
-**注 (从定义求极值)** @88
+若似然函数 $L(\theta,\boldsymbol x)$ 是 $\theta$ 的连续可微函数，则可用微积分中求极值点的方法去求 $\theta$ 的 MLE，即找使 $L(\theta,\boldsymbol x)$ 达到最大时 $\theta$ 的值。由于 $L(\theta,\boldsymbol x)$ 和 $\log L(\theta,\boldsymbol x)=l(\theta,\boldsymbol x)$ 具有相同的极值点，可用 $l(\theta,\boldsymbol x)$ 来代替 $L(\theta,\boldsymbol x)$：因为 $L(\theta,\boldsymbol x)$ 一般是若干个函数的乘积，$l(\theta,\boldsymbol x)$ 为若干个函数之和而较易于处理。
 
-当似然函数不可微或参数空间依赖样本时，应直接比较 $L(\theta;x)$。若支持集含未知端点，最大值常在边界取得，不能只解内部似然方程。
+设 $\theta=(\theta_1,\cdots,\theta_k)$ 为参数向量（特别当 $k=1$，$\theta$ 为参数）。若 $l(\theta,\boldsymbol x)$ 的极大值在参数空间 $\Theta$ 的内点处（而非边界点）达到，则此点必为似然方程组
 
-**注 (常见分布的例子)** @88
+$$ \frac{\partial l(\theta,\boldsymbol x)}{\partial\theta_i}=0,\qquad i=1,2,\cdots,k $$
 
-- 若 $X_i\sim\operatorname{Bernoulli}(p)$，则 $\hat p=\bar X$；$p(1-p)$ 的 MLE 为 $\hat p(1-\hat p)$。- 若 $X_i\sim\operatorname{Poisson}(\lambda)$，则 $\hat\lambda=\bar X$；由 MLE 的不变性，$e^{-\lambda}$ 的 MLE 为 $e^{-\bar X}$。- 若 $X_i\sim N(\mu,\sigma^2)$ 且两个参数未知，则$$ \hat\mu=\bar X,\qquad \hat\sigma^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2. $$方差 MLE 的分母为 $n$，与无偏样本方差的分母 $n-1$ 不同。- 若 $X_i\sim U(0,\theta)$，则似然在 $\theta\ge X_{(n)}$ 时随 $\theta$ 递减，故 $\hat\theta=X_{(n)}$。它不是无偏估计，$\frac{n+1}{n}X_{(n)}$ 是相应的无偏修正。- 对 $U(\theta,\theta+1)$，当 $X_{(n)}-X_{(1)}<1$ 时，任意 $\hat\theta\in[X_{(n)}-1,X_{(1)}]$ 都达到同一最大似然，故 MLE 不唯一。- 对多项分布，类别概率的 MLE 为各类别观察频率 $\hat p_i=X_i/n$。
+的解。因此求极大似然估计首先求似然方程组的解 $\hat\theta^*$。但 $\hat\theta^*$ 满足似然方程，只是 MLE 的必要条件，而非充分条件。一般只有满足下列条件：① 似然函数的极大值在参数空间 $\Theta$ 内部达到；② 似然方程只有唯一解，则似然方程之解 $\hat\theta^*$ 必为 $\theta$ 的 MLE。
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从某总体中抽取的简单随机样本，$X_1$ 的分布为指数族，即
+
+$$ f(x,\theta)=C(\theta)\exp\left\{\sum_{i=1}^k\theta_iT_i(x)\right\}h(x),\qquad \theta\in\Theta, $$
+
+其中 $\Theta$ 为自然参数空间，$\Theta_0$ 为 $\Theta$ 之内点集。这时 $\boldsymbol X$ 的联合密度为
+
+$$ L(\theta,\boldsymbol x)=C^n(\theta)\exp\left\{\sum_{i=1}^k\theta_i\sum_{j=1}^nT_i(x_j)\right\}h(\boldsymbol x), $$
+
+此处 $h(\boldsymbol x)=\prod_{i=1}^n h(x_i)$。对上式取对数得
+
+$$ l(\theta,\boldsymbol x)=n\log C(\theta)+\sum_{i=1}^k\theta_i\sum_{j=1}^nT_i(x_j)+\log h(\boldsymbol x). $$
+
+**定理 3.3.1** @87
+
+若对任何样本 $\boldsymbol X=(X_1,\cdots,X_n)$，方程组
+
+$$ \frac{n}{C(\theta)}\frac{\partial C(\theta)}{\partial\theta_i}=-\sum_{j=1}^nT_i(X_j),\qquad i=1,2,\cdots,k $$
+
+在 $\Theta_0$ 内有解，则解必唯一且为 $\theta$ 的 MLE。
+
+因此若样本分布为指数族，只要似然方程解属于自然参数空间的内点集（这点很容易验证），则其解必为 $\theta$ 的 MLE。常见的分布族，如二项分布族、Poisson 分布族、正态分布族、Gamma 分布族等都是指数族，定理 3.3.1 的条件皆成立，因此似然方程的解就是有关参数的 MLE。
+
+#### 2 . 从定义出发 @88
+
+当似然函数 $L(\theta,\boldsymbol x)$ 对参数 $\theta$ 不可微，甚至不连续时，似然方程一般没有意义，不能采用上述方法，必须直接从定义 3.3.2 出发去求参数 $\theta$ 的极大似然估计。
+
+**例 3.3.2** @88
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从两点分布族 $\{b(1,p):0<p<1\}$ 中抽取的简单随机样本，求 $p$ 和 $g(p)=p(1-p)$ 的 MLE。
+
+**注 3.3.2** @88
+
+当 $0<\bar X<1$ 时，易知 $\hat p^*=\bar X$ 为 $p$ 的唯一的 MLE。而当 $\sum_{i=1}^nX_i=0$ 或 $n$ 时，$\bar X=0,1$ 不在 $\Theta=(0,1)$ 内，严格意义上讲，此时 $p$ 的 MLE 不存在。为了克服这一缺陷，对 MLE 的定义加以补充：当 $\hat p^*\notin\Theta$ 时，若存在一列 $\{\hat p_n^*\}$ 使得 $\lim\limits_{n\to\infty}\hat p_n^*=\hat p^*$，且 $\hat p_n^*\in\Theta$，$n=1,2,\cdots$，则 $\hat p^*$ 也称为 $p$ 的 MLE。在给出上述补充定义后，本题中当 $\bar X=0,1$ 时，可认为 $\hat p^*=\bar X$ 是 $p$ 的 MLE。
+
+**例 3.3.3** @89
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从 Poisson 分布族 $\{P(\lambda):\lambda>0\}$ 中抽取的简单随机样本，求 $\lambda$ 和 $g(\lambda)=e^{-\lambda}$ 的 MLE。
+
+**例 3.3.4** @89
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态分布族 $\{N(\mu,\sigma^2):-\infty<\mu<\infty,\ \sigma^2>0\}$ 中抽取的简单随机样本。记 $\theta=(\mu,\sigma^2)$，求 $\mu$、$\sigma^2$ 和 $g(\theta)=\mu/\sigma^2$ 的 MLE。
+
+**例 3.3.5** @90
+
+设元件的寿命 $X$ 服从下列指数分布 $\mathrm{Exp}(\lambda)$，其密度函数为
+
+$$ f(x,\lambda)= \begin{cases} \lambda e^{-\lambda x}, & x>0,\\ 0, & x\le 0. \end{cases} $$
+
+设 $X_1,\cdots,X_n$ 分别表示接受试验的 $n$ 个元件寿命。由于受时间的限制，试验实际上只进行到有 $r$（$r\le n$）个元件失效时就停止了，以 $X_{(1)}\le X_{(2)}\le\cdots\le X_{(r)}$ 记这 $r$ 个元件的寿命，即只观察到了样本 $X_1,\cdots,X_n$ 前 $r$ 个次序统计量 $X_{(1)},X_{(2)},\cdots,X_{(r)}$。基于这前 $r$ 个次序统计量，求 $\lambda$ 和 $g(\lambda)=1/\lambda$ 的 MLE。
+
+本例中所述产品寿命试验进行到第 $r$ 个产品失效时就终止，这种试验称为定数截尾试验。另一种方式是先定下一个时间 $T>0$，当试验进行 $T$ 时试验就终止，这种试验称为定时截尾试验。
+
+**例 3.3.6** @91
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从均匀分布族 $\{U(0,\theta):\theta>0\}$ 中抽取的简单随机样本。
+
+(1) 求 $\theta$ 的 MLE $\hat\theta^*$；
+
+(2) 说明 $\hat\theta^*$ 是否为 $\theta$ 的无偏估计。若不然，作适当修正获得 $\theta$ 的无偏估计 $\hat\theta_1^*$；
+
+(3) 试将 $\hat\theta_1^*$ 与 $\theta$ 的矩估计 $\hat\theta_1$ 进行比较，看哪一个有效？
+
+(4) 试证 $\theta$ 的极大似然估计 $\hat\theta^*$ 是 $\theta$ 的弱相合估计。
+
+**例 3.3.7** @92
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从均匀分布族 $\{U(\theta,\theta+1):-\infty<\theta<+\infty\}$ 中抽取的简单随机样本，求 $\theta$ 的 MLE。
+
+**例 3.3.8** @93
+
+设 $k$ 个事件 $A_1,A_2,\cdots,A_k$ 构成完备事件群，事件 $A_i$ 发生的概率为 $0<p_i<1$，$i=1,\cdots,k$ 且 $\sum\limits_{i=1}^kp_i=1$。将试验独立重复 $n$ 次，以 $X_i$ 记 $A_i$ 发生的次数，$i=1,\cdots,k$，则 $\boldsymbol X=(X_1,\cdots,X_k)$ 服从多项分布 $M(n,p_1,\cdots,p_k)$。求 $p_1,\cdots,p_k$ 的 MLE。
+
+由于多项分布族属于指数族，因此由定理 3.3.1 可知 $p_i$ 的 MLE 为 $\hat p_i^*=X_i/n$，$i=1,2,\cdots,k$。
+
+在有些问题中，$p_1,\cdots,p_k$ 都是另一些参数 $\theta_1,\cdots,\theta_r$（$r\le k$）的函数，这时去掉对数似然函数中与 $\theta_1,\cdots,\theta_r$ 无关的部分后，得
+
+$$ l(\theta_1,\cdots,\theta_r;\boldsymbol x)=\sum_{i=1}^kx_i\log p_i(\theta_1,\cdots,\theta_r), $$
+
+对 $\theta_i$ 求偏导数得似然方程组
+
+$$ \frac{\partial l}{\partial\theta_i}=0,\qquad i=1,2,\cdots,r. \tag{3.3.8} $$
+
+若似然方程之解 $\hat\theta_1^*,\cdots,\hat\theta_r^*$ 为 $\theta_1,\cdots,\theta_r$ 的 MLE，则 $p_1,\cdots,p_k$ 的 MLE 分别是 $\hat p_1(\hat\theta_1^*,\cdots,\hat\theta_r^*),\cdots,\hat p_k(\hat\theta_1^*,\cdots,\hat\theta_r^*)$。但有时似然方程组 (3.3.8) 无显式解，就只能用数值方法。
 
 #### 3.3.3 极大似然估计的性质 @94
 
-MLE 不一定无偏，也可能不相合；其有限样本性质需具体分析。若样本联合分布关于参数只通过充分统计量 $T(X)$ 依赖，则似然可按因子分解定理写成 $g(T(x),\theta)h(x)$，MLE 可取为 $T(X)$ 的函数。
+#### 1 . 极大似然估计的无偏性 @94
 
-在适当正则条件下，MLE 具有相合性及渐近正态性。对一维参数，若单个观测的 Fisher 信息为 $I(\theta)$，则$$ \sqrt n(\hat\theta-\theta)\xrightarrow{\mathcal D} N\!\left(0,\frac1{I(\theta)}\right). $$故其渐近方差为 $1/[nI(\theta)]$，达到渐近 Cramér–Rao 下界。多维参数下，渐近协方差矩阵为单个观测 Fisher 信息矩阵的逆矩阵除以样本量。
+在前面的例 3.3.4 中已指出极大似然估计不一定无偏。因此极大似然估计可以是无偏的，但也可以是有偏的，要视具体情况而定。
 
-### 3.4 一致最小方差无偏估计（p96–107）
+#### 2 . 极大似然估计与充分统计量 @94
+
+**命题** @94
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自总体 $\{f(x,\theta),\theta\in\Theta\}$ 中抽出的简单随机样本，$T=T(X_1,\cdots,X_n)$ 是参数 $\theta$ 的充分统计量。如果 $\theta$ 的极大似然估计存在，则它必为 $T$ 的函数，即 $\hat\theta^*=\hat\theta^*(T(X_1,\cdots,X_n))$。例 3.3.2–例 3.3.8 中的极大似然估计皆为充分统计量的函数。
+
+#### 3 . 极大似然估计的相合性 @95
+
+极大似然估计的相合性问题远没有矩估计那么简单：似然方程的根不一定是极大似然估计，故由似然方程之根的相合性不能推出 MLE 的相合性；在较强的正则条件下可证明 MLE 的强相合性。极大似然估计也可以不相合，本章习题 24 给出反例。
+
+#### *4 极大似然估计的相合渐近正态性 @95
+
+本节原书标星号，属选读内容。只考虑参数 $\theta$ 为一维的情形。设 $\mathscr{F}=\{f(x,\theta),\theta\in\Theta\}$ 为一概率函数族，$\Theta=(a,b)$ 为 $R_1$ 上开区间。设 $f(x,\theta)$ 满足下列条件：
+
+(1) 对一切 $\theta\in\Theta$，有 $f(x,\theta)>0$ 当 $x\in\mathscr{X}$；$f(x,\theta)=0$ 当 $x\notin\mathscr{X}$；且对一切 $\theta\in\Theta$，$x\in\mathscr{X}$ 时，偏导数
+
+$$ \frac{\partial\log f(x,\theta)}{\partial\theta},\qquad \frac{\partial^2\log f(x,\theta)}{\partial\theta^2},\qquad \frac{\partial^3\log f(x,\theta)}{\partial\theta^3} $$
+
+存在。
+
+(2) 存在定义于样本空间 $\mathscr{X}$ 上的函数 $F_1(x)$，$F_2(x)$ 和 $H(x)$，使对一切 $\theta\in\Theta$ 和 $x\in\mathscr{X}$ 有
+
+$$ \left|\frac{\partial f(x,\theta)}{\partial\theta}\right|<F_1(x),\qquad \left|\frac{\partial^2 f(x,\theta)}{\partial\theta^2}\right|<F_2(x),\qquad \left|\frac{\partial^3 f(x,\theta)}{\partial\theta^3}\right|\le H(x), $$
+
+其中
+
+$$ \int_{-\infty}^{\infty}F_i(x)\,dx<\infty,\quad i=1,2;\qquad \int_{-\infty}^{\infty}H(x)f(x,\theta)\,dx<M,\quad \theta\in\Theta, $$
+
+此处 $M$ 与 $\theta$ 无关。
+
+(3) 对一切 $\theta\in\Theta$，有
+
+$$ 0<I(\theta)=E\left[\left(\frac{\partial\log f(X,\theta)}{\partial\theta}\right)^2\right] =\int_{-\infty}^{\infty}\left(\frac{\partial\log f(x,\theta)}{\partial\theta}\right)^2f(x,\theta)\,dx<\infty. $$
+
+关于极大似然估计的相合渐近正态（CAN）性，有下列结果。
+
+**定理 3.3.2** @95
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自满足上述条件 (1)–(3) 的总体中抽取的简单随机样本，且设对数似然方程
+
+$$ \sum_{i=1}^n\frac{\partial\log f(x_i,\theta)}{\partial\theta}=0 $$
+
+有唯一根 $\hat\theta^*=\hat\theta^*(X_1,\cdots,X_n)$，则 $\hat\theta^*$ 为 $\theta$ 的 CAN 估计，即
+
+$$ \sqrt n(\hat\theta^*-\theta)\xrightarrow{\mathcal{L}}N\left(0,\frac{1}{I(\theta)}\right),\qquad \theta\in\Theta, $$
+
+且 $\hat\theta^*$ 为 $\theta$ 的弱相合估计。
+
+**例 3.3.9** @96
+
+设 $X_1,\cdots,X_n$ 是取自正态总体 $N(\mu,\sigma^2)$ 的样本。试证 $\mu$ 和 $\sigma^2$ 的极大似然估计分别具有渐近正态性。
+
+### 3.4 一致最小方差无偏估计（p96–108）
+
+本节原书标星号，属选读内容。
 
 #### 3.4.1 引言及定义 @96
 
-评价估计量时，常比较均方误差 $E_\theta[(\hat g(X)-g(\theta))^2]$。对无偏估计，均方误差等于方差。若无偏估计 $\hat g(X)$ 对任一其他无偏估计 $\tilde g(X)$ 都满足$$ \operatorname{Var}_\theta[\hat g(X)]\le\operatorname{Var}_\theta[\tilde g(X)],\qquad \forall\theta\in\Theta, $$则称 $\hat g$ 为 $g(\theta)$ 的一致最小方差无偏估计（UMVUE）。并非所有参数函数都有无偏估计，也并非所有无偏估计问题都存在 UMVUE。
+设有一参数分布族 $\mathcal F=\{f(x,\theta),\theta\in\Theta\}$，其中 $\Theta$ 为参数空间，$g(\theta)$ 是定义在 $\Theta$ 上的实函数，$X=(X_1,\ldots,X_n)$ 为自 $\mathcal F$ 中抽取的简单样本，$\hat g(X)=\hat g(X_1,\ldots,X_n)$ 为 $g(\theta)$ 的一个估计量。评价 $\hat g(X)$ 的优劣，一般用 $\hat g(X)-g(\theta)$ 作为偏差；为消除正负抵消，改用 $(\hat g(X)-g(\theta))^2$，再取期望得到整体性指标 $E_\theta(\hat g(X)-g(\theta))^2$。在统计决策问题中，若取损失函数为平方损失，它就是风险函数。
 
-**定理 (Rao–Blackwell定理)** @98
+**定义 3.4.1 (均方误差)** @97
 
-设 $T=T(X)$ 是充分统计量，$\hat g(X)$ 是 $g(\theta)$ 的无偏估计，则$$ h(T)=E_\theta[\hat g(X)\mid T] $$仍是无偏估计，且$$ \operatorname{Var}_\theta[h(T)]\le\operatorname{Var}_\theta[\hat g(X)]. $$等号成立当且仅当 $\hat g(X)=h(T)$ 几乎处处。因此对无偏估计关于充分统计量取条件期望，可得到方差不增的改进估计。
+设 $\hat g(X)$ 为 $g(\theta)$ 的估计量，则称$$ E_\theta(\hat g(X)-g(\theta))^2 $$为 $\hat g(X)$ 的均方误差（mean square error, MSE）。
 
-**例 (二项分布成功概率)** @99
+**定义 (MSE准则)** @97
 
-若 $X_1,\ldots,X_n$ 为 Bernoulli$(p)$ 样本，$T=\sum_iX_i$ 充分。以 $X_1$ 为 $p$ 的无偏估计，Rao–Blackwell 化后$$ E(X_1\mid T=t)=\frac tn=\bar X. $$当 $n\ge2$ 时，$\bar X$ 的方差小于 $X_1$ 的方差，说明充分统计量条件化可改善原无偏估计。
+设 $\hat g_1(X)$ 和 $\hat g_2(X)$ 为 $g(\theta)$ 的两个不同的估计量。若$$ E_\theta(\hat g_1(X)-g(\theta))^2\le E_\theta(\hat g_2(X)-g(\theta))^2,\qquad \text{一切 }\theta\in\Theta, $$且不等号至少对某个 $\theta\in\Theta$ 成立，则称在 MSE 准则下 $\hat g_1(X)$ 优于 $\hat g_2(X)$。若存在 $\hat g^*(X)$，使得对 $g(\theta)$ 的任一估计量 $\hat g(X)$ 都有$$ E_\theta(\hat g^*(X)-g(\theta))^2\le E_\theta(\hat g(X)-g(\theta))^2,\qquad \text{一切 }\theta\in\Theta, $$则称 $\hat g^*(X)$ 为 $g(\theta)$ 的一致最小均方误差估计。
 
-#### 3.4.2 零无偏估计法 @100
+一致最小均方误差估计常不存在。把估计类缩小为无偏估计类后，估计量的均方误差变为其方差：当 $\hat g(X)$ 为 $g(\theta)$ 的无偏估计时，$$ \operatorname{MSE}(\hat g(X))=D_\theta(\hat g(X)), $$此处 $D_\theta(\hat g(X))$ 表示 $\hat g(X)$ 的方差。
 
-若 $\hat g(X)$ 是 $g(\theta)$ 的无偏估计且方差有限，则它是 UMVUE 的一个充分必要条件是：对任意满足 $E_\theta[I(X)]=0$ 的统计量 $I(X)$，都有$$ \operatorname{Cov}_\theta(\hat g(X),I(X))=0,\qquad \forall\theta\in\Theta. $$当已知一个充分统计量 $T$ 时，只需对零均值且为 $T$ 的函数的统计量检验上述正交条件。
+**例 3.4.1** @97
+
+设样本 $X\sim b(n,p)$（二项分布），$n$ 已知而 $p$ 未知。令 $g(p)=1/p$，则参数 $g(p)$ 的无偏估计不存在。
+
+**定义 (可估函数)** @98
+
+参数的无偏估计若存在，则称此参数为可估参数；若参数函数 $g(\theta)$ 的无偏估计存在，则称此函数为可估函数（estimable function）。因此可估函数的无偏估计类是非空的。
+
+**定义 3.4.2** @98
+
+设 $\mathcal F=\{f(x,\theta),\theta\in\Theta\}$ 是一个参数分布族，其中 $\Theta$ 为参数空间，$g(\theta)$ 为定义在 $\Theta$ 上的可估函数。设 $\hat g^*(X)=\hat g^*(X_1,\ldots,X_n)$ 为 $g(\theta)$ 的一个无偏估计，若对 $g(\theta)$ 的任一无偏估计 $\hat g(X)=\hat g(X_1,\ldots,X_n)$ 都有$$ D_\theta(\hat g^*(X))\le D_\theta(\hat g(X)),\qquad \text{一切 }\theta\in\Theta, $$则称 $\hat g^*(X)$ 是 $g(\theta)$ 的一致最小方差无偏估计（uniformly minimum variance unbiased estimation, UMVUE）。
+
+**引理 3.4.1** @98
+
+设 $T=T(X)$ 是一个充分统计量，而 $\hat g(X)$ 是 $g(\theta)$ 的一个无偏估计，则$$ h(T)=E(\hat g(X)\mid T) $$是 $g(\theta)$ 的无偏估计，并且$$ D_\theta(h(T))\le D_\theta(\hat g(X)),\qquad \text{一切 }\theta\in\Theta, \tag{3.4.1} $$其中等号成立当且仅当 $P_\theta(\hat g(X)=h(T))=1$，即 $\hat g(X)=h(T)$，a.s. $P_\theta$ 成立。
+
+由此，一致最小方差无偏估计一定是充分统计量的函数。
+
+**例 3.4.2** @99
+
+设 $X=(X_1,\ldots,X_n)$ 是从两点分布族 $\{b(1,p):0<p<1\}$ 中抽取的简单样本。显然 $X_1$ 是 $p$ 的一个无偏估计，$T(X)=\sum_{i=1}^n X_i$ 是 $p$ 的充分统计量。试利用 $T=T(X)$ 构造一个比 $X_1$ 方差更小的无偏估计。
+
+按引理 3.4.1 构造的估计为$$ h(T)=E(X_1\mid T)=P(X_1=1\mid T)=\frac Tn=\bar X, $$其方差为 $p(1-p)/n$；而 $X_1$ 的方差为 $p(1-p)$，当 $n\ge2$ 时 $\bar X$ 的方差更小。
+
+#### *3.4.2 零无偏估计法 @100
+
+**定理 3.4.1** @100
+
+设 $\hat g(X)$ 是 $g(\theta)$ 的一个无偏估计，$D_\theta(\hat g(X))<\infty$ 对任何 $\theta\in\Theta$。若对任何满足条件$$ E_\theta l(X)=0,\qquad \text{一切 }\theta\in\Theta $$的统计量 $l(X)$，必有$$ \operatorname{Cov}_\theta(\hat g(X),l(X))=E_\theta[\hat g(X)\cdot l(X)]=0,\qquad \text{一切 }\theta\in\Theta, \tag{3.4.2} $$则 $\hat g(X)$ 是 $g(\theta)$ 的 UMVUE。
+
+**注 3.4.1** @100
+
+从形式上看，条件"$E_\theta l(X)=0,\ \theta\in\Theta$"可解释为"$l(X)$ 是零的无偏估计"，由此得到求 UMVUE 的方法之一的名称"零无偏估计法"。
+
+**命题** @100
+
+定理 3.4.1 还可进一步加强为：设 $\hat g(X)$ 为 $g(\theta)$ 的一个无偏估计，$D_\theta(\hat g(X))<\infty$，$\theta\in\Theta$，则 $\hat g(X)$ 是 $g(\theta)$ 的 UMVUE 的充分必要条件是：对任何满足条件"$E_\theta l(X)=0$，一切 $\theta\in\Theta$"的统计量 $l(X)$，必有式 (3.4.2) 成立。
+
+**推论 3.4.1** @100
+
+设 $T=T(X)$ 为 $\theta$ 的充分统计量，$h(T(X))$ 是 $g(\theta)$ 的一个无偏估计，$D_\theta(h(T))<\infty$ 对任何 $\theta\in\Theta$，且对任何满足条件$$ E_\theta\delta(T)=0,\qquad \text{一切 }\theta\in\Theta $$的统计量 $\delta(T)$，必有$$ \operatorname{Cov}_\theta(h(T),\delta(T))=E_\theta[h(T)\cdot\delta(T)]=0,\qquad \text{一切 }\theta\in\Theta, \tag{3.4.3} $$则 $h(T)$ 是 $g(\theta)$ 的 UMVUE。
+
+**例 3.4.3** @101
+
+求例 3.4.2 中 $g(p)=p$ 的 UMVUE。
+
+所求 UMVUE 为 $h(T)=T/n=\bar X$。此处任一零无偏估计 $\delta(T)$ 必恒为 $0$，故由零无偏估计法即得。
+
+**例 3.4.4** @101
+
+设 $X=(X_1,\ldots,X_n)$ 为从指数分布 $\operatorname{Exp}(\lambda)$ 中抽取的简单样本，求总体均值 $g(\lambda)=1/\lambda$ 的 UMVUE。
+
+所求 UMVUE 为 $h(T)=T/n$，其中 $T=\sum_{i=1}^n X_i\sim\Gamma(n,\lambda)$。此处任一零无偏估计 $\delta(T)$ 必恒为 $0$，故由零无偏估计法即得。
+
+**例 3.4.5** @102
+
+设 $X=(X_1,\ldots,X_n)$ 为从均匀分布 $U(0,\theta)$ 中抽取的简单样本，求 $\theta$ 的 UMVUE。
+
+所求 UMVUE 为 $h(T)=(n+1)T/n=(n+1)X_{(n)}/n$，其中 $T=X_{(n)}$。此处任一零无偏估计 $\delta(T)$ 必恒为 $0$，故由零无偏估计法即得。
+
+**例 3.4.6** @102
+
+本例原书标星号。设 $X=(X_1,\ldots,X_n)$ 为从正态分布 $N(a,\sigma^2)$ 中抽取的简单随机样本，求 $a$ 和 $\sigma^2$ 的 UMVUE。
+
+由例 2.7.5 可知 $T=(T_1,T_2)$ 为 $\theta=(a,\sigma^2)$ 的充分统计量，其中$$ T_1=\bar X,\qquad T_2=\sum_{i=1}^n(X_i-\bar X)^2, $$且 $T_1$ 和 $T_2$ 相互独立，$T_1\sim N(a,\sigma^2/n)$，$T_2/\sigma^2\sim\chi^2_{n-1}$。因此 $(T_1,T_2)$ 的联合密度为$$ f_\theta(t_1,t_2)= \begin{cases} \dfrac{\sqrt n}{\sqrt{2\pi}\sigma}\exp\left\{-\dfrac{n(t_1-a)^2}{2\sigma^2}\right\}\cdot \dfrac{1}{2^{(n-1)/2}\Gamma\!\left(\dfrac{n-1}{2}\right)\sigma^{n-1}}\, t_2^{\frac{n-1}{2}-1}e^{-\frac{t_2}{2\sigma^2}}, & -\infty<t_1<+\infty,\ t_2>0,\\ 0, & \text{其他}. \end{cases} \tag{3.4.4} $$
+
+令 $h_1(T)=T_1$，则 $h_1(T)$ 为 $g_1(\theta)=a$ 的无偏估计，$D_\theta(h_1(T))=\sigma^2/n<\infty$，故 $h_1(T)=T_1$ 为 $g_1(\theta)=a$ 的 UMVUE。同理可验证 $T_2/(n-1)=S^2$ 为 $g_2(\theta)=\sigma^2$ 的 UMVUE。
 
 #### 3.4.3 充分完全统计量法 @103
 
-**定理 (Lehmann–Scheffé定理)** @103
+**定理 3.4.2 (Lehmann-Scheffé 定理)** @103
 
-若 $T$ 是完全充分统计量，且 $h(T)$ 是 $g(\theta)$ 的无偏估计，则 $h(T)$ 是 $g(\theta)$ 的唯一 UMVUE。完全性保证两个仅依赖于 $T$ 的无偏估计若期望相同，则它们几乎处处相等。
+设 $X\sim\{f(x,\theta),\theta\in\Theta\}$，$\Theta$ 为参数空间。令 $X_1,\ldots,X_n$ 为从总体 $X$ 中抽取的简单样本，$g(\theta)$ 为定义于参数空间 $\Theta$ 上的可估函数，$T(X)$ 为一个完全充分统计量。若 $\hat g(T(X))$ 为 $g(\theta)$ 的一个无偏估计，则 $\hat g(T(X))$ 是 $g(\theta)$ 的唯一的 UMVUE。唯一性是在这样的意义下：设 $\hat g$ 和 $\hat g_1$ 是 $g(\theta)$ 的两个估计量，若 $P_\theta(\hat g=\hat g_1)=1$ 对一切 $\theta\in\Theta$，则视 $\hat g$ 和 $\hat g_1$ 是同一个估计量。
 
-这一方法的步骤是寻找完全充分统计量 $T$，再找 $g(\theta)$ 的无偏估计并将其表示为 $T$ 的函数。指数族中常能直接识别此类统计量。
+**推论 3.4.2** @104
 
-**例 (二项分布和 Poisson 分布)** @104
+设样本 $X=(X_1,\ldots,X_n)$ 的分布为指数族$$ f(x,\theta)=C(\theta)\exp\left\{\sum_{j=1}^k\theta_jT_j(x)\right\}h(x),\qquad \theta=(\theta_1,\ldots,\theta_k)\in\Theta^*. $$令 $T(X)=(T_1(X),\ldots,T_k(X))$。若自然参数空间 $\Theta^*$ 作为 $R_k$ 的子集有内点，且 $h(T(X))$ 为 $g(\theta)$ 的无偏估计，则 $h(T(X))$ 为 $g(\theta)$ 的唯一的 UMVUE。
 
-对 $X_1,\ldots,X_n\overset{i.i.d.}{\sim}\operatorname{Bernoulli}(p)$，$T=\sum_iX_i$ 完全充分，故 $T/n$ 是 $p$ 的 UMVUE；$T(n-T)/[n(n-1)]$（$n>1$）是 $p(1-p)$ 的 UMVUE。
+**例 3.4.7** @104
 
-若 $X_i\sim\operatorname{Poisson}(\lambda)$，则 $T=\sum_iX_i$ 完全充分。相应地，$T/n$ 是 $\lambda$ 的 UMVUE；$T(T-1)\cdots(T-r+1)/n^r$ 是 $\lambda^r$ 的 UMVUE。对 $P_\lambda(X_1=x)$，先求 $E[I(X_1=x)\mid T]$，再用 Lehmann–Scheffé 定理得到其 UMVUE。
+试证例 3.4.3 中获得的 $p$ 的无偏估计 $h(T)=T/n=\bar X$ 为 $p$ 的 UMVUE。
 
-**例 (指数分布和正态分布)** @106
+**例 3.4.8** @104
 
-对率参数为 $\lambda$ 的指数样本，$T=\sum_iX_i$ 充分完全，$E[(n-1)/T]=\lambda$，故 $(n-1)/T$ 是 $\lambda$ 的 UMVUE。目标为 $1-e^{-\lambda x_0}$ 时，可对事件指示量 $I(X_1>x_0)$ 条件化于 $T$，得到 UMVUE。
+在例 3.4.7 中，已知 $T=\sum_{i=1}^n X_i$ 服从二项分布 $b(n,p)$，且 $T(X)$ 为充分完全统计量，求 $g(p)=p(1-p)$ 的 UMVUE。
 
-对正态总体，$(\bar X,\sum_i(X_i-\bar X)^2)$ 是均值和方差参数的完全充分统计量；样本均值是总体均值的 UMVUE。样本方差 $S^2$（分母 $n-1$）是总体方差的 UMVUE。
+所求 UMVUE 为$$ \delta(T)=\frac{T(n-T)}{n(n-1)},\qquad T=0,1,\ldots,n. $$
 
-### 3.5 Cramer-Rao不等式（p108–115）
+**例 3.4.9** @105
+
+设 $X=(X_1,\ldots,X_n)$ 为从 Poisson 分布 $P(\lambda)$ 中抽取的简单随机样本，求 (1) $g_1(\lambda)=\lambda$；(2) $g_2(\lambda)=\lambda^r$，$r>0$ 为自然数；(3) $g_3(\lambda)=P_\lambda(X_1=x)$ 的 UMVUE。
+
+由 2.7 节和 2.8 节可知 $T=T(X)=\sum_{i=1}^n X_i$ 为充分完全统计量，故所求分别为$$ h_1(T)=\frac Tn,\qquad h_2(T)=\frac{T(T-1)\cdots(T-r+1)}{n^r},\qquad h_3(T)=\binom Tx\left(\frac1n\right)^x\left(1-\frac1n\right)^{T-x}, $$其中 $h_2(T)$ 在 $T=0,1,\ldots,r-1$ 时取 $0$，$h_3(T)$ 在 $T\ge x$ 时有定义。
+
+**例 3.4.10** @106
+
+设 $X=(X_1,\ldots,X_n)$ 为从指数分布 $\operatorname{Exp}(\lambda)$ 中抽取的简单随机样本，求 (1) $g(\lambda)=\lambda$；(2) $g_2(\lambda)=1-e^{-\lambda x_0}$ 的 UMVUE，其中 $x_0$ 已知。
+
+由因子分解定理和 2.8.2 节的方法可知 $T=T(X)=\sum_{i=1}^n X_i$ 为充分完全统计量，且 $T\sim\Gamma(n,\lambda)$。所求为$$ h(T)=\frac{n-1}{T}\qquad\text{和}\qquad 1-\frac{(T-x_0)^{n-1}}{T^{n-1}}I_{(x_0,\infty)}(T), $$后者是 $g_2(\lambda)=1-e^{-\lambda x_0}$ 的 UMVUE。
+
+**例 3.4.11** @107
+
+设 $X=(X_1,\ldots,X_n)$ 为从正态分布 $N(a,\sigma^2)$ 中抽取的简单随机样本，记 $\theta=(a,\sigma^2)$。求 (1) $a$ 和 $\sigma^2$；(2) $g_1(\theta)=\sigma^r$，$r>0$；(3) $g_2(\theta)=a/\sigma^2$ 的 UMVUE。
+
+由 2.7 节和 2.8 节可知 $T=(T_1,T_2)$ 为充分完全统计量，其中$$ T_1=T_1(X)=\bar X,\qquad T_2=T_2(X)=\sum_{i=1}^n(X_i-\bar X)^2. $$
+
+(1) $h_1(T)=\bar X=T_1$ 和 $h_2(T)=T_2/(n-1)$ 分别为 $a$ 和 $\sigma^2$ 的 UMVUE。
+
+(2) 由 $Y=T_2/\sigma^2\sim\chi^2_{n-1}$ 可得 $\sigma^r$ 的 UMVUE 为$$ h_3(T)=K_{n-1,r}T_2^{r/2} =\frac{\Gamma\!\left(\frac{n-1}{2}\right)}{2^{r/2}\Gamma\!\left(\frac{n+r-1}{2}\right)}T_2^{r/2}. $$
+
+(3) 由 $X\sim\chi^2_n$ 时 $E(1/X)=1/(n-2)$ 可得 $g_2(\theta)=a/\sigma^2$ 的 UMVUE 为$$ h_4(T)=(n-3)\frac{T_1}{T_2}. $$
+
+**例 3.4.12** @108
+
+用 Lehmann-Scheffé 定理求例 3.4.5 中均匀分布 $U(0,\theta)$ 中参数 $\theta$ 的 UMVUE。
+
+所求 UMVUE 为 $h(T)=(n+1)T/n$，其中 $T=X_{(n)}$。
+
+### 3.5 Cramer-Rao不等式（p108–116）
 
 #### 3.5.1 引言 @108
 
-Cramer–Rao 不等式给出无偏估计量方差的下界，可用于评价估计量的精度，并判断某无偏估计量是否达到最小方差。下界称为 Cramer–Rao 下界（C-R 下界）。
+Cramer-Rao 不等式（简称 C-R 不等式）是判别一个无偏估计量是否为 UMVUE 的方法之一。设 $\mathscr U_g$ 是 $g(\theta)$ 的一切无偏估计构成的类，$\mathscr U_g$ 中估计量的方差有一个下界，这个下界称为 C-R 下界。因此，如果 $g(\theta)$ 的一个无偏估计 $\hat g$ 的方差达到这个下界，则 $\hat g$ 就是 $g(\theta)$ 的一个 UMVUE，当然样本分布族和 $\hat g$ 要满足一定的正则条件。
+
+这一方法的缺陷是：C-R 不等式确定的下界常比真下界为小。在一些场合，虽然 $g(\theta)$ 的 UMVUE $\hat g$ 存在，但其方差大于 C-R 下界。在这一情况下，用 C-R 不等式就无法判定 $g(\theta)$ 的 UMVUE 存在，因此这一方法的适用范围不广。C-R 不等式在数理统计理论上还有其他的用处，如估计的效率和有效估计的概念以及 Fisher 信息量都与之有关。
+
+**定义 3.5.1 (C-R正则分布族)** @108
+
+若单参数概率函数族 $\mathscr F=\{f(x,\theta),\theta\in\Theta\}$ 满足下列条件：
+
+(1) 参数空间 $\Theta$ 是直线上的某个开区间；
+
+(2) 对任何 $x\in\mathscr X$ 及 $\theta\in\Theta$，$f(x,\theta)>0$，即分布族具有共同支撑；
+
+(3) 对任何 $x\in\mathscr X$ 及 $\theta\in\Theta$，$\dfrac{\partial f(x,\theta)}{\partial\theta}$ 存在；
+
+(4) 概率函数 $f(x,\theta)$ 的积分与微分运算可交换，即$$ \frac{\partial}{\partial\theta}\int f(x,\theta)dx=\int\frac{\partial}{\partial\theta}f(x,\theta)dx, $$若 $f(x,\theta)$ 为离散随机变量的概率分布，上述条件改为无穷级数和微分运算可交换；
+
+(5) 下列数学期望存在，且$$ 0<I(\theta)=E_\theta\left[\frac{\partial\log f(X,\theta)}{\partial\theta}\right]^2<\infty, $$
+
+则称该分布族为 C-R 正则分布族，其中 (1)-(5) 称为 C-R 正则条件。$I(\theta)$ 称为该分布的 Fisher 信息量（或称为 Fisher 信息函数）。
 
 #### 3.5.2 单参数 C-R 不等式 @109
 
-**注 (C-R不等式及例子)** @109
+#### 1 . C-R 不等式及例 @109
 
-设 $X$ 的密度为 $f(x,\theta)$，$T(X)$ 是 $g(\theta)$ 的无偏估计量。在交换微分与积分、支持集不依赖参数等正则条件下，得分函数为$$ U_\theta(X)=\frac{\partial}{\partial\theta}\log f(X,\theta), $$且 $E_\theta[U_\theta(X)]=0$。利用$$ E_\theta[(T-g(\theta))U_\theta(X)]=g'(\theta) $$与 Cauchy–Schwarz 不等式，可得$$ \operatorname{Var}_\theta(T)\ge \frac{[g'(\theta)]^2}{I(\theta)}, \qquad I(\theta)=E_\theta[U_\theta(X)^2]. $$若 $X_1,\ldots,X_n$ 为独立同分布样本，则 Fisher 信息为单个观测信息的 $n$ 倍，故$$ \operatorname{Var}_\theta(T)\ge\frac{[g'(\theta)]^2}{nI_1(\theta)}. $$向量参数时，相应下界由 Fisher 信息矩阵的逆矩阵给出。
+**定理 3.5.1 (C-R不等式)** @109
 
-**注 (C-R不等式等号成立的条件)** @112
+设 $\mathscr F=\{f(x,\theta),\theta\in\Theta\}$ 是 C-R 正则分布族，$g(\theta)$ 是定义于参数空间 $\Theta$ 上的可微函数。设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是由总体 $f(x,\theta)\in\mathscr F$ 中抽取的简单随机样本，$\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的任一无偏估计，且满足下列条件：
 
-达到 Cramer–Rao 下界的无偏估计称为有效估计。等号成立的充要条件是得分函数与估计误差线性相关，即存在仅依赖参数的函数 $a(\theta)$，使$$ U_\theta(X)=a(\theta)[T(X)-g(\theta)] $$几乎处处成立。满足该条件的估计量在无偏估计类中具有最小方差。
+(6) 积分$$ \int\cdots\int\hat g(\boldsymbol x)f(\boldsymbol x,\theta)d\boldsymbol x $$可在积分号下对 $\theta$ 求导数，此处 $d\boldsymbol x=dx_1\cdots dx_n$，则有$$ D_\theta[\hat g(\boldsymbol X)]\geqslant\frac{(g'(\theta))^2}{nI(\theta)},\qquad \text{一切}\ \theta\in\Theta. \tag{3.5.1} $$
 
-若无偏估计量达到下界，则它是 UMVUE；但一般情况下 Cramer–Rao 下界未必可达到。正则条件不满足时，不能直接套用此不等式判断无偏估计的方差下界。对单参数指数族，达到下界的无偏估计通常须为充分统计量的线性函数，这也给出判断下界是否可达的条件。
+特别当 $g(\theta)=\theta$ 时，式 (3.5.1) 变为$$ D_\theta[\hat g(\boldsymbol X)]\geqslant\frac{1}{nI(\theta)},\qquad \text{一切}\ \theta\in\Theta. \tag{3.5.2} $$
 
-**注 (Fisher信息量)** @113
+当 $f(x,\theta)$ 为离散 r.v. $X$ 的概率分布时，式 (3.5.1) 变为$$ D_\theta[\hat g(\boldsymbol X)]\geqslant\frac{(g'(\theta))^2}{n\sum\limits_i\left\{\left[\dfrac{\partial\log f(x_i,\theta)}{\partial\theta}\right]^2f(x_i,\theta)\right\}},\qquad \text{一切}\ \theta\in\Theta. \tag{3.5.3} $$
 
-Fisher 信息量$$ I(\theta)=E_\theta\!\left[\left(\frac{\partial}{\partial\theta}\log f(X,\theta)\right)^2\right] $$衡量样本关于参数的信息。在独立同分布样本中，总信息为 $nI(\theta)$；在正则条件下，极大似然估计的渐近方差为 $1/[nI(\theta)]$，与 C-R 下界的量级相同。
+下列命题由证明中的中间断言整理，原书未编号。
+
+**命题** @110
+
+设 $X_1,\cdots,X_n$ 为 i.i.d. 样本，$f(\boldsymbol x,\theta)=\prod\limits_{i=1}^nf(x_i,\theta)$，记$$ S(\boldsymbol x,\theta)=\frac{\partial\log f(\boldsymbol x,\theta)}{\partial\theta}=\sum_{i=1}^n\frac{\partial\log f(x_i,\theta)}{\partial\theta}, $$则在 C-R 正则条件 (3)、(4) 下，有 $E_\theta\{S(\boldsymbol X,\theta)\}=0$。
+
+**命题** @110
+
+在同一记号下，若 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的无偏估计并满足 C-R 正则条件 (5) 及定理 3.5.1 的条件 (6)，则$$ \operatorname{Cov}_\theta(\hat g(\boldsymbol X),S(\boldsymbol X,\theta))=g'(\theta), $$且$$ D_\theta(S(\boldsymbol X,\theta))=\sum_{i=1}^nE_\theta\left\{\frac{\partial\log f(X_i,\theta)}{\partial\theta}\right\}^2=nI(\theta). \tag{3.5.4} $$
+
+**注** @111
+
+(1) 验证 C-R 正则条件 (1)-(5) 和条件 (6) 十分麻烦，但对指数族，上述条件 (1)-(5) 皆成立，而条件 (6) 正是由定理 2.6.2 给出的指数族的一条重要性质，因此对于指数族，定理 3.5.1 的条件皆成立。
+
+(2) 若 $D_\theta(\hat g(\boldsymbol X))$ 达不到 C-R 下界，并不能得出结论说 $g(\theta)$ 的 UMVUE 就不存在，而只能说用此法无法判别。
+
+**例 3.5.1** @111
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从两点分布 $b(1,p)$ 中抽取的简单随机样本，试利用 C-R 不等式证明样本均值 $\bar X=\sum\limits_{i=1}^nX_i/n$ 为 $p$ 的 UMVUE。
+
+两点分布族是指数族，C-R 正则条件成立，Fisher 信息量为$$ I(p)=E_p\left[\frac{\partial\log f(X,p)}{\partial p}\right]^2=\frac{1}{p(1-p)}, $$故 C-R 下界为 $1/[nI(p)]=p(1-p)/n$；而 $\bar X$ 为 $p$ 的无偏估计，其方差 $D_p(\bar X)=p(1-p)/n$ 达到该下界，故 $\bar X$ 为 $p$ 的 UMVUE。
+
+**例 3.5.2** @111
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 Poisson 分布 $P(\lambda)$ 中抽取的简单随机样本，试利用 C-R 不等式验证样本均值 $\bar X=\sum\limits_{i=1}^nX_i/n$ 为 $\lambda$ 的 UMVUE。
+
+Poisson 分布族为指数族，C-R 正则条件成立，$$ I(\lambda)=E_\lambda\left[\frac{\partial\log f(X,\lambda)}{\partial\lambda}\right]^2=\frac{1}{\lambda^2}D_\lambda(X)=\frac{1}{\lambda}, $$C-R 下界为 $1/[nI(\lambda)]=\lambda/n$；$\hat g(\boldsymbol X)=\bar X$ 为 $g(\lambda)=\lambda$ 的无偏估计，其方差 $D_\lambda(\bar X)=\lambda/n$ 达到下界，故 $\bar X$ 为 $\lambda$ 的 UMVUE。
+
+**例 3.5.3** @111
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从指数分布 $\operatorname{Exp}(\lambda)$ 中抽取的简单随机样本，试用 C-R 不等式验证 $\hat g(\boldsymbol X)=\bar X$ 为 $g(\lambda)=1/\lambda$ 的 UMVUE。
+
+指数分布族为指数族，C-R 正则条件成立，其 Fisher 信息量为$$ I(\lambda)=E_\lambda\left[\frac{\partial\log f(X,\lambda)}{\partial\lambda}\right]^2=E_\lambda\left(\frac{1}{\lambda}-X\right)^2=D_\lambda(X)=\frac{1}{\lambda^2}, $$故 C-R 下界为 $(g'(\lambda))^2/[nI(\lambda)]=1/(n\lambda^2)$；而 $\hat g(\boldsymbol X)=\bar X$ 的方差 $D_\lambda(\bar X)=1/(n\lambda^2)$ 达到该下界，故 $\bar X$ 为 $g(\lambda)=1/\lambda$ 的 UMVUE。
+
+**例 3.5.4** @112
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 $N(a,\sigma^2)$ 中抽取的简单随机样本，其中 $\sigma^2$ 已知，试用 C-R 不等式验证 $\bar X$ 为 $a$ 的 UMVUE。
+
+正态分布族是指数族，C-R 正则条件皆成立；对密度 $f(x,a)=\dfrac{1}{\sqrt{2\pi}\sigma}\exp\left\{-\dfrac{1}{2\sigma^2}(x-a)^2\right\}$，Fisher 信息量为$$ I(a)=E_a\left[\frac{\partial\log f(X,a)}{\partial a}\right]^2=\frac{1}{\sigma^4}D_a(X)=\frac{1}{\sigma^2}, $$故 C-R 下界为 $1/[nI(a)]=\sigma^2/n$，而 $D_a(\bar X)=\sigma^2/n$ 达到该下界，故 $\bar X$ 为 $a$ 的 UMVUE。若本题中改 $a$ 为已知、$\sigma^2$ 未知，则容易验证 $S_a^2=\dfrac{1}{n}\sum\limits_{i=1}^n(X_i-a)^2$ 为 $\sigma^2$ 的 UMVUE（原书留作练习）。
+
+#### *2. C-R 不等式等号成立的条件 @112
+
+本节原书标星号，属选读内容。关于“C-R 不等式等号成立的条件”的主要结论概括如下。
+
+**命题 (C-R不等式等号成立的条件)** @112
+
+(1) 若样本分布族非指数族，任何 $g(\theta)$ 的任何无偏估计，其方差不能处处（即对每一个 $\theta\in\Theta$）达到 C-R 不等式中的下界。
+
+(2) 即使样本分布族为指数族 $f(x,\theta)=C(\theta)\exp\{Q(\theta)T(x)\}h(x)$，也不是对任何 $g(\theta)$ 都能找到无偏估计 $\hat g(\boldsymbol X)$，使其方差处处达到 C-R 下界。唯有在 $g(\theta)=E_\theta(aT(\boldsymbol X)+b)$ 时才有，即 $\hat g(\boldsymbol X)=aT(\boldsymbol X)+b$ 的情形才可，此处 $a\neq0$ 和 $b$ 与 $\boldsymbol X$ 无关，但可以是 $\theta$ 的函数。
+
+**例 3.5.5** @112
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自 Poisson 分布 $P(\lambda)$ 中抽取的简单随机样本，试证：只有 $g(\lambda)$ 是 $\lambda$ 的线性函数时，才存在 $g(\lambda)$ 的无偏估计，其方差能处处达到 C-R 下界。
+
+将样本的概率分布表成指数族的形式$$ f(\boldsymbol x,\lambda)=\frac{e^{-n\lambda}\exp\{n\bar x\log\lambda\}}{x_1!\cdots x_n!}=C(\lambda)\exp\{Q(\lambda)T(\boldsymbol x)\}h(\boldsymbol x), $$其中 $C(\lambda)=e^{-n\lambda}$，$Q(\lambda)=\log\lambda$，$T(\boldsymbol x)=n\bar x=\sum\limits_{i=1}^nx_i$，$h(\boldsymbol x)=1/(x_1!\cdots x_n!)$。由“C-R 不等式等号成立的条件”可知：当$$ g(\lambda)=E(aT(\boldsymbol X)+b)=a\cdot n\lambda+b=c\lambda+b,\qquad c,\ b\ \text{为常数} $$时，无偏估计 $\hat g(\boldsymbol X)=aT(\boldsymbol X)+b$ 的方差处处达到 C-R 下界，且是 $g(\lambda)$ 的 UMVUE；其他形式的参数都不存在达到 C-R 下界的无偏估计。特别取 $g(\lambda)=\lambda$，即 $a=1/n$，$b=0$，则 $\hat g(\boldsymbol X)=T/n=\bar X$ 的方差处处达到 C-R 下界，因此它是 $\lambda$ 的 UMVUE。
+
+#### 3 . Fisher 信息函数 @113
+
+**命题** @113
+
+将 C-R 不等式 (3.5.1) 中的$$ I(\theta)=E_\theta\left[\frac{\partial\log f(X,\theta)}{\partial\theta}\right]^2 $$称为 Fisher 信息函数（或称为 Fisher 信息量）。为解释 $I(\theta)$，不妨令 $g(\theta)=\theta$ 并假定 C-R 不等式下界 $1/[nI(\theta)]$ 可达到：这时 $nI(\theta)$ 越大，$g(\theta)$ 的无偏估计 $\hat g(\boldsymbol X)$ 的方差越小，表明 $g(\theta)=\theta$ 可以估计得越精。$nI(\theta)$ 与 $n$ 和 $I(\theta)$ 成正比，$n$ 是样本容量，这表明若以估计量方差的倒数作为估计量精度的指标，则精度与 $n$ 成正比；比例因子 $I(\theta)$ 反映总体分布的一种性质，$I(\theta)$ 越大，意味着总体模型本身提供的信息量越多。因此 $I(\theta)$ 可解释成单个样品所提供的信息量，即整个样本 $(X_1,\cdots,X_n)$ 所含信息量为 $nI(\theta)$。在定理 3.3.2 的条件下，$\theta$ 的极大似然估计 $\hat\theta^*$ 的渐近正态分布的方差可用 Fisher 信息量表示，即$$ \left\{nE_\theta\left(\frac{\partial\log f(X,\theta)}{\partial\theta}\right)^2\right\}^{-1}=\frac{1}{nI(\theta)}, $$故 $\hat\theta^*$ 的渐近分布可表示为 $N(\theta,1/[nI(\theta)])$。
 
 #### 3.5.3 多参数 C-R 不等式简介 @114
 
-设参数向量为 $\theta=(\theta_1,\ldots,\theta_k)'$，估计量 $\hat\theta$ 无偏，Fisher 信息矩阵为$$ I(\theta)=E_\theta\!\left[\nabla_\theta\log f(X,\theta)\nabla_\theta\log f(X,\theta)'\right]. $$在正则条件下，协方差矩阵满足$$ \operatorname{Cov}_\theta(\hat\theta)\succeq [nI(\theta)]^{-1}. $$因此各分量方差至少为逆 Fisher 信息矩阵相应的对角元；分量之间也受到协方差约束。
+以上讨论的都是参数 $\theta$ 为一维的情形，对 $\theta$ 为高维的情形也可以建立类似的结果。先引进一些记号：设 $A=(a_{ij})$ 和 $B=(b_{ij})$ 是同阶的非负定方阵，若 $A-B$ 是非负定的，则记为 $A\geqslant B$，这时必有 $a_{ii}\geqslant b_{ii}$，对一切 $i$。
+
+设 $\boldsymbol\theta=(\theta_1,\cdots,\theta_k)$，总体概率函数记为 $f(x,\boldsymbol\theta)$，$\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体中抽取的简单随机样本，$\hat{\boldsymbol\theta}=\hat{\boldsymbol\theta}(\boldsymbol X)=(\hat\theta_1,\cdots,\hat\theta_k)$ 是 $\boldsymbol\theta$ 的一个无偏估计。以 $\operatorname{Cov}_{\boldsymbol\theta}(\hat{\boldsymbol\theta})$ 记 $\hat{\boldsymbol\theta}$ 的协方差阵，它是一个 $k$ 阶非负定方阵，其 $(i,j)$ 元为 $E_{\boldsymbol\theta}[(\hat\theta_i-\theta_i)(\hat\theta_j-\theta_j)]$。
+
+**命题 (多维的C-R不等式)** @114
+
+在类似于 $\theta$ 为一维的 C-R 正则条件下，$$ \operatorname{Cov}_{\boldsymbol\theta}(\hat{\boldsymbol\theta})\geqslant(n\boldsymbol I(\boldsymbol\theta))^{-1}, \tag{3.5.5} $$其中 $\boldsymbol I(\boldsymbol\theta)=(I_{ij}(\boldsymbol\theta))$ 是一个 $k$ 阶正定方阵，且$$ I_{ij}(\boldsymbol\theta)=E_{\boldsymbol\theta}\left[\left(\frac{\partial\log f(X,\boldsymbol\theta)}{\partial\theta_i}\right)\left(\frac{\partial\log f(X,\boldsymbol\theta)}{\partial\theta_j}\right)\right],\qquad i,j=1,2,\cdots,k. \tag{3.5.6} $$若记 $(\boldsymbol I(\boldsymbol\theta))^{-1}=\boldsymbol I^*(\boldsymbol\theta)=(I_{ij}^*(\boldsymbol\theta))$，则由式 (3.5.5) 可得 $\boldsymbol\theta$ 的每个分量 $\theta_i$ 的无偏估计 $\hat\theta_i$ 的方差的下限$$ D_{\boldsymbol\theta}(\hat\theta_i)\geqslant\frac{I_{ii}^*(\boldsymbol\theta)}{n},\qquad i=1,2,\cdots,k. \tag{3.5.7} $$
+
+**例 3.5.6** @114
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从正态总体 $N(a,\sigma^2)$ 中抽取的简单随机样本，记 $\boldsymbol\theta=(a,\sigma^2)$，其中 $\theta_1=a$，$\theta_2=\sigma^2$。试求 $\boldsymbol\theta$ 的 C-R 下界，并将其与 $\theta_1$ 和 $\theta_2$ 的无偏估计 $\bar X$ 和 $S^2$ 的方差进行比较。
+
+由密度 $f(x,\boldsymbol\theta)=(2\pi\theta_2)^{-\frac12}\exp\left\{-\dfrac{1}{2\theta_2}(x-\theta_1)^2\right\}$ 算出$$ I_{11}(\boldsymbol\theta)=\frac{1}{\sigma^2},\qquad I_{22}(\boldsymbol\theta)=\frac{1}{2\sigma^4},\qquad I_{12}(\boldsymbol\theta)=I_{21}(\boldsymbol\theta)=0, $$故$$ n\boldsymbol I(\boldsymbol\theta)=\begin{pmatrix}\dfrac{n}{\sigma^2}&0\\[6pt]0&\dfrac{n}{2\sigma^4}\end{pmatrix},\qquad (n\boldsymbol I(\boldsymbol\theta))^{-1}=\begin{pmatrix}\dfrac{\sigma^2}{n}&0\\[6pt]0&\dfrac{2\sigma^4}{n}\end{pmatrix}. $$取 $\hat\theta_1=\bar X=\dfrac{1}{n}\sum\limits_{i=1}^nX_i$，$\hat\theta_2=S^2=\dfrac{1}{n-1}\sum\limits_{i=1}^n(X_i-\bar X)^2$，则 $D_{\boldsymbol\theta}(\hat\theta_1)=\sigma^2/n$ 达到 C-R 下界，故 $\bar X$ 是 $\theta_1=a$ 的 UMVUE；而利用 $(n-1)S^2/\sigma^2\sim\chi_{n-1}^2$ 及 $D_{\boldsymbol\theta}[(n-1)S^2/\sigma^2]=2(n-1)$ 可得$$ D_{\boldsymbol\theta}(\hat\theta_2)=\frac{2\sigma^4}{n-1}>\frac{2\sigma^4}{n}, $$因此 $S^2=\hat\theta_2$ 的方差大于 C-R 下界。在例 3.4.11 中已证明 $\bar X$ 和 $S^2$ 分别是 $a$ 和 $\sigma^2$ 的 UMVUE。
 
 #### 3.5.4 有效估计和估计的效率 @115
 
-对 $g(\theta)$ 的无偏估计 $T$，定义其效率为$$ e_g(\theta)=\frac{[g'(\theta)]^2/[nI(\theta)]}{\operatorname{Var}_\theta(T)}. $$由 C-R 不等式 $0\le e_g(\theta)\le1$。若效率为 1，则称估计量为有效估计；若 $e_g(\theta)\to1$，则称其为渐近有效估计。有效估计在无偏估计类中达到方差下界，但 UMVUE 未必总是有效。
+**定义 3.5.2 (估计的效率)** @115
 
-**注 (例子与应用)** @115
+设 $\hat g(\boldsymbol X)$ 为 $g(\theta)$ 的无偏估计，比值$$ e_{\hat g}(\theta)=\frac{(g'(\theta))^2/(nI(\theta))}{D_\theta[\hat g(\boldsymbol X)]} $$称为无偏估计 $\hat g(\boldsymbol X)$ 的效率（efficiency）。显然 $0<e_{\hat g}(\theta)\leqslant1$，当 $e_{\hat g}(\theta)=1$ 时，称 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的有效估计（effective estimation）。若 $\hat g(\boldsymbol X)$ 不是 $g(\theta)$ 的有效估计，但 $\lim\limits_{n\to\infty}e_{\hat g}(\theta)=1$，则称 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的渐近有效估计（asymptotically effective estimation）。
 
-对 Bernoulli 样本估计成功概率、正态总体均值等问题，可计算 Fisher 信息并将其代入下界，与样本均值、样本比例等估计量的方差比较。若二者相等，估计量有效；若严格大于，则尚存在降低方差的空间，或该下界并非可达。
+**注** @115
 
-### 3.6 概率密度函数的核估计（p116–120）
+有效估计是无偏估计类中最好的估计；可惜有效估计是不多的，但渐近有效估计却不少。从定义看，有效估计一定是 UMVUE，但很多 UMVUE 不是有效估计，这是因为 C-R 下界偏小，在很多场合 UMVUE 的方差达不到 C-R 下界。另外，C-R 不等式成立的前提要求样本分布族满足 C-R 正则条件，当这些条件不成立时，C-R 不等式可以不对，这时依据它所提供的 C-R 下界去定义估计的效率或求有效估计就不合理了。
 
-直方图是概率密度估计的一种方法。本节介绍核估计及其导数估计，并讨论核估计的大样本性质。
+**例 3.5.7** @115
 
-#### 3.6.1 概率密度函数的核估计 @117
+由例 3.5.1—例 3.5.4 给出的有关参数的无偏估计，其方差都能达到 C-R 下界，因此它们都是相应参数的有效估计。
 
-**定义 (概率密度的核估计)** @117
+**例 3.5.8** @116
 
-设 $X_1,\ldots,X_n$ 来自连续总体，经验分布函数为 $F_n$。若密度 $f$ 连续，则$$ f(x)=\lim_{h\to0}\frac{F(x+h)-F(x-h)}{2h}. $$以经验分布函数代替 $F$，取带宽 $h_n>0$，得到密度的自然估计$$ f_n(x)=\frac{F_n(x+h_n)-F_n(x-h_n)}{2h_n}. $$取均匀核 $K(u)=\tfrac12 I_{[-1,1]}(u)$，可将它写成核估计的一种形式。一般地，若核函数 $K$ 的积分为 1，则定义$$ f_n(x)=\frac1{nh_n}\sum_{i=1}^nK\!\left(\frac{x-X_i}{h_n}\right), $$称为 $f(x)$ 的核估计，$h_n$ 为带宽。核函数规定观测值的局部权重，带宽控制平滑尺度；常见核包括均匀核、三角核和标准正态密度核。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 $N(a,\sigma^2)$ 中抽取的简单随机样本，(1) 当 $a$ 未知时，证明样本方差 $S^2$ 不是 $\sigma^2$ 的有效估计，但是渐近有效估计；(2) 当 $a$ 已知时，求 $\sigma^2$ 的有效估计。
 
-#### 3.6.2 概率密度函数导数的核估计 @118
+(1) 当 $a$ 未知时，$S^2=\sum\limits_{i=1}^n(X_i-\bar X)^2/(n-1)$ 的方差为 $2\sigma^4/(n-1)$，达不到 C-R 下界 $2\sigma^4/n$，故它不是 $\sigma^2$ 的有效估计；其效率为$$ e_{S^2}(\sigma^2)=\frac{n-1}{n}<1, $$但 $\lim\limits_{n\to\infty}e_{S^2}(\sigma^2)=1$，因此 $S^2$ 是 $\sigma^2$ 的渐近有效估计。
 
-对核估计关于 $x$ 求导，可得 $f$ 的 $p$ 阶导数估计$$ f_n^{(p)}(x)=\frac1{nh_n^{p+1}}\sum_{i=1}^n K^{(p)}\!\left(\frac{x-X_i}{h_n}\right),\qquad p=1,2,\ldots, $$其中 $K^{(p)}$ 是核函数的 $p$ 阶导数。只要相应导数核满足适当的积分、光滑性和有界条件，密度估计及其导数估计可统一用这一形式表示。
+(2) 当 $a$ 已知时，令 $S_a^2=\sum\limits_{i=1}^n(X_i-a)^2/n$，由 $nS_a^2/\sigma^2\sim\chi_n^2$ 知其方差 $D(S_a^2)=2\sigma^4/n$，达到 C-R 下界，故 $S_a^2$ 为 $\sigma^2$ 的有效估计；此时利用 Lehmann-Scheffé 定理也容易证明 $S_a^2$ 为 $\sigma^2$ 的 UMVUE。
 
-#### 3.6.3 概率密度函数核估计的大样本性质 @119
+**例 3.5.9** @116
 
-核估计的大样本性质依赖核函数和带宽。典型条件包括：$K$ 有界且可积，$uK(u)\to0$（$|u|\to\infty$）；带宽满足 $h_n\to0$，并在讨论均方或概率收敛时要求 $nh_n\to\infty$。在 $f$ 于 $x$ 连续等条件下，可得到：
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从下列含有位置参数的指数分布族中抽取的简单随机样本，$$ f(x,a)=e^{-(x-a)}I_{(a,\infty)}(x),\qquad -\infty<a<+\infty, $$试求 $a$ 的 UMVUE。
 
-- 渐近无偏性：$E[f_n(x)]\to f(x)$；- 均方相合性：$E[(f_n(x)-f(x))^2]\to0$；- 弱相合性：$f_n(x)\xrightarrow{P}f(x)$；- 强相合性：$f_n(x)\xrightarrow{a.s.}f(x)$。
+上述分布族不是 C-R 正则族，即 C-R 正则条件不成立：密度函数的支撑集 $\{x:f(x,a)>0\}=\{x:x>a\}$ 与未知参数 $a$ 有关，因此它至少不满足 C-R 正则条件 (2)，不能用 C-R 不等式来求 $a$ 的 UMVUE。样本的最小次序统计量 $X_{(1)}$ 是 $a$ 的充分完全统计量，其密度为 $f(y,a)=ne^{-n(y-a)}I_{(a,\infty)}(y)$，于是$$ E(X_{(1)})=n\int_a^\infty ye^{-n(y-a)}dy=a+\frac{1}{n}, $$故由 Lehmann-Scheffé 定理可知 $\hat a(\boldsymbol X)=X_{(1)}-1/n$ 是 $a$ 的 UMVUE；但不可以讨论 $\hat a(\boldsymbol X)$ 是否为有效估计，因为 C-R 正则条件不成立，去讨论 C-R 下界就失去了意义。
 
-均方误差由偏差和方差共同决定，带宽的选取需要在二者之间权衡。对 $f_n(x)$ 求导可得到相应导数估计的大样本性质；书中列出的定理分别给出无偏性、均方相合、弱相合、强相合及渐近正态性的充分条件。
+### 3.6 概率密度函数的核估计（p117–120）
+
+概率密度函数的估计方法有多种，其中使用最广泛的是“直方图”法。7.2 节将介绍如何利用直方图估计先验密度，对一般的概率密度函数的估计同样适用，故本节略去对这一方法的介绍。概率密度函数估计的其他方法有核估计方法和近邻估计方法等，本节只介绍概率密度函数的核估计方法。概率密度函数的核估计方法与经验分布函数有关；关于经验分布函数及其性质已在 1.3 节中介绍，此处不再重复。
+
+#### *3.6.1 概率密度函数的核估计 @117
+
+本节原书标星号，属选读内容。在介绍密度函数的核估计定义之前，先介绍密度函数的一种“自然”估计，然后将其与密度函数的核估计建立联系，以便读者更好地理解核估计方法的思想。
+
+#### 1 . 概率密度函数的“自然”估计 @117
+
+**定义 (概率密度的“自然”估计)** @117
+
+设随机变量 $X$ 的分布函数和密度函数分别为 $F(x)$ 和 $f(x)$。若 $f(x)$ 连续，则$$ f(x)=\lim_{h\to0}\frac{F(x+h)-F(x-h)}{2h}. $$当 $h=h_n$ 充分小时近似有 $f(x)\approx\dfrac{F(x+h)-F(x-h)}{2h}$，将其中的 $F(\cdot)$ 用经验分布函数 $F_n(\cdot)$ 代替就得到$$ f_n(x)=\frac{F_n(x+h_n)-F_n(x-h_n)}{2h_n}, \tag{3.6.1} $$则 $f_n(x)$ 就称为 $f(x)$ 的一个“自然”估计。
+
+#### 2 . 概率密度函数核估计的定义 @117
+
+取$$ K(x)=\begin{cases}1/2,&x\in(-1,1],\\ 0,&\text{其他}\end{cases}=\frac12I_{(-1,1]}(x) $$为核函数，此处 $I_A(x)$ 为示性函数；又经验分布函数可通过 $F_n(x)=\dfrac1n\sum\limits_{i=1}^nI_{(-\infty,x]}(X_i)$ 定义，其中 $X_1,\cdots,X_n$ 为从总体 $X$ 中抽取的 i.i.d. 样本。于是 $f(x)$ 的核估计与其“自然”估计的联系为$$ f_n(x)=\frac{F_n(x+h_n)-F_n(x-h_n)}{2h_n}=\frac{1}{nh_n}\sum_{i=1}^nK\left(\frac{x-X_i}{h_n}\right). $$将上述思想加以推广，得到如下定义。
+
+**定义 3.6.1 (核估计)** @118
+
+概率密度函数 $f(x)$ 的下述估计量$$ f_n(x)=\frac{1}{nh_n}\sum_{i=1}^nK\left(\frac{x-\boldsymbol X_i}{h_n}\right) \tag{3.6.2} $$称为核估计（kernel estimation），此处 $h_n$ 称为窗宽，满足条件：$0<h_n\to0$，当 $n\to\infty$，而核函数 $K(\cdot)$ 通常是一个适当的概率密度函数。由定义可见概率密度函数“自然”估计是核估计的一个特例。
+
+**注** @118
+
+设 $K(\cdot)$ 为定义于 $R=(-\infty,\infty)$ 上的核函数，通常假定 $K(\cdot)$ 满足下列条件：
+
+(1) $\sup\limits_{x\in R}\{K(x)\}\leqslant M<\infty$，$\lim\limits_{|x|\to\infty}|x|K(x)=0$；
+
+(2) $K(x)=K(-x)$，$x\in R$，即 $K(x)$ 对称，且 $\int_{-\infty}^{\infty}x^2K(x)dx<\infty$；
+
+(3) $\hat K(u)$ 是绝对可积的，$\hat K(u)$ 为 $K(\cdot)$ 的特征函数。
+
+适合条件 (1)-(3) 的 $K(\cdot)$ 有下列几个例子：
+
+(i)$$ K_1(x)=\begin{cases}1/2,&-1<x\leqslant1,\\ 0,&\text{其他};\end{cases} $$
+
+(ii)$$ K_2(x)=\begin{cases}1-|x|,&|x|\leqslant1,\\ 0,&|x|>1;\end{cases} $$
+
+(iii) $K_3(x)=(2\pi)^{-1/2}\exp\{-x^2/2\}$，$x\in R$，这是标准正态分布的密度；
+
+(iv) $K_4(x)=[\pi(1+x^2)]^{-1}$，$x\in R$，这是柯西分布 $C(0,1)$ 的密度；
+
+(v)$$ K_5(x)=\begin{cases}\dfrac{1}{2\pi}\left[\dfrac{\sin(x/2)}{x/2}\right]^2,&\text{若}\ x\neq0,\\[6pt] \dfrac{1}{2\pi},&\text{若}\ x=0;\end{cases} $$
+
+(vi)$$ K_6(x)=\begin{cases}\dfrac34\lambda^{-3}(\lambda^2-x^2),&\text{若}\ x^2\leqslant\lambda^2,\\ 0,&\text{若}\ x^2>\lambda^2,\ \lambda>0.\end{cases} $$
+
+当然还有其他形式的核函数，它们不必为概率密度函数，但通常都要满足适当的条件。
+
+#### *3.6.2 概率密度函数导数的核估计 @118
+
+**定义 3.6.2 (概率密度函数导数的核估计)** @119
+
+求概率密度函数 $f(x)$ 的 $p$ 阶导数核估计的最简单的方法，就是将 $f(x)$ 的核估计 $f_n(x)$ 对 $x$ 求 $p$ $(p=1,2,\cdots)$ 阶导数，即得$$ f_n^{(p)}(x)=\frac{1}{nh_n^{1+p}}\sum_{i=1}^nK^{(p)}\left(\frac{x-X_i}{h_n}\right), $$其中 $K^{(p)}(\cdot)$ 为核函数 $K(\cdot)$ 的 $p$ 阶导数。将 $K^{(p)}(\cdot)$ 看成新的核函数并记为 $K_p(\cdot)$，$p=1,2,\cdots$。可见概率密度函数的导函数 $f^{(p)}(x)$ 的核估计与密度函数 $f(x)$ 的核估计的定义无本质的差别，定义如下。
+
+设 $K_j(\cdot)$ $(j=0,1,2,\cdots)$ 为一列核函数，则称$$ f_n^{(j)}(x)=\frac{1}{nh_n^{1+j}}\sum_{i=1}^nK_j\left(\frac{x-X_i}{h_n}\right),\qquad j=0,1,\cdots \tag{3.6.3} $$为 $f^{(j)}(x)$ 的核估计，此处 $0<h_n\to0$，当 $n\to\infty$。特别当 $j=0$ 时 $f^{(0)}(x)=f(x)$，$f_n^{(0)}(x)=f_n(x)$，即$$ f_n(x)=\frac{1}{nh_n}\sum_{i=1}^nK_0\left(\frac{x-X_i}{h_n}\right) $$为 $f(x)$ 的核估计。也就是说，概率密度函数及其导函数的核估计的表达式可统一由式 (3.6.3) 给出。
+
+#### *3.6.3 概率密度函数核估计的大样本性质 @119
+
+#### 1 . 若干定义 @119
+
+首先给出比较不同估计量的大样本性质的优良性准则。
+
+**定义 3.6.3** @119
+
+设 $\mathscr F$ 为一元概率密度族，$X_1,X_2,\cdots$ 为从 $\mathscr F$ 抽取的 i.i.d. 随机变量序列，它们具有共同的密度函数 $f(x)$，令 $f_n(x)$ 为密度函数 $f(x)$ 的核估计。若对样本空间 $\mathscr X$ 中的每一个 $x$ 和一切 $f\in\mathscr F$ 有：
+
+(1) 若 $\lim\limits_{n\to\infty}E[f_n(x)]=f(x)$，则称 $f_n(x)$ 为 $f(x)$ 的渐近无偏估计；
+
+(2) 若 $\lim\limits_{n\to\infty}E[f_n(x)-f(x)]^2=0$，则称 $f_n(x)$ 为 $f(x)$ 的均方相合估计；
+
+(3) 当 $n\to\infty$ 时，若 $f_n(x)\xrightarrow{P}f(x)$，则称 $f_n(x)$ 为 $f(x)$ 的弱相合估计；
+
+(4) 当 $n\to\infty$ 时，若 $f_n(x)\xrightarrow{\text{a.s.}}f(x)$，则称 $f_n(x)$ 为 $f(x)$ 的强相合估计。
+
+#### 2 . 大样本性质 @119
+
+下面仅给出概率密度函数核估计的大样本性质，有关这些结果的证明可在文献 [18] 和 [19] 中找到，故在此略去。设核函数 $K(\cdot)$ 满足下列条件 (I)：
+
+(a) $K(\cdot)$ 有界；
+
+(b) $\int_{-\infty}^{\infty}|K(u)|du<\infty$；
+
+(c) $|u||K(u)|\to0$，当 $|u|\to\infty$。
+
+**定理 3.6.1** @120
+
+若 $K(\cdot)$ 满足条件 (I) 中的 (a)-(b)，且 $f(\cdot)$ 在 $x$ 处连续，$\lim\limits_{n\to\infty}h_n=0$，则有$$ \lim_{n\to\infty}E[f_n(x)]=f(x). $$又若 $f(x)$ 一致连续，则上述结果关于 $x$ 一致成立。
+
+**定理 3.6.2** @120
+
+若 $K(\cdot)$ 满足条件 (I) 中的 (a)-(c)，$f(\cdot)$ 在 $x$ 处连续，且 $\lim\limits_{n\to\infty}h_n=0$，$\lim\limits_{n\to\infty}nh_n=\infty$，则有
+
+(1) $E|f_n(x)-f(x)|^2\to0$，当 $n\to\infty$；
+
+(2) $f_n(x)\xrightarrow{P}f(x)$，当 $n\to\infty$。
+
+**定理 3.6.3** @120
+
+若 $K(\cdot)$ 满足条件 (I) 中的 (a)-(c)，$f(\cdot)$ 在 $x$ 连续，则有$$ f_n(x)\xrightarrow{\text{a.s.}}f(x),\qquad \text{当}\ n\to\infty. $$
+
+**定理 3.6.4** @120
+
+若 $K(\cdot)$ 满足条件 (I) 中的 (a)-(c)，且 $\lim\limits_{n\to\infty}h_n=0$，$\lim\limits_{n\to\infty}nh_n=\infty$，则有$$ \frac{f_n(x)-E[f_n(x)]}{\sqrt{\operatorname{Var}(f_n(x))}}\xrightarrow{\mathscr L}N(0,1),\qquad \text{当}\ n\to\infty. $$
+
+**注 3.6.1** @120
+
+概率密度函数核估计的大样本性质对密度函数导函数的核估计同样也成立，由定义 3.6.2 可知只要相应的核函数满足类似于条件 (I) 中 (a)-(c) 即可。
+
+**例 3.6.1** @120
+
+设 $X_1,\cdots,X_n$ 为 i.i.d. 随机变量序列，具有密度 $f(x)$。概率密度函数 $f(x)$ 的核估计 $f_n(x)$ 由式 (3.6.2) 给出，试在定理 3.6.1 的条件下证明 $f_n(x)$ 的渐近无偏性。证明的关键是下述恒等式 (3.6.4)：由它及定理 3.6.1 的条件即得 $E[f_n(x)]\to f(x)$，故 $f_n(x)$ 为 $f(x)$ 的渐近无偏估计。
+
+**命题** @120
+
+下列命题由证明中的中间断言整理，原书未编号。设 $f_n(x)$ 为式 (3.6.2) 给出的核估计，则对任一 $n$ 有$$ E[f_n(x)]=\frac{1}{h_n}\int_{-\infty}^{\infty}K\left(\frac{x-y}{h_n}\right)f(y)dy=\int_{-\infty}^{\infty}K(u)f(x-h_nu)du. \tag{3.6.4} $$
 
 ## 第4章 区间估计
 
