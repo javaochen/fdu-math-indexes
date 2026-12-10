@@ -64,7 +64,7 @@ $$
 
 下列命题由证明中的中间断言整理，原书未编号。
 
-### 命题 @110
+### 命题 (得分函数的期望为零) @110
 
 设 $X_1,\cdots,X_n$ 为 i.i.d. 样本，$f(\boldsymbol x,\theta)=\prod\limits_{i=1}^nf(x_i,\theta)$，记
 $$
@@ -72,7 +72,7 @@ S(\boldsymbol x,\theta)=\frac{\partial\log f(\boldsymbol x,\theta)}{\partial\the
 $$
 则在 C-R 正则条件 (3)、(4) 下，有 $E_\theta\{S(\boldsymbol X,\theta)\}=0$。
 
-### 命题 @110
+### 命题 (无偏估计与得分函数的协方差) @110
 
 在同一记号下，若 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的无偏估计并满足 C-R 正则条件 (5) 及定理 3.5.1 的条件 (6)，则
 $$
@@ -83,7 +83,7 @@ $$
 D_\theta(S(\boldsymbol X,\theta))=\sum_{i=1}^nE_\theta\left\{\frac{\partial\log f(X_i,\theta)}{\partial\theta}\right\}^2=nI(\theta). \tag{3.5.4}
 $$
 
-### 注 @111
+### 注 (C-R 正则条件与下界的说明) @111
 
 (1) 验证 C-R 正则条件 (1)-(5) 和条件 (6) 十分麻烦，但对指数族，上述条件 (1)-(5) 皆成立，而条件 (6) 正是由定理 2.6.2 给出的指数族的一条重要性质，因此对于指数族，定理 3.5.1 的条件皆成立。
 
@@ -155,7 +155,7 @@ $$
 
 ## 3. Fisher 信息函数 @113
 
-### 命题 @113
+### 命题 (Fisher 信息函数的解释) @113
 
 将 C-R 不等式 (3.5.1) 中的
 $$
@@ -220,7 +220,7 @@ e_{\hat g}(\theta)=\frac{(g'(\theta))^2/(nI(\theta))}{D_\theta[\hat g(\boldsymbo
 $$
 称为无偏估计 $\hat g(\boldsymbol X)$ 的效率（efficiency）。显然 $0<e_{\hat g}(\theta)\leqslant1$，当 $e_{\hat g}(\theta)=1$ 时，称 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的有效估计（effective estimation）。若 $\hat g(\boldsymbol X)$ 不是 $g(\theta)$ 的有效估计，但 $\lim\limits_{n\to\infty}e_{\hat g}(\theta)=1$，则称 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的渐近有效估计（asymptotically effective estimation）。
 
-### 注 @115
+### 注 (有效估计的适用范围) @115
 
 有效估计是无偏估计类中最好的估计；可惜有效估计是不多的，但渐近有效估计却不少。从定义看，有效估计一定是 UMVUE，但很多 UMVUE 不是有效估计，这是因为 C-R 下界偏小，在很多场合 UMVUE 的方差达不到 C-R 下界。另外，C-R 不等式成立的前提要求样本分布族满足 C-R 正则条件，当这些条件不成立时，C-R 不等式可以不对，这时依据它所提供的 C-R 下界去定义估计的效率或求有效估计就不合理了。
 
