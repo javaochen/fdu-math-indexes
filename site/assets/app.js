@@ -761,7 +761,7 @@
     delete btn.dataset.copySection;
     delete btn.dataset.copyExercises;
     if (!kind) return;
-    const label = { section: "复制小节", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本组" }[kind];
+    const label = { section: "复制小节", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
     btn.textContent = label;
     btn.dataset.label = label;
     if (kind === "section") btn.dataset.copySection = "";
@@ -1112,17 +1112,17 @@
           <span>本书共 ${pool.size} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}</span>`,
         extra: `<div class="random-controls">
           ${total ? `<form id="random-group" class="random-draw">
-            <button id="random-prev" class="ghost-btn" type="button" aria-label="上一组" ${page === 0 ? "disabled" : ""}>←</button>
-            <label for="random-group-number">组</label>
+            <button id="random-prev" class="ghost-btn" type="button" aria-label="上一卷" ${page === 0 ? "disabled" : ""}>←</button>
+            <label for="random-group-number">卷号</label>
             <input id="random-group-number" type="number" min="1" max="${total}" step="1" value="${page + 1}" required>
             <span>/ ${total}</span>
             <button id="random-go" class="ghost-btn" type="submit">跳转</button>
-            <button id="random-next" class="ghost-btn" type="button" aria-label="下一组" ${page + 1 === total ? "disabled" : ""}>→</button>
+            <button id="random-next" class="ghost-btn" type="button" aria-label="下一卷" ${page + 1 === total ? "disabled" : ""}>→</button>
           </form>` : ""}
           <form id="random-draw" class="random-draw">
-            <label for="random-count">每组条数</label>
+            <label for="random-count">每卷条数</label>
             <input id="random-count" type="number" min="1" max="${pool.size}" step="1" value="${size}" required>
-            <button id="again" class="ghost-btn" type="submit">${grouping ? "重新分组" : "分组"}</button>
+            <button id="again" class="ghost-btn" type="submit">${grouping ? "重新分试卷" : "分试卷"}</button>
           </form>
         </div>`,
       });
@@ -1139,7 +1139,7 @@
             { hidden: !exercise, label, starlight: false })}</li>`;
       }).join("");
       $("#view").innerHTML = `<section class="random-paper">${head}
-        ${keys.length > picks.length ? `<p class="result-note">本组有 ${keys.length - picks.length} 条已无法定位。</p>` : ""}
+        ${keys.length > picks.length ? `<p class="result-note">本卷有 ${keys.length - picks.length} 条已无法定位。</p>` : ""}
         ${items ? `<ol class="random-items" role="list" style="--random-number-width:${String(picks.length).length + 1}ch">${items}</ol>` : ""}</section>`;
       typesetLazy($("#view"), ".random-items .item.revealed");
       if (picks.length) showStudyTimer(`random/${book.id}/${page}`);
@@ -1595,6 +1595,7 @@
   async function renderBookEntries(book, type, token) {
     setSelectMode(false);
     setExerciseView(false);
+    if (mathObserver) { mathObserver.disconnect(); mathObserver = null; }
     window.StudyTimer?.clear();
     document.body.classList.remove("home-mode", "card-mode");
     current = null;
@@ -1622,46 +1623,43 @@
     }
     if (token !== loadToken || location.hash !== url) return;
 
+    const pageSize = 24;
+    const totalPages = Math.ceil(rows.length / pageSize);
     $("#view").innerHTML = pageHead({
       book,
       title: `全书${esc(type)}`,
       meta: `<span>${esc(book.title)}</span><span>共 ${rows.length} 条</span>`,
     }) + (rows.length ? `
-      <div id="book-entries-items"></div>
-      <div id="book-entries-controls" class="book-entries-controls">
-        <button type="button" class="ghost-btn">继续显示</button><span></span>
-      </div>` : '<div class="empty">本书没有这一类型的条目。</div>');
+      <div id="book-entries-items" tabindex="-1"></div>
+      ${totalPages > 1 ? `<nav class="book-entries-controls" aria-label="筛选结果翻页">
+        <button id="book-entries-prev" type="button" class="ghost-btn">上一页</button>
+        <span id="book-entries-progress" role="status"></span>
+        <button id="book-entries-next" type="button" class="ghost-btn">下一页</button>
+      </nav>` : ""}` : '<div class="empty">本书没有这一类型的条目。</div>');
     if (!rows.length) return;
 
     const list = $("#book-entries-items");
-    const controls = $("#book-entries-controls");
-    const next = controls.querySelector("button");
-    const progress = controls.querySelector("span");
+    const prev = $("#book-entries-prev");
+    const next = $("#book-entries-next");
+    const progress = $("#book-entries-progress");
     const template = document.createElement("template");
+    const active = () => token === loadToken && location.hash === url && list.isConnected;
+    const exercise = type === "习题";
+    let page = 0;
     let shown = 0;
-    let frame = 0;
-    const observer = typeof IntersectionObserver === "function"
-      ? new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) schedule();
-      }, { rootMargin: "450px 0px" })
-      : null;
-
-    function schedule() {
-      if (!frame && shown < rows.length) frame = requestAnimationFrame(appendBatch);
-    }
+    let end = 0;
+    let frame = null;
 
     function appendBatch() {
-      frame = 0;
-      if (token !== loadToken || location.hash !== url || !list.isConnected) return;
-      observer?.unobserve(controls);
+      frame = null;
+      if (!active()) return;
       const batch = document.createDocumentFragment();
-      const limit = Math.min(shown + 4, rows.length);
+      const limit = Math.min(shown + 4, end);
       const deadline = performance.now() + 8;
       // 至少显示一条。长公式用完本轮预算时，把其余条目留到下一帧。
       do {
         const { key, item } = rows[shown++];
         const [, section] = key.split("/");
-        const exercise = type === "习题";
         const sectionId = exercise ? `${section}/exercises` : section;
         const href = `${sectionUrl(book.id, section, exercise)}/${encodeURIComponent(item.anchor)}`;
         const label = section.startsWith("chapter-") ? `第 ${section.slice(8)} 章习题`
@@ -1674,18 +1672,37 @@
         batch.append(card);
       } while (shown < limit && performance.now() < deadline);
       list.append(batch);
-      progress.textContent = `已显示 ${shown} / ${rows.length}`;
-      next.hidden = shown === rows.length;
-      if (!next.hidden) observer?.observe(controls);
+      if (shown < end) frame = requestAnimationFrame(appendBatch);
     }
 
-    next.addEventListener("click", schedule);
+    function showPage(index, moveFocus = false) {
+      if (!active() || index < 0 || index >= totalPages) return;
+      if (frame !== null) cancelAnimationFrame(frame);
+      page = index;
+      shown = page * pageSize;
+      end = Math.min(shown + pageSize, rows.length);
+      list.replaceChildren();
+      if (progress) {
+        progress.textContent = `第 ${page + 1} / ${totalPages} 页`;
+        prev.disabled = page === 0;
+        next.disabled = page === totalPages - 1;
+      }
+      if (moveFocus) {
+        list.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      frame = requestAnimationFrame(appendBatch);
+    }
+
+    if (prev) prev.onclick = () => showPage(page - 1, true);
+    if (next) next.onclick = () => showPage(page + 1, true);
     stopBookEntries = () => {
-      if (frame) cancelAnimationFrame(frame);
-      observer?.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
+      if (prev) prev.onclick = null;
+      if (next) next.onclick = null;
       stopBookEntries = null;
     };
-    schedule();
+    showPage(0);
   }
 
   async function studyCard(row) {

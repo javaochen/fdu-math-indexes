@@ -875,6 +875,7 @@ kbd {
 .book-entries-command button { width: auto; }
 .book-entries-controls { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
 .book-entries-controls span { font-size: 13px; color: var(--muted); }
+.book-entries-controls button:disabled { opacity: .45; cursor: default; }
 .book-entry-source { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .15em; }
 .look-panel[hidden] { display: none; }
 .look-row { display: flex; align-items: center; gap: 6px; margin: 7px 0; flex-wrap: wrap; }

@@ -314,6 +314,7 @@ async function main() {
   assert.match(randomApp.html(), /class="sec-avatar"/);
   assert.match(randomApp.html(), /本书共 \d+ 个条目（含 315 道习题）/);
   assert.match(randomApp.html(), /id="random-count"[^>]*value="10"/);
+  assert.match(randomApp.html(), /id="again"[^>]*>分试卷<\/button>/);
   assert.ok(randomApp.requests.includes("data/fanhan-exercises.json"));
   const storageKey = "fa.randomGroups.v1.fanhan";
   const drawnKeys = (app = randomApp) => [...app.html().matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
@@ -329,6 +330,7 @@ async function main() {
   };
   const poolSize = fanhan.count + fanhan.exercise_count;
   await draw(10);
+  assert.match(randomApp.html(), /id="again"[^>]*>重新分试卷<\/button>/);
   const round = JSON.parse(storage.get(storageKey));
   assert.equal(round.keys.length, poolSize);
   assert.equal(new Set(round.keys).size, poolSize);
@@ -351,7 +353,7 @@ async function main() {
   const exerciseGroup = Math.floor(round.keys.findIndex((key) => key.includes("/exercises/")) / 10) + 1;
   await jumpGroup(exerciseGroup);
   assert.match(randomApp.html(), /data-type="习题"/);
-  assert.equal(randomApp.element("#copy-btn").textContent, "复制本组");
+  assert.equal(randomApp.element("#copy-btn").textContent, "复制本卷");
   randomApp.element("#copy-btn").onclick();
   assert.equal(randomApp.clipboard.at(-1).split("\n").filter((line) => line.startsWith("### ")).length, 10);
   assert.match(randomApp.clipboard.at(-1), /泛函分析 · /);
@@ -380,7 +382,7 @@ async function main() {
   storage.set(storageKey, JSON.stringify(changed));
   const updated = await start(randomOptions);
   assert.deepEqual(drawnKeys(updated), changed.keys.slice(1, 12));
-  assert.match(updated.html(), /本组有 1 条已无法定位/);
+  assert.match(updated.html(), /本卷有 1 条已无法定位/);
   await updated.key("ArrowRight");
   assert.deepEqual(drawnKeys(updated), changed.keys.slice(12, 24));
 
