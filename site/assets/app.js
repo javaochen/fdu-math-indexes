@@ -1851,7 +1851,7 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle")) return;
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, [data-tab-grip]")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) {
         e.preventDefault();

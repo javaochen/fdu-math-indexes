@@ -82,6 +82,7 @@
     let closedHere = "";
     let choosingNew = false;
     let newDestination = "";
+    let drag = null;
 
     function tabKey(key) {
       if (saved.has(key) || titles.has(key)) return key;
@@ -116,14 +117,20 @@
       persist();
     }
 
-    function paint() {
+    function paint(moved = null) {
+      if (drag) endDrag();
       const active = ready && options.canPin() && titleFor(current) ? currentTab : "";
       region.hidden = !saved.size;
       bar.hidden = !saved.size && !titleFor(current);
       closeOthers.hidden = saved.size < 2 || !saved.has(active);
-      const html = [...saved.keys()].map(key => {
+      const html = [...saved.keys()].map((key, i) => {
         const title = esc(titleFor(key));
-        return `<li><a href="${esc(tabHref(key))}" data-page-tab="${esc(key)}" title="${title}"${key === active ? ' aria-current="page"' : ""}>${title}</a><button type="button" data-close-tab="${esc(key)}" aria-label="关闭标签页：${title}">×</button></li>`;
+        const grip = saved.size > 1 ? `<button class="tab-grip" type="button" data-tab-grip="${esc(key)}"
+          aria-label="调整标签顺序：${title}，第 ${i + 1} 项，共 ${saved.size} 项" aria-keyshortcuts="ArrowLeft ArrowRight"
+          title="拖动换序，或聚焦后按左右键"></button>` : "";
+        return `<li>${grip}<a href="${esc(tabHref(key))}" data-page-tab="${esc(key)}" draggable="false"
+          title="${title}"${key === active ? ' aria-current="page"' : ""}>${title}</a><button type="button"
+          data-close-tab="${esc(key)}" aria-label="关闭标签页：${title}">×</button></li>`;
       }).join("");
       if (dialog.open) list.innerHTML = html;
       const scroll = barList.scrollLeft;
@@ -131,12 +138,116 @@
       barList.innerHTML = html;
       barList.scrollLeft = scroll;
       const selected = barList.querySelector('[aria-current="page"]');
-      if (selected) {
+      if (selected && moved?.list !== barList) {
         const outer = barList.getBoundingClientRect(), inner = selected.parentElement.getBoundingClientRect();
         if (inner.left < outer.left) barList.scrollLeft += inner.left - outer.left;
         else if (inner.right > outer.right) barList.scrollLeft += inner.right - outer.right;
         if (hadFocus) selected.focus({ preventScroll: true });
       }
+      if (moved?.focus) {
+        const grip = [...moved.list.querySelectorAll("[data-tab-grip]")].find(button => button.dataset.tabGrip === moved.key);
+        grip?.focus({ preventScroll: true });
+        grip?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    }
+
+    function moveTab(key, before, source, focus = false) {
+      if (!saved.has(key) || (before && !saved.has(before))) return;
+      const previous = [...saved.keys()];
+      const order = previous.filter(item => item !== key);
+      const index = before ? order.indexOf(before) : order.length;
+      if (index < 0 || previous[index] === key) return;
+      order.splice(index, 0, key);
+      saved = new Map(order.map(item => [item, saved.get(item)]));
+      persist();
+      paint({ list: source, key, focus });
+    }
+
+    function showDropTarget() {
+      drag.marker?.removeAttribute("data-tab-drop");
+      drag.marker = null;
+      drag.before = null;
+      const { top, bottom, left, right } = drag.list.getBoundingClientRect();
+      drag.inside = drag.y >= top - 8 && drag.y <= bottom + 8 && drag.x >= left - 16 && drag.x <= right + 16;
+      if (!drag.inside) return;
+      const others = [...drag.list.children].filter(row => row !== drag.row);
+      const next = others.find(row => {
+        const rect = row.getBoundingClientRect();
+        return drag.x < rect.left + rect.width / 2;
+      });
+      drag.before = next?.querySelector("[data-page-tab]").dataset.pageTab || null;
+      drag.marker = next || others.at(-1);
+      drag.marker?.setAttribute("data-tab-drop", next ? "before" : "after");
+    }
+
+    function scrollWhileDragging() {
+      drag.frame = null;
+      if (!drag.inside) return;
+      const { left, right } = drag.list.getBoundingClientRect();
+      const offset = drag.x < left + 25 ? -9 : drag.x > right - 25 ? 9 : 0;
+      if (!offset) return;
+      const previous = drag.list.scrollLeft;
+      drag.list.scrollLeft += offset;
+      if (drag.list.scrollLeft === previous) return;
+      showDropTarget();
+      drag.frame = window.requestAnimationFrame(scrollWhileDragging);
+    }
+
+    function endDrag() {
+      const previous = drag;
+      drag = null;
+      if (previous.frame !== null) window.cancelAnimationFrame(previous.frame);
+      previous.marker?.removeAttribute("data-tab-drop");
+      previous.row.removeAttribute("data-tab-dragging");
+      if (previous.grip.hasPointerCapture(previous.id)) previous.grip.releasePointerCapture(previous.id);
+    }
+
+    function bindTabReordering(source) {
+      source.addEventListener("pointerdown", event => {
+        const grip = event.target.closest("[data-tab-grip]");
+        if (!grip || drag || event.button !== 0) return;
+        drag = { list: source, grip, row: grip.parentElement, id: event.pointerId,
+          key: grip.dataset.tabGrip, x: event.clientX, y: event.clientY, startX: event.clientX,
+          active: false, inside: false, frame: null };
+        grip.setPointerCapture(event.pointerId);
+      });
+      source.addEventListener("pointermove", event => {
+        if (drag?.id !== event.pointerId) return;
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        if (!drag.active) {
+          if (Math.abs(drag.x - drag.startX) < 5) return;
+          drag.active = true;
+          drag.row.setAttribute("data-tab-dragging", "");
+        }
+        showDropTarget();
+        if (drag.frame === null) scrollWhileDragging();
+      });
+      source.addEventListener("pointerup", event => {
+        if (drag?.id !== event.pointerId) return;
+        if (drag.active) {
+          drag.x = event.clientX;
+          drag.y = event.clientY;
+          showDropTarget();
+        }
+        const { active, inside, before, key } = drag;
+        endDrag();
+        if (active && inside) moveTab(key, before, source);
+      });
+      for (const type of ["pointercancel", "lostpointercapture"]) {
+        source.addEventListener(type, event => { if (drag?.id === event.pointerId) endDrag(); });
+      }
+      source.addEventListener("keydown", event => {
+        const grip = event.target.closest("[data-tab-grip]");
+        const dir = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+        if (!grip || !dir || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const key = grip.dataset.tabGrip;
+        const keys = [...saved.keys()];
+        const index = keys.indexOf(key);
+        if (keys[index + dir]) moveTab(key, keys[index + (dir < 0 ? -1 : 2)], source, true);
+      });
     }
 
     function tabHref(key) {
@@ -201,6 +312,8 @@
     });
     list.addEventListener("click", handleTabClick);
     barList.addEventListener("click", handleTabClick);
+    bindTabReordering(list);
+    bindTabReordering(barList);
     window.addEventListener("pagehide", remember);
     window.addEventListener("storage", (event) => {
       if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
@@ -323,6 +436,8 @@
       if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)dialog.close();
     });
     dialog.addEventListener('keydown',event=>{
+      if (event.target.closest("[data-tab-grip]") && !event.shiftKey && !event.ctrlKey && !event.altKey
+          && !event.metaKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) return;
       event.stopPropagation();
       if(event.key==='Escape'){event.preventDefault();dialog.close();return;}
       const links=[...results.querySelectorAll('a[href]')];
