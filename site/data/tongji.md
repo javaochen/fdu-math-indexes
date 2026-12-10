@@ -646,7 +646,7 @@ $V$ 的密度为$$ g_V(v)=\int_{-\infty}^{\infty}g_{ij}(v,z)\,dz. $$特别地，
 
 $\chi_n^2$ 密度函数的支撑集为 $(0,+\infty)$。自由度 $n$ 越大，$\chi_n^2$ 的密度曲线越趋于对称（由中心极限定理，$n\to\infty$ 时它趋于正态分布）；$n$ 越小，曲线越不对称。当 $n=1,2$ 时曲线是单调下降趋于 $0$；当 $n\ge3$ 时曲线有单峰，从 $0$ 开始先单调上升，在一定位置达到峰值，然后单调下降趋于 $0$。
 
-**定义 (上侧 $\alpha$ 分位数)** @34
+**定义 ($\chi^2$ 分布的上侧 $\alpha$ 分位数)** @34
 
 设 $\xi\sim\chi_n^2$，$0<\alpha<1$，令 $P(\xi>c)=\alpha$，则称 $c=\chi_n^2(\alpha)$ 为 $\chi_n^2$ 分布的**上侧 $\alpha$ 分位数**。当 $\alpha$ 和 $n$ 给定时，可查附表 3 求出 $\chi_n^2(\alpha)$ 之值，如 $\chi_{10}^2(0.01)=23.209$，$\chi_5^2(0.05)=12.592$ 等。
 
@@ -662,7 +662,7 @@ $\chi_n^2$ 密度函数的支撑集为 $(0,+\infty)$。自由度 $n$ 越大，$\
 
 (3) 设 $Z_1\sim\chi_{n_1}^2$，$Z_2\sim\chi_{n_2}^2$ 且 $Z_1$ 和 $Z_2$ 独立，则 $Z_1+Z_2\sim\chi_{n_1+n_2}^2$。
 
-上述 (1)、(2) 的证明留给读者作练习。(3) 可用特征函数证明，也可从定义出发：由 $Z_1=X_1^2+\cdots+X_{n_1}^2$（$X_1,\cdots,X_{n_1}$ i.i.d. $\sim N(0,1)$）、$Z_2=X_{n_1+1}^2+\cdots+X_{n_1+n_2}^2$（$X_{n_1+1},\cdots,X_{n_1+n_2}$ i.i.d. $\sim N(0,1)$）及 $Z_1,Z_2$ 的独立性可知 $X_1,\cdots,X_{n_1},X_{n_1+1},\cdots,X_{n_1+n_2}$ i.i.d. $\sim N(0,1)$，故 $Z_1+Z_2=\sum_{i=1}^{n_1+n_2}X_i^2\sim\chi_{n_1+n_2}^2$。
+原书将 (1)、(2) 的证明留作练习；以上三条合起来即 $\chi^2$ 变量的基本性质。
 
 **注 ($\chi^2$ 分布的推广)** @35
 
@@ -746,7 +746,7 @@ $t_n$ 的密度函数与标准正态分布 $N(0,1)$ 密度很相似，它们都�
 
 $F$ 分布的密度函数如图 2.4.5 所示。注意 $F$ 分布的自由度 $m$ 和 $n$ 是有顺序的：当 $m\ne n$ 时，若将自由度 $m$ 和 $n$ 的顺序颠倒一下，得到的是两个不同的 $F$ 分布。由图 2.4.5 看到，对给定 $m=10$、$n$ 取不同值时密度曲线 $f_{m,n}(x)$ 的图形是偏态的，$n$ 越小偏态越严重。
 
-**定义 (上侧 $\alpha$ 分位数)** @39
+**定义 ($F$ 分布的上侧 $\alpha$ 分位数)** @39
 
 设 $F\sim F_{m,n}$，$0<\alpha<1$，令 $P(F>c)=\alpha$，则称 $c=F_{m,n}(\alpha)$ 为 $F$ 分布的**上侧 $\alpha$ 分位数**。当 $m$、$n$ 和 $\alpha$ 给定时，可通过查附表 4 求出 $F_{m,n}(\alpha)$ 之值，例如 $F_{4,10}(0.05)=3.48$，$F_{10,15}(0.01)=3.80$ 等。
 
@@ -1140,7 +1140,9 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 
 设 $X=(X_1,\ldots,X_n)$ 为从总体 $\{f(x,\theta),\ \theta\in\Theta\}$ 中抽取的样本，$g(\theta)$ 是定义于参数空间 $\Theta$ 上的已知函数，$\hat g(X)=\hat g(X_1,\ldots,X_n)$ 是 $g(\theta)$ 的一个估计量。如果$$ E_\theta(\hat g(X))=g(\theta),\qquad \theta\in\Theta, $$则称 $\hat g(X)$ 为 $g(\theta)$ 的一个无偏估计（unbiased estimation）。记 $\hat g(X)=\hat g_n(X)$，若 $E_\theta(\hat g_n(X))\neq g(\theta)$，但$$ \lim_{n\to\infty}E_\theta(\hat g_n(X))=g(\theta),\qquad \theta\in\Theta, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的渐近无偏估计（asymptotically unbiased estimation）。
 
-无偏性的含义有两个。第一个含义是无系统偏差：$\hat g(X)$ 是随机变量，用它估计 $g(\theta)$ 时对某些样本偏低、对另一些偏高，无偏性表明这些正负偏差在概率上平均起来其值为 0。即无偏性相当于要求没有系统误差，而随机误差总是存在的，大量重复使用无偏估计量时正负相抵。
+**注 (无偏性的两个含义)** @72
+
+第一个含义是无系统偏差：$\hat g(X)$ 是随机变量，用它估计 $g(\theta)$ 时对某些样本偏低、对另一些偏高，无偏性表明这些正负偏差在概率上平均起来其值为 0，即无偏性相当于要求没有系统误差，而随机误差总是存在，大量重复使用无偏估计量时正负相抵。
 
 第二个含义是：估计量大量重复使用时给出接近真值 $g(\theta)$ 的估计。设第 $i$ 次抽样的样本为 $X^{(i)}$，估计值为 $\hat g(X^{(i)})$，共作 $m$ 次，$X^{(1)},\ldots,X^{(m)}$ 独立同分布，若 $\hat g(X)$ 无偏，按大数定律有$$ P\left(\lim_{m\to\infty}\frac1m\sum_{i=1}^m\hat g(X^{(i)})=g(\theta)\right)=1. $$故尽管一次估计结果 $\hat g(X^{(i)})$ 不一定恰好等于 $g(\theta)$，多次估计的算术平均值可以任意接近 $g(\theta)$。若估计量只使用一次，无偏性这个概念就失去意义；在长期重复使用的场合，无偏性保证平均说来不吃亏。
 
@@ -1166,7 +1168,11 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 
 设对每个自然数 $n$，$\hat g_n(X)=\hat g_n(X_1,\ldots,X_n)$ 是 $g(\theta)$ 一个估计量。若 $\hat g_n(X)$ 依概率收敛到 $g(\theta)$，即对任何 $\theta\in\Theta$ 及 $\varepsilon>0$ 有$$ \lim_{n\to\infty}P_\theta\left(|\hat g_n(X)-g(\theta)|\ge\varepsilon\right)=0, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的弱相合估计（weakly consistent estimation）。若对任何 $\theta\in\Theta$ 有$$ P_\theta\left(\lim_{n\to\infty}\hat g_n(X)=g(\theta)\right)=1, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的强相合估计（strongly consistent estimation）。若 $r>0$ 和对任何 $\theta\in\Theta$，有$$ \lim_{n\to\infty}E_\theta|\hat g_n(X)-g(\theta)|^r=0, $$则称 $\hat g_n(X)$ 为 $g(\theta)$ 的 $r$ 阶矩相合估计（consistent estimation in $r$'th mean）。当 $r=2$ 时称为均方相合估计（consistent estimation in quadratic mean）。
 
-估计量的相合性是对大样本问题提出的要求，是估计量的一种大样本性质。由概率论中关于这几种收敛性的关系，可知上述三种相合性有如下关系：强相合 $\Rightarrow$ 弱相合，反之不必对；对任何 $r>0$ 有：$r$ 阶矩相合 $\Rightarrow$ 弱相合，反之不必对；又强相合与 $r$ 阶矩相合之间没有包含关系。
+估计量的相合性是对大样本问题提出的要求，是估计量的一种大样本性质。
+
+**命题 (三种相合性之间的关系)** @74
+
+由概率论中关于几种收敛性的关系：强相合 $\Rightarrow$ 弱相合，反之不必；对任何 $r>0$，$r$ 阶矩相合 $\Rightarrow$ 弱相合，反之不必；强相合与 $r$ 阶矩相合之间没有包含关系。
 
 估计量的大样本性质还有渐近正态性，将在本章后面有关小节中给出定义。
 
@@ -1242,19 +1248,17 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 
 下面研究矩估计的三方面的性质：小样本性质有无偏性，大样本性质有相合性和渐近正态性。估计量的无偏性和渐近无偏性的定义在 3.1 节中已给出，下面讨论矩估计的无偏性和渐近无偏性。
 
-（1）样本 $k$ 阶原点矩 $a_{nk}$ 是总体 $k$ 阶原点矩 $\alpha_k$（$k=1,2,\cdots$）的无偏估计，式 (3.2.3) 已给出了证明。
+**命题 (样本中心矩的期望)** @79
 
-（2）对 $k\ge2$，样本 $k$ 阶中心矩不是总体 $k$ 阶中心矩的无偏估计。
+对 $k\ge2$，样本 $k$ 阶中心矩 $m_{nk}$ 一般不是总体 $k$ 阶中心矩 $\mu_k$ 的无偏估计。具体地，$$ E(m_{n2})=\frac{n-1}{n}\mu_2,\qquad E(m_{n3})=\frac{(n-1)(n-2)}{n^2}\mu_3, \tag{3.2.12} $$故 $S^2=\dfrac{n}{n-1}m_{n2}$ 和 $m_{n3}^*=\dfrac{n^2}{(n-1)(n-2)}m_{n3}$ 分别是 $\mu_2$、$\mu_3$ 的无偏估计。更进一步，对 $\nu\ge4$ 有$$ E(m_{n\nu})=\mu_\nu+O\left(\frac1n\right), \tag{3.2.13} $$故 $m_{n\nu}$ 也不是 $\mu_\nu$ 的无偏估计。样本原点矩 $a_{nk}$ 则是 $\alpha_k$ 的无偏估计，见式 (3.2.3)。
 
-（i）由例 3.2.1 可知$$ E(m_{n2})=\frac{n-1}{n}\mu_2, $$将其修正得 $S^2=\dfrac{n}{n-1}m_{n2}=\dfrac{1}{n-1}\sum\limits_{i=1}^n(X_i-\bar X)^2$，它是 $\mu_2$ 的无偏估计。
+**命题 (矩估计的无偏性)** @80
 
-（ii）经过计算可知样本 3 阶中心矩 $m_{n3}$ 也不是总体 3 阶中心矩 $\mu_3$ 的无偏估计，事实上$$ E(m_{n3})=\frac{(n-1)(n-2)}{n^2}\mu_3, \tag{3.2.12} $$将其修正得 $m_{n3}^*=\dfrac{n^2}{(n-1)(n-2)}m_{n3}$，它是 $\mu_3$ 的无偏估计。
+设待估函数及其矩估计为$$ g(\theta)=G(\alpha_1,\cdots,\alpha_k;\mu_2,\cdots,\mu_s), \tag{3.2.14} $$$$ \hat g(\boldsymbol X)=G(a_{n1},\cdots,a_{nk};m_{n2},\cdots,m_{ns}). \tag{3.2.15} $$则 $\hat g(\boldsymbol X)$ 一般不是 $g(\theta)$ 的无偏估计（例 3.2.4 即为一例）；但若 $g(\theta)$ 为总体原点矩的线性组合$$ g(\theta)=h(\alpha_1,\cdots,\alpha_m)=\sum_{i=1}^m c_i\alpha_i, $$则其矩估计 $\hat g(\boldsymbol X)=\sum\limits_{i=1}^m c_i a_{ni}$ 是 $g(\theta)$ 的无偏估计。
 
-（iii）更进一步，可以证明对 $\nu\ge4$ 有$$ E(m_{n\nu})=\mu_\nu+O\left(\frac1n\right), \tag{3.2.13} $$因此对 $\nu\ge4$，$m_{n\nu}$ 也不是总体 $\nu$ 阶中心矩 $\mu_\nu$ 的无偏估计。
+**命题 (矩估计的渐近无偏性)** @80
 
-（3）当待估函数 $g(\theta)$ 为总体分布一些矩的函数，即$$ g(\theta)=G(\alpha_1,\cdots,\alpha_k;\mu_2,\cdots,\mu_s) \tag{3.2.14} $$时，矩估计$$ \hat g(X_1,\cdots,X_n)=G(a_{n1},\cdots,a_{nk};m_{n2},\cdots,m_{ns}) \tag{3.2.15} $$一般不是 $g(\theta)$ 的无偏估计，例 3.2.4 就是一例。但若 $g(\theta)$ 为若干总体原点矩的线性组合，即$$ g(\theta)=h(\alpha_1,\cdots,\alpha_m)=\sum_{i=1}^m c_i\alpha_i $$时，其矩估计$$ \hat g(X_1,\cdots,X_n)=\sum_{i=1}^m c_i a_{ni} $$是 $g(\theta)$ 的无偏估计。
-
-（4）矩估计一般具有渐近无偏性。由前面第 2 段可见 $m_{n\nu}$（$\nu\ge2$）是总体 $\nu$ 阶中心矩 $\mu_\nu$ 的渐近无偏估计，如$$ \lim_{n\to\infty}E(m_{n3})=\lim_{n\to\infty}\frac{(n-1)(n-2)}{n^2}\mu_3=\mu_3. $$当待估参数函数 $g(\theta)$ 是式 (3.2.14) 形式时，其矩估计 (3.2.15) 是否具有渐近无偏性？可以证明对函数 $G$ 加上适当的条件，这个结论是对的。
+$m_{n\nu}$（$\nu\ge2$）是 $\mu_\nu$ 的渐近无偏估计，例如$$ \lim_{n\to\infty}E(m_{n3})=\lim_{n\to\infty}\frac{(n-1)(n-2)}{n^2}\mu_3=\mu_3. $$当 $g(\theta)$ 为式 (3.2.14) 的形式时，对函数 $G$ 加上适当条件，其矩估计 (3.2.15) 也具有渐近无偏性。
 
 **例 3.2.8** @80
 
@@ -1266,9 +1270,9 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 
 估计量的几种相合性的定义已在 3.1 节中给出。一般说来，矩估计在较一般的条件下具有相合性。此处给出矩估计的强相合性，显然相应的矩估计的弱相合性也成立。
 
-（1）样本 $k$ 阶原点矩是总体 $k$ 阶原点矩的强相合估计。设 $X_1,\ldots,X_n$ 是从总体 $F$ 中抽取的简单随机样本，$a_{nk}$ 为样本的 $k$ 阶原点矩，$\alpha_k$ 为总体的 $k$ 阶原点矩。由独立同分布场合的柯尔莫哥洛夫强大数定律可知 $a_{nk}\xrightarrow{\text{a.s.}}\alpha_k$，$k=1,2,\cdots$，即$$ P\left(\lim_{n\to\infty}a_{nk}=\alpha_k\right)=1,\qquad k=1,2,\cdots. $$
+**命题 (样本矩的强相合性)** @81
 
-（2）样本 $k$ 阶中心矩是总体 $k$ 阶中心矩的强相合估计。由于$$ \mu_k=\sum_{r=0}^k(-1)^{k-r}\binom{k}{r}\alpha_r\alpha_1^{k-r}=f(\alpha_1,\alpha_2,\cdots,\alpha_k), $$显见 $f(\cdot)$ 是其变元的连续函数。由 $a_{ni}\xrightarrow{\text{a.s.}}\alpha_i$，$i=1,\ldots,k$，利用下面的引理 3.2.1 及式 (3.2.6) 得$$ m_{nk}=f(a_{n1},\cdots,a_{nk})\xrightarrow{\text{a.s.}}f(\alpha_1,\cdots,\alpha_k)=\mu_k,\qquad k=2,3,\cdots. $$
+设 $X_1,\ldots,X_n$ 是从总体 $F$ 中抽取的简单随机样本，$a_{nk}$、$m_{nk}$ 为样本 $k$ 阶原点矩与中心矩，$\alpha_k$、$\mu_k$ 为相应的总体矩。由独立同分布场合的柯尔莫哥洛夫强大数定律，$$ P\left(\lim_{n\to\infty}a_{nk}=\alpha_k\right)=1,\qquad k=1,2,\cdots, $$即 $a_{nk}$ 是 $\alpha_k$ 的强相合估计。又因$$ \mu_k=\sum_{r=0}^k(-1)^{k-r}\binom{k}{r}\alpha_r\alpha_1^{k-r}=f(\alpha_1,\alpha_2,\cdots,\alpha_k) $$是 $\alpha_1,\cdots,\alpha_k$ 的连续函数，由引理 3.2.1 及式 (3.2.6) 得$$ m_{nk}=f(a_{n1},\cdots,a_{nk})\xrightarrow{\text{a.s.}}f(\alpha_1,\cdots,\alpha_k)=\mu_k,\qquad k=2,3,\cdots, $$故 $m_{nk}$ 是 $\mu_k$ 的强相合估计，从而相应的弱相合性也成立。
 
 **引理 3.2.1** @81
 
@@ -1358,11 +1362,9 @@ $$ l(\hat\theta^*,\boldsymbol x)=\sup_{\theta\in\Theta}l(\theta,\boldsymbol x),\
 
 若似然函数 $L(\theta,\boldsymbol x)$ 是 $\theta$ 的连续可微函数，则可用微积分中求极值点的方法去求 $\theta$ 的 MLE，即找使 $L(\theta,\boldsymbol x)$ 达到最大时 $\theta$ 的值。由于 $L(\theta,\boldsymbol x)$ 和 $\log L(\theta,\boldsymbol x)=l(\theta,\boldsymbol x)$ 具有相同的极值点，可用 $l(\theta,\boldsymbol x)$ 来代替 $L(\theta,\boldsymbol x)$：因为 $L(\theta,\boldsymbol x)$ 一般是若干个函数的乘积，$l(\theta,\boldsymbol x)$ 为若干个函数之和而较易于处理。
 
-设 $\theta=(\theta_1,\cdots,\theta_k)$ 为参数向量（特别当 $k=1$，$\theta$ 为参数）。若 $l(\theta,\boldsymbol x)$ 的极大值在参数空间 $\Theta$ 的内点处（而非边界点）达到，则此点必为似然方程组
+**命题 (似然方程的解成为 MLE 的条件)** @87
 
-$$ \frac{\partial l(\theta,\boldsymbol x)}{\partial\theta_i}=0,\qquad i=1,2,\cdots,k $$
-
-的解。因此求极大似然估计首先求似然方程组的解 $\hat\theta^*$。但 $\hat\theta^*$ 满足似然方程，只是 MLE 的必要条件，而非充分条件。一般只有满足下列条件：① 似然函数的极大值在参数空间 $\Theta$ 内部达到；② 似然方程只有唯一解，则似然方程之解 $\hat\theta^*$ 必为 $\theta$ 的 MLE。
+设 $\theta=(\theta_1,\cdots,\theta_k)$，$l(\theta,\boldsymbol x)$ 的极大值在参数空间 $\Theta$ 的内点处达到，则此点必为似然方程组$$ \frac{\partial l(\theta,\boldsymbol x)}{\partial\theta_i}=0,\qquad i=1,2,\cdots,k $$的解。但满足似然方程只是 MLE 的必要条件；一般还须 ① 似然函数的极大值在 $\Theta$ 内部达到，② 似然方程只有唯一解，此时似然方程之解 $\hat\theta^*$ 必为 $\theta$ 的 MLE。
 
 设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从某总体中抽取的简单随机样本，$X_1$ 的分布为指数族，即
 
@@ -1452,7 +1454,9 @@ $$ \frac{\partial l}{\partial\theta_i}=0,\qquad i=1,2,\cdots,r. \tag{3.3.8} $$
 
 #### 1 . 极大似然估计的无偏性 @94
 
-在前面的例 3.3.4 中已指出极大似然估计不一定无偏。因此极大似然估计可以是无偏的，但也可以是有偏的，要视具体情况而定。
+**注 (极大似然估计的无偏性)** @94
+
+由例 3.3.4 可见极大似然估计不一定无偏。因此极大似然估计可以是无偏的，也可以是有偏的，要视具体情况而定。
 
 #### 2 . 极大似然估计与充分统计量 @94
 
@@ -1461,6 +1465,8 @@ $$ \frac{\partial l}{\partial\theta_i}=0,\qquad i=1,2,\cdots,r. \tag{3.3.8} $$
 设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自总体 $\{f(x,\theta),\theta\in\Theta\}$ 中抽出的简单随机样本，$T=T(X_1,\cdots,X_n)$ 是参数 $\theta$ 的充分统计量。如果 $\theta$ 的极大似然估计存在，则它必为 $T$ 的函数，即 $\hat\theta^*=\hat\theta^*(T(X_1,\cdots,X_n))$。例 3.3.2–例 3.3.8 中的极大似然估计皆为充分统计量的函数。
 
 #### 3 . 极大似然估计的相合性 @95
+
+**注 (极大似然估计的相合性)** @95
 
 极大似然估计的相合性问题远没有矩估计那么简单：似然方程的根不一定是极大似然估计，故由似然方程之根的相合性不能推出 MLE 的相合性；在较强的正则条件下可证明 MLE 的强相合性。极大似然估计也可以不相合，本章习题 24 给出反例。
 
@@ -1540,7 +1546,9 @@ $$ \sqrt n(\hat\theta^*-\theta)\xrightarrow{\mathcal{L}}N\left(0,\frac{1}{I(\the
 
 设 $T=T(X)$ 是一个充分统计量，而 $\hat g(X)$ 是 $g(\theta)$ 的一个无偏估计，则$$ h(T)=E(\hat g(X)\mid T) $$是 $g(\theta)$ 的无偏估计，并且$$ D_\theta(h(T))\le D_\theta(\hat g(X)),\qquad \text{一切 }\theta\in\Theta, \tag{3.4.1} $$其中等号成立当且仅当 $P_\theta(\hat g(X)=h(T))=1$，即 $\hat g(X)=h(T)$，a.s. $P_\theta$ 成立。
 
-由此，一致最小方差无偏估计一定是充分统计量的函数。
+**推论 (一致最小方差无偏估计是充分统计量的函数)** @98
+
+由引理 3.4.1，一致最小方差无偏估计一定是充分统计量的函数。
 
 **例 3.4.2** @99
 
@@ -1682,15 +1690,15 @@ Cramer-Rao 不等式（简称 C-R 不等式）是判别一个无偏估计量是�
 
 下列命题由证明中的中间断言整理，原书未编号。
 
-**命题** @110
+**命题 (得分函数的期望为零)** @110
 
 设 $X_1,\cdots,X_n$ 为 i.i.d. 样本，$f(\boldsymbol x,\theta)=\prod\limits_{i=1}^nf(x_i,\theta)$，记$$ S(\boldsymbol x,\theta)=\frac{\partial\log f(\boldsymbol x,\theta)}{\partial\theta}=\sum_{i=1}^n\frac{\partial\log f(x_i,\theta)}{\partial\theta}, $$则在 C-R 正则条件 (3)、(4) 下，有 $E_\theta\{S(\boldsymbol X,\theta)\}=0$。
 
-**命题** @110
+**命题 (无偏估计与得分函数的协方差)** @110
 
 在同一记号下，若 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的无偏估计并满足 C-R 正则条件 (5) 及定理 3.5.1 的条件 (6)，则$$ \operatorname{Cov}_\theta(\hat g(\boldsymbol X),S(\boldsymbol X,\theta))=g'(\theta), $$且$$ D_\theta(S(\boldsymbol X,\theta))=\sum_{i=1}^nE_\theta\left\{\frac{\partial\log f(X_i,\theta)}{\partial\theta}\right\}^2=nI(\theta). \tag{3.5.4} $$
 
-**注** @111
+**注 (C-R 正则条件与下界的说明)** @111
 
 (1) 验证 C-R 正则条件 (1)-(5) 和条件 (6) 十分麻烦，但对指数族，上述条件 (1)-(5) 皆成立，而条件 (6) 正是由定理 2.6.2 给出的指数族的一条重要性质，因此对于指数族，定理 3.5.1 的条件皆成立。
 
@@ -1738,13 +1746,17 @@ Poisson 分布族为指数族，C-R 正则条件成立，$$ I(\lambda)=E_\lambda
 
 #### 3 . Fisher 信息函数 @113
 
-**命题** @113
+**命题 (Fisher 信息函数的解释)** @113
 
 将 C-R 不等式 (3.5.1) 中的$$ I(\theta)=E_\theta\left[\frac{\partial\log f(X,\theta)}{\partial\theta}\right]^2 $$称为 Fisher 信息函数（或称为 Fisher 信息量）。为解释 $I(\theta)$，不妨令 $g(\theta)=\theta$ 并假定 C-R 不等式下界 $1/[nI(\theta)]$ 可达到：这时 $nI(\theta)$ 越大，$g(\theta)$ 的无偏估计 $\hat g(\boldsymbol X)$ 的方差越小，表明 $g(\theta)=\theta$ 可以估计得越精。$nI(\theta)$ 与 $n$ 和 $I(\theta)$ 成正比，$n$ 是样本容量，这表明若以估计量方差的倒数作为估计量精度的指标，则精度与 $n$ 成正比；比例因子 $I(\theta)$ 反映总体分布的一种性质，$I(\theta)$ 越大，意味着总体模型本身提供的信息量越多。因此 $I(\theta)$ 可解释成单个样品所提供的信息量，即整个样本 $(X_1,\cdots,X_n)$ 所含信息量为 $nI(\theta)$。在定理 3.3.2 的条件下，$\theta$ 的极大似然估计 $\hat\theta^*$ 的渐近正态分布的方差可用 Fisher 信息量表示，即$$ \left\{nE_\theta\left(\frac{\partial\log f(X,\theta)}{\partial\theta}\right)^2\right\}^{-1}=\frac{1}{nI(\theta)}, $$故 $\hat\theta^*$ 的渐近分布可表示为 $N(\theta,1/[nI(\theta)])$。
 
 #### 3.5.3 多参数 C-R 不等式简介 @114
 
-以上讨论的都是参数 $\theta$ 为一维的情形，对 $\theta$ 为高维的情形也可以建立类似的结果。先引进一些记号：设 $A=(a_{ij})$ 和 $B=(b_{ij})$ 是同阶的非负定方阵，若 $A-B$ 是非负定的，则记为 $A\geqslant B$，这时必有 $a_{ii}\geqslant b_{ii}$，对一切 $i$。
+以上讨论的都是参数 $\theta$ 为一维的情形，对 $\theta$ 为高维的情形也可以建立类似的结果。先引进矩阵半序的记号。
+
+**定义 (矩阵的半序)** @114
+
+设 $A=(a_{ij})$ 和 $B=(b_{ij})$ 是同阶的非负定方阵，若 $A-B$ 是非负定的，则记为 $A\geqslant B$；这时必有 $a_{ii}\geqslant b_{ii}$ 对一切 $i$ 成立。
 
 设 $\boldsymbol\theta=(\theta_1,\cdots,\theta_k)$，总体概率函数记为 $f(x,\boldsymbol\theta)$，$\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体中抽取的简单随机样本，$\hat{\boldsymbol\theta}=\hat{\boldsymbol\theta}(\boldsymbol X)=(\hat\theta_1,\cdots,\hat\theta_k)$ 是 $\boldsymbol\theta$ 的一个无偏估计。以 $\operatorname{Cov}_{\boldsymbol\theta}(\hat{\boldsymbol\theta})$ 记 $\hat{\boldsymbol\theta}$ 的协方差阵，它是一个 $k$ 阶非负定方阵，其 $(i,j)$ 元为 $E_{\boldsymbol\theta}[(\hat\theta_i-\theta_i)(\hat\theta_j-\theta_j)]$。
 
@@ -1764,7 +1776,7 @@ Poisson 分布族为指数族，C-R 正则条件成立，$$ I(\lambda)=E_\lambda
 
 设 $\hat g(\boldsymbol X)$ 为 $g(\theta)$ 的无偏估计，比值$$ e_{\hat g}(\theta)=\frac{(g'(\theta))^2/(nI(\theta))}{D_\theta[\hat g(\boldsymbol X)]} $$称为无偏估计 $\hat g(\boldsymbol X)$ 的效率（efficiency）。显然 $0<e_{\hat g}(\theta)\leqslant1$，当 $e_{\hat g}(\theta)=1$ 时，称 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的有效估计（effective estimation）。若 $\hat g(\boldsymbol X)$ 不是 $g(\theta)$ 的有效估计，但 $\lim\limits_{n\to\infty}e_{\hat g}(\theta)=1$，则称 $\hat g(\boldsymbol X)$ 是 $g(\theta)$ 的渐近有效估计（asymptotically effective estimation）。
 
-**注** @115
+**注 (有效估计的适用范围)** @115
 
 有效估计是无偏估计类中最好的估计；可惜有效估计是不多的，但渐近有效估计却不少。从定义看，有效估计一定是 UMVUE，但很多 UMVUE 不是有效估计，这是因为 C-R 下界偏小，在很多场合 UMVUE 的方差达不到 C-R 下界。另外，C-R 不等式成立的前提要求样本分布族满足 C-R 正则条件，当这些条件不成立时，C-R 不等式可以不对，这时依据它所提供的 C-R 下界去定义估计的效率或求有效估计就不合理了。
 
@@ -1904,311 +1916,1121 @@ Poisson 分布族为指数族，C-R 正则条件成立，$$ I(\lambda)=E_\lambda
 
 ## 第4章 区间估计
 
-### 4.1 区间估计的基本概念（p127–130）
+### 4.1 区间估计的基本概念（p127–131）
 
 #### 4.1.1 参数的区间估计问题 @127
 
-设总体分布属于 $\mathcal F=\{f(x,\theta):\theta\in\Theta\}$，参数函数 $g(\theta)$ 未知。基于样本 $X=(X_1,\ldots,X_n)$，取两个统计量 $\hat g_1(X)$、$\hat g_2(X)$，且 $\hat g_1(X)\le\hat g_2(X)$，则区间$$ [\hat g_1(X),\hat g_2(X)] $$称为 $g(\theta)$ 的一个区间估计。区间估计不唯一，其优劣需同时考虑可靠度和精度：希望区间以较高概率覆盖真参数，又希望区间尽可能短。
+设有参数分布族 $\mathscr F=\{f(x,\theta),\theta\in\Theta\}$，$\Theta$ 为参数空间，$\boldsymbol X=(X_1,\cdots,X_n)$ 为取自该分布族中某总体 $f(x,\theta)$ 的样本，$g(\theta)$ 为定义在 $\Theta$ 上的已知函数。点估计用样本函数 $\hat g(\boldsymbol X)$ 去估计 $g(\theta)$，其缺点是单从 $\hat g(\boldsymbol X)$ 给出的估计值看不出精度有多大。更直接的方法是指出一个误差限 $d(\boldsymbol X)$，把估计写成 $\hat g(\boldsymbol X)\pm d(\boldsymbol X)$ 的形式，即估计 $g(\theta)$ 的取值在区间 $[\hat g(\boldsymbol X)-d(\boldsymbol X),\hat g(\boldsymbol X)+d(\boldsymbol X)]$ 内。
+
+**定义 4.1.1** @127
+
+设 $\mathscr F=\{f(x,\theta),\theta\in\Theta\}$ 为参数分布族，$g(\theta)$ 是定义在参数空间 $\Theta$ 上的已知函数，$\boldsymbol X=(X_1,\cdots,X_n)$ 是从该分布族中抽取的样本。令 $\hat g_1(\boldsymbol X)$ 和 $\hat g_2(\boldsymbol X)$ 为定义在样本空间 $\mathscr X$ 上、取值在 $\Theta$ 上的两个统计量，且 $\hat g_1(\boldsymbol X)\leqslant\hat g_2(\boldsymbol X)$，则称随机区间 $[\hat g_1(\boldsymbol X),\hat g_2(\boldsymbol X)]$ 为 $g(\theta)$ 的一个区间估计（interval estimation）。
+
+**注 (区间估计的可靠度与精度)** @127
+
+按定义 4.1.1，任何满足 $\hat g_1\leqslant\hat g_2$ 的两个统计量都可构成 $g(\theta)$ 的区间估计，因此区间估计有很多种。评价一个区间估计优劣的标准有两个要素：可靠度与精度（也称精确度）。可靠度是指待估参数 $g(\theta)$ 被包含在 $[\hat g_1,\hat g_2]$ 内可能性的大小，可能性越大，可靠度越高；精度可由随机区间的平均长度来度量，长度越短，精度越高。
+
+可靠度与精度往往彼此矛盾，不可能同时都很高：样本大小固定时，精度提高则可靠度降低，反之亦然。例如估计少年班学生入学年龄，用 14–16 岁作区间估计精度很高，但历年记录中最小的入学年龄是 12 岁，可靠度就小了；用 10–18 岁则可靠度很高，因为历年记录没有超出这个范围，但精度较差。
 
 #### 4.1.2 置信区间 @128
 
-由于区间端点依赖随机样本，区间本身也是随机的。若对任意 $\theta\in\Theta$，区间满足$$ P_\theta\{\hat g_1(X)\le g(\theta)\le\hat g_2(X)\}\ge1-\alpha, $$则称该区间为置信水平至少为 $1-\alpha$ 的置信区间。
+以下假定被估计的 $g(\theta)$ 就是 $\theta$ 自身，这与一般情况没有原则区别。
 
-**注 (置信水平与置信系数)** @128
+#### 1 . 置信度 @128
 
-更精确地，区间估计的置信水平可定义为其对参数空间的最小覆盖概率：$$ \inf_{\theta\in\Theta}P_\theta\{\hat g_1(X)\le g(\theta)\le\hat g_2(X)\}. $$该值称为置信系数（confidence coefficient）。置信水平越高，区间通常越宽；在保证覆盖概率的前提下，区间长度越短则精度越高。
+设 $\boldsymbol X$ 为样本，$[\hat\theta_1(\boldsymbol X),\hat\theta_2(\boldsymbol X)]$ 是 $\theta$ 的一个区间估计。由于 $\theta$ 未知而样本随机，不能保证任何情况下区间都包含 $\theta$，只能以一定的概率保证；希望随机区间包含 $\theta$ 的概率 $P_\theta(\hat\theta_1\leqslant\theta\leqslant\hat\theta_2)$ 越大越好。这个概率就是前面所说的可靠度，数理统计学上称为置信度或置信水平。
 
-**注 (置信区间的精度)** @129
+**定义 4.1.2** @128
 
-区间精度可用区间长度衡量。常见指标包括随机区间长度的期望；长度越短，通常认为区间越精确。构造区间时需要在可靠度与精度之间权衡，并根据问题选取合理的区间估计方法。
+设随机区间 $[\hat\theta_1,\hat\theta_2]$ 为参数 $\theta$ 的一个区间估计，则 $[\hat\theta_1,\hat\theta_2]$ 包含 $\theta$ 的概率 $P_\theta(\hat\theta_1\leqslant\theta\leqslant\hat\theta_2)$ 称为此区间估计的置信水平（confidence level）。置信水平在参数空间 $\Theta$ 上的下确界$$ \inf_{\theta\in\Theta}P_\theta\left(\hat\theta_1\leqslant\theta\leqslant\hat\theta_2\right) $$称为该区间估计的置信系数（confidence coefficient）。
 
-Neyman 的置信区间构造思想是先规定所需覆盖概率，再在满足该要求的区间中追求较好的精度。后续章节介绍枢轴变量法等具体构造方法。
+显然，一个区间估计的置信水平越大越好。计算置信水平或置信系数需要利用有关统计量的精确分布或渐近分布，可见抽样分布在评价和构造区间估计中起重要作用。
 
-### 4.2 枢轴变量法——正态总体参数的置信区间（p131–140）
+#### 2 . 精度 @128
 
-枢轴变量法先构造分布不含未知参数的统计量，再由其分位数反解参数。正态总体的样本均值、样本方差及其组合可形成正态、$t$、$\chi^2$ 和 $F$ 枢轴量。
+精度的标准不止一个，最常见的一个是随机区间 $[\hat\theta_1,\hat\theta_2]$ 的平均长度 $E_\theta(\hat\theta_2-\hat\theta_1)$。平均长度越短，精度越高。
+
+**例 4.1.1** @129
+
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 来自正态总体 $N(\mu,\sigma^2)$，其中 $\mu\in R$，$\sigma^2>0$。$\mu$ 和 $\sigma^2$ 的估计量分别是样本均值 $\bar X$ 和样本方差 $S^2=\sum\limits_{i=1}^n(X_i-\bar X)^2/(n-1)$，用 $[\bar X-kS/\sqrt n,\ \bar X+kS/\sqrt n]$ 作为总体均值 $\mu$ 的区间计。试讨论其置信度和精度。
+
+记 $\theta=(\mu,\sigma^2)$，则 $T=\sqrt n(\bar X-\mu)/S\sim t_{n-1}$，其分布与 $\theta$ 无关，故该区间估计的置信系数为 $P(|T|\leqslant k)$；$k$ 越大，置信系数越大，区间越可靠。其平均长度为$$ l_k=\frac{2kE(S)}{\sqrt n}=\frac{2\sqrt{2}k\sigma\,\Gamma(n/2)}{\sqrt{n(n-1)}\,\Gamma((n-1)/2)}, $$故 $k$ 越大，区间越长，精确度越差。
+
+此例表明：样本容量 $n$ 给定后，提高置信度需增大 $k$，从而放大区间、降低精度；提高精度需减小 $k$，从而缩短区间、降低置信度。面对这一矛盾，Neyman 建议在保证置信系数达到指定要求的前提下尽可能提高精度，由此引入如下置信区间的概念，通常也称置信区间为 Neyman 置信区间。
+
+**定义 4.1.3** @129
+
+设 $[\hat\theta_1(\boldsymbol X),\hat\theta_2(\boldsymbol X)]$ 是参数 $\theta$ 的一个区间估计，若对于给定的 $0<\alpha<1$，有$$ P_\theta\left(\hat\theta_1(\boldsymbol X)\leqslant\theta\leqslant\hat\theta_2(\boldsymbol X)\right)\geqslant1-\alpha,\qquad \theta\in\Theta, $$则称 $[\hat\theta_1(\boldsymbol X),\hat\theta_2(\boldsymbol X)]$ 是 $\theta$ 的置信水平（confidence level）为 $1-\alpha$ 的置信区间（confidence interval），而 $\inf\limits_{\theta\in\Theta}P_\theta(\hat\theta_1(\boldsymbol X)\leqslant\theta\leqslant\hat\theta_2(\boldsymbol X))$ 称为 $[\hat\theta_1(\boldsymbol X),\hat\theta_2(\boldsymbol X)]$ 的置信系数。
+
+**注 (置信区间的频率解释)** @129
+
+设 $\alpha=0.05$，则 $1-\alpha=0.95$。若把置信区间 $[\hat\theta_1,\hat\theta_2]$ 反复使用多次，如使用 100 次，平均大约有 95 次随机区间 $[\hat\theta_1,\hat\theta_2]$ 包含真参数 $\theta$，平均大约有 5 次不包含 $\theta$；使用次数充分大时，频率接近于置信系数。
+
+#### 4.1.3 置信限 @130
+
+有些实际问题只关心未知参数的置信上限或置信下限：一种新材料的强度，关心它最低不少于多少；一个工厂的废品率，关心它最高不超过多少。这也是一种区间估计，称为置信下限或置信上限。
+
+**定义 4.1.4** @130
+
+设 $\hat\theta_U(\boldsymbol X)$ 和 $\hat\theta_L(\boldsymbol X)$ 是定义在样本空间 $\mathscr X$ 上、在参数空间 $\Theta$ 上取值的两个统计量，若对给定的 $0<\alpha<1$，有$$ P_\theta\left(\theta\leqslant\hat\theta_U(\boldsymbol X)\right)\geqslant1-\alpha,\qquad \text{一切 }\theta\in\Theta, $$$$ P_\theta\left(\hat\theta_L(\boldsymbol X)\leqslant\theta\right)\geqslant1-\alpha,\qquad \text{一切 }\theta\in\Theta, $$则分别称 $\hat\theta_U(\boldsymbol X)$ 和 $\hat\theta_L(\boldsymbol X)$ 是 $\theta$ 的置信水平为 $1-\alpha$ 的（单侧）置信上限（upper confidence limit）和置信下限（lower confidence limit）。上式左端概率在参数空间 $\Theta$ 上的下确界分别称为置信上、下限的置信系数。
+
+对置信上限 $\hat\theta_U$ 而言，若 $E(\hat\theta_U)$ 越小，其精度越高；对置信下限 $\hat\theta_L$ 而言，若 $E(\hat\theta_L)$ 越大，则置信下限的精度越高。
+
+单侧置信上、下限都是置信区间的特例，因此寻求置信区间的方法可以毫不困难地用来求单侧置信上、下限。有了单侧置信上、下限后，不难求得置信区间，这就是下述引理。
+
+**引理 4.1.1** @130
+
+设 $\hat\theta_L(\boldsymbol X)$ 和 $\hat\theta_U(\boldsymbol X)$ 分别是参数 $\theta$ 的置信水平为 $1-\alpha_1$ 和 $1-\alpha_2$ 的单侧置信下限和置信上限，且对任何样本 $\boldsymbol X$ 都有 $\hat\theta_L(\boldsymbol X)\leqslant\hat\theta_U(\boldsymbol X)$，则 $[\hat\theta_L(\boldsymbol X),\hat\theta_U(\boldsymbol X)]$ 是 $\theta$ 的置信水平为 $1-(\alpha_1+\alpha_2)$ 的双侧置信区间。
+
+#### 4.1.4 置信域 @131
+
+以上讨论的置信区间和置信上、下限都假定参数 $\theta$ 是一维的，将其推广到参数 $\theta$ 为 $k$ 维（$k\geqslant2$）的情形，就得置信域的概念。
+
+**定义 4.1.5** @131
+
+设有参数分布族 $\mathscr F=\{f(x,\boldsymbol\theta),\ \boldsymbol\theta\in\Theta\}$，$\Theta$ 是参数空间，其中 $\boldsymbol\theta=(\theta_1,\cdots,\theta_k)\in\Theta\subset R_k$，$k\geqslant2$，$\boldsymbol X=(X_1,\cdots,X_n)$ 是来自该分布族中某总体 $f(x,\boldsymbol\theta)$ 的样本。若统计量 $S(\boldsymbol X)$ 满足
+
+(1) 对任一样本 $\boldsymbol X$，$S(\boldsymbol X)$ 是 $\boldsymbol\theta$ 的一个子集；
+
+(2) 对给定的 $0<\alpha<1$，$P_{\boldsymbol\theta}(\boldsymbol\theta\in S(\boldsymbol X))\geqslant1-\alpha$，一切 $\boldsymbol\theta\in\Theta$，
+
+则称 $S(\boldsymbol X)$ 是 $\boldsymbol\theta$ 的置信水平为 $1-\alpha$ 的置信域（confidence region）或置信集，而 $\inf\limits_{\boldsymbol\theta\in\Theta}P_{\boldsymbol\theta}(\boldsymbol\theta\in S(\boldsymbol X))$ 称为置信系数。
+
+多维场合下置信域 $S(\boldsymbol X)$ 的形状可以各种各样，实用上只限于一些规则的几何图形，如各面与坐标平面平行的长方体、球、椭球等；特别当置信集是各面与坐标平面平行的长方体时，又称联合区间估计。
+
+#### 4.1.5 构造区间估计的方法 @131
+
+目前应用最广泛的区间估计形式是 Neyman 的置信区间。4.2 节和 4.3 节介绍这一方法，其关键是基于点估计构造枢轴变量，因此也称为枢轴变量法。另一种构造区间估计的重要方法是利用假设检验来构造置信区间，它与枢轴变量法同属于一个理论体系，即 Neyman 关于置信区间和假设检验的理论，将在 5.5 节介绍。本章最后两节介绍区间估计的另外两种方法，即 Fisher 的信仰推断方法及容忍区间和容忍限。用 Bayes 方法求区间估计的内容放在第 7 章介绍。
+
+### 4.2 枢轴变量法——正态总体参数的置信区间（p131–141）
 
 #### 4.2.1 引言 @131
 
-以 $X_1,\ldots,X_n\sim N(\mu,\sigma^2)$ 为例，若 $\sigma^2$ 已知，则 $\bar X$ 是 $\mu$ 的良好点估计，且$$ U=\frac{\sqrt n(\bar X-\mu)}{\sigma}\sim N(0,1). $$因此由 $U$ 的分位数反解可得 $\mu$ 的区间估计。这给出一般构造方法：选取参数的良好点估计，构造依赖该估计和参数的枢轴量，使其分布不含未知参数，再由其概率分位数反解区间端点。
+枢轴变量法的基本要点，就是在参数的点估计基础上构造它的置信区间。由于点估计由样本决定，最有可能接近真参数 $\theta$ 之值，因此围绕点估计值的区间包含真参数值的可能性也要大一些。
+
+**例 4.2.1** @131
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从总体 $N(\mu,\sigma^2)$ 中抽取的简单随机样本，此处 $\sigma^2$ 已知，求 $\mu$ 的置信系数为 $1-\alpha$ 的置信区间。
+
+所求置信区间为$$ \left[\bar X-\frac{\sigma}{\sqrt n}u_{\alpha/2},\ \bar X+\frac{\sigma}{\sqrt n}u_{\alpha/2}\right], $$其中 $u_{\alpha/2}$ 为标准正态分布的上侧 $\alpha/2$ 分位数。
+
+**构造 (枢轴变量法)** @132
+
+构造置信区间分三步：
+
+(1) 找待估参数 $\mu$ 的一个良好点估计 $T(\boldsymbol X)$，如例 4.2.1 中的 $\bar X$；
+
+(2) 构造一个 $T(\boldsymbol X)$ 和 $\mu$ 的函数 $\varphi(T,\mu)$，使其表达式与待估参数 $\mu$ 有关、其分布与待估参数 $\mu$ 无关，称这样的随机变量为枢轴变量；如 $U=\sqrt n(\bar X-\mu)/\sigma$ 的表达式与 $\mu$ 有关，而分布 $N(0,1)$ 与 $\mu$ 无关；
+
+(3) 对给定的 $0<\alpha<1$，决定常数 $a,b$ 使 $P_\mu(a\leqslant\varphi(T,\mu)\leqslant b)=1-\alpha$，解括号中的不等式得 $\hat\mu_1(\boldsymbol X)\leqslant\mu\leqslant\hat\mu_2(\boldsymbol X)$，则 $[\hat\mu_1(\boldsymbol X),\hat\mu_2(\boldsymbol X)]$ 是 $\mu$ 的置信水平为 $1-\alpha$ 的置信区间。
+
+同样步骤可得单侧置信上、下限。关键是第 (2) 步，这种构造置信区间的方法称为枢轴变量法。
 
 #### 4.2.2 单个正态总体参数的置信区间 @133
 
-设 $X_1,\ldots,X_n$ 为来自 $N(\mu,\sigma^2)$ 的简单随机样本，$\bar X$ 和 $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$ 分别为样本均值和样本方差。以下 $u_{\alpha/2}$ 是标准正态上侧 $\alpha/2$ 分位数，$t_\nu(\alpha/2)$ 与 $\chi^2_\nu(\alpha/2)$ 表示相应分布的上侧分位数。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态总体 $N(\mu,\sigma^2)$ 抽取的简单随机样本，记$$ \bar X=\frac1n\sum_{i=1}^nX_i,\qquad S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2, $$分别为样本均值和样本方差。
 
-#### $\sigma^2$ 已知时 $\mu$ 的区间
+#### 1 . $\sigma^2$ 已知，求 $\mu$ 的置信区间 @133
 
-由 $\sqrt n(\bar X-\mu)/\sigma\sim N(0,1)$，置信水平 $1-\alpha$ 的区间为$$ \left[\bar X-\frac{\sigma}{\sqrt n}u_{\alpha/2},\; \bar X+\frac{\sigma}{\sqrt n}u_{\alpha/2}\right]. $$
+**推论 (正态总体均值 $\mu$ 的置信区间，$\sigma^2$ 已知)** @133
 
-#### $\sigma^2$ 未知时 $\mu$ 的区间
+在上述记号下，$\mu$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\bar X-\frac{\sigma}{\sqrt n}u_{\alpha/2},\ \bar X+\frac{\sigma}{\sqrt n}u_{\alpha/2}\right], \tag{4.2.1} $$其单侧置信上、下限分别为 $\bar X+\sigma u_\alpha/\sqrt n$ 和 $\bar X-\sigma u_\alpha/\sqrt n$。区间长度为 $l_n=2\sigma u_{\alpha/2}/\sqrt n$：$n$ 越大精度越高，$\sigma$ 越大精度越低，$1-\alpha$ 越大精度越低。$\sigma$ 与 $\alpha$ 固定时，要使 $l_n\leqslant l_0$，须取$$ n\geqslant\left[\left(2\sigma u_{\alpha/2}/l_0\right)^2\right]+1, $$其中 $[x]$ 表示实数 $x$ 的整数部分。
 
-此时$$ T=\frac{\sqrt n(\bar X-\mu)}S\sim t_{n-1}, $$所以$$ \left[\bar X-\frac S{\sqrt n}t_{n-1}(\alpha/2),\; \bar X+\frac S{\sqrt n}t_{n-1}(\alpha/2)\right] $$是 $\mu$ 的置信水平 $1-\alpha$ 的区间。单侧置信限由相应单侧 $t$ 分位数给出。
+**例 4.2.2** @133
 
-#### $\mu$ 已知时 $\sigma^2$ 的区间
+设某车间生产零件的长度 $X\sim N(\mu,0.09)$，得到一组样本观察值$$ 12.6,\ 13.4,\ 12.8,\ 13.2. $$求零件平均长度 $\mu$ 的 $95\%$ 的置信区间。
 
-令 $S_\mu^2=n^{-1}\sum_i(X_i-\mu)^2$，则$$ \frac{nS_\mu^2}{\sigma^2}\sim\chi^2_n. $$反解分位数不等式可得$$ \left[\frac{nS_\mu^2}{\chi^2_n(\alpha/2)},\; \frac{nS_\mu^2}{\chi^2_n(1-\alpha/2)}\right]. $$
+所求置信区间为 $[12.71,\ 13.29]$。
 
-#### $\mu$ 未知时 $\sigma^2$ 的区间
+#### 2 . $\sigma^2$ 未知，求 $\mu$ 的置信区间 @134
 
-此时$$ \frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}, $$从而$$ \left[\frac{(n-1)S^2}{\chi^2_{n-1}(\alpha/2)},\; \frac{(n-1)S^2}{\chi^2_{n-1}(1-\alpha/2)}\right] $$是 $\sigma^2$ 的置信区间；对端点取平方根即可得到 $\sigma$ 的区间。由于 $\chi^2$ 分布不对称，方差区间一般不以 $S^2$ 为中心。
+**推论 (正态总体均值 $\mu$ 的置信区间，$\sigma^2$ 未知)** @134
+
+在上述记号下，$T=\sqrt n(\bar X-\mu)/S\sim t_{n-1}$ 为枢轴变量，$\mu$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\bar X-\frac{S}{\sqrt n}t_{n-1}(\alpha/2),\ \bar X+\frac{S}{\sqrt n}t_{n-1}(\alpha/2)\right], \tag{4.2.2} $$其单侧置信上、下限为 $\bar X+St_{n-1}(\alpha)/\sqrt n$ 和 $\bar X-St_{n-1}(\alpha)/\sqrt n$。
+
+**例 4.2.3** @134
+
+为测得某种溶液中的甲醛浓度，取样得 4 个独立测定值的平均值 $\bar X=8.34\%$，样本标准差 $S=0.03\%$，并设测量值近似服从正态分布。求总体均值 $\mu$ 的 $95\%$ 的置信区间。
+
+所求置信区间为 $[8.292\%,\ 8.388\%]$。
+
+#### 3 . $\mu$ 已知，求 $\sigma^2$ 的置信区间 @134
+
+**推论 (正态总体方差 $\sigma^2$ 的置信区间，$\mu$ 已知)** @135
+
+当 $\mu$ 已知时，取 $S_\mu^2=\sum\limits_{i=1}^n(X_i-\mu)^2/n$，则 $nS_\mu^2/\sigma^2\sim\chi_n^2$ 为枢轴变量，$\sigma^2$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\frac{nS_\mu^2}{\chi_n^2(\alpha/2)},\ \frac{nS_\mu^2}{\chi_n^2(1-\alpha/2)}\right], \tag{4.2.3} $$其单侧置信下、上限为 $nS_\mu^2/\chi_n^2(\alpha)$ 和 $nS_\mu^2/\chi_n^2(1-\alpha)$。满足 $P(c_1\leqslant nS_\mu^2/\sigma^2\leqslant c_2)=1-\alpha$ 的 $c_1,c_2$ 有无穷多对，使区间最短的一对不易求得，故取两端各留 $\alpha/2$。
+
+**例 4.2.4** @135
+
+为了解一台测量长度的仪器的精度，对一根长 $30\,\text{mm}$ 的标准金属棒进行了 6 次测量，结果（单位：mm）为$$ 30.1,\ 29.9,\ 29.8,\ 30.3,\ 30.2,\ 29.6. $$设测量值服从正态分布 $N(30,\sigma^2)$，求 $\sigma^2$ 的置信水平为 $0.95$ 的置信区间。
+
+所求置信区间为 $[0.0242,\ 0.2828]$。
+
+#### 4 . $\mu$ 未知，求 $\sigma^2$ 的置信区间 @135
+
+**推论 (正态总体方差 $\sigma^2$ 与标准差 $\sigma$ 的置信区间，$\mu$ 未知)** @135
+
+在上述记号下，$(n-1)S^2/\sigma^2\sim\chi_{n-1}^2$ 为枢轴变量，$\sigma^2$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\frac{(n-1)S^2}{\chi_{n-1}^2(\alpha/2)},\ \frac{(n-1)S^2}{\chi_{n-1}^2(1-\alpha/2)}\right]. \tag{4.2.4} $$两端开平方得 $\sigma$ 的置信区间$$ \left[\left(\frac{(n-1)S^2}{\chi_{n-1}^2(\alpha/2)}\right)^{1/2},\ \left(\frac{(n-1)S^2}{\chi_{n-1}^2(1-\alpha/2)}\right)^{1/2}\right]. $$$\sigma^2$ 的单侧置信下、上限为 $(n-1)S^2/\chi_{n-1}^2(\alpha)$ 和 $(n-1)S^2/\chi_{n-1}^2(1-\alpha)$。
+
+**例 4.2.5** @136
+
+求例 4.2.3 中总体方差 $\sigma^2$ 及 $\sigma$ 的置信系数为 $95\%$ 的置信区间。
+
+所求置信区间为 $\sigma^2\in[0.00029,\ 0.0125]$，$\sigma\in[0.017,\ 0.112]$。
 
 #### 4.2.3 两个正态总体参数的置信区间 @136
 
-设两组独立样本来自 $N(\mu_1,\sigma_1^2)$ 与 $N(\mu_2,\sigma_2^2)$，样本量分别为 $m,n$。
+设 $X_1,\cdots,X_m$ 是自正态总体 $N(a,\sigma_1^2)$ 抽取的简单随机样本，$Y_1,\cdots,Y_n$ 是自正态总体 $N(b,\sigma_2^2)$ 抽取的简单随机样本，且两组样本独立。记$$ S_1^2=\sum_{i=1}^m(X_i-\bar X)^2/(m-1),\qquad S_2^2=\sum_{i=1}^n(Y_i-\bar Y)^2/(n-1). $$
 
-**注 (均值差 $\mu_2-\mu_1$ 的区间)** @136
+#### 1 . 均值差 $b-a$ 的置信区间 @136
 
-当总体方差已知时，标准化样本均值差服从标准正态分布，区间为$$ (\bar Y-\bar X)\pm u_{\alpha/2}\sqrt{\frac{\sigma_1^2}{m}+\frac{\sigma_2^2}{n}}. $$当方差未知但相等时，令$$ S_w^2=\frac{(m-1)S_1^2+(n-1)S_2^2}{m+n-2}, $$则区间为$$ (\bar Y-\bar X)\pm t_{m+n-2}(\alpha/2)S_w\sqrt{\frac1m+\frac1n}. $$方差未知且不等时为 Behrens–Fisher 问题。大样本下可用$$ (\bar Y-\bar X)\pm u_{\alpha/2}\sqrt{\frac{S_1^2}{m}+\frac{S_2^2}{n}}; $$一般样本量下常用 Welch 近似，以相应的近似自由度 $r$ 代替标准正态分位数，得到$$ (\bar Y-\bar X)\pm t_r(\alpha/2)\sqrt{\frac{S_1^2}{m}+\frac{S_2^2}{n}}. $$
+**推论 (成对样本时均值差 $b-a$ 的置信区间)** @137
 
-**注 (方差比 $\sigma_1^2/\sigma_2^2$ 的区间)** @139
+当 $m=n$ 时，令 $Z_i=Y_i-X_i$，$\bar Z=\bar Y-\bar X$，$S_Z^2=\sum\limits_{i=1}^n(Z_i-\bar Z)^2/(n-1)$，则 $T_Z=\sqrt n(\bar Z-(b-a))/S_Z\sim t_{n-1}$，$b-a$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\bar Z-\frac{S_Z}{\sqrt n}t_{n-1}(\alpha/2),\ \bar Z+\frac{S_Z}{\sqrt n}t_{n-1}(\alpha/2)\right], \tag{4.2.5} $$其单侧置信下、上限分别为 $\bar Z-S_Zt_{n-1}(\alpha)/\sqrt n$ 和 $\bar Z+S_Zt_{n-1}(\alpha)/\sqrt n$。
 
-两总体均值未知时，若 $S_1^2,S_2^2$ 为通常的无偏样本方差，则$$ \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{m-1,n-1}. $$因此 $\sigma_1^2/\sigma_2^2$ 的区间可写为$$ \left[\frac{S_1^2}{S_2^2}\frac1{F_{m-1,n-1}(\alpha/2)},\; \frac{S_1^2}{S_2^2}F_{n-1,m-1}(\alpha/2)\right], $$其中使用了 $F$ 分布倒数关系。若总体均值已知，则相应自由度为 $m,n$，并用以已知均值为中心的样本二阶矩替代 $S_i^2$。
+**推论 (两总体方差已知时均值差 $b-a$ 的置信区间)** @137
 
-### 4.3 枢轴变量法——非正态总体参数的置信区间（p141–147）
+当 $\sigma_1^2,\sigma_2^2$ 已知时，$$ U=\frac{\bar Y-\bar X-(b-a)}{\sqrt{\sigma_1^2/m+\sigma_2^2/n}}\sim N(0,1) $$为枢轴变量，$b-a$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\bar Y-\bar X-u_{\alpha/2}\sqrt{\sigma_1^2/m+\sigma_2^2/n},\ \bar Y-\bar X+u_{\alpha/2}\sqrt{\sigma_1^2/m+\sigma_2^2/n}\right]. \tag{4.2.6} $$其单侧置信上、下限为 $(\bar Y-\bar X)\pm u_\alpha\sqrt{\sigma_1^2/m+\sigma_2^2/n}$，其中"$+$"号是置信上限。
 
-枢轴变量法同样适用于非正态总体。本节利用指数分布、均匀分布等模型中的枢轴量及其分布，构造参数置信区间；小样本下可使用枢轴量的精确分布，大样本时也可使用渐近分布。
+**推论 (两总体方差相等但未知时均值差 $b-a$ 的置信区间)** @137
+
+当 $\sigma_1^2=\sigma_2^2=\sigma^2$ 未知时，令$$ S_\omega^2=\frac{1}{m+n-2}\left[(m-1)S_1^2+(n-1)S_2^2\right], $$则 $T_\omega=\dfrac{\bar Y-\bar X-(b-a)}{S_\omega}\sqrt{\dfrac{mn}{m+n}}\sim t_{m+n-2}$，$b-a$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\bar Y-\bar X-S_\omega t_{m+n-2}\!\left(\frac{\alpha}{2}\right)\sqrt{\frac1m+\frac1n},\ \bar Y-\bar X+S_\omega t_{m+n-2}\!\left(\frac{\alpha}{2}\right)\sqrt{\frac1m+\frac1n}\right], \tag{4.2.7} $$其单侧置信上、下限为 $(\bar Y-\bar X)\pm S_\omega t_{m+n-2}(\alpha)\sqrt{\frac1m+\frac1n}$，其中"$+$"号是置信上限。
+
+**推论 (Behrens-Fisher 问题的大样本近似置信区间)** @138
+
+当 $\sigma_1^2\neq\sigma_2^2$ 且二者皆未知时，求 $b-a$ 的置信区间称为 Behrens-Fisher 问题。当 $m,n$ 都充分大时，由$$ \frac{\bar Y-\bar X-(b-a)}{\sqrt{\sigma_1^2/m+\sigma_2^2/n}}\sim N(0,1) \tag{4.2.8} $$及 $S_i^2\xrightarrow{P}\sigma_i^2$，以 $S_i^2$ 代替 $\sigma_i^2$ 得枢轴变量 $\tilde U\xrightarrow{\mathscr L}N(0,1)$，故 $b-a$ 的置信系数近似为 $1-\alpha$ 的置信区间是$$ \left[\bar Y-\bar X-u_{\alpha/2}\sqrt{\frac{S_1^2}{m}+\frac{S_2^2}{n}},\ \bar Y-\bar X+u_{\alpha/2}\sqrt{\frac{S_1^2}{m}+\frac{S_2^2}{n}}\right]. \tag{4.2.9} $$其单侧置信上、下限为 $(\bar Y-\bar X)\pm u_\alpha\sqrt{S_1^2/m+S_2^2/n}$，其中"$+$"号是置信上限。
+
+**推论 (Behrens-Fisher 问题的 Welch 近似置信区间)** @139
+
+当 $m,n$ 不充分大时，令 $S_*^2=S_1^2/m+S_2^2/n$，$T_*=(\bar Y-\bar X-(b-a))/S_*$。$T_*$ 近似服从自由度为$$ r=S_*^4\Big/\left[\frac{S_1^4}{m^2(m-1)}+\frac{S_2^4}{n^2(n-1)}\right] $$的 $t$ 分布（$r$ 取最接近的整数），故 $b-a$ 的置信系数近似为 $1-\alpha$ 的置信区间为$$ \left[\bar Y-\bar X-S_*t_r(\alpha/2),\ \bar Y-\bar X+S_*t_r(\alpha/2)\right]. \tag{4.2.10} $$其单侧置信上、下限为 $(\bar Y-\bar X)\pm S_*t_r(\alpha)$，其中"$+$"号是置信上限。这是 Welch 在 1938 年给出的近似解法。
+
+**例 4.2.6** @139
+
+某公司利用两条自动化流水线灌装矿泉水，现从生产线抽取样本 $X_1,\cdots,X_{12}$ 和 $Y_1,\cdots,Y_{17}$，它们是每瓶矿泉水的体积（单位：ml），算得样本均值 $\bar X=501.1$ 和 $\bar Y=499.7$，样本方差 $S_1^2=2.4$、$S_2^2=4.7$。设两条流水线所装矿泉水的体积分别服从正态分布 $N(a,\sigma^2)$ 和 $N(b,\sigma^2)$，求 $b-a$ 置信系数为 $0.95$ 的置信区间。
+
+所求置信区间为 $[-2.9,\ 0.1]$。
+
+**例 4.2.7** @139
+
+欲比较甲、乙两种棉花品种的优劣，假设它们纺出的棉纱强度服从 $N(a,\sigma_1^2)$ 和 $N(b,\sigma_2^2)$，$\sigma_1^2\neq\sigma_2^2$。从这两批棉纱中分别抽取样本 $X_1,\cdots,X_{120}$ 和 $Y_1,\cdots,Y_{60}$，其均值分别为 $\bar X=3.32$、$\bar Y=3.76$，$S_1^2=2.18$、$S_2^2=5.76$。求 $a-b$ 的 $95\%$ 的置信区间。
+
+所求置信系数近似为 $95\%$ 的置信区间为 $[-1.102,\ 0.222]$。
+
+#### 2 . 方差比 $\sigma_1^2/\sigma_2^2$ 的置信区间 @139
+
+**推论 (两正态总体方差比的置信区间，$a,b$ 已知)** @140
+
+若 $a,b$ 已知，记 $S_a^2=\sum\limits_{i=1}^m(X_i-a)^2/m$，$S_b^2=\sum\limits_{i=1}^n(Y_i-b)^2/n$，则 $F=\dfrac{S_a^2}{S_b^2}\cdot\dfrac{\sigma_2^2}{\sigma_1^2}\sim F_{m,n}$ 为枢轴变量，$\sigma_1^2/\sigma_2^2$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\frac{S_a^2}{S_b^2}\cdot\frac{1}{F_{m,n}(\alpha/2)},\ \frac{S_a^2}{S_b^2}\cdot\frac{1}{F_{m,n}(1-\alpha/2)}\right], \tag{4.2.11} $$其单侧置信下、上限为 $\dfrac{S_a^2}{S_b^2}\cdot\dfrac{1}{F_{m,n}(\alpha)}$ 和 $\dfrac{S_a^2}{S_b^2}\cdot F_{n,m}(\alpha)$。
+
+**命题 (F 分布分位数的倒数关系)** @140
+
+$$ F_{m,n}(1-\alpha/2)=\frac{1}{F_{n,m}(\alpha/2)}. \tag{4.2.12} $$
+
+由于 $\alpha$ 较小时 $F_{m,n}(1-\alpha/2)$ 在 $F$ 分布表上查不到，可利用此式通过查 $F_{n,m}(\alpha/2)$ 算得（原书注为第 2 章习题 32）。
+
+**推论 (两正态总体方差比的置信区间，$a,b$ 未知)** @141
+
+若 $a,b$ 未知，则 $F=\dfrac{S_1^2}{S_2^2}\cdot\dfrac{\sigma_2^2}{\sigma_1^2}\sim F_{m-1,n-1}$ 为枢轴变量，$\sigma_1^2/\sigma_2^2$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{m-1,n-1}(\alpha/2)},\ \frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{m-1,n-1}(1-\alpha/2)}\right]. \tag{4.2.13} $$其单侧置信下、上限为 $\dfrac{S_1^2}{S_2^2}\cdot\dfrac{1}{F_{m-1,n-1}(\alpha)}$ 和 $\dfrac{S_1^2}{S_2^2}\cdot F_{n-1,m-1}(\alpha)$；其中 $F_{m-1,n-1}(1-\alpha/2)$ 可用式 (4.2.12) 换算。
+
+**例 4.2.8** @141
+
+求例 4.2.7 中方差比 $\sigma_1^2/\sigma_2^2$ 的置信系数为 $90\%$ 的置信区间。
+
+所求置信区间为 $[0.257,\ 0.541]$。
+
+### 4.3 枢轴变量法——非正态总体参数的置信区间（p141–148）
+
+利用枢轴变量法构造置信区间的方法在 4.2 节已介绍。本节讨论几个非正态总体参数的置信区间问题。若枢轴变量的精确分布容易求得，可用小样本方法获得精确的置信区间；若枢轴变量的精确分布不易求得，或其精确分布虽可求得但表达式很复杂、使用不方便，则可用枢轴变量的极限分布来构造有关参数近似的置信区间。
 
 #### 4.3.1 小样本方法 @141
 
-**注 (指数分布参数的置信区间)** @141
+#### 1 . 指数分布参数的置信区间 @141
 
-设 $X_1,\ldots,X_n$ 来自指数分布 $\operatorname{Exp}(\lambda)$，密度为$$ f(x;\lambda)=\lambda e^{-\lambda x},\qquad x>0. $$此时 $2\lambda\sum_{i=1}^nX_i=2n\lambda\bar X$ 服从自由度 $2n$ 的卡方分布：$$ 2n\lambda\bar X\sim\chi^2_{2n}. $$因此$$ P\!\left(\chi^2_{2n}(1-\alpha/2)\le2n\lambda\bar X\le\chi^2_{2n}(\alpha/2)\right)=1-\alpha, $$反解得 $\lambda$ 的置信区间$$ \left[\frac{\chi^2_{2n}(1-\alpha/2)}{2n\bar X},\; \frac{\chi^2_{2n}(\alpha/2)}{2n\bar X}\right]. $$若目标参数为均值 $1/\lambda$，可对上述区间端点取倒数并调整次序。
+**推论 (指数分布参数的置信区间)** @141
 
-**注 (均匀分布端点参数的置信区间)** @143
+设 $X_1,\cdots,X_n$ 为从指数分布 $\operatorname{Exp}(\lambda)$ 中抽取的简单随机样本，密度为 $f(x,\lambda)=\lambda e^{-\lambda x}I_{(0,\infty)}(x)$，$\lambda>0$。则 $2\lambda n\bar X\sim\chi_{2n}^2$，且 $\lambda$ 的置信系数为 $1-\alpha$ 的置信区间为$$ \left[\frac{\chi_{2n}^2(1-\alpha/2)}{2n\bar X},\ \frac{\chi_{2n}^2(\alpha/2)}{2n\bar X}\right]. \tag{4.3.2} $$其单侧置信下、上限为 $\chi_{2n}^2(1-\alpha)/(2n\bar X)$ 和 $\chi_{2n}^2(\alpha)/(2n\bar X)$。此处枢轴变量取 $T=2\lambda n\bar X$，由推论 2.4.5 得$$ 2\lambda n\bar X=2\lambda\sum_{i=1}^nX_i\sim\chi_{2n}^2. \tag{4.3.1} $$
 
-若 $X_1,\ldots,X_n$ 来自 $U(0,\theta)$，最大次序统计量 $X_{(n)}$ 的分布满足$$ P_\theta\{X_{(n)}\le x\}=\left(\frac{x}{\theta}\right)^n,\qquad 0<x<\theta. $$令 $Z=\theta/X_{(n)}$，其分布不依赖 $\theta$，且 $P(Z\ge z)=z^{-n}$（$z\ge1$）。由此可构造置信区间；取 $P(1\le Z\le \alpha^{-1/n})=1-\alpha$，得到$$ \left[X_{(n)},\;\frac{X_{(n)}}{\alpha^{1/n}}\right]. $$
+**例 4.3.1** @142
+
+设某电子产品的寿命服从指数分布 $\operatorname{Exp}(\lambda)$，现从该分布的一批产品中抽取容量为 9 的样本，测得寿命（单位：千小时）为$$ 15,\ 45,\ 50,\ 53,\ 60,\ 65,\ 70,\ 83,\ 90. $$求平均寿命 $1/\lambda$ 的置信系数为 $90\%$ 的置信区间和置信上、下限。
+
+所求置信区间为 $[36.787,\ 113.099]$，置信上限 $\hat g_U=97.745$ 千小时，置信下限 $\hat g_L=40.863$ 千小时。
+
+#### 2 . 均匀分布参数的置信区间 @143
+
+**推论 (均匀分布参数的置信区间)** @143
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自 $U(0,\theta)$ 中抽取的简单随机样本，$T=X_{(n)}$。则 $\theta/T$ 的密度为 $g(z)=nz^{-(n+1)}I_{(1,\infty)}(z)$ 且与 $\theta$ 无关，$\theta$ 的置信系数为 $1-\alpha$ 的置信区间为$$ [d_1T,\ d_2T]=\left[T,\ \frac{T}{\sqrt[n]{\alpha}}\right], \tag{4.3.5} $$其中 $d_1,d_2$ 由$$ P_\theta\left(d_1\leqslant\frac{\theta}{T}\leqslant d_2\right)=\frac{1}{d_1^n}-\frac{1}{d_2^n}=1-\alpha \tag{4.3.4} $$确定；由 $g(z)$ 单调降，取 $d_1=1$ 时区间精度最高，此时 $d_2=1/\sqrt[n]{\alpha}$。
 
 #### 4.3.2 大样本方法 @143
 
-**注 (Cauchy 分布位置参数)** @143
+#### 1 . Cauchy 分布位置参数的置信区间 @143
 
-若样本来自位置参数为 $\theta$ 的 Cauchy 分布，样本中位数 $m_n$ 满足$$ \frac{2\sqrt n(m_n-\theta)}{\pi}\xrightarrow{\mathcal D}N(0,1). $$因此大样本下置信水平约为 $1-\alpha$ 的区间为$$ \left[m_n-\frac{\pi u_{\alpha/2}}{2\sqrt n},\; m_n+\frac{\pi u_{\alpha/2}}{2\sqrt n}\right]. $$
+**推论 (Cauchy 分布位置参数的置信区间)** @144
 
-**注 (二项分布参数)** @144
+设 $X_1,\cdots,X_n$ 为从 Cauchy 分布 $C(\theta,1)$ 中抽取的简单随机样本，$m_n$ 为样本中位数。则 $m_n-\theta$ 的分布与 $\theta$ 无关，可由$$ P_\theta\left(|m_n-\theta|\leqslant c\right)=\int_{-c}^{c}f_n(x)dx=1-\alpha \tag{4.3.6} $$确定 $c$，得 $\theta$ 的置信系数为 $1-\alpha$ 的置信区间 $[m_n-c,\ m_n+c]$；又当 $n\to\infty$ 时$$ \frac{2\sqrt n(m_n-\theta)}{\pi}\xrightarrow{\mathscr L}N(0,1), \tag{4.3.7} $$故 $n$ 充分大时置信区间近似为$$ \left[m_n-\frac{\pi u_{\alpha/2}}{2\sqrt n},\ m_n+\frac{\pi u_{\alpha/2}}{2\sqrt n}\right], \tag{4.3.8} $$其单侧置信上、下限为 $m_n\pm\pi u_\alpha/(2\sqrt n)$，其中"$+$"号是置信上限。
 
-若 $X_i$ 为 Bernoulli$(p)$ 样本，$\hat p=\bar X$，则$$ \frac{\sqrt n(\hat p-p)}{\sqrt{p(1-p)}}\xrightarrow{\mathcal D}N(0,1). $$用 $\hat p$ 代替未知 $p$，可得近似区间$$ \left[\hat p-u_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}n},\; \hat p+u_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}n}\right]. $$
+#### 2 . 二项分布总体参数的置信区间 @144
 
-**注 (Poisson 分布参数)** @146
+**推论 (二项分布参数的置信区间)** @145
 
-若样本来自 Poisson$(\lambda)$，令 $\hat\lambda=\bar X$，则 $\sqrt n(\hat\lambda-\lambda)/\sqrt\lambda$ 渐近服从标准正态分布。代入 $\hat\lambda$ 估计标准误，得到近似区间$$ \left[\hat\lambda-u_{\alpha/2}\sqrt{\frac{\hat\lambda}{n}},\; \hat\lambda+u_{\alpha/2}\sqrt{\frac{\hat\lambda}{n}}\right]. $$
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自两点分布 $b(1,p)$ 中抽取的简单随机样本，$\hat p=\bar X$。由中心极限定理，当 $n\to\infty$ 时 $\sqrt n(\bar X-p)/\sqrt{p(1-p)}\xrightarrow{\mathscr L}N(0,1)$，取其为枢轴变量并解不等式得 $p$ 介于二次方程两根之间，$$ c_1,c_2=\frac{n}{n+\gamma^2}\left[\hat p+\frac{\gamma^2}{2n}\pm\gamma\cdot\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{\gamma^2}{4n^2}}\right],\qquad \gamma=u_{\alpha/2}, \tag{4.3.11} $$其中 $c_1$ 相应于"$-$"号，$[c_1,c_2]$ 为 $p$ 的置信系数近似为 $1-\alpha$ 的置信区间。
 
-**注 (一般正则模型)** @147
+**推论 (二项分布参数的近似置信区间)** @145
 
-对一般正则模型，若极大似然估计 $\hat\theta$ 渐近服从 $N(\theta,[nI(\theta)]^{-1})$，其中 $I(\theta)$ 为 Fisher 信息，则以 $I(\hat\theta)$ 代替未知信息，可构造近似区间$$ \left[\hat\theta-u_{\alpha/2}\sqrt{\frac{1}{nI(\hat\theta)}},\; \hat\theta+u_{\alpha/2}\sqrt{\frac{1}{nI(\hat\theta)}}\right]. $$
+在同一记号下，由 $\hat p\xrightarrow{P}p$ 及引理 2.5.1 知 $\sqrt n(\hat p-p)/\sqrt{\hat p(1-\hat p)}\xrightarrow{\mathscr L}N(0,1)$，故 $p$ 的置信系数近似为 $1-\alpha$ 的置信区间为$$ \left[\hat p-u_{\alpha/2}\sqrt{\hat p(1-\hat p)/n},\ \hat p+u_{\alpha/2}\sqrt{\hat p(1-\hat p)/n}\right], \tag{4.3.13} $$其单侧置信上、下限为 $\hat p\pm u_\alpha\sqrt{\hat p(1-\hat p)/n}$，其中"$+$"号是置信上限。
 
-**注 (非参数总体的均值)** @147
+#### 3 . Poisson 分布参数的置信区间 @146
 
-总体分布形式未知、均值为 $\theta_F$、方差为 $\sigma_F^2$ 时，大样本下由中心极限定理，$\sqrt n(\bar X-\theta_F)/S$ 近似服从标准正态分布。因此可用样本标准差构造均值的近似置信区间$$ \left[\bar X-u_{\alpha/2}\frac S{\sqrt n},\;\bar X+u_{\alpha/2}\frac S{\sqrt n}\right]. $$
+**推论 (Poisson 分布参数的置信区间)** @146
 
-### 4.4 Fisher的信仰推断法（p148–153）
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为抽自 $P(\lambda)$ 的简单随机样本，$\hat\lambda=\bar X$。由中心极限定理，当 $n\to\infty$ 时 $\sqrt n(\bar X-\lambda)/\sqrt\lambda\xrightarrow{\mathscr L}N(0,1)$。取其为枢轴变量，得 $\lambda$ 的置信区间 $[d_1,d_2]$，$d_1,d_2$ 为二次方程 $(\hat\lambda-\lambda)^2=\lambda u_{\alpha/2}^2/n$ 的两根，即$$ d_1,d_2=\hat\lambda+\frac{u_{\alpha/2}^2}{2n}\pm u_{\alpha/2}\sqrt{\frac{u_{\alpha/2}^2}{4n^2}+\frac{\hat\lambda}{n}},\qquad d_1\text{ 相应于"}-"\text{号}. \tag{4.3.15} $$
+
+**推论 (Poisson 分布参数的近似置信区间)** @147
+
+在同一记号下，由 $\hat\lambda\xrightarrow{P}\lambda$ 及引理 2.5.1 知 $\sqrt n(\hat\lambda-\lambda)/\sqrt{\hat\lambda}\xrightarrow{\mathscr L}N(0,1)$，故 $\lambda$ 的置信系数近似为 $1-\alpha$ 的置信区间为$$ \left[\hat\lambda-u_{\alpha/2}\sqrt{\hat\lambda/n},\ \hat\lambda+u_{\alpha/2}\sqrt{\hat\lambda/n}\right], \tag{4.3.17} $$其单侧置信上、下限为 $\hat\lambda\pm u_\alpha\sqrt{\hat\lambda/n}$，其中"$+$"号是置信上限。
+
+#### *4. 一般情形 @147
+
+本节原书标星号，属选读内容。
+
+**推论 (基于极大似然估计的近似置信区间)** @147
+
+设总体密度为 $f(x,\theta)$，$\hat\theta_n^*$ 为 $\theta$ 的极大似然估计，在定理 3.3.2 的条件下 $\sqrt n(\hat\theta_n^*-\theta)\xrightarrow{\mathscr L}N(0,1/I(\theta))$。令 $\sigma^2(\theta)=1/I(\theta)$，由引理 2.5.1 知当 $n\to\infty$ 时$$ \frac{\sqrt n(\hat\theta_n^*-\theta)}{\sigma(\hat\theta_n^*)}\xrightarrow{\mathscr L}N(0,1), \tag{4.3.18} $$故 $\theta$ 的置信系数近似为 $1-\alpha$ 的置信区间为$$ \left[\hat\theta_n^*-\frac{u_{\alpha/2}}{\sqrt n}\sigma(\hat\theta_n^*),\ \hat\theta_n^*+\frac{u_{\alpha/2}}{\sqrt n}\sigma(\hat\theta_n^*)\right], \tag{4.3.19} $$其单侧置信上、下限为 $\hat\theta_n^*\pm u_\alpha\sigma(\hat\theta_n^*)/\sqrt n$，其中"$+$"号是置信上限。此处 $I(\theta)=E_\theta\left[\left(\partial\log f(x,\theta)/\partial\theta\right)^2\right]$ 为 Fisher 信息量。
+
+#### *5. 非参数情形 @147
+
+本节原书标星号，属选读内容。
+
+**推论 (总体均值的非参数近似置信区间)** @148
+
+设总体 $F$ 有均值 $\theta_F$ 和方差 $\sigma_F^2$，二者皆未知，$X_1,\cdots,X_n$ 为简单随机样本，$S$ 为样本标准差。由中心极限定理及 $S\xrightarrow{P}\sigma_F$，当 $n\to\infty$ 时$$ \frac{\sqrt n(\bar X-\theta_F)}{S}\xrightarrow{\mathscr L}N(0,1), \tag{4.3.20} $$故 $\theta_F$ 的置信系数近似为 $1-\alpha$ 的置信区间为$$ \left[\bar X-\frac{S}{\sqrt n}u_{\alpha/2},\ \bar X+\frac{S}{\sqrt n}u_{\alpha/2}\right], \tag{4.3.21} $$其单侧置信上、下限为 $\bar X\pm Su_\alpha/\sqrt n$，其中"$+$"号是置信上限。
+
+### 4.4 Fisher的信仰推断法（p148–154）
+
+本节原书标星号，属选读内容。
 
 #### 4.4.1 引言 @148
 
-Fisher 的信仰推断法（fiducial inference）从样本分布出发，在观测样本后构造参数的信仰分布，并据此给出参数区间。其出发点是样本对参数提供的信息，以及样本统计量在参数下的分布关系。
+前几节讨论了构造 Neyman 置信区间的方法，其好处在于理论上基于柯尔莫哥洛夫公理体系下的概率论，实用上允许给出频率的解释。差不多在 Neyman 发表其置信区间理论的同时，R. A. Fisher 提出了一种求区间估计的方法，该方法原则上可用于任何统计推断问题，代表了对待统计推断问题的一种根本不同的观点，这就是 Fisher 的信仰推断法。
 
-设样本可表示为 $X=g(\theta,U)$，其中 $U$ 的分布已知且不依赖未知参数。观察到 $X=x$ 后，可将该关系反解为关于 $\theta$ 的随机量，从而构造信仰分布。由信仰分布的分位数可形成区间估计。
+Fisher 认为，在有了样本 $\boldsymbol x$ 后就有了参数 $\theta$ 的一个分布，这个分布表示由于样本所提供的信息，$\theta$ 落在各个范围内的"可信程度"。设 $X_1,\cdots,X_n$ 为从 $N(\theta,1)$ 中抽取的简单随机样本，要求 $\theta$ 的区间估计；抽样前对 $\theta$ 一无所知，对事件"$-1\leqslant\theta\leqslant1$"和"$150\leqslant\theta\leqslant152$"发生的可能性谁大谁小无法断言；但抽取样本后，由于样本中包含 $\theta$ 的信息，对上述两事件发生的可能性就有了某种估计，即赋予不同的"信任程度"，或称之为"信仰（信任）概率"（fiducial probability）。例如样本算出 $\bar X=0$ 而 $n$ 较大时，会认为"$-1\leqslant\theta\leqslant1$"发生的可能性比"$150\leqslant\theta\leqslant152$"大得多。如能对这种信仰分布（概率）作数量上的刻画，就可利用它作出 $\theta$ 的区间估计，这种区间估计称为信仰区间，信仰区间的可靠程度称为信仰系数。
 
 #### 4.4.2 信仰区间的求法 @148
 
-**例 (正态均值的信仰区间)** @148
+**例 4.4.1** @148
 
-以 $X_1,\ldots,X_n$ 来自 $N(\theta,1)$ 为例，样本均值满足$$ \bar X\sim N\!\left(\theta,\frac1n\right). $$由枢轴关系 $\sqrt n(\bar X-\theta)\sim N(0,1)$，观测 $\bar X=\bar x$ 后，按信仰推断解释得到 $\theta$ 的信仰分布 $N(\bar x,1/n)$。因此信仰系数为 $1-\alpha$ 的区间为$$ \left[\bar x-\frac{u_{\alpha/2}}{\sqrt n},\;\bar x+\frac{u_{\alpha/2}}{\sqrt n}\right], $$与正态均值的经典双侧置信区间形式相同。
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自 $N(\theta,1)$ 中抽取的简单随机样本，其中 $-\infty<\theta<+\infty$，求 $\theta$ 的信仰区间。
 
-一般地，先构造分布不含未知参数的枢轴量，再在观测样本后反解出参数的信仰分布，最后取其相应分位数作为区间端点。信仰推断的概率解释与经典频率学派置信区间不同，不能将两者的概率陈述混为一谈。
+由于 $\bar X$ 是 $\theta$ 的充分统计量，可基于 $\bar X$ 考虑该问题。因 $\bar X\sim N(\theta,1/n)$，若记随机误差 $e\sim N(0,1)$，则等价地有$$ \bar X=\theta+\frac{1}{\sqrt n}e, \tag{4.4.1} $$移项得$$ \theta=\bar X-\frac{1}{\sqrt n}e. \tag{4.4.2} $$从通常概率的观点看，(4.4.1) 到 (4.4.2) 只是写法不同，无实质新内容；但 Fisher 赋予 (4.4.2) 全新的解释：有了样本 $\boldsymbol X$ 并算得 $\bar X$（把 $\bar X$ 看成已知数）后，把 $\theta$ 看成随机变量，式 (4.4.2) 给出了 $\theta$ 的分布 $\theta\sim N(\bar X,1/n)$，Fisher 称之为 $\theta$ 的信仰分布。
 
-#### 4.4.3 用 Fisher 方法解 Behrens–Fisher 问题 @152
+记 $\tilde P$ 表示信仰概率，$P$ 为通常意义下的概率。利用信仰分布 (4.4.2)，对任意 $a<b$，事件 $\{a\leqslant\theta\leqslant b\}$ 的信仰概率为$$ \tilde P(a\leqslant\theta\leqslant b)=\int_a^b\frac{\sqrt n}{\sqrt{2\pi}}e^{-\frac{n(y-\bar x)^2}{2}}dy. \tag{4.4.3} $$由 (4.4.2) 知 $\sqrt n(\theta-\bar X)=-e\sim N(0,1)$，故令 $\tilde P\left(|\sqrt n(\theta-\bar X)|\leqslant c\right)=P(|e|\leqslant c)=1-\alpha$，得 $c=u_{\alpha/2}$，等价地$$ \tilde P\left(\bar X-\frac{u_{\alpha/2}}{\sqrt n}\leqslant\theta\leqslant\bar X+\frac{u_{\alpha/2}}{\sqrt n}\right)=1-\alpha. $$
 
-设两组独立样本分别来自 $N(\mu_1,\sigma_1^2)$ 和 $N(\mu_2,\sigma_2^2)$，目标是估计 $\theta=\mu_2-\mu_1$；$S_1,S_2$ 为两组样本标准差。以样本均值和样本方差构造枢轴表示：$$ \bar X=\mu_1+\frac{S_1}{\sqrt m}t_1,\qquad \bar Y=\mu_2+\frac{S_2}{\sqrt n}t_2, $$其中 $t_1,t_2$ 分别服从自由度 $m-1,n-1$ 的 $t$ 分布且相互独立。令 $Z=\bar Y-\bar X$，则观测样本给出 $\theta$ 的信仰分布关系$$ Z-\theta=\frac{S_2}{\sqrt n}t_2-\frac{S_1}{\sqrt m}t_1. $$右侧为两个独立 $t$ 变量的线性组合，其分布一般不属于常见的简单分布，可据其分位数求 $\theta$ 的信仰区间。该方法给出了 Behrens–Fisher 问题的一种推断方案，也展示了信仰分布在未知方差比情形下的构造方式。
+**定义 (信仰系数与信仰区间)** @149
+
+在信仰分布下，若 $\tilde P(\hat\theta_1\leqslant\theta\leqslant\hat\theta_2)=1-\alpha$，则 $1-\alpha$ 称为信仰系数（fiducial coefficient），$[\hat\theta_1,\hat\theta_2]$ 称为 $\theta$ 的信仰系数为 $1-\alpha$ 的信仰区间（fiducial interval）。
+
+本例中 $\theta$ 的信仰系数为 $1-\alpha$ 的信仰区间为$$ \left[\bar X-\frac{u_{\alpha/2}}{\sqrt n},\ \bar X+\frac{u_{\alpha/2}}{\sqrt n}\right], $$这与 4.2 节中求得的 $\theta$ 的置信系数为 $1-\alpha$ 的置信区间相同，因此两种方法在本例得到同一种结果，但解释根本不同。有时信仰系数为 $1-\alpha$ 的区间估计并不是置信系数为 $1-\alpha$ 的区间估计，如本节最后介绍的 Behrens-Fisher 问题所示。
+
+**例 4.4.2** @150
+
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自正态分布总体 $N(\theta,\sigma^2)$ 中抽取的简单随机样本，其中 $-\infty<\theta<+\infty$，$\sigma^2>0$，求 $\theta$ 和 $\sigma^2$ 的信仰区间。
+
+记 $Q^2=(n-1)S^2=\sum\limits_{i=1}^n(X_i-\bar X)^2$ 为样本离差平方和：$$ Q^2=(n-1)S^2=\sum_{i=1}^n(X_i-\bar X)^2. \tag{4.4.4} $$由于 $(\bar X,Q^2)$ 是 $(\theta,\sigma^2)$ 的充分统计量，可基于 $(\bar X,Q^2)$ 考虑该问题。等价地有$$ \begin{cases} \bar X=\theta+\dfrac{\sigma}{\sqrt n}\cdot e_1,\\[2mm] Q^2=\sigma^2\cdot e_2, \end{cases} \tag{4.4.5} $$其中 $e_1\sim N(0,1)$，$e_2\sim\chi_{n-1}^2$ 且相互独立。将第二式中 $\sigma=\sqrt{Q^2/e_2}$ 代入第一式并移项，得 $(\theta,\sigma^2)$ 的信仰分布$$ \begin{cases} \theta=\bar X-\dfrac{1}{\sqrt n}\dfrac{Q}{\sqrt{e_2}}\cdot e_1,\\[2mm] \sigma^2=\dfrac{Q^2}{e_2}. \end{cases} \tag{4.4.6} $$由 (4.4.6) 知 $(\theta,\sigma^2)$ 的联合信仰密度为$$ p(\theta,\tau)=c\cdot\exp\left\{-\frac{n(\theta-\bar X)^2+Q^2}{2\tau}\right\}\cdot(\tau)^{-\frac{n+2}{2}},\qquad -\infty<\theta<+\infty,\ \tau>0, \tag{4.4.7} $$其中 $\tau=\sigma^2$。将 $Q=\sqrt{n-1}S$ 代入 (4.4.6) 第一式得$$ \frac{\sqrt n(\theta-\bar X)}{S}=-\frac{e_1}{\sqrt{e_2/(n-1)}}\sim t_{n-1}, $$即 $\theta$ 的边缘信仰分布为自由度 $n-1$ 的 $t$ 分布。由此得 $\theta$ 的信仰系数为 $1-\alpha$ 的信仰区间$$ \left[\bar X-\frac{S}{\sqrt n}t_{n-1}(\alpha/2),\ \bar X+\frac{S}{\sqrt n}t_{n-1}(\alpha/2)\right]. $$由 (4.4.6) 第二式得 $\sigma^2/Q^2=1/e_2$，$e_2\sim\chi_{n-1}^2$，即 $\sigma^2$ 的边缘信仰分布是一个逆 $\chi^2$ 分布，由此得 $\sigma^2$ 的信仰系数为 $1-\alpha$ 的信仰区间$$ \left[\frac{Q^2}{\chi_{n-1}^2(\alpha/2)},\ \frac{Q^2}{\chi_{n-1}^2(1-\alpha/2)}\right]. $$这两个信仰区间与 4.2 节中求得的 $\theta$、$\sigma^2$ 的置信系数为 $1-\alpha$ 的置信区间完全相同的。
+
+在以上例子中，信仰分布的求得基本上是形式上的转换，由其确定的信仰区间与 Neyman 理论所确定的置信区间完全一样，因此在 Fisher 方法发表的初期，人们认为它与 Neyman 方法是同一件事的两种不同说法。然而往后的发展使人们看清二者是不同的，具体结果也不同，这一点可从 Behrens-Fisher 问题中看出来。
+
+在 Neyman 的理论中，$\theta$ 是未知但非随机的常数，说不上有什么分布，该理论不需要在传统概率论之外引进新概念；而 Fisher 的信仰推断理论虽然也要借用传统概率的结果，但有两个根本问题要解决：
+
+(1) 信仰分布究竟是什么。基于频率解释的概率论中，概率有可诉诸实验进行验证的频率解释；在 Fisher 的理论中，信仰分布为人们对 $\theta$ 取各种值的信任程度的刻画，但这种信任程度因人而异，且无法诉诸实验去验证。
+
+(2) 怎样确定信仰分布，即要制订一些合理的规则，使用这些规则可以在已知样本具体值及样本分布时唯一地定出参数的信仰分布。
+
+这个问题至今未解决。Fisher 在充分统计量存在时指出了如何确定信仰分布，如前面讨论过的两个例子；但充分统计量不是经常存在的，即使在充分统计量存在的情形下，Fisher 也没有指出一种足以唯一确定信仰分布的普遍方法。因此 Fisher 的思想在统计学界引起相当大的兴趣和争论：Neyman 对此持完全否定的态度；有人承认这理论不完善，但不妨探索这些问题可否解决；另一种持实用观点的人认为，不管其基础如何，Fisher 的方法在某些问题中提供了可用的解法，在这种情况下不必因其基础问题未解决而拒绝使用。还要说明的是，Fisher 在提出信仰分布的概念时就特别将它和 Bayes 统计中的后验分布划清了界限，认为前者不需对参数作任何先验的假定。
+
+#### 4.4.3 用 Fisher 方法解 Behrens-Fisher 问题 @152
+
+4.2 节已提到，Behrens-Fisher 问题是这样一个问题：设 $\boldsymbol X=(X_1,\cdots,X_m)$ 是从正态总体 $N(\mu_1,\sigma_1^2)$ 中抽取的简单随机样本，$\boldsymbol Y=(Y_1,\cdots,Y_n)$ 是从正态总体 $N(\mu_2,\sigma_2^2)$ 中抽取的简单随机样本，其中 $\sigma_1^2,\sigma_2^2>0$ 为未知参数，且两样本独立，要求 $\theta=\mu_2-\mu_1$ 的精确区间估计。该问题由 Behrens 于 1929 年提出，Fisher 用他提出的信仰推断法给出了一个解法，故称 Behrens-Fisher 问题。
+
+这个问题有重要的实际意义：当 $\sigma_1^2=\sigma_2^2$ 但未知时，区间估计问题已在 4.2 节解决；许多情况下总体方差相等的假定未必成立。在 Neyman 理论范围内提出的一些解法其置信系数只是近似而非精确地等于指定的 $1-\alpha$。1943 年 Scheffé 提出过一种在上述意义下精确的解法，但其解依赖样本排列的次序，而样本次序应与问题的解无关；Welch 在 1938 年给出的近似解法较简单，且与 Scheffé 的精确解法相差不大，实用中通常使用 Welch 的近似解法（见 4.2 节）。
+
+下面叙述 Fisher 基于信仰分布的解法。令 $\bar X,\bar Y,S_1^2,S_2^2$ 分别为两样本的样本均值和样本方差，记 $Q_1^2=(m-1)S_1^2$，$Q_2^2=(n-1)S_2^2$。由于$$ \bar X\sim N(\mu_1,\sigma_1^2/m),\quad \bar Y\sim N(\mu_2,\sigma_2^2/n),\quad Q_1^2/\sigma_1^2\sim\chi_{m-1}^2,\quad Q_2^2/\sigma_2^2\sim\chi_{n-1}^2, $$若记随机误差 $e_i\sim N(0,1)$，$i=1,2$，$\xi_1\sim\chi_{m-1}^2$，$\xi_2\sim\chi_{n-1}^2$，且 $e_1,e_2,\xi_1,\xi_2$ 相互独立，则等价地有$$ \begin{cases} \bar X=\mu_1+\dfrac{\sigma_1}{\sqrt m}\cdot e_1,\\[2mm] Q_1^2=\sigma_1^2\cdot\xi_1,\\[2mm] \bar Y=\mu_2+\dfrac{\sigma_2}{\sqrt n}\cdot e_2,\\[2mm] Q_2^2=\sigma_2^2\cdot\xi_2. \end{cases} \tag{4.4.8} $$由第 2、4 两式解出 $\sigma_1=Q_1/\sqrt{\xi_1}$、$\sigma_2=Q_2/\sqrt{\xi_2}$，代入第 1、3 两式并移项，得 $(\mu_1,\sigma_1^2,\mu_2,\sigma_2^2)$ 的信仰分布$$ \begin{cases} \mu_1=\bar X-\dfrac{Q_1}{\sqrt m}\cdot\dfrac{e_1}{\sqrt{\xi_1}},\\[2mm] \sigma_1^2=Q_1^2/\xi_1,\\[2mm] \mu_2=\bar Y-\dfrac{Q_2}{\sqrt n}\cdot\dfrac{e_2}{\sqrt{\xi_2}},\\[2mm] \sigma_2^2=Q_2^2/\xi_2. \end{cases} \tag{4.4.9} $$将 $Q_1=\sqrt{m-1}S_1$、$Q_2=\sqrt{n-1}S_2$ 代入第 1、3 两式，整理得$$ \begin{cases} \mu_1=\bar X-\dfrac{S_1}{\sqrt m}t_1=\bar X-S_1^*t_1,\\[2mm] \mu_2=\bar Y-\dfrac{S_2}{\sqrt n}t_2=\bar Y-S_2^*t_2, \end{cases} \tag{4.4.10} $$其中 $t_1=\dfrac{e_1}{\sqrt{\xi_1/(m-1)}}\sim t_{m-1}$，$t_2=\dfrac{e_2}{\sqrt{\xi_2/(n-1)}}\sim t_{n-1}$，$S_1^*=S_1/\sqrt m$，$S_2^*=S_2/\sqrt n$。记 $Z=\bar Y-\bar X$，$\theta=\mu_2-\mu_1$，将两式相减得$$ Z-\theta=S_2^*t_2-S_1^*t_1,\qquad \theta=Z-\left(S_2^*t_2-S_1^*t_1\right). \tag{4.4.11} $$
+
+**推论 (Behrens-Fisher 问题中 $\theta$ 的信仰分布)** @153
+
+一旦有了样本，算出 $Z=z$ 和 $S_i^*=s_i^*$，$i=1,2$，式 (4.4.11) 就表示了 $\theta$ 的信仰分布。其右端是两个相互独立的 $t$ 变量的线性组合，可改写成$$ S_2^*t_2-S_1^*t_1=\gamma\left(t_2\cos\varphi-t_1\sin\varphi\right), $$其中 $\gamma=\sqrt{S_1^{*2}+S_2^{*2}}$，$\cos\varphi=S_2^*/\gamma$，$0<\varphi<\pi/2$。记 $W=t_2\cos\varphi-t_1\sin\varphi$，则 $W$ 的分布关于原点对称，其分布函数只依赖于 $m,n$ 和 $\varphi$，记为 $F_{m,n,\varphi}$。
+
+**推论 (Behrens-Fisher 问题的信仰区间)** @154
+
+在上述记号下，$\theta=\mu_2-\mu_1$ 的信仰分布由式 (4.4.11) 给出，其信仰系数为 $1-\alpha$ 的信仰区间为$$ \left[Z-\gamma\,y_{m,n,\varphi,\alpha},\ Z+\gamma\,y_{m,n,\varphi,\alpha}\right], \tag{4.4.12} $$其中$$ \gamma=\sqrt{S_1^{*2}+S_2^{*2}},\qquad \cos\varphi=\frac{S_2^*}{\gamma},\qquad 0<\varphi<\frac{\pi}{2},\qquad S_1^*=\frac{S_1}{\sqrt m},\quad S_2^*=\frac{S_2}{\sqrt n}, $$$Z=\bar Y-\bar X$，$y_{m,n,\varphi,\alpha}$ 由 $F_{m,n,\varphi}(y)-F_{m,n,\varphi}(-y)=1-\alpha$ 确定，$F_{m,n,\varphi}$ 为 $W=t_2\cos\varphi-t_1\sin\varphi$ 的分布函数；即$$ \tilde P\left(Z-\gamma y_{m,n,\varphi,\alpha}<\theta<Z+\gamma y_{m,n,\varphi,\alpha}\right)=1-\alpha. $$有了样本并给定 $\alpha$ 后，$Z,\gamma,y_{m,n,\varphi,\alpha}$ 都可定出，Fisher 和 Yates 曾给出 $y_{m,n,\varphi,\alpha}$ 的表。
+
+**注 (信仰推断法与 Neyman 方法的差异)** @154
+
+Neyman 通过计算证明：若把式 (4.4.12) 视为置信区间，其置信系数（而非信仰系数）并非 $1-\alpha$。区间 (4.4.12) 包含被估计的 $\theta=\mu_2-\mu_1$ 的概率依赖于比值 $\rho=\sigma_1/\sigma_2$：就 $m=12$、$n=6$、$\alpha=0.05$ 的情况，算出 $\rho=0.1,1.0,10$ 时该概率分别为 $0.966,0.960,0.934$，而不是名义上的 $0.95$。这说明本问题中"置信系数"和"信仰系数"不是"形异实同"的东西，Fisher 的方法与 Neyman 的方法不是一回事；但 Neyman 算出的置信系数之值与 Fisher 信仰系数 $0.95$ 相去不远，因此人们觉得 Fisher 提供的解可以放心使用。
+
+Fisher 将信仰推断方法用于解决著名的 Behrens-Fisher 问题之后，信仰推断方法受到很大关注，说明它是解决区间估计问题的一个有效方法；且信仰推断方法直观，容易被实际工作者接受。但随着研究深入，人们发现了信仰推断方法的一些内在问题：信仰推断有两个根本问题未得到解决，还算不上是一个完善的统计推断的理论和方法。
 
 ### 4.5 容忍区间与容忍限（p154–161）
 
+本节原书标星号，属选读内容。
+
+本节要讨论的问题，其提法与区间估计并无共同之处，但其解与区间估计有形式上的相似性，都是用一个由样本确定的区间或上、下限的形式表达，因此把它放在本章末尾作一简单介绍。
+
 #### 4.5.1 问题的提法及定义 @154
 
-置信区间针对未知参数的覆盖概率；容忍区间则针对总体分布中一定比例的个体，并要求这种覆盖具有给定置信保证。设 $X_1,\ldots,X_n$ 来自总体分布 $F_\theta$，希望由样本构造区间 $[T_1(X),T_2(X)]$，使其包含总体至少 $1-\beta$ 比例的概率质量，并以至少 $1-\gamma$ 的置信度成立：$$ P_\theta\{F_\theta(T_2)-F_\theta(T_1)\ge 1-\beta\}\ge 1-\gamma. $$满足该要求的区间称为水平 $(1-\beta,1-\gamma)$ 的容忍区间。$1-\beta$ 是总体覆盖比例，$1-\gamma$ 是该覆盖比例的置信度。
+设有分布族 $\{F_\theta,\theta\in\Theta\}$，$\Theta$ 是参数空间，$\boldsymbol X=(X_1,\cdots,X_n)$ 为从该分布族某总体中抽取的简单样本。本节不考察参数 $\theta$ 的置信区间，而考察随机变量 $X$ 的"置信区间"，称之为容忍区间，即希望求 $T_1=T_1(\boldsymbol X)$ 和 $T_2=T_2(\boldsymbol X)$，使得对给定的 $0<\beta<1$，$$ P_\theta^*\left\{X\in[T_1(\boldsymbol X),T_2(\boldsymbol X)]\right\}\geqslant1-\beta, \tag{4.5.1} $$其中 $P_\theta^*$ 应理解为在给定 $\boldsymbol X$ 的条件下关于 $X$ 的分布计算的条件概率。
 
-**注 (容忍下限与容忍上限)** @155
+**例 4.5.1** @155
 
-若统计量 $T_L(X)$ 满足$$ P_\theta\{F_\theta(T_L)\le\beta\}\ge1-\gamma, $$则 $T_L$ 给出水平 $(1-\beta,1-\gamma)$ 的容忍下限；类似地，$T_U$ 若以置信度至少 $1-\gamma$ 满足 $F_\theta(T_U)\ge1-\beta$，则称为容忍上限。
+设某轴承厂有一部自动化机器，生产直径为 $0.25\,\text{cm}$ 的轴承，允许误差为 $0.001\,\text{cm}$。生产中要求 $99\%$ 的产品达到以上规定，即要求轴承的直径落在 $[0.249,0.251]$。现对一批轴承抽取 $n$ 件，测得其直径为 $X_1,\cdots,X_n$，问这一批轴承是否合格？
 
-**注 (基于次序统计量的容忍区间)** @156
+设 $X$ 表示轴承的直径，其分布函数为 $F_\theta(x)$。解决该问题的方法是由样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 确定两个统计量 $T_1=T_1(\boldsymbol X)$ 和 $T_2=T_2(\boldsymbol X)$，使得 $P_\theta^*(X\in[T_1,T_2])=F_\theta(T_2)-F_\theta(T_1)\geqslant0.99$；若 $[T_1,T_2]\subset[0.249,0.251]$，则说明此批轴承合格。这就归结为求容忍区间的问题。
 
-若总体连续，则概率积分变换给出 $F(X_i)\sim U(0,1)$。因此容忍区间及容忍限的覆盖概率可转化为均匀分布次序统计量的概率计算。对次序统计量 $X_{(r)}<X_{(s)}$，区间内总体概率质量为 $F(X_{(s)})-F(X_{(r)})$，其分布可由均匀次序统计量求得。
+**例 4.5.2** @155
 
-例如，当使用样本极值 $[X_{(1)},X_{(n)}]$ 时，连续总体下$$ P\{F(X_{(n)})-F(X_{(1)})\ge1-\beta\} =P\{U_{(n)}-U_{(1)}\ge1-\beta\}, $$由此可确定给定总体覆盖比例与置信度所需的最小样本量。
+钢厂生产某种钢材，要求其强度不少于 $\xi_0$（如 $\xi_0=120$ 单位强度）。若生产中钢材强度有 $99\%$ 符合上述要求，认为此批钢材合格。今对一批钢材测试了 $n$ 根，强度为 $X_1,\cdots,X_n$，问这批钢材是否合格？
+
+设钢材的强度为随机变量 $X$，其分布函数为 $F_\theta(x)$。解决该问题的一种方法是由样本确定一个统计量 $T_L=T_L(\boldsymbol X)$，使得 $P_\theta^*(X\in[T_L,\infty))=1-F_\theta(T_L)\geqslant0.99$；若 $T_L\geqslant\xi_0$，则说明此批钢材合格。这就归结为求容忍下限的问题。
+
+将上述两个例子统一在一个模型下：设有分布族 $\{F_\theta,\theta\in\Theta\}$，令 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从该分布族中抽取的简单样本，要找到两个统计量 $T_1=T_1(\boldsymbol X)$ 和 $T_2=T_2(\boldsymbol X)$，使得对 $0<\beta<1$ 有$$ P_\theta^*\left(T_1\leqslant X\leqslant T_2\right)=F_\theta(T_2)-F_\theta(T_1)\geqslant1-\beta, \tag{4.5.2} $$或找一个统计量 $T_L=T_L(\boldsymbol X)$，使得对 $0<\beta<1$ 有$$ P_\theta^*\left(T_L\leqslant X<+\infty\right)=1-F_\theta(T_L)\geqslant1-\beta, \tag{4.5.3} $$或找一个统计量 $T_U=T_U(\boldsymbol X)$，对 $0<\beta<1$ 有$$ P_\theta^*\left(-\infty<X\leqslant T_U\right)=F_\theta(T_U)\geqslant1-\beta. \tag{4.5.4} $$
+
+式 (4.5.2) 中 $T_1$、$T_2$ 为随机变量，故 $F_\theta(T_1)$、$F_\theta(T_2)$ 也是随机变量，"$F(T_2)-F(T_1)\geqslant1-\beta$"是一个随机事件，不能保证它绝对发生，于是只能降低要求：给定 $\gamma$（通常 $0<\gamma<1$），要求该事件至少以概率 $1-\gamma$ 成立，即$$ P_\theta\left\{F(T_2)-F(T_1)\geqslant1-\beta\right\}\geqslant1-\gamma. $$对式 (4.5.3)、(4.5.4) 中的 $T_L,T_U$ 也可提出类似要求，这就引导到容忍区间和容忍限的概念。
+
+**定义 4.5.1** @156
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体 $X\sim\{F_\theta,\ \theta\in\Theta\}$ 中抽取的简单样本，$T_1=T_1(\boldsymbol X)$ 和 $T_2=T_2(\boldsymbol X)$ 是两个统计量，且 $T_1\leqslant T_2$。若对任意给定的 $\beta,\gamma$（$\beta$ 通常取较小的数，如 $\beta=0.05$，$\gamma=0.01$），$0<\beta,\gamma<1$，有$$ P_\theta\left\{P_\theta^*(T_1\leqslant X\leqslant T_2)\geqslant1-\beta\right\} =P_\theta\left\{F_\theta(T_2)-F_\theta(T_1)\geqslant1-\beta\right\}\geqslant1-\gamma,\qquad \text{一切 }\theta\in\Theta, \tag{4.5.5} $$则称 $[T_1,T_2]$ 是 $F_\theta$ 的一个水平为 $(1-\beta,1-\gamma)$ 的容忍区间（tolerance interval）。
+
+设 $T_L=T_L(\boldsymbol X)$ 和 $T_U=T_U(\boldsymbol X)$ 是两个统计量，若对任意给定的 $\beta,\gamma$（$0<\beta,\gamma<1$）、一切 $\theta\in\Theta$，分别有$$ P_\theta\left\{P_\theta^*(T_L\leqslant X)\geqslant1-\beta\right\}=P_\theta\left\{1-F_\theta(T_L)\geqslant1-\beta\right\} =P_\theta\left\{F_\theta(T_L)\leqslant\beta\right\}\geqslant1-\gamma, \tag{4.5.6} $$$$ P_\theta\left\{P_\theta^*(X\leqslant T_U)\geqslant1-\beta\right\}=P_\theta\left\{F_\theta(T_U)\geqslant1-\beta\right\}\geqslant1-\gamma, \tag{4.5.7} $$则称 $T_L$ 和 $T_U$ 分别是 $F_\theta$ 的一个水平为 $(1-\beta,1-\gamma)$ 容忍下限（tolerance lower limit）和容忍上限（tolerance upper limit）。
+
+上述定义中的两个 $P_\theta$ 含义不同：里面的 $P_\theta^*$ 的意义如式 (4.5.1) 所述，外面的 $P_\theta$ 按样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 的联合分布计算。
+
+**引理 4.5.1** @156
+
+若 $T_2=T_2(\boldsymbol X)$ 和 $T_1=T_1(\boldsymbol X)$ 分别是分布 $F_\theta$ 的水平为 $(1-\beta/2,1-\gamma/2)$ 的容忍上、下限，且总有 $T_2\geqslant T_1$，则 $[T_1,T_2]$ 为 $F_\theta$ 的水平为 $(1-\beta,1-\gamma)$ 的容忍区间。
 
 #### 4.5.2 正态总体的容忍区间和容忍限 @157
 
-设 $X_1,\ldots,X_n$ 来自 $N(\mu,\sigma^2)$，记 $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$。对称容忍区间可写成$$ [\bar X-\lambda S,\;\bar X+\lambda S], $$其中系数 $\lambda=\lambda(n,\beta,\gamma)$ 由样本量、总体覆盖比例 $1-\beta$ 和置信度 $1-\gamma$ 确定。其求法将标准化样本均值与样本方差结合，转化为非中心 $t$ 分布分位数；实际计算可查书中相应系数表。单侧容忍限同理写成 $\bar X\pm\lambda S$，并按单侧覆盖要求确定系数。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自总体 $X\sim N(\mu,\sigma^2)$ 中抽取的简单随机样本，$\theta=(\mu,\sigma^2)$ 的充分统计量为$$ \bar X=\frac1n\sum_{i=1}^nX_i,\qquad S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2. $$在总体 $N(\mu,\sigma^2)$ 中，若 $\mu$ 和 $\sigma^2$ 已知，则水平为 $(1-\beta,1-\gamma)$ 的容忍上下限和容忍区间分别为 $\mu+\sigma u_\beta$、$\mu-\sigma u_\beta$ 和 $[\mu-\sigma u_{\beta/2},\mu+\sigma u_{\beta/2}]$。但 $\mu$ 和 $\sigma^2$ 未知，只知道 $\bar X$ 和 $S^2$ 分别是 $\mu$ 和 $\sigma^2$ 的良好估计，因此将上述容忍上限中的 $\mu$ 和 $\sigma$ 用 $\bar X$ 和 $S$ 代替得 $\bar X+Su_\beta$。由于估计带来的随机性，水平 $(1-\beta,1-\gamma)$ 的容忍上限不见得正好是 $\bar X+Su_\beta$，而可能要将系数 $u_\beta$ 修改为某个 $\lambda$，$\lambda$ 既与 $\beta$ 有关，也与 $\gamma$ 有关（注意 $u_\beta$ 与 $\gamma$ 无关）。容忍下限和容忍区间也如此处理。
 
-容忍区间常用于质量控制和可靠性问题：它回答“以给定置信度，总体中至少指定比例的个体落在何范围内”，与参数置信区间的解释不同。
+因此首先求容忍上限，即找 $\lambda$ 使 $\bar X+\lambda S$ 为水平 $(1-\beta,1-\gamma)$ 的容忍上限，即对给定的 $\beta,\gamma$ 确定 $\lambda$ 使$$ P_\theta\left\{P_\theta^*(X\leqslant\bar X+\lambda S)\geqslant1-\beta\right\}\geqslant1-\gamma. $$由于 $(X-\mu)/\sigma\sim N(0,1)$，其分布函数为 $\Phi(\cdot)$，上式左边为$$ P_\theta\left\{P_\theta^*\left(\frac{X-\mu}{\sigma}\leqslant\frac{\bar X-\mu+\lambda S}{\sigma}\right)\geqslant1-\beta\right\} =P_\theta\left\{\Phi\left(\frac{\bar X-\mu+\lambda S}{\sigma}\right)\geqslant1-\beta\right\} =P_\theta\left\{\frac{\bar X-\mu+\lambda S}{\sigma}\geqslant u_\beta\right\}. \tag{4.5.9} $$令 $Z=\sqrt n(\bar X-\mu)/\sigma$，$S_*=S/\sigma$，则 $Z\sim N(0,1)$，$S_*\sim\sqrt{\chi_{n-1}^2/(n-1)}$。因此$$ \frac{Z-\sqrt n u_\beta}{S/\sigma}=\frac{Z-\sqrt n u_\beta}{S_*}\sim t_{n-1,\delta}, $$即自由度 $n-1$、非中心参数 $\delta=-\sqrt n u_\beta$ 的非中心 $t$ 分布。由式 (4.5.9) 可知$$ P_\theta\left\{P_\theta^*(X\leqslant\bar X+\lambda S)\geqslant1-\beta\right\}\geqslant1-\gamma \Longleftrightarrow P_\theta\left\{\frac{Z-\sqrt n u_\beta}{S_*}\geqslant-\sqrt n\lambda\right\}\geqslant1-\gamma. \tag{4.5.10} $$
+
+**推论 (正态总体的容忍上限与容忍下限)** @158
+
+在同一记号下，由式 (4.5.10) 解得$$ \lambda(n,\beta,\gamma)=-\frac{t_{n-1,\delta}(1-\gamma)}{\sqrt n}=\frac{t_{n-1,\delta}(\gamma)}{\sqrt n},\qquad \delta=-\sqrt n u_\beta, $$则 $F_\theta$ 的水平为 $(1-\beta,1-\gamma)$ 的容忍上限与容忍下限分别为 $\bar X+\lambda S$ 和 $\bar X-\lambda S$。对常见的 $n,\beta,\gamma$ 已编制 $\lambda(n,\beta,\gamma)$ 值的表（见附表 6）。
+
+**推论 (正态总体的容忍区间)** @158
+
+由引理 4.5.1，$F_\theta$ 的水平为 $(1-\beta,1-\gamma)$ 的容忍区间为$$ \left[\bar X-\lambda S,\ \bar X+\lambda S\right], $$其中$$ \lambda(n,\beta,\gamma)=\frac{t_{n-1,\delta^*}(\gamma/2)}{\sqrt n},\qquad \delta^*=-\sqrt n u_{\beta/2}. $$非中心 $t$ 分布表不一定能直接查到所需分位数，附表 7 给出了该 $\lambda$ 值的表。
+
+**例 4.5.3** @158
+
+某厂生产乐器用的镍合金线，经验表明镍合金线的抗拉强度服从正态分布。今从一批产品中随机抽取 10 个样品，测得抗拉强度（单位：$\text{kg/mm}^2$）为$$ 10512,\ 10623,\ 10668,\ 10554,\ 10776,\ 1071,\ 10557,\ 10581,\ 10666,\ 10670. $$求该镍合金线抗拉强度容忍下限（设水平为 $(0.95,0.95)$）。
+
+所求容忍下限为 $T_L=\bar X-\lambda S=10393.52$，即这批镍合金线抗拉强度不低于 $10393.52\,\text{kg/mm}^2$。
+
+**例 4.5.4** @158
+
+经验表明棉纱的断裂负荷（单位：百分之一牛顿）服从正态分布，现从一批棉纱中随机抽取 12 根，测得其断裂负荷为$$ 228.6,\ 232.7,\ 238.8,\ 317.2,\ 315.8,\ 275.1, $$$$ 222.2,\ 236.7,\ 224.7,\ 251.2,\ 210.4,\ 270.7. $$求棉纱断裂负荷的水平为 $(0.95,0.99)$ 的容忍区间。
+
+所求容忍区间为 $[T_1,T_2]=[114.6,\ 389.4]$。
 
 #### 4.5.3 非参数容忍限和容忍区间 @159
 
-总体分布连续但形式未知时，概率积分变换给出 $U_i=F(X_i)\sim U(0,1)$，其次序统计量 $U_{(i)}$ 服从 Beta 分布：$$ U_{(i)}\sim\operatorname{Beta}(i,n-i+1). $$因此可通过选择次序统计量确定分布无关的容忍限。例如，$X_{(n)}$ 是总体上侧容忍限的候选，其达到总体覆盖比例 $1-\beta$ 的概率为$$ P\{F(X_{(n)})\ge1-\beta\}=1-(1-\beta)^n. $$若要求此概率至少为 $1-\gamma$，则需$$ n\ge\frac{\ln\gamma}{\ln(1-\beta)}. $$下侧容忍限可用 $X_{(1)}$ 类似构造。一般的容忍区间 $[X_{(i)},X_{(j)}]$ 的覆盖概率可由 $(U_{(i)},U_{(j)})$ 的联合分布计算，再据此选择次序统计量和样本量。
+实际中还会遇到这样的问题：只知道总体分布 $F$ 是连续的，要求此分布的容忍限和容忍区间。由于不知道分布的具体形式，谈不上运用分布的性质，只能利用样本给出的信息。下面讨论基于次序统计量如何给出 $F$ 的容忍限和容忍区间。
+
+**引理 4.5.2** @159
+
+设一维随机变量 $X\sim F(x)$，$F(x)$ 是分布函数且处处连续，则 $Y=F(X)$ 服从均匀分布 $U(0,1)$。
+
+#### 1 . 求 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍区间和容忍限 @159
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体 $X\sim F(x)$ 中抽取的简单随机样本，$X_{(1)}\leqslant X_{(2)}\leqslant\cdots\leqslant X_{(n)}$ 为其次序统计量。记 $U_i=F(X_i)$，则 $U_1,\cdots,U_n$ 独立同分布 $\sim U(0,1)$，$U_{(1)}\leqslant\cdots\leqslant U_{(n)}$ 为其次序统计量。以下两条均在此记号下。
+
+**推论 (基于次序统计量的容忍区间)** @160
+
+记 $V_{ij}=U_{(j)}-U_{(i)}$，$1\leqslant i<j\leqslant n$，其密度 $g_{ij}$ 由式 (2.3.13) 给出。$[X_{(i)},X_{(j)}]$ 是 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍区间，当且仅当$$ P\left\{P^*(X_{(i)}\leqslant X\leqslant X_{(j)})\geqslant1-\beta\right\}\geqslant1-\gamma, \tag{4.5.11} $$即$$ P\left\{F(X_{(j)})-F(X_{(i)})\geqslant1-\beta\right\}=P\left(V_{ij}\geqslant1-\beta\right)=\int_{1-\beta}^1g_{ij}(v)dv\geqslant1-\gamma. \tag{4.5.12} $$其中 $g_{ij}$ 为 Beta 分布 $\operatorname{Be}(j-i,\,n-j+i+1)$ 的密度；该分布的分布函数为不完全 Beta 积分$$ I_{p,q}(x)=\frac{1}{B(p,q)}\int_0^xt^{p-1}(1-t)^{q-1}dt, \tag{4.5.13} $$此处 $B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}dt=\Gamma(p)\Gamma(q)/\Gamma(p+q)$。选择 $i,j$ 时可查 Pearson 的不完全 Beta 函数表。
+
+**推论 (基于次序统计量的容忍上限与容忍下限)** @160
+
+$X_{(i)}$ 是 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍上限，当且仅当$$ P\left\{F(X_{(i)})\geqslant1-\beta\right\}=P\left(U_{(i)}\geqslant1-\beta\right)=\int_{1-\beta}^1f_i(v)dv\geqslant1-\gamma, \tag{4.5.14} $$其中 $f_i(x)=i\binom ni x^{i-1}(1-x)^{n-i}I_{(0,1)}(x)$ 为 $U_{(i)}$ 的密度。同理，$X_{(j)}$ 是 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍下限，当且仅当$$ P\left\{F(X_{(j)})\leqslant\beta\right\}=P\left(U_{(j)}\leqslant\beta\right)=\int_0^\beta f_j(v)dv\geqslant1-\gamma. \tag{4.5.15} $$式 (4.5.14)、(4.5.15) 中使积分不小于 $1-\gamma$ 的 $i,j$ 可借助不完全 Beta 函数表求得。
+
+#### 2 . 特例 @160
+
+**命题 (以 $X_{(n)}$ 为容忍上限所需的最小样本容量)** @161
+
+若取 $X_{(n)}$ 作为 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍上限，则所需样本容量满足$$ P\left\{F(X_{(n)})\geqslant1-\beta\right\}=P\left(U_{(n)}\geqslant1-\beta\right)\geqslant1-\gamma, $$其中 $F(X_{(n)})=U_{(n)}$ 的密度为 $f_n(y)=ny^{n-1}I_{(0,1)}(y)$。由 $1-(1-\beta)^n\geqslant1-\gamma$ 得$$ n\geqslant\frac{\ln\gamma}{\ln(1-\beta)}. $$对给定的 $\beta,\gamma$，取满足该不等式的最小自然数 $n$。
+
+**命题 (以 $X_{(1)}$ 为容忍下限所需的最小样本容量)** @161
+
+若取 $X_{(1)}$ 作为 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍下限，$F(X_{(1)})=U_{(1)}$ 的密度为 $f_1(y)=n(1-y)^{n-1}I_{(0,1)}(y)$，由$$ P\left\{F(X_{(1)})\leqslant\beta\right\}=\int_0^\beta n(1-y)^{n-1}dy\geqslant1-\gamma $$同样解出 $n\geqslant\ln\gamma/\ln(1-\beta)$。对常用的 $\beta,\gamma$ 所需最小样本容量已编制成表（见附表 8）：如 $1-\beta=0.90$、$1-\gamma=0.95$ 时 $n=29$，$1-\beta=0.95$、$1-\gamma=0.99$ 时 $n=90$。
+
+**命题 (以 $[X_{(1)},X_{(n)}]$ 为容忍区间所需的最小样本容量)** @161
+
+若取 $[X_{(1)},X_{(n)}]$ 作为 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍区间，则须$$ P\left\{F(X_{(n)})-F(X_{(1)})\geqslant1-\beta\right\}=P\left(U_{(n)}-U_{(1)}\geqslant1-\beta\right)\geqslant1-\gamma. \tag{4.5.16} $$$(U_{(1)},U_{(n)})$ 的联合密度由式 (2.3.10) 给出，取 $i=1$、$j=n$ 即$$ p(y_1,y_2)=n(n-1)(y_2-y_1)^{n-2}I_{[0<y_1<y_2<1]}, $$故式 (4.5.16) 等价于$$ \int_0^\beta\int_{y_1+(1-\beta)}^1n(n-1)(y_2-y_1)^{n-2}dy_2dy_1\geqslant1-\gamma, $$解之得$$ n(1-\beta)^{n-1}-(n-1)(1-\beta)^n\leqslant\gamma. $$对给定的 $\beta$ 和 $\gamma$（或等价的 $1-\beta,1-\gamma$）可由该不等式解出 $n$。
 
 ## 第5章 参数假设检验
 
 ### 5.1 假设检验的若干基本概念（p167–174）
 
-参数假设检验根据样本判断总体分布或参数是否符合给定假设。检验问题由原假设 $H_0$ 和备择假设 $H_1$ 组成；参数空间中对应的集合记为 $\Theta_0$ 和 $\Theta_1$。
+参数估计和假设检验是统计推断的两个主要形式。假设检验问题就是通过从有关总体中抽取一定容量的样本，利用样本去检验总体分布是否具有某种特征。假设检验问题大致分为两大类。
+
+(1) 参数型假设检验：总体的分布形式已知（如正态、指数、二项分布等），总体分布依赖于未知参数（或参数向量）$\theta$，要检验的是有关未知参数的假设。例如总体 $X\sim N(a,\sigma^2)$、$a$ 未知，检验$$ H_0:a=a_0\leftrightarrow H_1:a\ne a_0\quad\text{或}\quad H_0:a\leqslant a_0\leftrightarrow H_1:a>a_0. $$
+
+(2) 非参数型假设检验：总体分布形式未知，此时需要一种与总体分布族的具体数学形式无关的统计方法，称为非参数方法。例如检验一批数据是否来自某个已知的总体，就属于这类问题。本章讨论参数型假设检验问题，非参数型假设检验问题将在第 6 章讨论。
+
+**例 5.1.1** @167
+
+某工厂生产的一大批产品，要卖给商店。按规定次品率 $p$ 不得超过 $0.01$，今在其中抽取 $100$ 件，经检验有 $3$ 件次品，问这批产品可否出厂？问题归结为在$$ \text{甲}:0<p\leqslant0.01;\qquad\text{乙}:0.01<p<1 $$两种可能性中，通过从这批产品中抽样来决定哪一个成立。
 
 #### 5.1.1 检验问题的提法 @167
 
-以总体参数 $\theta$ 为例，可检验$$ H_0:\theta=\theta_0\quad\text{对}\quad H_1:\theta\ne\theta_0, $$也可提出单侧备择。简单假设只指定参数的一个值；若参数可在集合内变化，则为复合假设。原假设与备择假设的位置关系应由具体问题决定，零假设通常置于检验对象一侧，对立假设置于另一侧。
+引入一个"假设"：把"次品率不超过 $0.01$"这一命题写成$$ H_0:0<p\leqslant0.01, $$称为零假设（null hypothesis）或原假设，有时也简称为假设。另一个可能是$$ H_1:0.01<p<1, $$称为对立假设或者备择假设（alternative hypothesis）。目的是要通过样本决定接受 $H_0$ 还是拒绝 $H_0$，可以形象地把问题写成$$ H_0:0<p\leqslant0.01\leftrightarrow H_1:0.01<p<1. $$注意这个提法中将 $H_0$ 放在中心位置，它是检验的对象，$H_0$ 和 $H_1$ 的位置不可颠倒。
 
-#### 5.1.2 拒绝域、检验函数和检验统计量 @168
+设有参数分布族 $\{f(x,\theta),\theta\in\Theta\}$，此处 $\Theta$ 为参数空间，$X_1,\cdots,X_n$ 是从上述分布族中抽取的简单随机样本。在参数假设检验问题中，感兴趣的是 $\theta$ 是否属于参数空间 $\Theta$ 的某个非空真子集 $\Theta_0$，则命题 $H_0:\theta\in\Theta_0$ 称为零假设或原假设，其确切含义是：存在一个 $\theta_0\in\Theta_0$，使得 $X$ 的分布为 $f(x,\theta_0)$。记 $\Theta_1=\Theta-\Theta_0$，则命题 $H_1:\theta\in\Theta_1$ 称为 $H_0$ 的对立假设或者备择假设（在例 5.1.1 中，$\Theta=(0,1)$，$\Theta_0=(0,0.01]$，$\Theta_1=(0.01,1)$），假设检验问题表示为$$ H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1. \tag{5.1.1} $$零假设总写在左边，作为中心位置；对立假设写在右边，作为陪衬地位。若没有对立假设，检验问题就无完整的含义。
 
-若样本落入区域 $D$，拒绝 $H_0$；若落在接受域 $\mathcal X-D$，则不拒绝 $H_0$。检验也可用检验函数 $\varphi(x)$ 表示拒绝 $H_0$ 的概率：非随机检验中 $\varphi(x)$ 取 0 或 1，随机检验可在边界点取介于 0 与 1 之间的值。检验统计量是用于确定拒绝域的样本函数。
+**定义 (简单假设与复合假设)** @168
+
+在式 (5.1.1) 中，若 $\Theta_0$ 或 $\Theta_1$ 只包含参数空间 $\Theta$ 中的一个点，则称为简单假设（simple hypothesis）；否则，称为复合假设（composite hypothesis）。例如样本抽自 $N(a,\sigma^2)$、$\sigma^2$ 已知，则参数空间为 $\Theta=\{a:-\infty<a<+\infty\}$。令 $H_0:a=a_0\leftrightarrow H_1:a\ne a_0$，则 $H_0$ 为简单假设，$H_1$ 为复合假设；若令 $H_0':a\leqslant a_0\leftrightarrow H_1':a>a_0$，则零假设 $H_0'$ 和对立假设 $H_1'$ 皆为复合假设。
+
+**例 5.1.2** @168
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从正态总体 $N(a,\sigma^2)$ 中抽取的随机样本，其中 $\sigma^2$ 已知。考虑检验问题$$ H_0:a=a_0\leftrightarrow H_1:a\ne a_0, \tag{5.1.2} $$此处 $a_0$ 为给定的常数。
+
+#### 5.1.2 否定域、检验函数和检验统计量 @168
+
+这种检验的一种直观作法是：先求 $a$ 的一个估计量，可以知道 $\bar X=\sum_{i=1}^n X_i/n$ 是 $a$ 的一个优良估计。若 $|\bar X-a_0|$ 较大，就倾向于否定 $H_0$；反之，若 $|\bar X-a_0|$ 较小，就认为抽样结果与 $H_0$ 相近，因而倾向于接受 $H_0$。具体地说，要确定一个数 $A$，由 $X_1,\cdots,X_n$ 算出样本均值 $\bar X$，当 $|\bar X-a_0|>A$ 时就否定 $H_0$；当 $|\bar X-a_0|\leqslant A$ 时就接受 $H_0$。称$$ D=\{\boldsymbol X=(X_1,\cdots,X_n):|\bar X-a_0|>A\} \tag{5.1.3} $$为否定域，或拒绝域（reject region），即否定域是由样本空间 $\mathscr{X}$ 中一切使 $|\bar X-a_0|>A$ 的那些样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 构成。有了否定域，等价于将样本空间 $\mathscr{X}$ 分成不相交的两部分 $D$ 和 $\bar D=\mathscr{X}-D$：一旦有了样本 $\boldsymbol X$，当 $\boldsymbol X\in D$ 时就否定 $H_0$，当 $\boldsymbol X\in\bar D$ 时就接受 $H_0$。称 $\bar D$ 为接受域（acceptance region）。只要 $A$ 定下来了，则否定域（或接受域）也就确定了。因此，此问题中的检验可视为如下一种法则：$$ T:\begin{cases}\text{当 }|\bar X-a_0|>A\text{ 时，拒绝 }H_0,\\[2pt]\text{当 }|\bar X-a_0|\leqslant A\text{ 时，接受 }H_0.\end{cases} $$上式中的 $T$ 给出了一种法则，一旦有了样本，就可以在接受 $H_0$ 或否定 $H_0$ 这两个结论中选择一个。称这样一种法则 $T$ 为检验问题 (5.1.2) 的一个检验。
+
+为了便于数学上处理，引入检验函数 $\varphi(\boldsymbol x)$ 的概念，它与检验 $T$ 是一一对应的。在例 5.1.2 中，$$ \varphi(\boldsymbol x)=\begin{cases}1,&\text{当 }|\bar x-a_0|>A,\\[2pt]0,&\text{当 }|\bar x-a_0|\leqslant A.\end{cases} \tag{5.1.4} $$
+
+**定义 5.1.1** @169
+
+由式 (5.1.4) 给出的检验函数 $\varphi(\boldsymbol x)$ 是定义在样本空间 $\mathscr{X}$ 上、取值于 $[0,1]$ 上的函数。它表示当有了样本 $\boldsymbol X$ 后，否定 $H_0$ 的概率。
+
+由定义可见，若 $\varphi(\boldsymbol x)=1$，则以概率为 $1$ 否定 $H_0$；若 $\varphi(\boldsymbol x)=0$，则以概率为 $0$ 否定 $H_0$（即以概率为 $1$ 接受 $H_0$）。若 $\varphi(\boldsymbol x)$ 只取 $0,1$ 这两个值，则称这种检验为非随机化检验（non-randomized test）。此时否定域也可用检验函数表示如下：$$ D=\{\boldsymbol X=(X_1,\cdots,X_n):\varphi(\boldsymbol X)=1\}. $$
+
+若对某些样本 $\boldsymbol x$，有 $0<\varphi(\boldsymbol x)<1$，则称 $\varphi(\boldsymbol x)$ 为随机化检验（randomized test）。如在例 5.1.1 中，令 $X_i=1$，若第 $i$ 个产品为次品；否则为 $0$；$i=1,\cdots,n$。设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为样本，令 $T(\boldsymbol X)=\sum_{i=1}^{100}X_i$，当 $T(\boldsymbol X)<c$ 时认为这批产品合格，接受 $H_0$；当 $T(\boldsymbol X)>c$ 时认为不合格，拒绝 $H_0$。当 $T(\boldsymbol X)=c$ 时，若规定拒绝 $H_0$，厂方觉得被拒绝的可能性大了，吃亏了；反之，若接受 $H_0$，买方（商店）接受不合格产品的可能性大了，也觉得吃亏。在双方僵持不下的情况下，下列折中方案是双方都可以接受的：定下一个数 $0<r<1$，规定当 $T(\boldsymbol X)=c$ 时，作一次成功概率为 $r$ 的随机试验，根据试验结果来决定拒绝还是接受这批产品。这种随机化检验函数可表示为$$ \varphi(\boldsymbol x)=\begin{cases}1,&T(\boldsymbol x)>c,\\[2pt]r,&T(\boldsymbol x)=c,\\[2pt]0,&T(\boldsymbol x)<c.\end{cases} \tag{5.1.5} $$
+
+在例 5.1.2 中要确定检验，必须定出式 (5.1.3) 或式 (5.1.4) 中的 $A$，此处 $A$ 称为临界值（critical value）。要定下 $A$ 的值需要确定检验统计量的分布，此例中检验统计量是样本均值 $\bar X$。同样，在例 5.1.1 中，检验函数 (5.1.5) 中的 $c$ 称为临界值，检验统计量是 $T(\boldsymbol X)=\sum_{i=1}^{100}X_i$。确定检验统计量的分布是解决假设检验问题的关键。当检验统计量的精确分布很难找到时，若其极限分布比较简单，可用极限分布代替精确分布，获得假设检验问题的近似解。
 
 #### 5.1.3 两类错误与功效函数 @170
 
-**定义 (两类错误与功效函数)** @170
+统计推断以样本为依据，由于样本的随机性，不能保证统计推断方法的绝对正确性，而只能以一定的概率去保证这种推断的可靠性。在假设检验问题中可能出现下列两种情形会犯错误：
 
-拒绝真实的 $H_0$ 是第一类错误；不拒绝错误的 $H_0$ 是第二类错误。检验函数 $\varphi$ 的功效函数为$$ \beta_\varphi(\theta)=E_\theta[\varphi(X)]=P_\theta\{\text{拒绝 }H_0\}. $$在原假设参数下，第一类错误概率为 $\beta_\varphi(\theta)$；在备择参数下，第二类错误概率为 $1-\beta_\varphi(\theta)$。功效越大，检验在该备择参数值下正确拒绝原假设的概率越高。
+(1) 零假设 $H_0$ 本来是对的，由于样本的随机性，观察值落入否定域 $D$，错误地将 $H_0$ 否定了，称为弃真。这时犯的错误称为第一类错误（type I error）。
 
-#### 5.1.4 检验水平和控制犯第一类错误的原则 @172
+(2) 零假设 $H_0$ 本来不对，由于样本的随机性，观察值落入接受域 $\bar D$，错误地将 $H_0$ 接受了，称为取伪。这时犯的错误称为第二类错误（type II error）。
 
-检验水平为 $\alpha$ 是指对所有 $\theta\in\Theta_0$，第一类错误概率均不超过 $\alpha$：$$ \beta_\varphi(\theta)\le\alpha,\qquad \theta\in\Theta_0. $$在所有水平不超过 $\alpha$ 的检验中，Neyman–Pearson 原则是在控制第一类错误的前提下，使备择参数下的功效尽可能大。复合假设通常使用对原假设集合内各参数值统一成立的水平约束。
+应当注意，在每一具体场合，只会犯两类错误中的一个。当检验确定后，犯两类错误的概率也就确定了。希望犯两类错误的概率越小越好，但这一点很难做到：在样本大小 $n$ 固定的前提下，二者不可兼得，这就如同区间估计问题中可靠度和精度二者不可兼得一样。
+
+**定义 5.1.2** @171
+
+设 $\varphi(\boldsymbol x)$ 是 $H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1$ 的一个检验函数，则$$ \beta_\varphi(\theta)=P_\theta\{\text{用检验 }\varphi\text{ 否定了 }H_0\}=E_\theta[\varphi(\boldsymbol X)],\qquad\theta\in\Theta $$称为 $\varphi$ 的功效函数（power function），也称为效函数或势函数。若 $\varphi(\boldsymbol x)$ 为非随机化检验，否定域为 $D$，则$$ \beta_\varphi(\theta)=P_\theta\{\boldsymbol X=(X_1,\cdots,X_n)\in D\},\qquad\theta\in\Theta. $$因此功效函数表示当参数为 $\theta$ 时否定 $H_0$ 的概率。以下讨论中假定 $\varphi(\boldsymbol x)$ 皆为非随机化的检验函数，除非特别申明，不认为 $\varphi(\boldsymbol x)$ 为随机化检验函数。
+
+**命题** @171
+
+以 $\alpha_\varphi^*(\theta)$ 和 $\beta_\varphi^*(\theta)$ 分别记检验 $\varphi$ 犯第一、二类错误的概率，则$$ \alpha_\varphi^*(\theta)=\begin{cases}\beta_\varphi(\theta),&\theta\in\Theta_0,\\[2pt]0,&\theta\in\Theta_1,\end{cases}\qquad \beta_\varphi^*(\theta)=\begin{cases}0,&\theta\in\Theta_0,\\[2pt]1-\beta_\varphi(\theta),&\theta\in\Theta_1.\end{cases} $$犯两类错误的概率完全由功效函数决定；从这一点上看，如果两个检验有同一功效函数，则此两检验在性质上也完全相同。
+
+一个好的检验，犯两类错误的概率都应较小，也就是功效函数 $\beta_\varphi(\theta)$ 在 $\Theta_0$ 中应尽可能地小，在 $\Theta_1$ 中应尽可能地大。
+
+#### 5.1.4 检验水平和控制犯第一类错误概率的原则 @172
+
+希望一个检验犯两类错误的概率都很小，但除了极例外情形，一般说来在固定样本大小时，对任何检验都办不到。例如要使犯第一类错误的概率减小，就要缩小拒绝域，使接受域增大，这必然导致犯第二类错误概率增大，反之亦然。因此 Neyman-Pearson 提出了一条原则，就是限制犯第一类错误概率的原则，即在保证犯第一类错误的概率不超过指定数值 $\alpha$（$0<\alpha<1$，通常取较小的数）的检验中，寻找犯第二类错误概率尽可能小的检验。若记$$ S_\alpha=\{\varphi:\beta_\varphi(\theta)\leqslant\alpha,\ \theta\in\Theta_0\}, $$则 $S_\alpha$ 表示由所有犯第一类错误的概率都不超过 $\alpha$ 的检验函数构成的类。只考虑 $S_\alpha$ 中的检验，在 $S_\alpha$ 中挑选"犯第二类错误的概率尽可能小的检验"，这种法则称为控制犯第一类错误概率的法则。
+
+根据 Neyman-Pearson 原则，在原假设 $H_0$ 为真时作出错误决定（即否定 $H_0$）的概率受到了控制，这表明原假设 $H_0$ 受到保护，不至于轻易被否定。所以在具体问题中，往往将有把握、不能轻易否定的命题作为原假设 $H_0$，而把没有把握的、不能轻易肯定的命题作为对立假设。因此原假设 $H_0$ 和对立假设 $H_1$ 的地位是不平等的，不能相互调换。
+
+**定义 5.1.3** @172
+
+设 $\varphi$ 是式 (5.1.1) 的一个检验，而 $0\leqslant\alpha\leqslant1$。如果 $\varphi$ 犯第一类错误的概率总不超过 $\alpha$（或等价地说，$\varphi$ 满足 $\beta_\varphi(\theta)\leqslant\alpha$，一切 $\theta\in\Theta_0$），则称 $\alpha$ 是检验 $\varphi$ 的一个水平，而 $\varphi$ 称为显著性水平为 $\alpha$ 的检验，简称水平为 $\alpha$ 的检验。
+
+按这一定义，检验的水平不唯一：若 $\alpha$ 为检验 $\varphi$ 的水平，而 $\alpha<\alpha'<1$，则 $\alpha'$ 也是检验 $\varphi$ 的水平。为避免这一问题，有时称一个检验的最小水平为其真实水平，也就是$$ \text{检验 }\varphi\text{ 的真实水平}=\sup\{\beta_\varphi(\theta),\ \theta\in\Theta_0\}. \tag{5.1.6} $$
+
+**注 (水平的选取)** @173
+
+习惯上把 $\alpha$ 取得比较小且标准化，如 $\alpha=0.01,0.05$ 或 $0.10$ 等，标准化是为了方便造表。水平的选取对检验的性质有很大影响：水平选得很低，容许犯第一类错误的概率很小，但为达到这一点势必大大缩小否定域、扩大接受域，从而增加犯第二类错误的可能性；反之，水平选得高，否定域扩大、接受域缩小，犯第二类错误的概率将相应降低。因此水平的选择不是一个数学问题，而是一个必须从实际角度来考虑的问题。一般说来有以下因素影响水平的选定。
+
+(1) 当一个检验涉及双方利益时，水平的选定常是双方协议的结果。以例 5.1.1 为例，商店向工厂进货，检验其次品率是否超过 $0.01$：若水平选得低，则可能有较多的次品被商店接受；反之，若水平定得高，则将有较多的合格品被商店拒收。因此水平的大小涉及商店和工厂双方利益，应由双方商定；有时还要采取随机化的方法，使双方利益达到平衡。
+
+(2) 犯两种错误的后果一般在性质上有很大的不同。如果犯第一类错误的后果在性质上很严重，就力求在合理的范围内尽量减少犯这种错误的可能性，这时相应的水平就取得更低一些。例如制药厂要生产一种新药代替旧药治疗某种疾病，旧药已经长期临床使用、有一定的疗效，新药尚未经长期临床使用，一旦效果不好将危及病人的生命安全，所以在进行检验时将原假设 $H_0$ 设为"旧药不比新药差"，且使检验水平 $\alpha$ 定得更小一些，这样 $H_0$ 被否定的可能性大大减小，保证了"原假设被否定、新药被接受"的检验将是非常严格的。
+
+(3) 试验者在试验前对问题的情况总不是一无所知的，他对问题的了解使他对零假设是否能成立有了一定的看法，这种看法可能影响到他对水平的选择。比方说，一个物理学家根据某种理论推得随机变量 $X$ 应有分布 $F$，而他打算将这一理论付诸检验：如果他对这一理论很有信心，他将非常倾向于认为假设能成立，这时只有很有力的证据才可能使他认为这假设不对，相应地他将把检验水平取得低一些。
+
+在实际问题中，零假设被否定常常意味着推翻一种理论或用新方法来代替一直使用的标准方法，在大多数情况下人们希望这样做时有相当大的根据。从这里可以看到，Neyman-Pearson 控制犯第一类错误的原则，在零假设的选择中有很大的实际意义，而决不单纯是一个数学问题。
+
+**注** @173
+
+若水平 $\alpha$ 很小，原假设 $H_0$ 不会轻易被否定。如果样本落入了否定域，作出"否定原假设 $H_0$"的结论就比较可靠（因为此时只会犯第一类错误，且其概率很小）。反之，当 $\alpha$ 很小时，如果样本落入接受域，作出"接受原假设 $H_0$"的结论未必可靠：这只能表明在所选定的水平下没有充分根据否定 $H_0$，但决不意味着有充分根据说明它正确（因为此时会犯第二类错误，其概率可能很大）。
 
 #### 5.1.5 求解假设检验问题的一般步骤 @174
 
-求解检验问题通常包括：明确 $H_0$ 与 $H_1$；导出拒绝域的形式并确定检验统计量；选择显著性水平并求临界值；根据观测样本计算统计量，与临界值比较后作出检验结论。
+**构造 (求解假设检验问题的一般步骤)** @174
 
-#### 5.1.6 假设检验发展简史 @174
+求解假设检验问题一般按以下步骤进行：
 
-数理统计中的假设检验理论由 Pearson 的拟合优度检验、Fisher 的显著性检验及 Neyman–Pearson 的检验理论逐步发展而来。Neyman–Pearson 理论系统提出了检验水平、功效和最优检验等概念；后续工作将检验方法推广到更一般的统计决策问题。
+(1) 根据问题的要求提出零假设 $H_0$ 和备择假设 $H_1$；
+
+(2) 导出否定域的形式，确定检验统计量 $T(\boldsymbol X)$，其中临界值 $A$ 待定；
+
+(3) 选取适当水平，利用检验统计量的分布求出临界值 $A$；
+
+(4) 由样本 $\boldsymbol X$ 算出检验统计量 $T(\boldsymbol X)$ 的具体值，代入到否定域中，与临界值相比较，作出接受或者拒绝原假设 $H_0$ 的结论。
 
 ### 5.2 正态总体参数的假设检验（p174–192）
 
-#### 5.2.1 单个正态总体均值的检验 @174
+正态分布是最常见的分布，关于它的参数的假设检验是实际中常遇到的问题，因此也是最重要的一类检验问题。本节分三种情况讨论正态总体参数的直观检验方法：单个正态总体均值和方差的检验，两个正态总体均值差和方差比的检验，以及极限分布为正态分布的有关大样本检验。在求检验统计量的分布时，定理 2.2.3 与推论 2.4.1–推论 2.4.5 起主要作用。
 
-**注 (单个正态总体均值的检验)** @174
+#### 5.2.1 单个正态总体均值的检验 @175
 
-设 $X_1,\ldots,X_n$ 为来自 $N(\mu,\sigma^2)$ 的简单随机样本。检验总体均值 $\mu$ 时，若方差 $\sigma^2$ 已知，样本均值标准化后服从标准正态分布；若方差未知，以样本标准差代替后得到 $t$ 统计量$$ T=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_{n-1}\qquad(H_0:\mu=\mu_0). $$双侧、右侧和左侧备择分别使用 $t$ 分布的双侧或单侧临界域。显著性水平为 $\alpha$ 时，按相应分位数确定拒绝域。
+**构造 (方差已知时均值检验的三种提法)** @175
 
-#### 5.2.2 单个正态总体方差的检验 @176
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态总体 $N(\mu,\sigma^2)$ 中抽取的简单随机样本，考虑下列三类检验问题：$$ \begin{aligned} \text{(1)}\quad & H_0:\mu=\mu_0\ \leftrightarrow\ H_1:\mu\ne\mu_0,\\ \text{(2)}\quad & H_0':\mu\le\mu_0\ \leftrightarrow\ H_1':\mu>\mu_0,\\ \text{(3)}\quad & H_0'':\mu\ge\mu_0\ \leftrightarrow\ H_1'':\mu<\mu_0, \end{aligned} $$其中 $\mu_0$ 和检验水平 $\alpha$ 给定。检验问题 (1) 称为双边检验（two-side test），检验问题 (2) 和 (3) 称为单边检验（one-side test）。
 
-当总体均值未知而检验方差 $\sigma^2$ 时，在原假设 $H_0:\sigma^2=\sigma_0^2$ 下，统计量$$ \frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}. $$根据备择假设的方向，分别采用卡方分布的双侧、上侧或下侧临界域。
+#### 1 . 方差 $\sigma^2$ 已知时的检验方法 @175
 
-#### 5.2.3 两个正态总体均值的检验 @178
+下列命题由证明中的中间断言整理，原书未编号。
 
-设 $X_1,\ldots,X_m$ 与 $Y_1,\ldots,Y_n$ 分别来自两个独立正态总体。检验 $\mu_2-\mu_1=\Delta_0$ 时：
+**构造 (一样本 $U$ 检验)** @175
 
-- 若两个总体方差已知，标准化的样本均值差服从正态分布；- 若两总体方差未知但相等，以合并样本方差估计共同方差，得到自由度 $m+n-2$ 的 $t$ 检验；- 若方差未知且不假定相等，则使用相应的标准误和近似自由度方法。
+当 $\sigma^2$ 已知时，$\bar X=\sum_{i=1}^nX_i/n$ 是 $\mu$ 的无偏估计，$|\bar X-\mu_0|$ 越大，$H_0$ 越不像成立，故否定域取 $|U|>c$ 的形式，$c$ 待定。由定理 2.2.3，在 $H_0$ 成立下 $\bar X\sim N(\mu_0,\sigma^2/n)$，标准化得$$ U=\frac{\sqrt n(\bar X-\mu_0)}{\sigma}\sim N(0,1),\tag{5.2.1} $$取 $U$ 为检验统计量。由检验水平 $\alpha$ 得 $c=u_{\alpha/2}$，检验问题 (1) 的水平为 $\alpha$ 的否定域为$$ D_1=\left\{(X_1,\cdots,X_n):|U|>u_{\alpha/2}\right\}.\tag{5.2.2} $$检验问题 (2) 的否定域先由 $\mu=\mu_0$ 定出临界值 $c=u_\alpha$，得$$ D_2^*=\left\{(X_1,\cdots,X_n):U>u_\alpha\right\};\tag{5.2.4} $$由下面的命题，$D_2^*$ 对一切 $\mu\le\mu_0$ 的第一类错误概率不超过 $\alpha$，故$$ D_2=D_2^*=\left\{(X_1,\cdots,X_n):U>u_\alpha\right\}.\tag{5.2.6} $$检验问题 (3) 的否定域类似地为$$ D_3=\left\{(X_1,\cdots,X_n):U<-u_\alpha\right\}. $$这种基于检验统计量 $U$ 服从 $N(0,1)$ 分布的检验方法称为一样本 $U$ 检验。
 
-检验方向和临界域由备择假设确定。双侧检验比较 $|T|$ 与 $t$ 分布上侧分位数，单侧检验使用相应一侧分位数。
+**命题 (否定域 $D_2^*$ 的功效函数)** @176
+
+记 $\Phi(\cdot)$ 为 $N(0,1)$ 的分布函数。否定域 $D_2^*$ 的功效函数为$$ \beta_{D_2^*}(\mu)=1-\Phi\left(u_\alpha+\frac{\sqrt n(\mu_0-\mu)}{\sigma}\right),\tag{5.2.5} $$它关于 $\mu$ 非增，且 $\beta_{D_2^*}(\mu_0)=\alpha$。因此 $\beta_{D_2^*}(\mu)\le\beta_{D_2^*}(\mu_0)=\alpha$ 对一切 $\mu\le\mu_0$ 成立，由 $D_2^*$ 确定的检验是检验问题 (2) 的水平为 $\alpha$ 的检验。
+
+#### 2 . 方差未知时正态总体均值的检验方法 @177
+
+**构造 (一样本 $t$ 检验)** @177
+
+当 $\sigma^2$ 未知且假定 $\mu=\mu_0$ 时，由推论 2.4.2 得$$ T=\frac{\sqrt n(\bar X-\mu_0)}{S}\sim t_{n-1}.\tag{5.2.7} $$以 $T$ 为检验统计量，用与 $\sigma^2$ 已知情形完全相同的方法——只把检验统计量 $U$ 换成 $T$，把 $N(0,1)$ 的分位数换成相应 $t$ 分布的分位数——可得检验问题 (1)–(3) 的水平为 $\alpha$ 的否定域，结果见表 5.2.1。这种基于检验统计量 $T$ 服从 $t$ 分布的检验方法称为一样本 $t$ 检验，$T$ 称为一样本 $t$ 检验统计量。
+
+表 5.2.1　单个正态总体均值的假设检验
+
+| $\sigma^2$ | $H_0$ | $H_1$ | 检验统计量及其分布 | 否定域 || --- | --- | --- | --- | --- || 已知 | $\mu=\mu_0$ | $\mu\ne\mu_0$ | $U=\dfrac{\sqrt n(\bar X-\mu_0)}{\sigma}$，$U\mid\mu=\mu_0\sim N(0,1)$ | $\lvert U\rvert>u_{\alpha/2}$ || 已知 | $\mu\le\mu_0$ | $\mu>\mu_0$ | 同上 | $U>u_\alpha$ || 已知 | $\mu\ge\mu_0$ | $\mu<\mu_0$ | 同上 | $U<-u_\alpha$ || 未知 | $\mu=\mu_0$ | $\mu\ne\mu_0$ | $T=\dfrac{\sqrt n(\bar X-\mu_0)}{S}$，$T\mid\mu=\mu_0\sim t_{n-1}$ | $\lvert T\rvert>t_{n-1}(\alpha/2)$ || 未知 | $\mu\le\mu_0$ | $\mu>\mu_0$ | 同上 | $T>t_{n-1}(\alpha)$ || 未知 | $\mu\ge\mu_0$ | $\mu<\mu_0$ | 同上 | $T<-t_{n-1}(\alpha)$ |
+
+**例 5.2.1** @177
+
+食品厂用自动装罐机装罐头食品，每罐标准重量为 $500\,\text{g}$，每天开工需检查机器的工作状况。今抽得 $10$ 罐，测得其重量（单位：$\text{g}$）为$$ 495,\ 510,\ 505,\ 498,\ 503,\ 492,\ 502,\ 512,\ 497,\ 506. $$假定罐头重量 $X$ 服从正态分布 $N(\mu,\sigma^2)$，已知 $\sigma=6.5$，问机器是否工作正常（取检验水平 $\alpha=0.05$）？
+
+结论：在显著性水平 $\alpha=0.05$ 下没有足够理由说明自动装罐机工作不正常，接受 $H_0$。
+
+**例 5.2.2** @178
+
+某砖厂生产的地砖的抗断强度 $X$ 服从正态分布 $N(\mu,\sigma^2)$。今从该厂生产的地砖中随机抽取 $6$ 块，测得抗断强度（单位：$\text{kg/cm}^2$）为$$ 32.56,\ 29.66,\ 31.64,\ 30.00,\ 31.87,\ 31.03. $$问这一批地砖的平均抗断强度可否认为不低于 $32.50\,\text{kg/cm}^2$（取检验水平 $\alpha=0.05$）？
+
+结论：否定 $H_0$，即认为地砖强度达不到 $32.50\,\text{kg/cm}^2$。
+
+#### 5.2.2 单个正态总体方差的检验 @178
+
+**构造 (方差未知时均值检验的三种提法)** @178
+
+设 $X_1,\cdots,X_n$ 为自正态总体 $N(\mu,\sigma^2)$ 中抽取的简单随机样本，讨论下列三类检验问题：$$ \begin{aligned} \text{(4)}\quad & H_0:\sigma^2=\sigma_0^2\ \leftrightarrow\ H_1:\sigma^2\ne\sigma_0^2,\\ \text{(5)}\quad & H_0':\sigma^2\le\sigma_0^2\ \leftrightarrow\ H_1':\sigma^2>\sigma_0^2,\\ \text{(6)}\quad & H_0'':\sigma^2\ge\sigma_0^2\ \leftrightarrow\ H_1'':\sigma^2<\sigma_0^2, \end{aligned} $$其中 $\sigma_0^2$ 和检验水平 $\alpha$ 给定。
+
+#### 1 . 均值未知时单个正态总体方差的检验方法 @178
+
+**构造 ($\chi^2$ 检验)** @179
+
+均值 $\mu$ 未知时，$S^2=\sum_{i=1}^n(X_i-\bar X)^2/(n-1)$ 是 $\sigma^2$ 的无偏估计且具有良好性质。直观上看，$S^2/\sigma_0^2$ 太小或者太大时 $H_0$ 不像成立，故否定域取 $S^2/\sigma_0^2<c_1$ 或 $S^2/\sigma_0^2>c_2$ 的形式。在给定 $\sigma^2=\sigma_0^2$ 的条件下，由定理 2.2.3 得$$ \frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1},\tag{5.2.8} $$故取检验统计量为 $\chi^2=(n-1)S^2/\sigma_0^2$。令$$ P_\theta\left(\frac{(n-1)S^2}{\sigma_0^2}<c_1\,\Big|\,H_0\right)=\frac{\alpha}{2},\qquad P_\theta\left(\frac{(n-1)S^2}{\sigma_0^2}>c_2\,\Big|\,H_0\right)=\frac{\alpha}{2}, $$得临界值 $c_1=\chi^2_{n-1}(1-\alpha/2)$，$c_2=\chi^2_{n-1}(\alpha/2)$，于是检验问题 (4) 的水平为 $\alpha$ 的接受域为$$ \bar D_4=\left\{(X_1,\cdots,X_n):\chi^2_{n-1}\left(1-\frac{\alpha}{2}\right)\le\frac{(n-1)S^2}{\sigma_0^2}\le\chi^2_{n-1}\left(\frac{\alpha}{2}\right)\right\}. $$此接受域的表达式比否定域简单，使用也方便，故此处采用接受域代替否定域。用完全类似于 5.2.1 节中求检验问题 (2) 和 (3) 的方法，可分别求得检验问题 (5) 和 (6) 的水平为 $\alpha$ 的否定域：$$ D_5=\left\{(X_1,\cdots,X_n):\frac{(n-1)S^2}{\sigma_0^2}>\chi^2_{n-1}(\alpha)\right\}, $$$$ D_6=\left\{(X_1,\cdots,X_n):\frac{(n-1)S^2}{\sigma_0^2}<\chi^2_{n-1}(1-\alpha)\right\}. $$
+
+**例 5.2.3** @180
+
+某工厂生产的一种细纱支数服从正态分布，其总体标准差为 $1.2$。现从某日生产的一批产品中抽取 $16$ 缕进行支数测量，测得样本标准差为 $2.1$，问纱的均匀度是否改变（$\alpha=0.05$）？
+
+结论：否定 $H_0$，即认为棉纱的均匀度发生改变。
+
+#### 2 . 当均值 $\mu$ 已知时方差 $\sigma^2$ 的检验方法 @179
+
+**构造 ($\mu$ 已知时方差检验的否定域)** @180
+
+当 $\mu$ 已知时，$\sigma^2$ 的一个具有良好性质的无偏估计是 $S_\mu^2=\sum_{i=1}^n(X_i-\mu)^2/n$。当 $\sigma^2=\sigma_0^2$ 时，由推论 2.4.1 得$$ \frac{nS_\mu^2}{\sigma_0^2}=\sum_{i=1}^n\left(\frac{X_i-\mu}{\sigma_0}\right)^2\sim\chi^2_n.\tag{5.2.9} $$取检验统计量 $\chi^2_\mu=nS_\mu^2/\sigma_0^2$ 代替 $\chi^2=(n-1)S^2/\sigma_0^2$，采用完全类似于前面 $\mu$ 未知情形的讨论，可得检验问题 (4)–(6) 的水平为 $\alpha$ 的否定域，只需注意把确定临界值的 $\chi^2$ 分布的自由度由 $n-1$ 改成 $n$，结果见表 5.2.2。这种基于检验统计量服从一定自由度的 $\chi^2$ 分布的检验方法称为 $\chi^2$ 检验。
+
+表 5.2.2　单个正态总体方差的假设检验
+
+| 均值 | $H_0$ | $H_1$ | 检验统计量及其分布 | 否定域 || --- | --- | --- | --- | --- || 已知 | $\sigma^2=\sigma_0^2$ | $\sigma^2\ne\sigma_0^2$ | $\chi^2_\mu=nS_\mu^2/\sigma_0^2$，$\chi^2_\mu\mid\sigma^2=\sigma_0^2\sim\chi^2_n$ | $nS_\mu^2/\sigma_0^2<\chi^2_n(1-\alpha/2)$ 或 $nS_\mu^2/\sigma_0^2>\chi^2_n(\alpha/2)$ || 已知 | $\sigma^2\le\sigma_0^2$ | $\sigma^2>\sigma_0^2$ | 同上 | $nS_\mu^2/\sigma_0^2>\chi^2_n(\alpha)$ || 已知 | $\sigma^2\ge\sigma_0^2$ | $\sigma^2<\sigma_0^2$ | 同上 | $nS_\mu^2/\sigma_0^2<\chi^2_n(1-\alpha)$ || 未知 | $\sigma^2=\sigma_0^2$ | $\sigma^2\ne\sigma_0^2$ | $\chi^2=(n-1)S^2/\sigma_0^2$，$\chi^2\mid\sigma^2=\sigma_0^2\sim\chi^2_{n-1}$ | $(n-1)S^2/\sigma_0^2<\chi^2_{n-1}(1-\alpha/2)$ 或 $(n-1)S^2/\sigma_0^2>\chi^2_{n-1}(\alpha/2)$ || 未知 | $\sigma^2\le\sigma_0^2$ | $\sigma^2>\sigma_0^2$ | 同上 | $(n-1)S^2/\sigma_0^2>\chi^2_{n-1}(\alpha)$ || 未知 | $\sigma^2\ge\sigma_0^2$ | $\sigma^2<\sigma_0^2$ | 同上 | $(n-1)S^2/\sigma_0^2<\chi^2_{n-1}(1-\alpha)$ |
+
+#### 5.2.3 两个正态总体均值差的检验 @180
+
+**构造 (两总体均值差的检验，方差已知)** @181
+
+设 $\boldsymbol X=(X_1,\cdots,X_m)$ 为自正态总体 $N(\mu_1,\sigma_1^2)$ 中抽取的简单随机样本，$\boldsymbol Y=(Y_1,\cdots,Y_n)$ 为自正态总体 $N(\mu_2,\sigma_2^2)$ 中抽取的简单随机样本，且样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 独立。讨论下列三类检验问题：$$ \begin{aligned} \text{(7)}\quad & H_0:\mu_2-\mu_1=\mu_0\ \leftrightarrow\ H_1:\mu_2-\mu_1\ne\mu_0,\\ \text{(8)}\quad & H_0':\mu_2-\mu_1\le\mu_0\ \leftrightarrow\ H_1':\mu_2-\mu_1>\mu_0,\\ \text{(9)}\quad & H_0'':\mu_2-\mu_1\ge\mu_0\ \leftrightarrow\ H_1'':\mu_2-\mu_1<\mu_0, \end{aligned} $$其中 $\mu_0$ 和检验水平 $\alpha$ 给定。
+
+**注 (Behrens–Fisher 问题)** @181
+
+上述检验问题与求均值差的置信区间的 Behrens–Fisher 问题（见 4.2.3 节）一样，除它的几种特殊情形已获得圆满解决外，一般情况至今尚未得到简单精确的解法。
+
+#### 1 . 当 $\sigma_1^2$ 和 $\sigma_2^2$ 已知时均值差的检验 @181
+
+**构造 (两样本 $U$ 检验)** @181
+
+$\bar Y-\bar X$ 是 $\mu_2-\mu_1$ 的一个良好估计，$|\bar Y-\bar X-\mu_0|$ 越大，$H_0$ 越不像成立。由于 $\bar Y-\bar X\sim N(\mu_2-\mu_1,\sigma_1^2/m+\sigma_2^2/n)$，故当 $\mu_2-\mu_1=\mu_0$ 时有$$ U=\frac{\bar Y-\bar X-\mu_0}{\sqrt{\sigma_1^2/m+\sigma_2^2/n}}\sim N(0,1).\tag{5.2.10} $$取检验统计量 $U$。由 $P_\theta(|U|>c\mid H_0)=2-2\Phi(c)=\alpha$ 得临界值 $c=u_{\alpha/2}$，检验问题 (7) 的水平为 $\alpha$ 的否定域为$$ D_7=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):|U|>u_{\alpha/2}\right\}. $$完全类似 5.2.1 节中求检验问题 (2)、(3) 的方法，可得检验问题 (8)、(9) 的水平为 $\alpha$ 的否定域：$$ D_8=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):U>u_\alpha\right\},\qquad D_9=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):U<-u_\alpha\right\}. $$这种基于 (5.2.10) 给出的检验统计量 $U$ 的检验方法，称为两样本 $U$ 检验。
+
+#### 2 . 当 $\sigma_1^2=\sigma_2^2=\sigma^2$ 未知时均值差的检验 @182
+
+**构造 (两样本 $t$ 检验)** @182
+
+若 $\sigma_1^2=\sigma_2^2=\sigma^2$ 已知，则由两样本 $U$ 检验可知，检验统计量 $U$ 变为$$ U=\frac{\bar Y-\bar X-\mu_0}{\sqrt{\sigma^2/m+\sigma^2/n}}=\frac{\bar Y-\bar X-\mu_0}{\sigma}\sqrt{\frac{mn}{m+n}}.\tag{5.2.11} $$当 $\sigma_1^2=\sigma_2^2=\sigma^2$ 未知时，上述表达式中的 $\sigma^2$ 常用$$ S_w^2=\frac{1}{n+m-2}\left[(m-1)S_1^2+(n-1)S_2^2\right]=\frac{1}{n+m-2}\left[\sum_{i=1}^m(X_i-\bar X)^2+\sum_{j=1}^n(Y_j-\bar Y)^2\right]\tag{5.2.12} $$来估计，其中$$ S_1^2=\frac{1}{m-1}\sum_{i=1}^m(X_i-\bar X)^2,\qquad S_2^2=\frac{1}{n-1}\sum_{j=1}^n(Y_j-\bar Y)^2\tag{5.2.13} $$分别为样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 的样本方差。当 $\mu_2-\mu_1=\mu_0$ 时，把 (5.2.11) 中的 $\sigma$ 用 (5.2.12) 中的 $S_w$ 代替，由推论 2.4.3 得$$ T_w=\frac{\bar Y-\bar X-\mu_0}{S_w}\sqrt{\frac{mn}{m+n}}\sim t_{n+m-2}.\tag{5.2.14} $$以 $T_w$ 为检验统计量，与 5.2.1 节一样本 $t$ 检验方法完全相同的讨论，可得检验问题 (7)–(9) 的水平为 $\alpha$ 的否定域，只需注意把确定临界值的 $t$ 分布的自由度由 $n-1$ 改成 $n+m-2$，结果见表 5.2.3。
+
+表 5.2.3　两个正态总体均值差的假设检验
+
+| 方差 | $H_0$ | $H_1$ | 检验统计量及其分布 | 否定域 || --- | --- | --- | --- | --- || $\sigma_1^2,\sigma_2^2$ 已知 | $\mu_2-\mu_1=\mu_0$ | $\mu_2-\mu_1\ne\mu_0$ | $U=\dfrac{\bar Y-\bar X-\mu_0}{\sqrt{\sigma_1^2/m+\sigma_2^2/n}}$，$U\mid\mu_0\sim N(0,1)$ | $\lvert U\rvert>u_{\alpha/2}$ || $\sigma_1^2,\sigma_2^2$ 已知 | $\mu_2-\mu_1\le\mu_0$ | $\mu_2-\mu_1>\mu_0$ | 同上 | $U>u_\alpha$ || $\sigma_1^2,\sigma_2^2$ 已知 | $\mu_2-\mu_1\ge\mu_0$ | $\mu_2-\mu_1<\mu_0$ | 同上 | $U<-u_\alpha$ || $\sigma_1^2=\sigma_2^2$ 未知 | $\mu_2-\mu_1=\mu_0$ | $\mu_2-\mu_1\ne\mu_0$ | $T_w=\dfrac{\bar Y-\bar X-\mu_0}{S_w}\sqrt{\dfrac{mn}{m+n}}$，$T_w\mid\mu_0\sim t_{n+m-2}$ | $\lvert T_w\rvert>t_{n+m-2}(\alpha/2)$ || $\sigma_1^2=\sigma_2^2$ 未知 | $\mu_2-\mu_1\le\mu_0$ | $\mu_2-\mu_1>\mu_0$ | 同上 | $T_w>t_{n+m-2}(\alpha)$ || $\sigma_1^2=\sigma_2^2$ 未知 | $\mu_2-\mu_1\ge\mu_0$ | $\mu_2-\mu_1<\mu_0$ | 同上 | $T_w<-t_{n+m-2}(\alpha)$ |
+
+这种基于检验统计量服从 $t_{n+m-2}$ 分布的检验方法，称为两样本 $t$ 检验。
+
+**例 5.2.4** @183
+
+为研究正常成年男女血液红细胞平均数的差别，检验某地正常成年男子 $156$ 人、女子 $74$ 人，计算得男女红细胞的平均数和样本标准差分别为$$ \text{男：}\ \bar X=465.13\ \text{万/mm}^3,\quad S_1=54.80\ \text{万/mm}^3, $$$$ \text{女：}\ \bar Y=422.16\ \text{万/mm}^3,\quad S_2=49.20\ \text{万/mm}^3. $$假定正常成年男女红细胞数分别服从正态分布，且方差相同，检验正常成年人红细胞数是否与性别有关（$\alpha=0.01$）。
+
+结论：否定 $H_0$，即认为正常成年人的红细胞数与性别有关。
+
+#### 3 . 当样本容量 $m=n$ 时均值差的检验——成对比较问题 @183
+
+**构造 (成对比较的 $t$ 检验)** @184
+
+前面讨论的用于两个正态总体均值差的检验中，假定了来自两个正态总体的样本是相互独立的。实际问题中有时并非如此：两个样本可能来自同一个总体上的重复观察，成对出现且相关。例如考察一种安眠药的效果，记录 $n$ 个失眠患者服药前后的每晚睡眠时间 $X_1,X_2,\cdots,X_n$ 与 $Y_1,Y_2,\cdots,Y_n$，其中 $(X_i,Y_i)$ 是第 $i$ 个患者不服药和服药后的睡眠时间，二者不独立；另一方面，由于个人体质等条件不同，$X_1,X_2,\cdots,X_n$ 不能认为是来自同一个正态总体的样本，$Y_1,Y_2,\cdots,Y_n$ 也一样。这样的数据称为成对数据，用两样本 $t$ 检验并不合适。
+
+令 $Z_i=Y_i-X_i$，它消去了个体体质方面的差异，仅剩下安眠药的效果。若安眠药无效，$Z_i$ 的差异仅由随机误差引起，随机误差可认为服从正态分布 $N(0,\sigma^2)$，故可假定 $Z_1,\cdots,Z_n$ 为自 $N(\mu,\sigma^2)$ 中抽取的简单随机样本，$\mu$ 就是安眠药的平均效果。于是检验归结为$$ H_0:\mu=0\ \leftrightarrow\ H_1:\mu\ne0, $$可用单个正态总体均值的 $t$ 检验方法，否定域为$$ D=\left\{(Z_1,Z_2,\cdots,Z_n):|T_z|>t_{n-1}(\alpha/2)\right\}, $$其中 $\alpha$ 为检验水平，$T_z=\sqrt n\bar Z/S_z$ 为检验统计量，$\bar Z$ 和 $S_z^2$ 分别为 $Z_1,Z_2,\cdots,Z_n$ 的样本均值和样本方差。
+
+**例 5.2.5** @184
+
+今有两台测量材料中某种金属含量的光谱仪 A 和 B，为鉴定它们的质量有无显著差异，对金属含量不同的 $9$ 件材料样品进行测量，得到 $9$ 对观察值为$$ u\ (\text{单位：}\%):\ 0.20,\ 0.30,\ 0.40,\ 0.50,\ 0.60,\ 0.70,\ 0.80,\ 0.90,\ 1.00; $$$$ v\ (\text{单位：}\%):\ 0.10,\ 0.21,\ 0.52,\ 0.32,\ 0.78,\ 0.59,\ 0.68,\ 0.77,\ 0.89. $$问根据实验结果，在 $\alpha=0.01$ 下，能否判断这两台光谱仪的质量有无显著差异？
+
+结论：无足够证据显示两台仪器有显著差异，接受 $H_0$。
 
 #### 5.2.4 两个正态总体方差比的检验 @185
 
-对独立样本 $X_1,\ldots,X_m\sim N(\mu_1,\sigma_1^2)$、$Y_1,\ldots,Y_n\sim N(\mu_2,\sigma_2^2)$，检验$$ H_0:\frac{\sigma_2^2}{\sigma_1^2}=1 $$时，样本方差比在原假设下满足$$ F=\frac{S_2^2}{S_1^2}\sim F_{n-1,m-1}. $$因此可依据 $F$ 分布构造方差比的双侧或单侧检验。两个总体方差的比较也常作为均值检验前检查等方差假定的依据。
+**构造 (两总体方差比的 $F$ 检验)** @185
+
+设 $\boldsymbol X=(X_1,\cdots,X_m)$ 是从正态总体 $N(\mu_1,\sigma_1^2)$ 中抽取的简单随机样本，$\boldsymbol Y=(Y_1,\cdots,Y_n)$ 是从正态总体 $N(\mu_2,\sigma_2^2)$ 中抽取的简单随机样本，且样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 独立。讨论下列三类假设检验问题：$$ \begin{aligned} \text{(10)}\quad & H_0:\frac{\sigma_2^2}{\sigma_1^2}=1\ \leftrightarrow\ H_1:\frac{\sigma_2^2}{\sigma_1^2}\ne1,\\ \text{(11)}\quad & H_0':\frac{\sigma_2^2}{\sigma_1^2}\le1\ \leftrightarrow\ H_1':\frac{\sigma_2^2}{\sigma_1^2}>1,\\ \text{(12)}\quad & H_0'':\frac{\sigma_2^2}{\sigma_1^2}\ge1\ \leftrightarrow\ H_1'':\frac{\sigma_2^2}{\sigma_1^2}<1, \end{aligned} $$检验水平 $\alpha$ 给定。记 $\bar X$ 和 $S_1^2$ 为 $X_1,\cdots,X_m$ 的样本均值和样本方差，$\bar Y$ 和 $S_2^2$ 为 $Y_1,\cdots,Y_n$ 的样本均值和样本方差，其中 $S_1^2$ 和 $S_2^2$ 如式 (5.2.13) 所示。
+
+#### 1 . 当 $\mu_1$ 和 $\mu_2$ 未知时方差比的检验方法 @185
+
+**构造 ($F$ 检验)** @185
+
+由于 $S_1^2$ 和 $S_2^2$ 分别是 $\sigma_1^2$ 和 $\sigma_2^2$ 的无偏估计且具有良好性质，直观上看，$S_2^2/S_1^2$ 太小或者太大时 $H_0$ 不像成立。在 $\sigma_2^2/\sigma_1^2=1$ 的条件下，由推论 2.4.4 得$$ F=\frac{S_2^2}{S_1^2}\sim F_{n-1,m-1}.\tag{5.2.15} $$取检验统计量为 $F=S_2^2/S_1^2$。令$$ P_\theta\left(\frac{S_2^2}{S_1^2}<c_1\,\Big|\,H_0\right)=\frac{\alpha}{2},\qquad P_\theta\left(\frac{S_2^2}{S_1^2}>c_2\,\Big|\,H_0\right)=\frac{\alpha}{2}, $$得临界值 $c_1=F_{n-1,m-1}(1-\alpha/2)$，$c_2=F_{n-1,m-1}(\alpha/2)$，所以检验问题 (10) 的水平为 $\alpha$ 的接受域为$$ \bar D_{10}=\left\{(\boldsymbol X,\boldsymbol Y):F_{n-1,m-1}(1-\alpha/2)\le\frac{S_2^2}{S_1^2}\le F_{n-1,m-1}(\alpha/2)\right\}. $$此接受域的表达式比否定域简单，使用方便，故此处采用接受域代替否定域。用完全类似于 5.2.1 节中求检验问题 (2)、(3) 的方法，可分别求得检验问题 (11) 和 (12) 的水平为 $\alpha$ 的否定域：$$ D_{11}=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):\frac{S_2^2}{S_1^2}>F_{n-1,m-1}(\alpha)\right\}, $$$$ D_{12}=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):\frac{S_2^2}{S_1^2}<F_{n-1,m-1}(1-\alpha)\right\}. $$
+
+**命题 ($F$ 分布上侧分位数的倒数关系)** @186
+
+$F$ 分布的上侧分位数满足$$ F_{n,m}(1-\alpha)=\frac{1}{F_{m,n}(\alpha)}.\tag{5.2.16} $$当 $\alpha$ 较小时（如 $\alpha=0.01,\ 0.05$），$F$ 分布的分位数表上查不到 $F_{n-1,m-1}(1-\alpha)$ 的数值，可用 (5.2.16) 由 $F_{m,n}(\alpha)$ 的数值算出，例如 $F_{5,10}(1-0.01)=1/F_{10,5}(0.01)$。
+
+#### 2 . 当 $\mu_1$ 和 $\mu_2$ 已知时，方差比的检验方法 @186
+
+**构造 (两总体均值已知时方差比的检验)** @187
+
+当 $\mu_1$ 和 $\mu_2$ 已知时，$\sigma_1^2$ 和 $\sigma_2^2$ 具有良好性质的无偏估计分别是$$ S_{1*}^2=\frac{1}{m}\sum_{i=1}^m(X_i-\mu_1)^2,\qquad S_{2*}^2=\frac{1}{n}\sum_{i=1}^n(Y_i-\mu_2)^2. $$当 $\sigma_1^2/\sigma_2^2=1$ 时，利用推论 2.4.1 和 $F$ 分布的定义，在 $H_0$ 成立的条件下有$$ F_*=\frac{S_{2*}^2}{S_{1*}^2}\sim F_{n,m}.\tag{5.2.17} $$取检验统计量 $F_*$ 代替 $F=S_2^2/S_1^2$，完全类似于 $\mu_1$ 和 $\mu_2$ 未知情形的讨论，可得检验问题 (10)–(12) 的水平为 $\alpha$ 的否定域，只需注意把确定临界值的 $F$ 分布的自由度由 $n-1,m-1$ 分别改为 $n,m$，结果见表 5.2.4。这种基于检验统计量服从 $F$ 分布的检验方法，称为 $F$ 检验。
+
+表 5.2.4　两个正态总体方差比的假设检验
+
+| 均值 | $H_0$ | $H_1$ | 检验统计量及其分布 | 否定域 || --- | --- | --- | --- | --- || $\mu_1,\mu_2$ 已知 | $\sigma_2^2=\sigma_1^2$ | $\sigma_2^2\ne\sigma_1^2$ | $F_*=S_{2*}^2/S_{1*}^2$，$F_*\mid\sigma_2^2=\sigma_1^2\sim F_{n,m}$ | $F_*<F_{n,m}(1-\alpha/2)$ 或 $F_*>F_{n,m}(\alpha/2)$ || $\mu_1,\mu_2$ 已知 | $\sigma_2^2\le\sigma_1^2$ | $\sigma_2^2>\sigma_1^2$ | 同上 | $F_*>F_{n,m}(\alpha)$ || $\mu_1,\mu_2$ 已知 | $\sigma_2^2\ge\sigma_1^2$ | $\sigma_2^2<\sigma_1^2$ | 同上 | $F_*<F_{n,m}(1-\alpha)$ || $\mu_1,\mu_2$ 未知 | $\sigma_2^2=\sigma_1^2$ | $\sigma_2^2\ne\sigma_1^2$ | $F=S_2^2/S_1^2$，$F\mid\sigma_2^2=\sigma_1^2\sim F_{n-1,m-1}$ | $F<F_{n-1,m-1}(1-\alpha/2)$ 或 $F>F_{n-1,m-1}(\alpha/2)$ || $\mu_1,\mu_2$ 未知 | $\sigma_2^2\le\sigma_1^2$ | $\sigma_2^2>\sigma_1^2$ | 同上 | $F>F_{n-1,m-1}(\alpha)$ || $\mu_1,\mu_2$ 未知 | $\sigma_2^2\ge\sigma_1^2$ | $\sigma_2^2<\sigma_1^2$ | 同上 | $F<F_{n-1,m-1}(1-\alpha)$ |
+
+**例 5.2.6** @187
+
+测得两批样本大小皆为 $6$ 的电子器材电阻的均值 $\bar X=0.14$、$\bar Y=0.139$，样本标准差分别为 $S_1=0.0026$、$S_2=0.0024$。假设这两批器材的电阻分别服从 $N(\mu_1,\sigma_1^2)$、$N(\mu_2,\sigma_2^2)$，均值方差皆未知且两组样本独立，问这两批电子器材的电阻是否相同（$\alpha=0.05$）？
+
+结论：先检验两总体方差是否相同，接受 $\sigma_1^2=\sigma_2^2$ 后再作两样本 $t$ 检验，认为两批电子器材的电阻值相同。
 
 #### 5.2.5 极限分布为正态分布的检验 @188
 
-#### Behrens–Fisher 问题的近似检验
+本段讨论 Behrens–Fisher 问题的大样本检验，附带给出这一问题的一个小样本检验的近似方法，同时也讨论二项分布和 Poisson 分布参数的大样本检验问题。
 
-两个正态总体方差未知且不相等时，比较均值差 $\mu_2-\mu_1=\mu_0$ 可用近似 $t$ 检验。令$$ T=\frac{\bar Y-\bar X-\mu_0}{\sqrt{S_1^2/m+S_2^2/n}},\qquad \nu=\frac{(S_1^2/m+S_2^2/n)^2}{S_1^4/[m^2(m-1)]+S_2^4/[n^2(n-1)]}. $$在近似方法下，$T$ 服从自由度约为 $\nu$ 的 $t$ 分布；样本量较大时也可使用标准正态近似。
+#### 1 . Behrens–Fisher 检验问题的近似方法 @188
 
-#### 二项分布与 Poisson 分布参数的大样本检验
+**构造 (Behrens–Fisher 问题的大样本方法)** @189
 
-若 $X_i$ 为 Bernoulli 样本，$T=\sum_i X_i$，检验 $p=p_0$ 时可用$$ U=\frac{T-np_0}{\sqrt{np_0(1-p_0)}}\ \dot\sim\ N(0,1). $$若样本来自 Poisson$(\lambda)$，$T=\sum_iX_i$，检验 $\lambda=\lambda_0$ 时可用$$ U_0=\frac{T-n\lambda_0}{\sqrt{n\lambda_0}}\ \dot\sim\ N(0,1). $$据标准正态分位数可构造双侧或单侧近似拒绝域。
+设 $X_1,\cdots,X_m$ 是从正态总体 $N(\mu_1,\sigma_1^2)$ 中抽取的简单随机样本，$Y_1,\cdots,Y_n$ 是正态总体 $N(\mu_2,\sigma_2^2)$ 中抽取的简单随机样本，且两样本独立。考虑 $\mu_2-\mu_1$ 的下列三类检验问题：$$ \begin{aligned} \text{(a)}\quad & H_0:\mu_2-\mu_1=\mu_0\ \leftrightarrow\ H_1:\mu_2-\mu_1\ne\mu_0,\\ \text{(b)}\quad & H_0':\mu_2-\mu_1\le\mu_0\ \leftrightarrow\ H_1':\mu_2-\mu_1>\mu_0,\\ \text{(c)}\quad & H_0'':\mu_2-\mu_1\ge\mu_0\ \leftrightarrow\ H_1'':\mu_2-\mu_1<\mu_0, \end{aligned} $$其中 $\mu_0$ 和检验水平 $\alpha$ 给定。上述检验问题的特例情形有：① $\sigma_1^2$ 和 $\sigma_2^2$ 已知；② $\sigma_1^2=\sigma_2^2=\sigma^2$ 未知；③ 成对比较问题（$m=n$）。这三种情形已在 5.2.3 节中解决。$\sigma_1^2$ 和 $\sigma_2^2$ 未知且不相等时的检验问题称为 Behrens–Fisher 问题。
 
-#### 两个二项总体成功概率之差
+记 $S_1^2$ 和 $S_2^2$ 分别为两组样本的样本方差，如式 (5.2.13) 所示。当 $\sigma_1^2$ 和 $\sigma_2^2$ 未知但 $m,n$ 充分大时，用 $S_1^2$ 和 $S_2^2$ 代替 $\sigma_1^2$ 和 $\sigma_2^2$，由引理 2.5.1，当 $m,n\to\infty$ 时有$$ U^*=\frac{\bar Y-\bar X-\mu_0}{\sqrt{S_1^2/m+S_2^2/n}}\overset{\mathcal L}{\longrightarrow}N(0,1).\tag{5.2.18} $$取 $U^*$ 作为检验统计量，用与 5.2.1 小节完全类似的方法得到检验问题 (a)–(c) 的下列否定域，但此处检验水平不是精确为 $\alpha$，而是近似为 $\alpha$：$$ \begin{aligned} D_a&=\left\{(\boldsymbol X,\boldsymbol Y):|U^*|>u_{\alpha/2}\right\};\\ D_b&=\left\{(\boldsymbol X,\boldsymbol Y):U^*>u_\alpha\right\};\\ D_c&=\left\{(\boldsymbol X,\boldsymbol Y):U^*<-u_\alpha\right\}. \end{aligned}\tag{5.2.19} $$
 
-对独立的二项样本 $X_1,\ldots,X_m$ 和 $Y_1,\ldots,Y_n$，检验 $p_2-p_1=0$ 时，在原假设下用合并估计$$ \hat p=\frac{\sum_{i=1}^mX_i+\sum_{j=1}^nY_j}{m+n} $$标准化两样本比例差：$$ \widetilde U=\frac{\bar Y-\bar X}{\sqrt{\hat p(1-\hat p)(1/m+1/n)}}\ \dot\sim\ N(0,1). $$样本量较大时，可按 $\widetilde U$ 的双侧或单侧临界域进行近似检验。
+**构造 (Behrens–Fisher 问题的 $t$ 近似解法)** @189
+
+本条原书标星号，属选读内容。
+
+当 $\sigma_1^2$ 和 $\sigma_2^2$ 未知，但 $m,n$ 不都是充分大时，可用基于 $t$ 分布的近似解法。在 4.2 节 Behrens–Fisher 区间估计问题中已说明$$ \frac{\bar Y-\bar X-(\mu_2-\mu_1)}{\sqrt{S_1^2/m+S_2^2/n}} $$近似服从自由度为 $r$ 的 $t$ 分布，其中$$ r=S_*^4\Big/\left[\frac{S_1^4}{m^2(m-1)}+\frac{S_2^4}{n^2(n-1)}\right],\qquad S_*^2=\frac{S_1^2}{m}+\frac{S_2^2}{n}. $$当 $\mu_2-\mu_1=\mu_0$ 时，近似地有$$ T_*=\frac{\bar Y-\bar X-\mu_0}{\sqrt{S_1^2/m+S_2^2/n}}\sim t_r,\tag{5.2.20} $$即 $T_*$ 近似服从自由度为 $r$ 的 $t$ 分布。取 $T_*$ 作为检验统计量，类似于 5.2.1 节一样本 $t$ 检验法，得到检验问题 (a)–(c) 的检验水平近似为 $\alpha$ 的否定域：$$ \begin{aligned} D_a&=\left\{(\boldsymbol X,\boldsymbol Y):|T_*|>t_r(\alpha/2)\right\};\\ D_b&=\left\{(\boldsymbol X,\boldsymbol Y):T_*>t_r(\alpha)\right\};\\ D_c&=\left\{(\boldsymbol X,\boldsymbol Y):T_*<-t_r(\alpha)\right\}. \end{aligned}\tag{5.2.21} $$
+
+**例 5.2.7** @189
+
+在例 5.2.4 中假定正常成年男女红细胞数皆服从正态分布，数据作如下修改：不假定两组样本方差相等，正常男女红细胞的样本平均数不变，样本标准差改为 $S_1=54.80$ 万/mm$^3$，$S_2=39.20$ 万/mm$^3$，要求检验正常成年人红细胞数是否与性别有关，取 $\alpha=0.02$。
+
+结论：否定 $H_0$，即认为正常成年人红细胞数与性别有关。
+
+**例 5.2.8** @190
+
+本例原书标星号，属选读内容。
+
+分别抽取甲种矿石的 $10$ 个样品和乙种矿石的 $5$ 个样品，测其含铁量（单位：\%），由数据算得$$ \text{甲矿石：}\ \bar X=\frac{1}{10}\sum_{i=1}^{10}X_i=16.01,\quad S_1^2=\frac{1}{9}\sum_{i=1}^{10}(X_i-\bar X)^2=10.80, $$$$ \text{乙矿石：}\ \bar Y=\frac{1}{5}\sum_{j=1}^{5}Y_j=18.98,\quad S_2^2=\frac{1}{4}\sum_{i=1}^{5}(Y_i-\bar Y)^2=0.27. $$在显著性水平 $\alpha=0.01$ 下，求检验问题：甲矿石含铁量不低于乙矿石的含铁量。
+
+结论：否定 $H_0$，即认为甲矿石含铁量低于乙矿石。
+
+#### 2 . 二项分布参数的大样本检验 @191
+
+**构造 (二项分布参数的单样本检验)** @191
+
+设 $X_1,\cdots,X_n$ i.i.d. $\sim b(1,p)$，则 $T=\sum_{i=1}^nX_i\sim b(n,p)$，考虑检验问题$$ H_0:p=p_0\ \leftrightarrow\ H_1:p\ne p_0,\tag{5.2.22} $$其中 $p_0$ 和检验水平 $\alpha$ 给定。由独立同分布场合的中心极限定理，$(T-np)/\sqrt{np(1-p)}\overset{\mathcal L}{\longrightarrow}N(0,1)$（$n\to\infty$），故当 $H_0$ 成立即 $p=p_0$ 时$$ U=\frac{T-np_0}{\sqrt{np_0(1-p_0)}}\overset{\mathcal L}{\longrightarrow}N(0,1),\qquad n\to\infty. $$取 $U$ 为检验统计量。当 $n$ 较大时 $U$ 近似服从 $N(0,1)$ 分布，检验问题 (5.2.22) 的水平近似为 $\alpha$ 的否定域为$$ D_1=\left\{(X_1,\cdots,X_n):|U|>u_{\alpha/2}\right\}. $$类似可得 $p$ 的两个单边检验问题及水平近似为 $\alpha$ 的否定域：$$ H_0':p\le p_0\ \leftrightarrow\ H_1':p>p_0,\qquad D_2=\left\{(X_1,\cdots,X_n):U>u_\alpha\right\}; $$$$ H_0'':p\ge p_0\ \leftrightarrow\ H_1'':p<p_0,\qquad D_3=\left\{(X_1,\cdots,X_n):U<-u_\alpha\right\}. $$
+
+#### 3 . Poisson 分布参数的大样本检验 @191
+
+**构造 (Poisson 分布参数的检验)** @191
+
+设 $X_1,\cdots,X_n$ 为自 Poisson 总体 $P(\lambda)$ 中抽取的随机样本，考虑检验问题$$ H_0:\lambda=\lambda_0\ \leftrightarrow\ H_1:\lambda\ne\lambda_0,\tag{5.2.23} $$其中 $\lambda_0$ 和检验水平 $\alpha$ 给定。由于 $T=\sum_{i=1}^nX_i$ 服从参数为 $n\lambda$ 的 Poisson 分布 $P(n\lambda)$，由中心极限定理，$(T-n\lambda)/\sqrt{n\lambda}\overset{\mathcal L}{\longrightarrow}N(0,1)$（$n\to\infty$）。因此当 $H_0$ 成立即 $\lambda=\lambda_0$ 时有$$ U_0=\frac{T-n\lambda_0}{\sqrt{n\lambda_0}}\overset{\mathcal L}{\longrightarrow}N(0,1),\qquad n\to\infty. $$取 $U_0$ 作为检验统计量。当 $n$ 较大时 $U_0$ 近似服从 $N(0,1)$ 分布，由 $U$ 检验法可知检验问题 (5.2.23) 的水平近似为 $\alpha$ 的否定域为$$ D_1=\left\{(X_1,\cdots,X_n):|U_0|>u_{\alpha/2}\right\}. $$类似可得 $\lambda$ 的两个单边检验问题及水平近似为 $\alpha$ 的否定域：$$ H_0':\lambda\le\lambda_0\ \leftrightarrow\ H_1':\lambda>\lambda_0,\qquad D_2=\left\{(X_1,\cdots,X_n):U_0>u_\alpha\right\}; $$$$ H_0'':\lambda\ge\lambda_0\ \leftrightarrow\ H_1'':\lambda<\lambda_0,\qquad D_2=\left\{(X_1,\cdots,X_n):U_0<-u_\alpha\right\}. $$
+
+#### 4 . 两样本检验问题 @192
+
+**构造 (两个二项总体的比较检验)** @192
+
+设 $X_1,\cdots,X_m$ i.i.d. $\sim b(1,p_1)$，$Y_1,\cdots,Y_n$ i.i.d. $\sim b(1,p_2)$，且样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 独立。求检验问题$$ H_0:p_2-p_1=0\ \leftrightarrow\ H_1:p_2-p_1\ne0,\tag{5.2.24} $$检验水平 $\alpha$ 给定。记 $\bar X$ 和 $\bar Y$ 分别为两组样本的均值。由中心极限定理可知$$ \frac{\bar Y-\bar X-(p_2-p_1)}{\sqrt{p_1(1-p_1)/m+p_2(1-p_2)/n}}\overset{\mathcal L}{\longrightarrow}N(0,1),\qquad n,m\to\infty. $$当 $H_0$ 成立，即 $p_1=p_2=p$ 时，将 $p$ 用合样本估计，即取$$ \hat p=\frac{1}{m+n}\left(\sum_{i=1}^mX_i+\sum_{j=1}^nY_j\right). $$显然 $\hat p$ 为 $p$ 的相合估计，故由引理 2.5.1 可知，当 $m,n\to\infty$ 时有$$ \tilde U=\frac{\bar Y-\bar X}{\sqrt{\hat p(1-\hat p)}}\sqrt{\frac{mn}{m+n}}\overset{\mathcal L}{\longrightarrow}N(0,1). $$取 $\tilde U$ 为检验统计量。当 $m,n$ 都较大时 $\tilde U$ 近似服从 $N(0,1)$ 分布，由 $U$ 检验法得到双边检验问题 (5.2.24) 的检验水平近似为 $\alpha$ 的否定域为$$ D_1=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):|\tilde U|>u_{\alpha/2}\right\}. $$类似可得两个单边检验问题及水平近似为 $\alpha$ 的否定域：$$ H_0':p_2\le p_1\ \leftrightarrow\ H_1':p_2>p_1,\qquad D_2=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):\tilde U>u_\alpha\right\}; $$$$ H_0'':p_2\ge p_1\ \leftrightarrow\ H_1'':p_2<p_1,\qquad D_3=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):\tilde U<-u_\alpha\right\}. $$Poisson 分布的两样本检验问题可用类似方法讨论，检验统计量的选取和检验否定域的形式留给读者作为练习。
 
 ### 5.3 似然比检验（p193–201）
 
 #### 5.3.1 似然比检验的定义 @193
 
-设样本 $X$ 的似然函数为 $L(\theta;x)$，检验$$ H_0:\theta\in\Theta_0\qquad\text{对}\qquad H_1:\theta\in\Theta_1, $$其中 $\Theta_0$ 与 $\Theta_1$ 为参数空间的互斥子集。广义似然比统计量定义为$$ \lambda(x)=\frac{\sup_{\theta\in\Theta}L(\theta;x)} {\sup_{\theta\in\Theta_0}L(\theta;x)}. $$分子是在整个参数空间上的最大似然，分母是在原假设限制下的最大似然，故 $\lambda(x)\ge1$。$\lambda(x)$ 越大，表示原假设下数据的拟合相对于无约束模型越差，因此似然比检验在 $\lambda(x)$ 较大时拒绝原假设。
+似然比检验对分布族的形式没有特殊要求，适用面广。
 
-检验水平为 $\alpha$ 时，临界值 $c$ 按$$ P_{\theta}\{\lambda(X)>c\}\le\alpha,\qquad \theta\in\Theta_0 $$确定；若边界处概率不能恰好达到 $\alpha$，可在边界随机化或采用不超过 $\alpha$ 的检验。检验函数在 $\lambda(x)>c$ 时拒绝 $H_0$，在 $\lambda(x)<c$ 时不拒绝，并可在等号处随机化。
+设分布族 $\{f(x,\theta),\theta\in\Theta\}$，$\Theta$ 为参数空间。令 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自上述分布族中抽取的简单随机样本，$f(x,\theta)$ 为样本的概率函数。在有了样本 $x$ 之后，将 $f(x,\theta)$ 视为 $\theta$ 的函数，称为**似然函数**。
+
+考虑检验问题 $H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1$（式 (5.1.1)）。由于假设检验要在"$\theta\in\Theta_0$ 与 $\theta\in\Theta_1$"这两者中选一，自然考虑以下两个量：$$ L_{\Theta_0}(x)=\sup_{\theta\in\Theta_0}f(x,\theta),\qquad L_{\Theta_1}(x)=\sup_{\theta\in\Theta_1}f(x,\theta). $$若比值 $L_{\Theta_1}(x)/L_{\Theta_0}(x)$ 较大，说明真参数在 $\Theta_1$ 内的"似然性"较大，因而倾向于否定 $H_0$；反之，若此比值较小，则倾向于接受 $H_0$。记$$ \lambda(x)=\frac{L_\Theta(x)}{L_{\Theta_0}(x)},\qquad L_\Theta(x)=\sup_{\theta\in\Theta}f(x,\theta). $$由于 $\lambda(x)$ 与 $L_{\Theta_1}(x)/L_{\Theta_0}(x)$ 同增或同减，可用 $\lambda(x)$ 代替比值 $L_{\Theta_1}(x)/L_{\Theta_0}(x)$；这样做的好处是 $L_\Theta(x)$ 的计算比 $L_{\Theta_1}(x)$ 容易。
+
+**定义 5.3.1** @193
+
+设样本 $\boldsymbol X$ 有概率函数 $f(x,\theta)$，$\theta\in\Theta$，而 $\Theta_0$ 为参数空间 $\Theta$ 的真子集。考虑式 (5.1.1) 的检验问题，则统计量$$ \lambda(\boldsymbol x)=\frac{\sup\limits_{\theta\in\Theta}f(\boldsymbol x,\theta)} {\sup\limits_{\theta\in\Theta_0}f(\boldsymbol x,\theta)} \tag{5.3.1} $$称为关于该检验问题的**似然比**。而由$$ \varphi(\boldsymbol x)= \begin{cases} 1, & \lambda(\boldsymbol x)>c,\\ r, & \lambda(\boldsymbol x)=c,\\ 0, & \lambda(\boldsymbol x)<c, \end{cases} \tag{5.3.2} $$定义的检验函数称为检验问题 (5.1.1) 的一个**似然比检验**（likelihood ratio test），其中 $c$、$r$（$0\le r\le1$）为待定常数；有些文献中也称其为广义似然比检验。
+
+若样本分布为连续分布，则在式 (5.3.2) 中令 $r=0$，即 $\lambda(\boldsymbol x)>c$ 时取 $1$，$\lambda(\boldsymbol x)\le c$ 时取 $0$。常数 $c$ 和 $r$ 的选择要使检验具有给定的水平 $\alpha$。
+
+**构造 (求似然比检验的步骤)** @194
+
+求似然比检验的步骤：
+
+(1) 求似然函数 $f(x,\theta)$，并明确参数空间 $\Theta$ 和 $\Theta_0$ 是什么；
+
+(2) 算出 $L_\Theta(\boldsymbol x)=\sup\limits_{\theta\in\Theta}f(\boldsymbol x,\theta)$ 和 $L_{\Theta_0}(\boldsymbol x)=\sup\limits_{\theta\in\Theta_0}f(\boldsymbol x,\theta)$；
+
+(3) 求出 $\lambda(\boldsymbol x)$ 或与其等价的统计量的分布；
+
+(4) 确定 $c$ 和 $r$，使式 (5.3.2) 具有给定的检验水平 $\alpha$。
+
+其中最关键的是第 (3) 步。
+
+**推论 (似然比的单调变换与否定域的等价)** @194
+
+若 $\lambda(\boldsymbol x)=g(T(\boldsymbol x))$ 为 $T(\boldsymbol x)$ 的单调上升（或下降）函数，则检验式 (5.3.2) 等价于$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T(\boldsymbol x)>c',\\ r, & T(\boldsymbol x)=c',\\ 0, & T(\boldsymbol x)<c', \end{cases} $$其中 $c'$ 为常数；若 $\lambda(\boldsymbol x)$ 为 $T(\boldsymbol x)$ 的单调下降函数，则将上式中的不等式反向。因此，代替求 $\lambda(\boldsymbol X)$ 的分布，只要求出 $T(\boldsymbol X)$ 的分布即可。
 
 #### 5.3.2 若干例子 @194
 
-在简单假设对简单假设的情形，似然比检验与 Neyman–Pearson 引理给出的最优检验一致。复合假设下，需分别在原假设参数集和全参数空间求最大似然，再比较二者之比。许多常见参数检验都可写成似然比检验。
+**例 5.3.1** @194
 
-**注 (正态总体均值)** @198
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态分布族 $\{N(\mu,\sigma^2):-\infty<\mu<+\infty,\ \sigma^2>0\}$ 中抽取的随机样本，求检验问题$$ H_0:\mu=\mu_0\leftrightarrow H_1:\mu\ne\mu_0 \tag{5.3.3} $$的水平为 $\alpha$ 的似然比检验。
 
-对正态总体均值的单侧检验，在方差已知或未知的相应模型下，似然比统计量可化为样本均值或 $t$ 统计量的单调函数，从而得到均值检验的临界域。检验方向决定统计量取上尾或下尾。
+结论：记$$ T=\frac{\sqrt n(\bar X-\mu_0)}{S},\qquad S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2, $$则 $\lambda(\boldsymbol x)$ 是 $|T|$ 的严格增函数，否定域为 $D=\{\boldsymbol X:|T|>t_{n-1}(\alpha/2)\}$，即$$ \varphi(\boldsymbol x)= \begin{cases} 1, & |T|>t_{n-1}(\alpha/2),\\ 0, & |T|\le t_{n-1}(\alpha/2). \end{cases} $$这与 5.2 节中用直观方法求得的检验结果一致。
 
-**注 (正态总体方差)** @195
+**例 5.3.2** @196
 
-设 $X_1,\ldots,X_n$ 来自 $N(\mu,\sigma^2)$，均值 $\mu$ 未知，检验 $H_0:\sigma^2=\sigma_0^2$ 对 $H_1:\sigma^2\ne\sigma_0^2$。在原假设下对 $\mu$ 取极大似然，在全参数空间下对 $\mu,\sigma^2$ 取极大似然，似然比可表示为样本离差平方和与 $\sigma_0^2$ 的函数；由此可转化为关于 $\chi^2$ 统计量的检验。
+样本同例 5.3.1，求检验问题$$ H_0:\mu\le\mu_0\leftrightarrow H_1:\mu>\mu_0 \tag{5.3.6} $$的水平为 $\alpha$ 的似然比检验。
 
-**注 (两个正态总体参数的比较)** @198
+结论：否定域为 $D=\{\boldsymbol X:T>t_{n-1}(\alpha)\}$，即 $T>t_{n-1}(\alpha)$ 时取 $1$，否则取 $0$；$H_0$ 成立时 $T\sim t_{n-1}$。检验的功效函数 $\beta_\varphi(\mu)$ 是 $\mu$ 的单调增函数，故当 $\mu\le\mu_0$ 时 $\beta_\varphi(\mu)\le\beta_\varphi(\mu_0)=\alpha$。
 
-对两个独立正态总体的均值或方差进行比较，也可构造受约束模型与无约束模型的似然比。通过代入相应极大似然估计，可将检验统计量化为熟悉的 $t$ 或 $F$ 统计量，并确定显著性水平下的拒绝域。
+**例 5.3.3** @197
 
-**注 (单调似然比与检验构造)** @200
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自正态总体 $N(\mu,\sigma^2)$ 中抽取的随机样本，考虑检验问题$$ H_0:\sigma^2=\sigma_0^2\leftrightarrow H_1:\sigma^2\ne\sigma_0^2 \tag{5.3.8} $$的水平为 $\alpha$ 的似然比检验，其中 $\sigma_0^2$ 和 $\alpha$ 给定。
 
-当似然比关于某个统计量具有单调性时，似然比检验的拒绝域常可简化为统计量的单侧临界域。对于一参数指数族，若密度具有$$ f(x,\theta)=c(\theta)\exp\{Q(\theta)T(x)\}h(x) $$的形式，则 $T(X)$ 常为充分统计量，且其分布随参数按单调似然比变化。这一性质是构造一致最优检验的重要依据。
+结论：似然比为$$ \lambda(\boldsymbol x)=\left(\frac{e}{n}\right)^{-n/2} \left[\frac{1}{\sigma_0^2}\sum_{i=1}^n(x_i-\bar x)^2\right]^{-n/2} \exp\left\{\frac{1}{2\sigma_0^2}\sum_{i=1}^n(x_i-\bar x)^2\right\}. $$检验的接受域为 $\bar D=\left\{\boldsymbol X:k_1\le\dfrac{1}{\sigma_0^2}\sum\limits_{i=1}^n(X_i-\bar X)^2\le k_2\right\}$，其中 $k_1$、$k_2$ 为方程组$$ \begin{cases} g(k_1)=g(k_2),\\ P(k_1\le\xi\le k_2\mid H_0)=1-\alpha \end{cases} \quad\Longleftrightarrow\quad \begin{cases} k_1^{n/2}e^{-k_1/2}=k_2^{n/2}e^{-k_2/2},\\ P(\xi<k_1\mid H_0)+P(\xi>k_2\mid H_0)=\alpha \end{cases} \tag{5.3.10} $$的解，其中 $g(\xi)=\xi^{-n/2}e^{\xi/2}$，$\xi=\dfrac{1}{\sigma_0^2}\sum\limits_{i=1}^n(X_i-\bar X)^2$，在 $H_0$ 成立时 $\xi\sim\chi^2_{n-1}$。该方程组的解不易得到，一般取等尾$$ P(\xi<k_1\mid H_0)=P(\xi>k_2\mid H_0)=\frac{\alpha}{2}, $$得 $k_1=\chi^2_{n-1}(1-\alpha/2)$，$k_2=\chi^2_{n-1}(\alpha/2)$，此时$$ \varphi(\boldsymbol x)= \begin{cases} 0, & \chi^2_{n-1}(1-\alpha/2)<\dfrac{1}{\sigma_0^2}\sum\limits_{i=1}^n(x_i-\bar x)^2<\chi^2_{n-1}(\alpha/2),\\[2mm] 1, & \text{其他}. \end{cases} $$这与 5.2 节中用直观方法求得的单个正态总体方差的检验结果一致。
 
-#### 5.3.3 似然比的渐近分布 @201
+**例 5.3.4** @198
 
-在正则条件下，设全参数空间维数为 $k$，原假设对应的参数子空间维数为 $s$。当原假设成立且样本量趋于无穷时，似然比统计量满足 Wilks 定理：$$ 2\log\lambda(X)\xrightarrow{\mathcal D}\chi^2_{k-s}. $$因此大样本下可用自由度 $k-s$ 的卡方分布确定似然比检验的临界值。若原假设包含边界参数或模型不满足正则条件，不能直接套用该结论。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自均匀分布总体 $U(0,\theta)$ 中抽取的随机样本，求检验问题$$ H_0:\theta\le\theta_0\leftrightarrow H_1:\theta>\theta_0 \tag{5.3.11} $$的水平为 $\alpha$ 的似然比检验，其中 $\alpha$ 和 $\theta_0$ 给定。
+
+结论：否定域为$$ D=\left\{\boldsymbol X:X_{(n)}>\theta_0\sqrt[n]{1-\alpha}\right\}, $$即 $X_{(n)}>\theta_0\sqrt[n]{1-\alpha}$ 时取 $1$，否则取 $0$，其中 $X_{(n)}=\max\{X_1,\cdots,X_n\}$。检验的功效函数为$$ \beta_\varphi(\theta)=1-(1-\alpha)\left(\frac{\theta_0}{\theta}\right)^n,\qquad \theta>\theta_0, $$它是 $\theta$ 的单调增函数，故当 $\theta\le\theta_0$ 时 $\beta_\varphi(\theta)\le\beta_\varphi(\theta_0)=\alpha$。
+
+**注 5.3.1** @199
+
+为使检验水平等于 $\alpha$，将集合 $G=\{x=(x_1,\cdots,x_n):\lambda(x)=1\}$ 分为两部分：$G_1=\{x:c<x_{(n)}\le\theta_0\}$，$G_2=G-G_1$。则$$ G_1\cup\{x:\lambda(x)=\infty\}=\{x:x_{(n)}>c\} $$作为检验问题 (5.3.11) 的否定域是合理的。
+
+**例 5.3.5** @200
+
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 取自指数分布总体，其密度函数为$$ f(x,\lambda)=\frac{1}{\lambda}\exp\left\{-\frac{x}{\lambda}\right\}I_{(0,\infty)}(x). $$求检验问题$$ H_0:\lambda=\lambda_0\leftrightarrow H_1:\lambda\ne\lambda_0 \tag{5.3.12} $$的水平为 $\alpha$ 的似然比检验，其中 $\lambda_0$ 和 $\alpha$ 给定。
+
+结论：记 $T=\sum\limits_{i=1}^nX_i$，似然比为$$ \lambda(T)=\frac{L_\Theta(\boldsymbol x)}{L_{\Theta_0}(\boldsymbol x)} =\frac{n^n\lambda_0^n}{e^nT^n}\exp\{T/\lambda_0\}=c\,g(T), $$其中 $c=(n\lambda_0/e)^n$，$g(T)=T^{-n}e^{T/\lambda_0}$；当 $T\to0$ 与 $T\to\infty$ 时均有 $g(T)\to\infty$。否定域为 $T<k_1$ 或 $T>k_2$，其中$$ k_1=\frac{\lambda_0}{2}\chi^2_{2n}\left(1-\frac{\alpha}{2}\right),\qquad k_2=\frac{\lambda_0}{2}\chi^2_{2n}\left(\frac{\alpha}{2}\right), $$即$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T<k_1\ \text{或}\ T>k_2,\\ 0, & \text{其他}. \end{cases} $$
+
+#### *5.3.3 似然比的渐近分布 @201
+
+在定义 5.3.1 中，为确定式 (5.3.2) 中的 $c$ 和 $r$，需要知道似然比 $\lambda(\boldsymbol X)$ 在零假设成立时的分布。在简单的例子中，似然比的精确分布可以求得；但在许多情况下，似然比形状复杂，精确分布无法求得。Wilks（1938）证明：当 $n\to\infty$ 时，在零假设成立之下，似然比有一个简单的极限分布，可利用它的极限分布近似确定式 (5.3.2) 中的 $c$ 和 $r$。
+
+Wilks 定理的确切陈述需要关于总体概率分布的一组假定。其中至关重要的一点是：参数空间 $\Theta$ 的维数要高于零假设成立时 $\Theta_0$ 的维数。例如在 $N(\mu,\sigma^2)$ 中检验 $H_0:\mu=\mu_0\leftrightarrow H_1:\mu\ne\mu_0$ 时，$$ \Theta=\{(\mu,\sigma^2):-\infty<\mu<+\infty,\ \sigma^2>0\} $$的维数为 $2$；而 $\Theta_0=\{(\mu,\sigma^2):\mu=\mu_0,\ \sigma^2>0\}$ 是 $\Theta$ 中的一条直线，维数为 $1$。
+
+**定理 5.3.1** @201
+
+设 $\Theta$ 的维数为 $k$，$\Theta_0$ 的维数为 $s$。若 $k-s=t>0$，且样本的概率分布满足一定的正则条件，则对检验问题 (5.1.1)，在零假设 $H_0$ 成立之下，当样本大小 $n\to\infty$ 时有$$ 2\log\lambda(\boldsymbol X)\xrightarrow{\mathscr{L}}\chi_t^2. $$
+
+**注 (Wilks 定理的适用说明)** @201
+
+零假设 $\Theta_0$ 中可以包含不止一个点。这时定理 5.3.1 的含义是：不论真参数落在 $\Theta_0$ 中何处，$2\log\lambda(\boldsymbol X)$ 的极限分布总是自由度为 $t$ 的 $\chi^2$ 分布。
+
+**例 5.3.6** @201
+
+设样本 $\boldsymbol X_i=(X_{i1},\cdots,X_{in_i})$，$i=1,\cdots,m$，为自正态总体 $N(\mu_i,\sigma_i^2)$ 中抽取的简单样本，且全部样本独立。要检验假设$$ H_0:\sigma_1^2=\cdots=\sigma_m^2 \leftrightarrow H_1:\sigma_1^2,\cdots,\sigma_m^2\ \text{不完全相同}. $$
+
+结论：记$$ \bar X_i=\frac{1}{n_i}\sum_{j=1}^{n_i}X_{ij},\qquad S_i^2=\frac{1}{n_i}\sum_{j=1}^{n_i}(X_{ij}-\bar X_i)^2,\qquad S^2=\frac{1}{n}\sum_{i=1}^m n_iS_i^2,\qquad n=\sum_{i=1}^m n_i, \tag{5.3.13} $$则似然比 $\lambda=S^n\Big/\prod\limits_{i=1}^mS_i^{n_i}$。令$$ Y_n\equiv2\log\lambda(\boldsymbol x_1,\cdots,\boldsymbol x_m) =n\log S^2-\sum_{i=1}^m n_i\log s_i^2 . $$由定理 5.3.1 可知，当 $H_0$ 成立且 $\min\{n_1,n_2,\cdots,n_m\}\to\infty$ 时，$$ Y_n\xrightarrow{\mathscr{L}}\chi_t^2=\chi_{m-1}^2, $$其中 $t=k-s=2m-(m+1)=m-1$。由此得到大样本检验有水平近似为 $\alpha$ 的否定域$$ D=\{(\boldsymbol X_1,\cdots,\boldsymbol X_m):Y_n>\chi_{m-1}^2(\alpha)\}. $$
 
 ### 5.4 一致最优检验与无偏检验（p202–216）
 
-#### 5.4.1 一致最优检验 @202
+本节原书标星号，属选读内容。
 
-设检验问题为 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_1$，检验函数为 $\varphi(X)$，其功效函数为$$ \beta_\varphi(\theta)=E_\theta[\varphi(X)]. $$若检验在 $\Theta_0$ 上的水平不超过 $\alpha$，且对每个 $\theta\in\Theta_1$，功效函数不小于任何其他水平为 $\alpha$ 的检验，则称其为水平 $\alpha$ 的一致最优检验（UMPT）。
+#### 5.4.1 引言及定义 @202
 
-由 Neyman–Pearson 引理，简单假设对简单假设的似然比检验具有最优性。复合假设下，若存在适当的统计量 $T(X)$，使似然比关于参数具有单调性，则可得到对一侧备择一致最优的检验。具有单调似然比的单参数指数族是该方法的重要应用。
+设分布族 $\{f(x,\theta),\theta\in\Theta\}$，其中 $\Theta$ 为参数空间。样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从上述分布族中抽取的简单随机样本。参数 $\theta$ 的假设检验问题可以表示成如下的一般形式：$$ H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1, \tag{5.4.1} $$其中 $\Theta_0$ 为参数空间 $\Theta$ 的非空真子集，$\Theta_1=\Theta-\Theta_0$。
 
-**注 (一致最优检验的构造)** @202
+对检验问题 (5.4.1) 可用几种不同的方法去检验，这就产生不同检验的比较问题，以及在一定准则下寻求"最优"检验的问题。下面先给出一致最优检验的定义。
 
-若检验函数 $\varphi$ 在原假设下水平为 $\alpha$，且对每个备择参数值 $\theta_1\in\Theta_1$ 都是相应简单假设检验的最优检验，则 $\varphi$ 为一致最优检验。
+**定义 5.4.1** @203
 
-**注 (单参数指数族的一致最优检验)** @204
+设有检验问题 (5.4.1)，令 $0<\alpha<1$，记 $\Phi_\alpha$ 为式 (5.4.1) 的一切水平为 $\alpha$ 的检验的集合。若 $\varphi\in\Phi_\alpha$，且对任何检验 $\varphi_1\in\Phi_\alpha$，有$$ \beta_\varphi(\theta)\ge\beta_{\varphi_1}(\theta),\qquad \theta\in\Theta_1, \tag{5.4.2} $$则称 $\varphi$ 为式 (5.4.1) 的一个水平为 $\alpha$ 的**一致最优检验**（uniformly most powerful test，UMPT）。
 
-若总体密度可写为单参数指数族形式$$ f(x,\theta)=c(\theta)\exp\{Q(\theta)T(x)\}h(x), $$且 $Q(\theta)$ 为参数的严格单调函数，则对一侧假设，似然比检验可由统计量 $T(X)$ 的单侧临界域表示；必要时在边界点随机化，使检验水平恰为 $\alpha$。
+当 $\varphi$ 为水平 $\alpha$ 的 UMPT 时，它在限制第一类错误概率不超过 $\alpha$ 的条件下，使犯第二类错误的概率达到最小。
 
-由此可构造常见分布参数的一侧检验，例如二项分布成功概率、Poisson 均值及正态总体均值等。统计量取较大值还是较小值作为拒绝域，取决于 $Q(\theta)$ 的单调方向及备择假设方向。
+**注 (UMPT 存在的困难)** @203
 
-**注 (无偏检验)** @216
+UMPT 的存在一般是例外而不常见的。理由如下：若 $\Theta_1$ 包含不止一个点，当在其中取两个不同点 $\theta_1$ 和 $\theta_2$ 时，为使 $\beta_\varphi(\theta_1)$ 达到最大的那种检验，不见得同时也能使 $\beta_\varphi(\theta_2)$ 达到最大。在 $\Theta_0$ 和 $\Theta_1$ 都只包含一个点时，一般说来 UMPT 存在，这就是 Neyman-Pearson 引理的内容。
 
-对复合原假设和复合备择假设，水平约束本身并不能避免检验对某些备择参数值缺乏区分能力。若检验在原假设参数下的拒绝概率不超过 $\alpha$，而在备择参数下的功效至少为 $\alpha$，则称其为无偏检验。
+#### 5.4.2 Neyman-Pearson 引理 @203
 
-**定义 5.4.2 (无偏检验)** @216
+**定理 5.4.1 (NP 基本引理)** @203
 
-设检验问题为 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_1$。若检验函数 $\varphi$ 满足$$ \beta_\varphi(\theta_0)\le\alpha\le\beta_\varphi(\theta_1), \qquad \theta_0\in\Theta_0,\ \theta_1\in\Theta_1, $$则称 $\varphi$ 为水平 $\alpha$ 的无偏检验。
+设样本 $\boldsymbol X$ 的分布有概率函数 $f(x,\theta)$，参数 $\theta$ 只有两个可能的值 $\theta_0$ 和 $\theta_1$。考虑检验问题$$ H_0:\theta=\theta_0\leftrightarrow H_1:\theta=\theta_1, \tag{5.4.3} $$则对任给的 $0<\alpha<1$ 有：
 
-若在所有水平为 $\alpha$ 的无偏检验中，某检验对每个 $\theta_1\in\Theta_1$ 的功效均不小于其他检验，则称其为一致最优无偏检验（UMPU）。一致最优检验存在的情形有限；无偏性可作为扩大检验考虑范围时的限制条件。
+(1) 存在性。必存在一个检验函数 $\varphi(\boldsymbol x)$ 及非负常数 $c$ 和 $0\le r\le1$，满足$$ \varphi(\boldsymbol x)= \begin{cases} 1, & f(\boldsymbol x,\theta_1)/f(\boldsymbol x,\theta_0)>c,\\ r, & f(\boldsymbol x,\theta_1)/f(\boldsymbol x,\theta_0)=c,\\ 0, & f(\boldsymbol x,\theta_1)/f(\boldsymbol x,\theta_0)<c, \end{cases} \tag{5.4.4} $$$$ E_{\theta_0}[\varphi(\boldsymbol X)]=\alpha; \tag{5.4.5} $$
 
-**定义 5.4.3 (一致最优无偏检验)** @216
+(2) 一致最优性。任何满足式 (5.4.4) 和式 (5.4.5) 的检验 $\varphi(\boldsymbol x)$ 是检验问题 (5.4.3) 的 UMPT。
 
-设 $\mathcal A_\alpha$ 为检验问题的所有水平为 $\alpha$ 的无偏检验组成的类。若 $\varphi\in\mathcal A_\alpha$，且对任意 $\varphi_1\in\mathcal A_\alpha$ 都有$$ \beta_\varphi(\theta)\ge\beta_{\varphi_1}(\theta),\qquad \theta\in\Theta_1, $$则称 $\varphi$ 为水平 $\alpha$ 的一致最优无偏检验（UMPU）。
+**注 5.4.1** @204
+
+(1) 在定理 5.4.1 中，当样本分布为连续分布时，式 (5.4.4) 中的随机化是不必要的。这时取 $r=0$，即$$ \varphi(\boldsymbol x)= \begin{cases} 1, & f(\boldsymbol x,\theta_1)/f(\boldsymbol x,\theta_0)>c,\\ 0, & f(\boldsymbol x,\theta_1)/f(\boldsymbol x,\theta_0)\le c, \end{cases} $$其中 $c$ 由$$ E_{\theta_0}[\varphi(\boldsymbol X)] =P\left(f(\boldsymbol X,\theta_1)/f(\boldsymbol X,\theta_0)>c\mid H_0\right)=\alpha $$确定。
+
+(2) 从"似然性"的观点看，NP 基本引理是很清楚的：对每个样本 $\boldsymbol X$，$\theta_1$ 和 $\theta_0$ 的"似然度"分别为 $f(\boldsymbol X,\theta_1)$ 和 $f(\boldsymbol X,\theta_0)$。比值 $f(\boldsymbol X,\theta_1)/f(\boldsymbol X,\theta_0)$ 越大，就反映在得到样本 $\boldsymbol X$ 时，$\theta$ 越像 $\theta_1$ 而非 $\theta_0$，这样的样本 $\boldsymbol X$ 就越倾向于否定"$H_0:\theta=\theta_0$"的假设。
+
+下列命题由证明中的中间断言整理，原书未编号。
+
+**命题 ($f(\boldsymbol X,\theta_1)/f(\boldsymbol X,\theta_0)$ 的分布函数)** @204
+
+记随机变量 $f(\boldsymbol X,\theta_1)/f(\boldsymbol X,\theta_0)$ 的分布函数为$$ G(y)=P\left(\frac{f(\boldsymbol X,\theta_1)}{f(\boldsymbol X,\theta_0)}<y\right),\qquad -\infty<y<\infty . $$则 $G$ 单调、非降、左连续，且 $\lim\limits_{y\to-\infty}G(y)=0$，$\lim\limits_{y\to+\infty}G(y)=1$。由 $0<\alpha<1$ 与 $G$ 的单调性，必存在 $c$ 使$$ G(c)\le1-\alpha\le G(c+0). $$随机化常数 $r$ 按下列三种情形确定：若 $G(c)=1-\alpha$，取 $r=1$；若 $G(c+0)=1-\alpha$，取 $r=0$；若 $G(c)<1-\alpha<G(c+0)$，取$$ r=\frac{G(c+0)-(1-\alpha)}{G(c+0)-G(c)} . $$在三种情形下，由式 (5.4.4) 定义的 $\varphi(\boldsymbol x)$ 均满足 $E_{\theta_0}[\varphi(\boldsymbol X)]=\alpha$。
+
+**命题 (NP 检验的最优性不等式)** @205
+
+设 $\varphi$ 由式 (5.4.4) 和式 (5.4.5) 定义，$\varphi_1$ 为检验问题 (5.4.3) 的任一水平为 $\alpha$ 的检验。令$$ S^+=\{x:\varphi(x)>\varphi_1(x)\},\qquad S^-=\{x:\varphi(x)<\varphi_1(x)\}. $$在 $S^+$ 上有 $\varphi(x)>\varphi_1(x)\ge0$，故 $\varphi(x)>0$，由式 (5.4.4) 知此时 $f(x,\theta_1)/f(x,\theta_0)\ge c$，即$$ f(x,\theta_1)-cf(x,\theta_0)\ge0; $$在 $S^-$ 上有 $0\le\varphi(x)<\varphi_1(x)\le1$，故 $\varphi(x)<1$，由式 (5.4.4) 知此时 $f(x,\theta_1)/f(x,\theta_0)\le c$，即$$ f(x,\theta_1)-cf(x,\theta_0)\le0 . $$于是在 $S=S^+\cup S^-$ 上必有$$ (\varphi(x)-\varphi_1(x))(f(x,\theta_1)-cf(x,\theta_0))\ge0, $$积分得$$ \int_{\mathscr X}\varphi(x)f(x,\theta_1)\,dx-\int_{\mathscr X}\varphi_1(x)f(x,\theta_1)\,dx \ge c\left[\int_{\mathscr X}\varphi(x)f(x,\theta_0)\,dx-\int_{\mathscr X}\varphi_1(x)f(x,\theta_0)\,dx\right]. \tag{5.4.6} $$由式 (5.4.5) 知方括号内的值为 $\alpha-E_{\theta_0}[\varphi_1(\boldsymbol X)]\ge0$，故式 (5.4.6) 右端非负，从而左边非负，即$$ \beta_\varphi(\theta_1)\ge\beta_{\varphi_1}(\theta_1). $$
+
+**例 5.4.1** @206
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自正态总体 $N(\mu,1)$ 中抽取的随机样本，其中 $\mu$ 为未知参数。求检验问题$$ H_0:\mu=0\leftrightarrow H_1:\mu=\mu_1\quad(\mu_1>0) $$的水平为 $\alpha$ 的 UMPT，其中 $\mu_1$ 和 $\alpha$ 给定。
+
+结论：UMPT 的检验函数为$$ \varphi(\boldsymbol x)= \begin{cases} 1, & \bar x>u_\alpha/\sqrt n,\\ 0, & \bar x\le u_\alpha/\sqrt n, \end{cases} $$其中 $u_\alpha$ 为标准正态分布的上侧 $\alpha$ 分位数。$\varphi(\boldsymbol x)$ 与 $\mu_1$ 无关。
+
+**注 5.4.2** @206
+
+此例说明：在某些情况下，如果由 NP 引理得到的 UMPT 不依赖于对立假设的具体值，则可由此得到对立假设为复合假设，即 $H_0:\mu=0\leftrightarrow H_1':\mu>0$ 的水平为 $\alpha$ 的 UMPT。
+
+**例 5.4.2** @207
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从两点分布 $b(1,p)$ 中抽取的随机样本，其中 $p$ 为未知参数。求检验问题$$ H_0:p=p_0\leftrightarrow H_1:p=p_1\quad(p_1>p_0) $$的水平为 $\alpha$ 的 UMPT，其中 $p_0$、$p_1$ 和 $\alpha$ 给定。
+
+结论：记 $T(\boldsymbol x)=\sum\limits_{i=1}^nx_i$，检验函数为$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T(\boldsymbol x)>c,\\ r, & T(\boldsymbol x)=c,\\ 0, & T(\boldsymbol x)<c, \end{cases} $$其中 $c$ 由不等式$$ \alpha_1=\sum_{k=c+1}^n\binom nk p_0^k(1-p_0)^{n-k} \le\alpha\le\sum_{k=c}^n\binom nk p_0^k(1-p_0)^{n-k} $$确定，$r=\dfrac{\alpha-\alpha_1}{\binom{n}{c}p_0^c(1-p_0)^{n-c}}$。由于 $\varphi(\boldsymbol x)$ 与 $p_1$ 无关，故它也是检验问题 $H_0:p=p_0\leftrightarrow H_1':p>p_0$ 的水平为 $\alpha$ 的 UMPT。
+
+**注 5.4.3** @208
+
+关于随机化检验问题。本例中当出现 $T(\boldsymbol x)=\sum\limits_{i=1}^nx_i=c$ 时，先做一个具有成功率为 $r$ 的 Bernoulli 试验：若该试验成功，则否定 $H_0$；否则接受 $H_0$。例如 $r=1/2$ 时，可通过掷一枚均匀硬币，规定出现正面为成功。
+
+随机化检验分两步走：① 首先通过试验获得样本观察；② 有了样本后，当样本出现特殊值（如本例中 $\sum\limits_{i=1}^nx_i=c$）需随机化时再做一次试验，试验结果为 $A$ 或 $\bar A$，成功概率为 $P(A)=r$；若 $A$ 发生，则拒绝 $H_0$，否则接受 $H_0$。
+
+**例 5.4.3** @208
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是来自均匀分布 $U(0,\theta)$ 的随机样本，其中 $\theta>0$ 为未知参数。求检验问题$$ H_0:\theta=\theta_0\leftrightarrow H_1:\theta=\theta_1\quad(\theta_1>\theta_0>0) $$的水平为 $\alpha$ 的 UMPT。
+
+结论：检验函数为$$ \varphi(\boldsymbol x)= \begin{cases} 1, & x_{(n)}>\theta_0\sqrt[n]{1-\alpha},\\ 0, & x_{(n)}\le\theta_0\sqrt[n]{1-\alpha}. \end{cases} $$
+
+**注 5.4.4** @209
+
+由上面三个例子可见，UMPT 的检验函数 $\varphi(\boldsymbol x)$ 皆为充分统计量的函数。这一结论具有普遍意义：设随机变量 $X$ 的密度函数为 $f(x,\theta)$，$\theta\in\Theta$ 为未知参数，$\boldsymbol X=(X_1,\cdots,X_n)$ 为自总体 $X$ 中抽取的随机样本，$T=T(\boldsymbol X)$ 为 $\theta$ 的充分统计量，则由式 (5.4.4) 和式 (5.4.5) 定义的检验函数 $\varphi(\boldsymbol x)$ 是充分统计量 $T$ 的函数。其证明只需利用充分统计量的因子分解定理。
+
+#### 5.4.3 利用 NP 引理求一致最优检验 (UMPT) @209
+
+NP 引理的作用主要不在于求像检验问题 (5.4.3) 那样的 UMPT，因为实际应用中形如式 (5.4.3) 的检验问题并不常见；一般情形是零假设和对立假设都是复合的情形。NP 引理的主要作用在于它是求更复杂情形下 UMPT 的工具。
+
+**构造 (求 UMPT 的一般想法)** @209
+
+对一般的检验问题 (5.4.1)，即 $\Theta_0$ 和 $\Theta_1$ 皆为复合集的情形，求 UMPT 的一般想法是：在 $\Theta_0$ 中挑一个 $\theta_0$ 尽可能与 $\Theta_1$ 接近，再在 $\Theta_1$ 中挑一个 $\theta_1$，用 NP 引理作出如式 (5.4.4) 和式 (5.4.5) 的 UMPT $\varphi_{\theta_1}$。一般当 $\theta_1$ 在 $\Theta_1$ 中变动时，$\varphi_{\theta_1}$ 不随 $\theta_1$ 的变化而变化，即不论 $\theta_1$ 在 $\Theta_1$ 中如何变化，$\varphi_{\theta_1}=\varphi$ 与 $\theta_1$ 无关，则 $\varphi$ 也是 $H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1$ 的 UMPT。进一步，若能证明此检验对任何 $\theta\in\Theta_0$ 皆有检验水平 $\alpha$，则 $\varphi$ 也是该检验问题的水平为 $\alpha$ 的 UMPT。
+
+**注 (UMPT 存在的情形)** @209
+
+此法要行得通也不容易。只有在参数空间为一维欧氏空间 $R_1$ 或其子区间，而检验的假设是单边的，即$$ H_0:\theta\le\theta_0\leftrightarrow H_1:\theta>\theta_0 \quad\text{或}\quad H_0:\theta\ge\theta_0\leftrightarrow H_1:\theta<\theta_0, $$且对样本分布有一定要求时，上述方法才可行。特别当样本分布为指数族分布时，上述两类单边检验的 UMPT 是存在的。
+
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 的分布族为下列指数族：$$ f(x,\theta)=c(\theta)\exp\{Q(\theta)T(x)\}h(x), \tag{5.4.7} $$其中 $c(\theta)>0$ 和 $Q(\theta)$ 为 $\theta$ 的函数，$T(x)$ 和 $h(x)$ 为样本 $x$ 的函数。对如下单边检验问题：$$ H_0:\theta\le\theta_0\leftrightarrow H_1:\theta>\theta_0, \tag{5.4.8} $$有下列重要结论。
+
+**定理 5.4.2** @210
+
+设样本 $\boldsymbol X=(X_1,\cdots,X_n)$ 的分布为指数族 (5.4.7)，参数空间 $\Theta$ 为 $R_1=(-\infty,+\infty)$ 的一有限或无限区间，$\theta_0$ 为 $\Theta$ 的一个内点且 $Q(\theta)$ 为 $\theta$ 的严格增函数，则检验问题 (5.4.8) 的水平为 $\alpha$ 的 UMPT 存在（$0<\alpha<1$），且有形式$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T(\boldsymbol x)>c,\\ r, & T(\boldsymbol x)=c,\\ 0, & T(\boldsymbol x)<c, \end{cases} \tag{5.4.9} $$其中 $c$ 和 $r$（$0\le r\le1$）满足条件$$ E_{\theta_0}[\varphi(\boldsymbol X)] =P_{\theta_0}(T(\boldsymbol X)>c)+r\cdot P_{\theta_0}(T(\boldsymbol X)=c)=\alpha. \tag{5.4.10} $$
+
+下列命题由证明中的中间断言整理，原书未编号。
+
+**命题 (UMPT 功效函数的单调性)** @212
+
+在定理 5.4.2 的条件下，由式 (5.4.9) 和式 (5.4.10) 确定的检验 $\varphi$ 的功效函数 $\beta_\varphi(\theta)$ 是 $\theta$ 的非降函数，于是$$ \sup_{\theta\le\theta_0}\beta_\varphi(\theta)\le\beta_\varphi(\theta_0) =E_{\theta_0}[\varphi(\boldsymbol X)]=\alpha . $$证明中的关键一步是：对 $\theta'<\theta''$，比值 $f(x,\theta'')/f(x,\theta')$ 是 $T(x)$ 的严格增函数，故可取 $t_0$ 使该比值在 $T(x)=t_0$ 处等于 $1$；以 $\{T(x)>t_0\}$、$\{T(x)<t_0\}$、$\{T(x)=t_0\}$ 划分样本空间，并利用 $\varphi$ 只依赖于 $T$ 且为 $T$ 的非降函数，即得 $\beta_\varphi(\theta'')\ge\beta_\varphi(\theta')$。
+
+**注 5.4.5** @212
+
+(1) 在定理 5.4.2 中，若样本分布是连续分布，则 UMPT 不需要随机化，故检验问题 (5.4.8) 的水平为 $\alpha$ 的 UMPT 可通过在式 (5.4.9) 和式 (5.4.10) 中令 $r=0$ 获得。
+
+(2) 若在定理 5.4.2 的条件中改"$Q(\theta)$ 为 $\theta$ 的严格增函数"为"$Q(\theta)$ 为 $\theta$ 的严格降函数"，其余不变，则检验问题 (5.4.8) 的水平为 $\alpha$ 的 UMPT 需通过将式 (5.4.9) 和式 (5.4.10) 中的不等号反向（等号不变）而得到。
+
+**定理 5.4.3** @212
+
+若定理 5.4.2 的条件成立，则检验问题$$ H_0:\theta\ge\theta_0\leftrightarrow H_1:\theta<\theta_0 \tag{5.4.12} $$的水平为 $\alpha$ 的 UMPT 存在，且有形式$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T(\boldsymbol x)<c,\\ r, & T(\boldsymbol x)=c,\\ 0, & T(\boldsymbol x)>c, \end{cases} \tag{5.4.13} $$其中 $c$ 和 $r$（$0\le r\le1$）满足条件$$ E_{\theta_0}[\varphi(\boldsymbol X)] =P_{\theta_0}(T(\boldsymbol X)<c)+r\cdot P_{\theta_0}(T(\boldsymbol X)=c)=\alpha. \tag{5.4.14} $$
+
+**注 5.4.6** @212
+
+(1) 在定理 5.4.3 中若样本分布为连续分布，则 UMPT 不需要随机化，故检验问题 (5.4.12) 的水平为 $\alpha$ 的 UMPT 可通过在式 (5.4.13) 和式 (5.4.14) 中令 $r=0$ 获得。
+
+(2) 在定理 5.4.3 中，若改"$Q(\theta)$ 为 $\theta$ 的严格增函数"为"$Q(\theta)$ 为 $\theta$ 的严格降函数"，其余条件不变，则检验问题 (5.4.12) 的水平为 $\alpha$ 的 UMPT 需通过将式 (5.4.13) 和式 (5.4.14) 中的不等号反向（等号不变）而得到。
+
+**例 5.4.4** @212
+
+问题与例 5.4.1 相同，即设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自正态总体 $N(\theta,1)$ 中抽取的简单样本，求检验问题 $H_0:\theta\le\theta_0\leftrightarrow H_1:\theta>\theta_0$ 的 UMPT，其中 $\theta_0$ 和检验水平 $\alpha$ 给定。
+
+结论：UMPT 为$$ \varphi(\boldsymbol x)= \begin{cases} 1, & \bar x>\theta_0+u_\alpha/\sqrt n,\\ 0, & \bar x\le\theta_0+u_\alpha/\sqrt n. \end{cases} $$特别取 $\theta_0=0$ 就与例 5.4.1 中的检验问题相同，这是对例 5.4.1 的补充。
+
+**例 5.4.5** @213
+
+从一大批产品中抽取 $n$ 个检查其结果，得样本 $\boldsymbol X=(X_1,\cdots,X_n)$，其中 $X_i=1$ 若第 $i$ 个产品为废品，否则为 $0$，$i=1,\cdots,n$。求$$ H_0:p\le p_0\leftrightarrow H_1:p>p_0 $$的水平为 $\alpha$ 的 UMPT，其中 $p_0$ 和 $\alpha$ 给定。
+
+结论：令 $T=T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$ 为 $n$ 个产品中的废品数，则 $T\sim b(n,p)$。UMPT 取式 (5.4.9) 的形式，其中 $c$ 由$$ \alpha_1=\sum_{i=c+1}^n\binom nip_0^i(1-p_0)^{n-i} \le\alpha\le\sum_{i=c}^n\binom nip_0^i(1-p_0)^{n-i} $$决定，$r=\dfrac{\alpha-\alpha_1}{\binom{n}{c}p_0^c(1-p_0)^{n-c}}$。
+
+**例 5.4.6** @214
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自 Poisson 总体 $P(\lambda)$ 中抽取的随机样本，$\lambda>0$ 为未知参数。求$$ H_0:\lambda\le\lambda_0\leftrightarrow H_1:\lambda>\lambda_0 $$的水平为 $\alpha$ 的 UMPT，其中 $\lambda_0$ 和 $\alpha$ 给定。
+
+结论：UMPT 取式 (5.4.9) 的形式，其中 $c$ 由（注意检验统计量 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i\sim P(n\lambda)$）$$ \alpha_1=\sum_{k=c+1}^\infty\frac{(n\lambda_0)^ke^{-n\lambda_0}}{k!} \le\alpha\le\sum_{k=c}^\infty\frac{(n\lambda_0)^ke^{-n\lambda_0}}{k!} $$确定，$r=\dfrac{(\alpha-\alpha_1)c!}{(n\lambda_0)^ce^{-n\lambda_0}}$，则 $E_{\lambda_0}[\varphi(\boldsymbol X)]=\alpha$。
+
+**例 5.4.7** @215
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自指数分布总体 $\mathrm{Exp}(\lambda)$ 中抽取的随机样本，$\lambda>0$ 为未知参数。求$$ H_0:\lambda\le\lambda_0\leftrightarrow H_1:\lambda>\lambda_0 $$的水平为 $\alpha$ 的 UMPT，其中 $\lambda_0$ 和 $\alpha$ 给定。
+
+结论：$Q(\lambda)=-\lambda$ 为 $\lambda$ 的单调降函数，故 UMPT 为$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T(\boldsymbol x)<\dfrac{1}{2\lambda_0}\chi^2_{2n}(1-\alpha),\\[2mm] 0, & T(\boldsymbol x)\ge\dfrac{1}{2\lambda_0}\chi^2_{2n}(1-\alpha), \end{cases} $$其中 $T(\boldsymbol X)=\sum\limits_{i=1}^nX_i$，且 $2\lambda T(\boldsymbol X)\sim\chi^2_{2n}$。
+
+**例 5.4.8** @215
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为自正态总体 $N(0,\sigma^2)$ 中抽取的随机样本，$\sigma^2$ 为未知参数。求$$ H_0:\sigma^2\ge\sigma_0^2\leftrightarrow H_1:\sigma^2<\sigma_0^2 $$的水平为 $\alpha$ 的 UMPT，其中 $\sigma_0^2$ 和 $\alpha$ 给定。
+
+结论：$T(\boldsymbol X)=\sum\limits_{i=1}^nX_i^2$，$Q(\sigma^2)=-1/(2\sigma^2)$ 为 $\sigma^2$ 的严格增函数，故 UMPT 为$$ \varphi(\boldsymbol x)= \begin{cases} 1, & T(\boldsymbol x)<\sigma_0^2\chi^2_n(1-\alpha),\\ 0, & T(\boldsymbol x)\ge\sigma_0^2\chi^2_n(1-\alpha). \end{cases} $$
+
+#### 5.4.4 无偏检验 @216
+
+UMPT 存在的情形是很少的例外，作为一致最优检验的准则，它的作用有限。为了得到适用范围更广的检验准则，可先对所考虑的检验施加某种合理性限制，缩小所考虑的检验的范围，然后在缩小了的范围中找一致最优检验。基于这种想法引进无偏检验的概念。
+
+**定义 5.4.2** @216
+
+设 $\varphi$ 为检验问题 (5.4.1) 的一个检验。若其功效函数 $\beta_\varphi(\theta)$ 满足条件：对 $\forall\theta_0\in\Theta_0$ 有 $\beta_\varphi(\theta_0)\le\alpha$，对 $\forall\theta_1\in\Theta_1$ 有 $\beta_\varphi(\theta_1)\ge\alpha$，则称 $\varphi$ 为水平为 $\alpha$ 的**无偏检验**（unbiased test），或简称为无偏检验。
+
+无偏检验的直观意义：若 $\varphi$ 为 $H_0\leftrightarrow H_1$ 的无偏检验，则其犯第一类错误的概率不应超过不犯第二类错误的概率。
+
+**定义 5.4.3** @216
+
+记$$ \mathscr U_\alpha=\{\varphi:\varphi\ \text{为检验问题 (5.4.1) 的水平为}\ \alpha\ \text{的无偏检验}\}, $$即 $\mathscr U_\alpha$ 为一切水平为 $\alpha$ 的无偏检验的类。若 $\varphi\in\mathscr U_\alpha$ 且对任何 $\varphi_1\in\mathscr U_\alpha$，有$$ \beta_\varphi(\theta)\ge\beta_{\varphi_1}(\theta),\qquad \theta\in\Theta_1, $$则称 $\varphi$ 是式 (5.4.1) 的一个水平为 $\alpha$ 的**一致最优无偏检验**（uniformly most powerful unbiased test，UMPUT）。
+
+**注 5.4.7** @216
+
+任一 UMPT 必为 UMPUT。说明如下：记 UMPT $\varphi$ 的功效函数为 $\beta_\varphi(\theta)$。由 UMPT 的定义可知 $\beta_\varphi(\theta)\le\alpha$ 对一切 $\theta\in\Theta_0$；又显见 $\varphi^*\equiv\alpha$ 是水平为 $\alpha$ 的检验，由 UMPT 的定义可知 $\beta_\varphi(\theta)\ge\beta_{\varphi^*}(\theta)\equiv\alpha$ 对一切 $\theta\in\Theta_1$。可见$$ \beta_\varphi(\theta_1)\ge\alpha\ge\beta_\varphi(\theta_0),\qquad \forall\theta_0\in\Theta_0,\ \theta_1\in\Theta_1, $$故检验 $\varphi$ 是无偏的；又它是 UMPT，因此必为 UMPUT。
 
 ### 5.5 假设检验与区间估计（p217–224）
 
-假设检验与区间估计是参数统计推断的两种形式。对给定模型，置信区间可由检验的接受域反演得到；反过来，也可由置信区间构造检验。检验给出是否拒绝原假设的结论，区间估计还能显示参数可能取值的范围。
+假设检验与区间估计这两个统计推断的形式表面上看起来好像完全不同，而实际上两者之间有着非常密切的关系。由单参数假设检验问题的水平为 $\alpha$ 的双边检验和单边检验，可以分别得到该参数的置信系数为 $1-\alpha$ 的置信区间和置信限，反之亦然。
 
 #### 5.5.1 如何由假设检验得到置信区间 @217
 
-设 $X$ 是来自总体 $f(x,\theta)$ 的简单随机样本，考虑双边检验$$ H_0:\theta=\theta_0\quad\text{对}\quad H_1:\theta\ne\theta_0. $$若该检验的接受域为 $D(\theta_0)$，且对每个 $\theta_0$ 都是水平为 $\alpha$ 的检验，则$$ P_{\theta_0}\{X\in D(\theta_0)\}=1-\alpha. $$将接受域对 $\theta_0$ 反演，得到$$ C(x)=\{\theta_0:x\in D(\theta_0)\}. $$于是 $P_\theta\{\theta\in C(X)\}=1-\alpha$，$C(X)$ 是置信水平为 $1-\alpha$ 的置信区间（或置信集合）。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从总体 $\{f(x,\theta),\theta\in\Theta\}$ 中抽取的简单样本，目的是求参数 $\theta$ 的置信系数为 $1-\alpha$ 的置信区间。考虑双边检验问题$$ H_0:\theta=\theta_0\leftrightarrow H_1:\theta\ne\theta_0. $$求出此检验的水平为 $\alpha$ 的接受域 $\bar D$，则有$$ P(\bar D\mid H_0)=1-\alpha. \tag{5.5.1} $$解由 $\bar D$ 确定的不等式，得到如下不等式：$\hat\theta_1(\boldsymbol X)\leqslant\theta_0\leqslant\hat\theta_2(\boldsymbol X)$。由于式 (5.5.1) 是在条件"$H_0:\theta=\theta_0$"下成立，改 $\theta_0$ 为 $\theta$ 得 $\hat\theta_1(\boldsymbol X)\leqslant\theta\leqslant\hat\theta_2(\boldsymbol X)$，则 $[\hat\theta_1(\boldsymbol X),\hat\theta_2(\boldsymbol X)]$ 即为所求的置信系数为 $1-\alpha$ 的置信区间。
 
-例如，$X_1,\ldots,X_n$ 来自 $N(\mu,\sigma^2)$，$\sigma^2$ 未知。将单样本 $t$ 检验的接受域$$ \left\{\left|\frac{\sqrt n(\bar X-\mu_0)}{S}\right|\le t_{n-1}(\alpha/2)\right\} $$对 $\mu_0$ 反演，得到 $\mu$ 的置信区间$$ \left[\bar X-\frac{S}{\sqrt n}t_{n-1}(\alpha/2),\;\bar X+\frac{S}{\sqrt n}t_{n-1}(\alpha/2)\right]. $$同理，单侧检验的接受域反演后给出单侧置信限；两总体均值差等参数的置信区间，也可由相应的双样本检验反演得到。
+若要求 $\theta$ 的置信上、下限，就需要考虑单边检验$$ H_0'':\theta\geqslant\theta_0\leftrightarrow H_1'':\theta<\theta_0 $$或$$ H_0':\theta\leqslant\theta_0\leftrightarrow H_1':\theta>\theta_0 $$的检验问题。
+
+**例 5.5.1** @218
+
+设 $X_1,\cdots,X_n$ 为自正态总体 $N(\mu,\sigma^2)$ 抽取的随机样本，$\mu,\sigma^2$ 皆未知，要分别求 $\mu$ 和 $\sigma^2$ 的置信系数为 $1-\alpha$ 的置信区间和置信上、下限。
+
+对 $\mu$，由 5.2 节给出的检验的接受域反演，得 $\mu$ 的置信系数为 $1-\alpha$ 的置信区间$$ \left[\bar X-\frac{S}{\sqrt n}t_{n-1}(\alpha/2),\ \bar X+\frac{S}{\sqrt n}t_{n-1}(\alpha/2)\right], $$置信下限 $\bar X-St_{n-1}(\alpha)/\sqrt n$，置信上限 $\bar X+St_{n-1}(\alpha)/\sqrt n$。关于正态总体方差 $\sigma^2$ 的置信区间和置信上、下限，书中留给读者作为练习。
+
+**例 5.5.2** @219
+
+设 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 分别自正态总体 $N(\mu_1,\sigma^2)$ 和 $N(\mu_2,\sigma^2)$ 中抽取的简单随机样本，且样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 独立。令 $\mu=\mu_2-\mu_1$，求 $\mu$ 的置信系数为 $1-\alpha$ 的置信区间和置信上、下限。
+
+由 5.2 节两样本 $t$ 检验的接受域 $\bar D=\{(\boldsymbol X,\boldsymbol Y):|T_w|\leqslant t_{m+n-2}(\alpha/2)\}$ 反演，得 $\mu=\mu_2-\mu_1$ 的置信系数为 $1-\alpha$ 的置信区间$$ \left[\bar Y-\bar X-S_wt_{m+n-2}\left(\frac{\alpha}{2}\right)\sqrt{\frac1m+\frac1n},\ \bar Y-\bar X+S_wt_{m+n-2}\left(\frac{\alpha}{2}\right)\sqrt{\frac1m+\frac1n}\right], $$置信下、上限分别为 $\bar Y-\bar X-S_wt_{m+n-2}(\alpha)\sqrt{1/m+1/n}$ 与 $\bar Y-\bar X+S_wt_{m+n-2}(\alpha)\sqrt{1/m+1/n}$。这里假定了两总体有相同的方差 $\sigma^2$；若去掉这一假定，两总体的方差分别为 $\sigma_1^2$ 和 $\sigma_2^2$，就得到著名的 Behrens-Fisher 问题，用 5.2 节给出的大样本检验方法和小样本近似方法，同样可得到近似的区间估计形式。
 
 #### 5.5.2 如何由置信区间得到假设检验 @220
 
-若 $C(X)$ 是参数 $\theta$ 的置信水平为 $1-\alpha$ 的置信区间，则检验 $H_0:\theta=\theta_0$ 时可取接受域$$ D(\theta_0)=\{x:\theta_0\in C(x)\}. $$观测到 $x$ 后，若 $\theta_0\in C(x)$，则不拒绝 $H_0$；否则拒绝。由区间的覆盖概率可知该检验的水平不超过 $\alpha$。因此置信区间与假设检验在相应条件下具有对偶关系。
+**构造 (如何由置信区间得到假设检验)** @220
+
+若用某种方法建立了 $\theta$ 的置信水平为 $1-\alpha$ 的区间估计 $[\hat\theta_1,\hat\theta_2]$，对给定的 $\theta_0$ 不难求出检验问题 $H_0:\theta=\theta_0\leftrightarrow H_1:\theta\ne\theta_0$ 的一个水平为 $\alpha$ 的检验。事实上，一个简单方法就是：若 $\theta_0\in[\hat\theta_1,\hat\theta_2]$ 则接受 $H_0$，否则就拒绝 $H_0$。用类似方法可由置信系数为 $1-\alpha$ 的置信上、下限求出检验问题 $H_0':\theta\geqslant\theta_0\leftrightarrow H_1':\theta<\theta_0$ 和 $H_0'':\theta\leqslant\theta_0\leftrightarrow H_1'':\theta>\theta_0$ 的水平为 $\alpha$ 的检验。
 
 #### 5.5.3 一致最精确置信集与一致最优检验 @220
 
-置信集的精确性可用其端点或长度衡量。对相同置信水平，若一个置信下限在所有参数值下都具有不大的超越概率，或置信上限在所有参数值下都具有不大的低于概率，就称其具有一致最精确性；区间情形也可对两端同时作相应比较。
+本小节原书标星号，属选读内容。
 
-单侧置信集可通过反演一致最优（UMP）检验构造。以置信下限为例，对每个 $\theta_0$ 检验 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$，把相应的接受域反演，就得到置信水平为 $1-\alpha$ 的一致最精确下限。正态总体均值的单侧检验给出熟悉的形式：已知方差时下限为 $\bar X-u_\alpha\sigma/\sqrt n$；方差未知时将标准正态分位数换为相应的 $t$ 分位数。
+#### 1 . 引言和定义 @220
+
+由 4.1 节可知，评价一个区间估计的优劣有两个要素：一是其可靠度，即区间估计包含未知参数的概率有多大，可靠度越大越好；二是其精度，衡量精度的明显指标是区间估计的长度，长度越短越好。如 4.1 节所述，在固定样本大小的前提下，这两个要素是彼此矛盾的。长度作为精度的标准不适用于置信上、下限：在满足一定可靠度的前提下，置信上限越小精度越高，置信下限越大精度越高。如 4.1 节所述，Neyman 的置信区间理论是保证可靠度达到指定要求下，尽量选择精度更高的置信集。固定可靠度，使精度达到最高的区间估计称为一致最精确区间估计（Uniformly Most Accurate Confidence Interval），其定义如下。
+
+**定义 5.5.1** @220
+
+称 $\hat\theta_U^*(\boldsymbol X)$、$\hat\theta_L^*(\boldsymbol X)$ 和 $[\hat\theta_1^*(\boldsymbol X),\hat\theta_2^*(\boldsymbol X)]$ 分别是 $\theta$ 的置信水平为 $1-\alpha$ 的一致最精确（Uniformly Most Accurate，简称 UMA）置信上、下限和置信区间，如果它们有置信水平 $1-\alpha$，而且
+
+(1) 对任何置信水平为 $1-\alpha$ 的置信上限 $\hat\theta_U(\boldsymbol X)$，以及任何 $\theta<\theta'$，有$$ P_\theta\left(\hat\theta_U^*(\boldsymbol X)\geqslant\theta'\right)\leqslant P_\theta\left(\hat\theta_U(\boldsymbol X)\geqslant\theta'\right); $$
+
+(2) 对任何置信水平为 $1-\alpha$ 的置信下限 $\hat\theta_L(\boldsymbol X)$，以及任何 $\theta>\theta'$，有$$ P_\theta\left(\hat\theta_L^*(\boldsymbol X)\leqslant\theta'\right)\leqslant P_\theta\left(\hat\theta_U(\boldsymbol X)\leqslant\theta'\right); $$
+
+(3) 对任何置信水平为 $1-\alpha$ 的置信区间 $[\hat\theta_1(\boldsymbol X),\hat\theta_2(\boldsymbol X)]$，以及任何 $\theta\ne\theta'$，有$$ P_\theta\left(\hat\theta_1^*(\boldsymbol X)\leqslant\theta'\leqslant\hat\theta_2^*(\boldsymbol X)\right)\leqslant P_\theta\left(\hat\theta_1(\boldsymbol X)\leqslant\theta'\leqslant\hat\theta_2(\boldsymbol X)\right). $$
+
+**注 5.5.1** @220
+
+在上述定义中 $\theta$ 为真参数，$\theta'$ 是非真参数。由定义可知 UMA 置信集（包括置信区间和置信上、下限）的意义是：它们包含非真参数 $\theta'$ 的概率是最小的。
+
+#### 2 . 如何求 UMA 置信集 @221
+
+如本节 5.5.1 小节所述，置信区间和置信上、下限与假设检验的接受域之间存在对应关系，故可以通过一致最优检验（UMPT）的接受域来确定 UMA 置信区间和置信上、下限。
+
+**定理 5.5.1** @221
+
+由本节 5.5.1 小节中介绍过的由假设 $\theta=\theta_0$、$\theta\geqslant\theta_0$、$\theta\leqslant\theta_0$ 去构造置信水平为 $1-\alpha$ 的置信区间和置信上、下限的方法中，若所用的检验是水平为 $\alpha$ 的 UMPT，则所得到的置信区间和置信上、下限必是置信水平为 $1-\alpha$ 的 UMA 置信区间和置信上、下限。
+
+**例 5.5.3** @221
+
+设 $X_1,\cdots,X_n$ i.i.d.$\sim N(\theta,1)$，求 $\theta$ 的置信水平 $1-\alpha$ 的 UMA 置信上、下限。
+
+检验问题 $H_0:\theta\leqslant\theta_0\leftrightarrow H_1:\theta>\theta_0$ 的水平为 $\alpha$ 的 UMPT 的接受域为 $\{\sqrt n(\bar X-\theta_0)\leqslant u_\alpha\}\Longleftrightarrow\{\bar X-u_\alpha/\sqrt n\leqslant\theta_0\}$，故 $\theta$ 的置信水平 $1-\alpha$ 的 UMA 置信下限为 $\bar X-u_\alpha/\sqrt n$，同理 UMA 置信上限为 $\bar X+u_\alpha/\sqrt n$。
 
 #### 5.5.4 假设检验和区间估计的比较 @221
 
-检验把结论归为接受或拒绝，区间则同时显示参数可能取值的范围以及估计精度。由检验得到的区间与检验结论一致，但区间还可呈现不同样本结果之间的不确定程度；在区间估计中，也可在保证可靠度的前提下比较区间长度。因此两种方法相互联系，但提供的信息侧重点不同。
+与点估计和假设检验比较，区间估计这一推断形式有一个显著的特点，即它的精度（一般可用区间的长度刻画）和可靠度（用其置信系数刻画）一目了然；而且区间估计可以在精度、可靠度和样本大小 $n$ 之间进行调整，以达到预先指定的要求。假设检验提供的信息则不如区间估计确切。
+
+设从正态总体 $N(\mu,\sigma^2)$ 中抽取一定大小的样本去检验假设 $H_0:\mu=0\leftrightarrow H_1:\mu\ne0$，结果假设被接受了。如 5.1 节所述，这并不意味着"证明"了 $\mu=0$：假如只知道 $\mu=0$ 被接受了，甚至无法估量真正的 $\mu$ 值与 $0$ 相差有多大。但若被告知 $\mu$ 的置信系数 $95\%$ 的区间估计为 $[-0.05,0.07]$ 或者是 $[-15,20]$，则在前一个场合，$\mu$ 与 $0$ 相距最大不超过 $0.07$，这么小一个值在实用上可能无关紧要，这时就有一定的把握（概率 $0.95$）说 $\mu$"事实上"可以认为是 $0$；而在后一场合，虽然 $\mu=0$ 这个假设也被接受（因为 $0$ 这个点在区间 $[-15,20]$ 内），但因 $\mu$ 的可能范围很大，实际上只能说对 $\mu$"知之甚少"。
+
+反之，若得到"$\mu=0$ 被否定"，从这句话也只知道有比较显著的证据认为 $\mu\ne0$，但还无法知道其实际意义如何。但若被告知 $\mu$ 的区间估计为 $[0.01,0.02]$ 或 $[-40,-30]$：在前一场合，虽然 $\mu=0$ 被否定，但 $\mu$ 与 $0$ 的最大差距不过 $0.02$，这么小一个值可能实际上与 $0$ 无异，因此虽然在统计上否定了 $\mu=0$，但事实上可以认为 $\mu=0$；在后一个场合 $\mu$ 的值与 $0$ 相距至少是 $30$，不仅否定 $\mu=0$，从实际上看 $\mu$ 也显著异于 $0$。
+
+这些分析说明，区间估计所提供的信息比假设检验更为确切。这也提醒：① 对假设检验结果的实际含义的解释要十分小心；② 在得到假设检验结果时，最好也将被检验参数的区间估计求出来作为参考。
 
 #### 5.5.5 检验的 $p$ 值 @222
 
-**定义 (检验的 $p$ 值)** @222
+假设检验的可能结论只有两个：接受或否定原假设，而作出这一结论的根据有多大，往往不易清楚地显示出来。例如甲、乙两厂生产同一产品，希望检验假设 $H_0$："甲不优于乙"。当被告知这一假设被接受时，只知道作出的结论是"甲不优于乙"，但作出这一结论的根据有多大，不可能有一个数量的概念。这是假设检验这种推断形式的一个缺点，其理由就在于检验这种形式固有的粗糙性。对这一缺点可以作一些补救，方法是引进"检验的 $p$ 值"的概念。
 
-对给定检验统计量，$p$ 值是原假设成立时，得到当前观测结果或更不利于原假设结果的概率。双边检验统计量为 $T$、观测值为 $t_0$ 时，常用$$ p=P_{H_0}(|T|\ge |t_0|); $$上侧检验和下侧检验则分别取 $P_{H_0}(T\ge t_0)$ 与 $P_{H_0}(T\le t_0)$。当 $p\le\alpha$ 时，在显著性水平 $\alpha$ 下拒绝 $H_0$。$p$ 值衡量观测数据与原假设的相容程度，不是原假设为真的概率。
+例如，设 $X_1,\cdots,X_{16}$ 为自正态总体 $N(\mu,1)$ 中抽取的简单样本，要检验假设 $H_0:\mu=0\leftrightarrow H_1:\mu\ne0$，取水平 $\alpha=0.05$。此检验的否定域为$$ \left\{(X_1,\cdots,X_{16}):|\sqrt{16}\,\bar X|>1.96\right\}=\left\{(X_1,\cdots,X_{16}):|\bar X|>0.49\right\}. $$
+
+**定义 (检验的 $p$ 值)** @223
+
+设对某一组如上所述的具体样本 $X_1,\cdots,X_n$，算出 $\bar X$ 的具体值记为 $\bar x_0$，则这组样本的 $p$ 值定义为$$ p=P\left(|\bar X|>|\bar x_0|\mid H_0\right)=P\left(\sqrt n|\bar X|>\sqrt n|\bar x_0|\mid H_0\right)=P\left(|U|>\sqrt n|\bar x_0|\right), $$此处 $U=\sqrt2\,|\bar X|$，且 $U\mid H_0\sim N(0,1)$。
+
+$p$ 值的意义解释如下：当获得一组具体样本，算得样本均值 $\bar X$ 的具体值为 $\bar x_0$，它与假设 $\mu=0$ 的偏差 $|\bar x_0|$ 有多大？达到 $|\bar x_0|$ 这么大或更大的偏离的机会有多大？这就是上式定义的 $p$ 值。若概率 $p$ 很大，就证明在 $\mu=0$ 之下得到这么大一个偏差很正常，不值得奇怪，因而认为 $\mu=0$ 成立的根据很充分；反之，若 $p$ 很小，则在 $\mu=0$ 之下得到这么大一个偏差很难得，这很有可能意味着 $\mu$ 不为 $0$，因此若 $p$ 很小时，认为 $\mu=0$ 的根据很不足。总之，$p$ 越大（小），认为 $\mu=0$ 的根据越充分（不足）。当 $p<\alpha$ 时，就要否定 $\mu=0$ 了；若 $p\geqslant\alpha$ 但离 $\alpha$ 很近，虽然不能拒绝 $H_0$，但对它抱着很怀疑的态度。
+
+上述分析可以推广到一般的情形。对双边检验问题，若原假设为 $H_0:\theta=\theta_0$，其否定域为 $|T|>c$，设由样本算出检验统计量 $T$ 之值为 $t_0$，则这组样本的 $p$ 值为$$ p=P\left(|T|>|t_0|\mid H_0\right); \tag{5.5.4} $$对单边检验，若原假设为 $H_0:\theta\leqslant\theta_0$，其否定域为 $T>c$，则 $p$ 值为$$ p=P\left(T>t_0\mid\theta=\theta_0\right); \tag{5.5.5} $$对单边检验问题，若原假设为 $H_0:\theta\geqslant\theta_0$，否定域为 $T<c$，则 $p$ 值为$$ p=P\left(T<t_0\mid\theta=\theta_0\right). \tag{5.5.6} $$
+
+将一样本问题中的 $U$ 检验、$t$ 检验和 $\chi^2$ 检验的 $p$ 值公式及两样本问题中 $t$ 检验、$F$ 检验的部分 $p$ 值列成表 5.5.1。双边检验的 $p$ 值公式可按式 (5.5.4) 推导，单边检验的 $p$ 值公式可按式 (5.5.5) 和式 (5.5.6) 推得。
+
+**表 5.5.1 $p$ 值计算公式表**
+
+| 样本 | 参数 | $H_0$ | $H_1$ | 检验统计量及其分布 | $p$ 值公式 || --- | --- | --- | --- | --- | --- || 一样本 | $\sigma^2$ 已知 | $\mu=\mu_0$ | $\mu\ne\mu_0$ | $U=\dfrac{\sqrt n(\bar X-\mu_0)}{\sigma}\sim N(0,1)$ | $p=P\left(\lvert U\rvert>\dfrac{\sqrt n\lvert\bar x_0-\mu_0\rvert}{\sigma}\right)$ || 一样本 | 同上 | $\mu\leqslant\mu_0$ | $\mu>\mu_0$ | 同上 | $p=P\left(U>\dfrac{\sqrt n(\bar x_0-\mu_0)}{\sigma}\right)$ || 一样本 | $\sigma^2$ 未知 | $\mu=\mu_0$ | $\mu\ne\mu_0$ | $T=\dfrac{\sqrt n(\bar X-\mu_0)}{S}\sim t_{n-1}$ | $p=P\left(\lvert T\rvert>\dfrac{\sqrt n\lvert\bar x_0-\mu_0\rvert}{s_0}\right)$ || 一样本 | 同上 | $\mu\leqslant\mu_0$ | $\mu>\mu_0$ | 同上 | $p=P\left(T>\dfrac{\sqrt n(\bar x_0-\mu_0)}{s_0}\right)$ || 一样本 | $\mu$ 未知 | $\sigma^2\leqslant\sigma_0^2$ | $\sigma^2>\sigma_0^2$ | $\chi^2=\dfrac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}$ | $p=P\left(\chi^2>\dfrac{(n-1)s_0^2}{\sigma_0^2}\right)$ || 两样本 | $\sigma_1^2=\sigma_2^2$ 未知 | $\mu_1=\mu_2$ | $\mu_1\ne\mu_2$ | $T=\dfrac{\bar Y-\bar X}{S_w\sqrt{\dfrac{m+n}{mn}}}\sim t_{n+m-2}$ | $p=P\left(\lvert T\rvert>\dfrac{\lvert\bar y_0-\bar x_0\rvert}{S_{w0}\sqrt{\dfrac{m+n}{mn}}}\right)$ || 两样本 | 同上 | $\mu_1\leqslant\mu_2$ | $\mu_1>\mu_2$ | 同上 | $p=P\left(T>\dfrac{\bar y_0-\bar x_0}{S_{w0}\sqrt{\dfrac{m+n}{mn}}}\right)$ || 两样本 | $\mu_1,\mu_2$ 未知 | $\sigma_1^2\leqslant\sigma_2^2$ | $\sigma_1^2>\sigma_2^2$ | $F=S_1^2/S_2^2\sim F_{m-1,n-1}$ | $p=P\left(F>s_{10}^2/s_{20}^2\right)$ |
+
+表 5.5.1 中，一样本问题中的 $\bar x_0$、$s_0^2$ 分别由 $\bar X$、$S^2$ 的具体样本算得的值；两样本问题中 $\bar y_0$、$\bar x_0$、$s_{10}^2$、$s_{20}^2$ 和 $S_{w0}$ 分别由 $\bar Y$、$\bar X$、$S_1^2$、$S_2^2$ 及 $S_w$ 的具体样本算得的值。
+
+**例 5.5.4** @224
+
+从电信公司每月长途电话的账单中随机抽取 $25$ 张，算得月平均费用 $\bar X=32.80$ 元，$S=20.80$ 元。假定每月长途电话费用服从正态分布 $N(\mu,\sigma^2)$，$\sigma^2$ 未知，要检验假设$$ H_0:\mu=30\leftrightarrow H_1:\mu\ne30, $$试按表 5.5.1 计算检验的 $p$ 值。
 
 ## 第6章 非参数假设检验
 
@@ -2760,241 +3582,815 @@ $W$ 是 $n$ 个数对之间的相关系数的平方，因此 $0\le W\le1$。在�
 
 #### 7.1.1 引言 @276
 
-Bayes 方法以 Bayes 公式为基础，将关于未知参数的先验信息与样本信息结合，得到参数的后验分布，并据此进行统计推断。经典统计推断主要依据样本分布及重复抽样性质；Bayes 推断则把未知参数也作为不确定量，用概率分布描述其不确定性。
+**注 (三种信息)** @276
 
-统计推断的任务是由样本提供的信息推断总体或参数。Bayes 方法在观察样本前指定先验分布，观察样本后按 Bayes 公式更新为后验分布。先验分布表达已有知识或主观判断，似然反映样本提供的信息，后验分布综合二者。
+统计推断使用三种信息。总体信息来自总体分布的形式：样本视为随机变量时有概率分布，此即总体分布；已知总体分布便可算出各种事件的概率，并由此导出 $\chi^2$、$t$、$F$ 等分布，但获得总体信息要付出代价。样本信息是从总体中抽取的样本提供的信息，样本越多提供的信息越多；没有样本就没有统计推断。总体信息与样本信息合称抽样信息，基于这两种信息的统计推断方法称经典（古典）统计学。
+
+**注 (经典统计学与 Bayes 统计学的区别)** @277
+
+先验信息是抽样之前有关统计推断问题中未知参数的信息，一般来自经验和历史资料。基于总体信息、样本信息、先验信息进行统计推断的方法称 Bayes 统计学。它与经典统计学的主要区别在于是否利用先验信息；在使用样本上也有差别：Bayes 方法重视已出现的样本，对尚未发生的样本值不予考虑。
+
+**例 7.1.1** @277
+
+英国统计学家 Savage 在 1961 年提出下列两个试验：(1) 一位常饮牛奶和茶的女士说她能辨别先倒进杯子里的是茶还是牛奶，做了 10 次试验她都说对了；(2) 一位音乐家说他能从一页乐谱辨别是海顿（Haydn）还是莫扎特（Mozart）的作品，在 10 次试验中他都说对了。若认为试验者只是猜测，每次成功概率为 $0.5$，则 10 次都猜中的概率为
+
+$$ (1/2)^{10}=2^{-10}=0.0009766, $$
+
+这是一个很小的概率，几乎不可能发生。问：能否认为这两次试验的成功都出于猜测？结论是不能，经验（先验信息）在其中起了作用，可见先验信息在推断中不可忽视。
+
+**例 7.1.2** @277
+
+某工厂生产一种产品，每日抽查一部分（$n$ 件）产品以检查废品率 $\theta$，经过一段时间后获得大量数据。就当日被抽查的那批产品而言，$\theta$ 只是一个固定的数，并无随机性可言；但逐日的废品率 $\theta$ 受随机因素影响多少会有些波动。从长期看，把“一日废品率 $\theta$”视为随机变量，而要估计的某日废品率是这个随机变量的一个观察值。根据历史资料可构造一个分布
+
+$$ P\left(\theta=\frac{i}{n}\right)=\pi_i,\qquad i=0,1,2,\cdots,n . $$
+
+对先验信息进行整理加工而得到的这个分布称先验分布，它总结了该厂过去产品质量情况。若这个分布的概率大多集中在 $\theta=0$ 附近，该厂产品可认为是“信得过产品”，使用单位可据此作出免检或每月只抽一、两次的决定。
 
 #### 7.1.2 先验分布与后验分布 @278
 
-设参数 $\theta$ 的先验密度为 $\pi(\theta)$，样本 $X=x$ 的似然函数为 $f(x\mid\theta)$。边际密度为$$ m(x)=\int_\Theta f(x\mid\theta)\pi(\theta)\,d\theta, $$因此后验密度为$$ \pi(\theta\mid x)=\frac{f(x\mid\theta)\pi(\theta)}{m(x)} \propto f(x\mid\theta)\pi(\theta). $$离散参数情形将积分改为求和。后验分布是 Bayes 推断中进行参数估计、区间推断及假设检验的基础。
-
 **定义 7.1.1 (先验分布)** @278
 
-样本观测之前对参数 $\theta$ 的概率分布称为先验分布（prior distribution），其密度记为 $\pi(\theta)$。
+参数空间 $\Theta$ 上的任一概率分布都称为先验分布（prior distribution）。
 
 **定义 7.1.2 (后验分布)** @278
 
-在观察到样本 $x$ 后，参数 $\theta$ 的条件分布称为后验分布（posterior distribution），其密度记为 $\pi(\theta\mid x)$。
+在获得样本 $X$ 后，$\theta$ 的后验分布（posterior distribution）就是给定 $X=x$ 条件下 $\theta$ 的条件分布。后验密度 $\pi(\theta\mid x)$ 的计算公式为
 
-**注 (边际密度)** @279
+$$ \pi(\theta\mid x)=\frac{f(x,\theta)}{m(x)} =\frac{f(x\mid\theta)\pi(\theta)}{\displaystyle\int_{\Theta}f(x\mid\theta)\pi(\theta)\,d\theta}. \tag{7.1.1} $$
 
-对参数分布积分消去 $\theta$ 后得到的样本分布称为边际分布，其密度为 $m(x)$。它是后验密度归一化常数的来源。
+（在离散情形下它就转变成 Bayes 公式。）其中
 
-**注 (先验信息与样本信息)** @279
+$$ f(x,\theta)=f(x\mid\theta)\pi(\theta) $$
 
-后验分布满足“后验 $\propto$ 似然 $\times$ 先验”。当样本信息较强时，后验主要由似然决定；样本信息较弱时，先验对后验的影响更明显。Bayes 推断的实际结果依赖所选先验，因此先验的确定和敏感性分析都是推断过程的重要部分。
+为 $X$ 与 $\theta$ 的联合密度，而
 
-### 7.2 先验分布的确定（p281–294）
+$$ m(x)=\int_{\Theta}f(x\mid\theta)\pi(\theta)\,d\theta $$
+
+为 $X$ 的边缘密度。
+
+**注 (先验分布与后验分布的含义)** @278
+
+先验分布 $F^{\pi}(\theta)$（有密度时以 $\pi(\theta)$ 记其密度函数）是在抽取样本 $X$ 之前对参数 $\theta$ 可能取值的认识；后验分布 $F^{\pi}(\theta\mid x)$（有密度时以 $\pi(\theta\mid x)$ 记其后验密度函数）是获取样本后对 $\theta$ 的新认识。样本 $X$ 也包含 $\theta$ 的信息，一旦获得样本，人们对 $\theta$ 的认识就发生变化和调整，所以后验分布可看作是用总体信息和样本信息（合称抽样信息）对先验分布作调整的结果。本章常假定有关的先验密度函数 $\pi(\theta)$ 和后验密度函数 $\pi(\theta\mid x)$ 都存在。
+
+**注 (先验分布的类型与选择)** @278
+
+先验分布有不同的类型，比较重要的两个概念是无信息先验分布和共轭先验分布；另一个问题是先验分布如何确定和选择，将在 7.2 节介绍。先验分布完全未知或部分未知、人为给出的先验与实际情形偏离较大时，Bayes 解的性质就较差；经验 Bayes 方法（empirical Bayes procedure，EB 方法）针对这一问题，利用历史样本对先验分布或其某些数字特征作出直接或间接的估计，是 Bayes 方法的改进和推广，介于经典统计学与 Bayes 统计学之间。
+
+**注 (Bayes 学派的基本观点)** @279
+
+从 Bayes 学派的观点看，获取后验分布后，对参数 $\theta$ 的任何统计推断（估计、检验等）必须基于且只能基于 $\theta$ 的后验分布。
+
+#### 7.1.3 古典学派和 Bayes 学派的争论 @279
+
+**注 (两派争论的焦点)** @279
+
+两派的共同点是都承认样本有概率分布、概率的计算遵循共同准则；分歧在于把未知参数 $\theta$ 看成一个未知的固定量，还是看成一个随机变量，其余分歧多由此派生，争论的最终裁判是应用结果。频率学派批评 Bayes 学派集中在主观概率以及相应先验分布的确定上：事件概率应以大量重复试验下的频率解释，不应因人而异；主观概率只是认识主体对事件发生机会的个人信念，不同的人对同一事件可得到不同结果；且许多情况下把 $\theta$ 视为随机变量并不合理，$\theta$ 的先验知识往往不能确切到可以提出一定先验分布的程度，指定的先验不免带有人为性。Bayes 学派则指出，许多应用问题是一次性的，在严格或大致相同条件下重复事实上不可能，频率解释没有实际意义；并认为经典统计中一些推断方法之所以能站住脚，只是暗合了某个合理的 Bayes 解，例如 $N(\theta,1)$ 中 $\theta$ 的无偏估计 $\bar X$，恰好是 $\theta$ 取广义先验密度 $\pi(\theta)\equiv1$（即无信息先验分布）之下的 Bayes 解。
+
+### 7.2 先验分布的确定（p281–295）
 
 #### 7.2.1 主观概率 @281
 
-Bayes 推断在观察样本前用先验分布表达对未知参数的认识。频率学派将概率解释为重复试验中的极限频率；Bayes 方法则可将概率视为在给定信息下对事件不确定性的量化。主观概率（subjective probability）依据经验和掌握的信息对事件发生的可能性赋值。
+#### 1 . 引言和定义 @281
 
-主观概率的确定可参考相似事件的历史资料、对比判断及专家经验。若事件不能在相同条件下大量重复，单纯的频率解释往往不足以描述不确定性。先验概率应结合可用信息建立，并在观察数据后通过 Bayes 公式更新。
+**注 (经典统计学中的概率)** @281
+
+经典统计学中概率用公理化方式定义，即用非负性、正则性和可加性三条公理定义。概率的确定有两种方法：古典方法（包括几何方法）与频率方法；实际中大量使用的是频率方法，因此经典统计研究的对象是能大量重复的随机现象，不是这类随机现象就不能用频率方法确定有关事件的概率。社会现象、经济领域和决策问题中的“事件”常常不能大量重复，如“明天是晴天的概率为 $0.8$”、“明年失业率为 $3\%\sim5\%$”、“某只指定股票行情上涨的可能性为 $80\%$”，都不能用频率去解释。主观概率的创立使得在频率解释不能适用的情形也能讨论概率，从这个意义上说，主观概率至少是对概率的频率方法和古典方法的补充。
+
+**定义 7.2.1 (主观概率)** @281
+
+主观概率（subjective probability）是人们根据经验对事件发生机会的个人信念。
+
+**注 (主观概率的适用场合)** @281
+
+对一场足球赛胜负的打赌、对明天是否下雨的估计、对股票市场行情明天是升还是降的预测等，都采用主观概率方法。这些领域遇到的随机现象大多是不可重复的，无法用频率方法确定概率，主观概率的使用因而越来越广泛。
+
+#### 2 . 确定主观概率的方法 @281
+
+**构造 (确定主观概率的方法)** @281
+
+(1) 对比法：对一些事件进行对比，获得相对似然性，这是确定主观概率最简单的办法。例如某工厂已设计好一种新玩具，决策者要决定是否投产，需评估新玩具畅销的概率；若根据新玩具的特点和多年经验判断畅销（$A$）是不畅销（$\bar A$）的可能性的 2 倍，即 $P(A)=2/3,\ P(\bar A)=1/3$，由此决定投产。
+
+(2) 专家意见法：请专家就某一事件发生的可能性作出估计，以确定主观概率。若决策者对专家比较了解，认为其估计往往偏保守，可以修正这一估计。
+
+(3) 历史资料对比修正法：利用历史资料确定概率，再作一些对比修正。例如用本公司以往若干种同类产品的销售记录算出畅销、一般、滞销三种状态的历史频率，考虑新产品不仅外形新颖而且能开发儿童智力，认为它更畅销一些，于是对上述频率作修正，作为该产品畅销、一般和滞销的概率。
 
 #### 7.2.2 利用先验信息确定先验分布 @282
 
-当缺乏关于参数的先验信息时，可考虑无信息先验。离散参数情形常以常数作为先验质量；连续参数情形需注意密度在参数变换下的变化，不能简单地认为某一参数化下的常数密度在所有变换下仍无信息。
+**注 (离散参数空间中的先验确定)** @282
 
-对位置参数 $\theta$，常用的无信息先验密度为常数形式 $\pi(\theta)\propto 1$。对刻度参数 $\sigma>0$，与尺度变换相容的先验密度为$$ \pi(\sigma)\propto\frac1\sigma. $$这类先验可能是非正规先验，即其在整个参数空间上的积分不有限；只要与样本似然相乘后得到可归一化的后验分布，仍可用于计算，但需检查后验是否正规。
+在 Bayes 方法中关键的一步是如何确定先验分布。当参数 $\theta$ 属于离散型随机变量，即参数空间 $\Theta$ 由有限或可列个点构成时，可对 $\Theta$ 中每个点确定一个主观概率，这就是 7.2.1 节所介绍的方法。当 $\theta$ 是连续随机变量，即 $\Theta$ 为实轴或其上的某个区间时，构造先验密度就有些困难；当 $\theta$ 的先验信息足够多时，可用下面的一些方法。
 
-#### 7.2.3 选定先验密度函数的形式，估计超参数 @284
+#### 1 . 直方图法 @282
 
-若先验分布与样本似然结合后，所得后验仍属于同一分布族，则称该先验族为共轭先验族。共轭先验便于解析计算，并能显示先验信息与样本信息如何更新。
+**构造 (直方图法)** @282
 
-**注 (共轭先验示例)** @285
+此方法与一般直方图法类似，可通过下述步骤实现：
 
-若 $X\sim b(n,\theta)$，先验为 $\theta\sim\mathrm{Be}(a,b)$，则后验分布为$$ \theta\mid X=x\sim\mathrm{Be}(x+a,n-x+b). $$先验参数 $a,b$ 可理解为对成功与失败信息的先验贡献；样本观测后，相应计数与先验参数相加。
+(1) 当参数空间 $\Theta$ 为实轴上的区间时，先把 $\Theta$ 分成一些小区间，通常为等长的子区间；
 
-**注 (正态均值与正态先验)** @286
+(2) 在每个小区间上决定主观概率或按历史数据算出频率；
 
-若 $X_1,\ldots,X_n$ 来自 $N(\theta,\sigma^2)$，其中 $\sigma^2$ 已知，且 $\theta\sim N(\mu,\tau^2)$，则后验仍为正态分布。其后验均值为先验均值 $\mu$ 与样本均值 $\bar X$ 的加权平均，权重由先验方差和样本均值的方差决定。
+(3) 绘制直方图，纵坐标为主观概率或 [频率/区间长]；
 
-**注 (Gamma 模型中的共轭先验)** @287
+(4) 在直方图上画一条光滑曲线，使下方与直方图面积相等，此曲线即为先验密度 $\pi(\theta)$（使曲线与横轴形成的曲边梯形的面积为 1）。
 
-指数分布及正态总体方差等模型中，似然可写成 Gamma 族的核；选取相应 Gamma 先验后，后验仍为 Gamma 分布。具体参数更新由似然中的幂次项与指数项分别确定。
+**例 7.2.1** @282
 
-**注 (无信息先验与参数变换)** @289
+云南某药店销售云南三七，记录了 100 天的销售额，每天销售最多 35 kg，最少 5 kg，数据见表 7.2.1。求每天销售量 $\theta$ 的概率分布，并计算 $P(20\leqslant\theta\leqslant21)$。
 
-Jeffreys 先验利用 Fisher 信息构造。若参数为一维 $\theta$，其形式为$$ \pi_J(\theta)\propto I(\theta)^{1/2}, $$其中 $I(\theta)$ 为 Fisher 信息。多维参数时相应形式为 Fisher 信息矩阵行列式的平方根。该构造旨在减轻先验对参数化选择的依赖；遇到非正规先验时，仍需检查后验的可积性。
+表 7.2.1 每天销售量统计表
 
-**注 (Gamma先验的共轭例子)** @294
+| 销售量/kg | [0,5) | [5,10) | [10,15) | [15,20) | [20,25) | [25,30) | [30,35) || --- | --- | --- | --- | --- | --- | --- | --- || 天数 | 5 | 26 | 33 | 22 | 10 | 3 | 1 || 频率 | 0.05 | 0.26 | 0.33 | 0.22 | 0.10 | 0.03 | 0.01 |
 
-共轭先验可使后验更新具有清晰的代数形式。以后验均值为例，它通常体现样本信息与先验信息的加权结合；随着样本信息增加，后验分布通常更多由样本决定。先验的选择与参数化、模型和实际掌握的信息有关，应说明其依据并考察推断结果对先验设定的敏感程度。
+结论：把 $(0,35)$ 分成 7 个长为 5 个单位的小区间，以“频率/5”为纵坐标作频率直方图，再画一条使其下方面积与直方图面积相等的光滑曲线，即得先验密度 $\pi(\theta)$（图 7.2.1）；由此可算得 $P(20\leqslant\theta\leqslant21)=1\times\pi(20.5)=0.03$。
 
-### 7.3 Bayes统计推断（p296–304）
+#### 2 . 相对似然法 @283
+
+**构造 (相对似然法)** @283
+
+此法大多用于 $\Theta$ 为 $(-\infty,\infty)$ 的有限子区间的情形。方法是：对 $\Theta$ 中各种点的直观“似然”进行比较，再按确定的值画图，即得到先验密度草图。例如设 $\Theta=(0,1)$，从确定“最大可能”和“最小可能”的参数点的似然性入手，把最大可能点与最小可能点的似然性之比定为 3，再按简化假定定出其余各点相对于最小可能点的似然性倍数，令最小可能点的先验密度为 1，由此画出草图 $\tilde\pi(\theta)$；若 $\int_0^1\tilde\pi(\theta)\,d\theta\neq1$，则取 $\pi(\theta)=c\tilde\pi(\theta)$，使 $\int_0^1\pi(\theta)\,d\theta=1$，$\pi(\theta)$ 即为 $\theta$ 的先验密度。
+
+**注 7.2.1** @283
+
+当 $\Theta=(-\infty,\infty)$ 时此法会遇到较大困难：上述两种确定先验密度的方法要求 $\Theta$ 局限于 $(-\infty,\infty)$ 上的有限区间，当 $\Theta=(-\infty,\infty)$ 或其上无限区间时便失效。
+
+#### 3 . 选定先验密度函数的形式，再估计超参数 @284
+
+**定义 (超参数)** @284
+
+先验分布中的参数称为超参数（hyperparameter）。例如先验分布 $\pi(\theta)$ 为 $N(\mu,\tau^2)$，则 $\mu$ 和 $\tau^2$ 称为超参数。
+
+**构造 (选定先验形式再估计超参数)** @284
+
+设先验分布的形式为 $\pi(\theta;\alpha,\beta)$，其中 $\alpha,\beta$ 为超参数；对超参数 $\alpha,\beta$ 作出估计，得到 $\hat\alpha,\hat\beta$，若 $\pi(\theta;\hat\alpha,\hat\beta)$ 和 $\pi(\theta;\alpha,\beta)$ 很接近，则 $\pi(\theta;\hat\alpha,\hat\beta)$ 即为选定的先验密度函数。这个方法的关键是 $\pi(\theta)$ 形式的选定，若选择得不合适将导致失误。在给定先验分布形式时，决定超参数的另一方法是从先验信息中获得几个分位数的估计值，再通过这些分位数的值确定超参数。
+
+**例 7.2.2** @284
+
+在例 7.2.1 中设参数 $\theta$ 为销售量，选用正态分布 $N(\mu,\tau^2)$ 作为 $\theta$ 的先验分布 $\pi(\theta)$，试确定这一先验分布。
+
+结论：确定先验分布的问题转化为估计超参数 $\mu$ 和 $\tau^2$。用“每日销售量统计表”，对表中 $\theta$ 的每个小区间用其中点代替，算得 $\hat\mu=13.45$，$\hat\tau^2=36.85$，故 $\theta\sim N(\hat\mu,\hat\tau^2)=N(13.45,36.85)$，据此可求所需的先验概率，如 $P(20\leqslant\theta\leqslant21)=0.0417$。
+
+**例 7.2.3** @285
+
+设参数 $\theta$ 的取值范围为 $(-\infty,\infty)$，先验分布为正态分布。若从先验信息得知：① 先验的中位数为 0；② $0.25$ 和 $0.75$ 的分位数分别为 $-1$ 和 $+1$，试求此先验分布。
+
+结论：由正态分布的中位数即为 $\mu$ 得 $\mu=0$，再由 $0.75$ 的分位数为 1 查标准正态分布表得 $1/\tau=0.675$，即 $\tau=1.481$，故取 $\theta\sim N(0,1.481^2)$ 为先验分布。若在本例中假定 $\theta$ 的先验不是正态分布而是 Cauchy 分布 $\theta\sim\pi(\theta;\alpha,\beta)=\beta/\{\pi[\beta^2+(\theta-\alpha)^2]\}$，其余条件不变，则由 $C(\alpha,\beta)$ 关于 $\alpha$ 对称得 $\alpha=0$，再由 $0.25$ 分位数为 $-1$ 解出 $\beta=1$，即取 $\theta\sim C(0,1)$。同样的先验信息有 2 个先验分布可供选择：两者差别不大时任选其一；$N(0,1.481^2)$ 与 $C(0,1)$ 密度形状相似（都关于 0 对称、中间高两边低），但 Cauchy 分布尾部概率较大，故先验信息集中在中间时选正态分布较好，先验信息较分散时选 Cauchy 分布更合适。
+
+#### 7.2.3 无信息先验 @285
+
+**注 (无信息先验的意义)** @285
+
+Bayes 分析的重要特点是在统计推断时要利用先验信息，但常出现没有先验信息或只有极少先验信息可利用、却仍想用 Bayes 方法的情况。此时所需的是一种无信息先验（noninformative prior），即对参数空间 $\Theta$ 中任何一点没有偏爱、都是同等无知的先验信息。
+
+#### 1 . 均匀分布与广义先验分布 @285
+
+**构造 (均匀分布与广义先验分布)** @285
+
+(1) 若 $\Theta$ 为有限集，即 $\theta$ 只可能取有限个值 $\theta=\theta_i,\ i=1,2,\cdots,n$，无信息先验给 $\Theta$ 中每个元素以概率 $1/n$，即 $P(\theta=\theta_i)=1/n,\ i=1,2,\cdots,n$。
+
+(2) 若 $\Theta$ 为 $R_1$ 上的有限区间 $[a,b]$，则取无信息先验为区间 $[a,b]$ 上的均匀分布 $U(a,b)$（有时也记为 $R(a,b)$）。
+
+(3) 若参数空间 $\Theta$ 无界，无信息先验如何选取？例如样本分布为 $N(\theta,\sigma^2)$、$\sigma^2$ 已知，此时 $\Theta=(-\infty,\infty)$；若取 $\pi(\theta)\equiv1$，则 $\pi(\theta)$ 不是通常的密度，因为 $\int_{-\infty}^{\infty}\pi(\theta)\,d\theta=\infty$，这就引出广义先验分布的概念。
+
+**定义 7.2.2 (广义先验密度)** @286
+
+设随机变量 $X\sim f(x\mid\theta)$，$\theta\in\Theta$。若 $\theta$ 的先验密度 $\pi(\theta)$ 满足下列条件：
+
+(1) $\pi(\theta)\geqslant0$ 且 $\displaystyle\int_{\Theta}\pi(\theta)\,d\theta=\infty$；
+
+(2) 后验密度 $\pi(\theta\mid x)$ 是正常的密度函数，
+
+则称 $\pi(\theta)$ 为 $\theta$ 的广义先验密度（improper prior density）。
+
+**注 7.2.2** @286
+
+由定义可见，广义先验密度 $\pi(\theta)$ 乘以任一给定的常数仍是一个广义先验密度。
+
+**例 7.2.4** @286
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 $N(\theta,1)$ 总体中抽取的随机样本，设 $\theta$ 的先验密度 $\pi(\theta)\equiv1$，求 $\theta$ 的后验密度。
+
+结论：后验密度为
+
+$$ \pi(\theta\mid\boldsymbol x)=\sqrt{\frac{n}{2\pi}}\exp\left\{-\frac{n}{2}(\theta-\bar x)^2\right\}, $$
+
+这是正态分布 $N(\bar x,1/n)$ 的密度函数，后验分布仍为正常的密度函数，故 $\pi(\theta)\equiv1$ 为广义先验密度，它也是一种无信息先验。
+
+#### 2 . 位置参数的无信息先验 @286
+
+**构造 (位置参数的无信息先验)** @286
+
+设总体分布的密度函数有形式 $f(x-\theta)$，$-\infty<\theta<\infty$，$\theta$ 为位置参数（location parameter）。对 $X$ 作平移变换得到 $Y=X+c$，同时对 $\theta$ 也作平移变换得到 $\eta=\theta+c$，则 $Y$ 的密度函数有形式 $f(y-\eta)$，$\eta$ 仍为位置参数，$(X,\theta)$ 与 $(Y,\eta)$ 的统计问题结构相同，故主张它们有相同的无信息先验是合理的。另一种理解是：$X$ 与 $Y$ 的测量原点不同，而测量原点的选择是非常任意的，无信息先验应当与这种选择无关；若无信息先验不依赖于原点的选择，则它在等长区间内的先验概率应当一样，换言之先验密度应当恒等于 1，即取 $\theta$ 的无信息先验密度
+
+$$ \pi(\theta)\equiv1, $$
+
+它是一个广义先验密度。
+
+**例 7.2.5** @287
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体 $N(\theta,\sigma^2)$ 中抽取的简单样本，其中 $\sigma^2$ 已知，$\theta$ 无任何先验信息可用，求 $\theta$ 的后验分布。
+
+结论：$\bar X$ 为充分统计量且 $\bar X\sim N(\theta,\sigma^2/n)$，取无信息先验 $\pi(\theta)\equiv1$，由例 7.2.4 知后验密度是正态分布 $N(\bar x,\sigma^2/n)$ 的密度。取 $\theta$ 的 Bayes 估计为后验均值，则 $\hat\theta_B=E(\theta\mid\boldsymbol x)=\bar x$，与经典统计中常用估计量一致。Bayes 学派据此解释：经典统计学中一些成功的估计量可以看作使用合理的无信息先验的结果。
+
+#### 3 . 刻度参数的无信息先验 @287
+
+**构造 (刻度参数的无信息先验)** @287
+
+设总体分布的密度函数有形式 $\sigma^{-1}\varphi(x/\sigma)$，$\sigma>0$ 为刻度参数（scale parameter）。对 $X$ 作变换 $Y=cX$，同时对 $\sigma$ 作相应的变换 $\eta=c\sigma$，可算出 $Y$ 的密度仍为 $\eta^{-1}\varphi(y/\eta)$。$(X,\sigma)$ 与 $(Y,\eta)$ 的统计问题结构相同，故主张 $\sigma$ 的无信息先验与 $\eta$ 的无信息先验相同是合理的；另一种理解是 $X$ 与 $Y$ 的度量单位不同，先验分布应当不依赖于度量单位的选择，则对任何 $0<a<b$、$c>0$，$\sigma$ 落在 $[a,b]$ 内的先验概率应当等于 $\eta$ 落在 $[ca,cb]$ 内的先验概率。这个事实只有在 $\sigma$ 的先验密度为
+
+$$ \pi(\sigma)=\frac1\sigma,\qquad \text{当 }\sigma>0 $$
+
+时才能成立。
+
+**例 7.2.6** @287
+
+设总体 $X$ 为指数分布，其密度为
+
+$$ f(x\mid\lambda)=\lambda^{-1}\exp\{-x/\lambda\},\qquad x>0, $$
+
+其中 $\lambda>0$ 为刻度参数。令 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从上述分布中抽取的简单样本，$\lambda$ 的先验密度取无信息先验，求其后验密度。
+
+结论：记 $T=\sum_{i=1}^{n}x_i$，后验密度为
+
+$$ \pi(\lambda\mid\boldsymbol x)=\frac{T^n}{\Gamma(n)}\lambda^{-(n+1)}\exp\left\{-\frac1\lambda T\right\}, $$
+
+取 Bayes 估计为后验均值，则 $\hat\lambda_B=\dfrac{1}{n-1}\sum_{i=1}^{n}x_i$，其方差为 $\left(\sum_{i=1}^{n}x_i\right)^2\big/[(n-1)^2(n-2)]$。
+
+#### 4 . 一般情形下的无信息先验 @288
+
+**构造 (Jeffreys 无信息先验)** @288
+
+对非位置参数族和刻度参数族的无信息先验，广泛采用的是 Jeffreys 无信息先验。假定样本分布族 $\{f(x\mid\boldsymbol\theta),\boldsymbol\theta\in\Theta\}$ 满足 Cramer-Rao（C-R）正则条件，$\boldsymbol\theta=(\theta_1,\cdots,\theta_p)$ 为 $p$ 维参数向量，$\boldsymbol X=(X_1,\cdots,X_n)$ 是从总体 $f(x\mid\boldsymbol\theta)$ 中抽取的随机样本。在对 $\boldsymbol\theta$ 无先验信息可用时，Jeffreys 主张用 Fisher 信息阵行列式的平方根作为 $\boldsymbol\theta$ 的无信息先验。求解步骤如下：
+
+(1) 写出样本的对数似然函数
+
+$$ l(\boldsymbol\theta\mid\boldsymbol x)=\ln\left[\prod_{i=1}^{n}f(x_i\mid\boldsymbol\theta)\right]=\sum_{i=1}^{n}\ln f(x_i\mid\boldsymbol\theta); $$
+
+(2) 求样本的信息阵
+
+$$ \boldsymbol I(\boldsymbol\theta)=\left(I_{ij}(\boldsymbol\theta)\right)_{p\times p},\qquad I_{ij}(\boldsymbol\theta)=E_{\boldsymbol X,\boldsymbol\theta}\left\{-\frac{\partial^2l}{\partial\theta_i\partial\theta_j}\right\},\quad i,j=1,\cdots,p; $$
+
+特别对 $p=1$，即 $\theta$ 为单参数的情形，$I(\theta)=E_{X\mid\theta}\left\{-\dfrac{\partial^2l}{\partial\theta^2}\right\}$；
+
+(3) $\boldsymbol\theta$ 的无信息先验的密度为 $\pi(\boldsymbol\theta)=[\det\boldsymbol I(\boldsymbol\theta)]^{1/2}$，其中 $\det\boldsymbol I(\boldsymbol\theta)$ 表示 $p$ 阶方阵 $\boldsymbol I(\boldsymbol\theta)$ 的行列式；特别 $p=1$，即单参数场合 $\pi(\theta)=[I(\theta)]^{1/2}$。
+
+**例 7.2.7** @288
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从总体 $N(\mu,\sigma^2)$ 中抽取的简单样本，记 $\boldsymbol\theta=(\mu,\sigma)$，求 $(\mu,\sigma)$ 的联合无信息先验。
+
+结论：信息阵为 $\boldsymbol I(\boldsymbol\theta)=\begin{pmatrix}n/\sigma^2&0\\0&2n/\sigma^2\end{pmatrix}$，$[\det\boldsymbol I(\boldsymbol\theta)]^{1/2}=\sqrt2\,n/\sigma^2$，故 $(\mu,\sigma)$ 的 Jeffreys 先验（广义先验，可丢弃常数因子）为 $\pi(\mu,\sigma)=1/\sigma^2$。其三个特例为：(1) 当 $\sigma$ 已知时 $\pi_1(\mu)\equiv1$；(2) 当 $\mu$ 已知时 $\pi_2(\sigma)=1/\sigma,\ \sigma\in(0,\infty)$；(3) 当 $\mu$ 和 $\sigma$ 独立时 $\pi(\mu,\sigma)=\pi_1(\mu)\pi_2(\sigma)=1/\sigma,\ \sigma\in(0,\infty)$。可见 $\mu$ 和 $\sigma$ 的无信息先验不独立时联合无信息先验为 $1/\sigma^2$，独立时联合无信息先验为 $1/\sigma$；Jeffreys 最终推荐 $\pi(\mu,\sigma)=1/\sigma$ 为 $\mu$ 和 $\sigma$ 的联合无信息先验。
+
+**例 7.2.8** @289
+
+设 $\theta$ 为 Bernoulli 试验中成功概率，则在 $n$ 次独立的 Bernoulli 试验中，成功次数 $X\sim b(n,\theta)$，即 $P(X=x\mid\theta)=\binom{n}{x}\theta^x(1-\theta)^{n-x},\ x=0,1,\cdots,n$，求 $\theta$ 的无信息先验。
+
+结论：$I(\theta)=n/[\theta(1-\theta)]$，故 $\pi(\theta)\propto\theta^{-1/2}(1-\theta)^{-1/2},\ \theta\in(0,1)$，添加正则化因子后为先验密度，它是一个 Beta 密度 $\mathrm{Be}(1/2,1/2)$。
+
+**注 7.2.3** @289
+
+一般说来无信息先验不唯一，它们对 Bayes 推断影响都很小，很少对结果产生较大的影响，所以任何无信息先验都可以接受。
+
+#### 7.2.4 共轭先验分布 @290
+
+#### 1 . 共轭先验分布的概念 @290
+
+**定义 7.2.3 (共轭先验分布族)** @290
+
+设 $\theta$ 是总体分布中的参数，样本 $X$ 的分布为 $f(x\mid\theta)$。如果对任取的先验分布 $\pi(\theta)\in\mathscr F$ 及样本 $x$，后验分布 $\pi(\theta\mid x)$ 仍属于 $\mathscr F$，则称 $\mathscr F$ 是一个共轭先验分布族（conjugate prior distribution family）。
+
+**例 7.2.9** @290
+
+设 $X\sim b(n,\theta)$。(1) 设 $\theta\sim U(0,1)$，即 $(0,1)$ 上的均匀分布，证明 $\theta$ 的后验分布为 Beta 分布；(2) 若取 $\theta$ 的先验分布为 Beta 分布 $\mathrm{Be}(a,b)$，证明 $\theta$ 的后验分布仍为 Beta 分布，即样本分布为二项分布时，其共轭先验分布为 Beta 分布。
+
+结论：(1) 后验分布为 $\mathrm{Be}(x+1,n-x+1)$；(2) 后验分布为 $\mathrm{Be}(x+a,n-x+b)$。因此样本分布若为二项分布，其参数 $\theta$ 的共轭先验分布族为 Beta 分布族。
+
+#### 2 . 后验分布的计算 @291
+
+**构造 (由核求后验密度)** @291
+
+后验密度的计算公式由式 (7.1.1) 给出。由于 $m(x)$ 与 $\theta$ 无关，可将 $1/m(x)$ 看成与 $\theta$ 无关的常数，故有
+
+$$ \pi(\theta\mid x)=\frac{f(x\mid\theta)\pi(\theta)}{m(x)}\propto f(x\mid\theta)\pi(\theta), \tag{7.2.3} $$
+
+其中“$\propto$”表示左边和右边只相差一个正的常数，此常数与 $\theta$ 无关，但可以与 $x$ 有关；式 (7.2.3) 右端不是正常的密度函数，但它正比于后验密度 $\pi(\theta\mid x)$ 的“核”（密度函数中仅与参数 $\theta$ 有关的因子称为它的核）。对共轭先验分布情形，求后验密度可按下列步骤：
+
+(1) 写出似然函数（即样本密度函数）$f(\theta\mid x)$ 的核，即其中仅与参数 $\theta$ 有关的因子；再写出先验密度 $\pi(\theta)$ 的核；
+
+(2) 类似式 (7.2.3)，写出后验密度的核，即
+
+$$ \pi(\theta\mid x)\propto f(x\mid\theta)\pi(\theta)\propto\{f(\theta\mid x)\text{ 的核}\}\cdot\{\pi(\theta)\text{ 的核}\}, \tag{7.2.4} $$
+
+即“后验密度的核”是“似然函数的核与先验密度的核的乘积”；
+
+(3) 将式 (7.2.4) 的右边添加一个正则化常数因子（可以与 $x$ 有关），即得到后验密度。
+
+**注 7.2.4** @292
+
+上述计算后验分布的简化方法，一般说来只对先验分布为共轭先验和无信息先验的情形有效。当先验分布为其他先验的情形，获得后验分布的核之后，如果不能判断出后验分布的类型，就不知道如何添加正则化常数因子，将“后验密度的核”变成“后验密度”，此时只有老老实实按式 (7.1.1) 去计算后验密度。
+
+**例 7.2.10** @292
+
+设 $X\sim N(\theta,\sigma^2)$，$\sigma^2$ 已知而 $\theta$ 未知。令 $\theta$ 的先验分布 $\pi(\theta)$ 是 $N(\mu,\tau^2)$，其中 $\mu$ 和 $\tau^2$ 已知，求 $\theta$ 的后验分布 $\pi(\theta\mid x)$。
+
+结论：后验分布为 $N(\mu(x),\eta^2)$，其中
+
+$$ \mu(x)=\frac{\sigma^2\mu+\tau^2x}{\sigma^2+\tau^2},\qquad \eta^2=\frac{\sigma^2\tau^2}{\sigma^2+\tau^2}. $$
+
+若进一步假定 $X_1,\cdots,X_n$ 独立同分布于 $N(\theta,\sigma^2)$，$\sigma^2$ 已知，$\theta\sim N(\mu,\tau^2)$，则 $\bar X$ 为 $\theta$ 的充分统计量，给定 $\theta$ 时 $\bar X\sim N(\theta,\sigma^2/n)$，将上述结果中的 $x$ 用 $\bar x$ 代替、$\sigma^2$ 用 $\sigma^2/n$ 代替，得后验分布 $\pi(\theta\mid\bar x)\sim N(\mu_n(\bar x),\eta_n^2)$，其中
+
+$$ \mu_n(\bar x)=\frac{\sigma^2/n}{\sigma^2/n+\tau^2}\mu+\frac{\tau^2}{\sigma^2/n+\tau^2}\bar x,\qquad \eta_n^2=\frac{\tau^2\cdot\sigma^2/n}{\sigma^2/n+\tau^2}=\frac{\sigma^2\tau^2}{n\tau^2+\sigma^2}. $$
+
+这表明当样本分布为方差已知的正态分布时，均值参数 $\theta$ 的共轭先验分布族是正态分布族。
+
+**例 7.2.11** @293
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 Poisson 分布 $P(\lambda)$ 中抽取的简单样本，$\lambda$ 的先验分布为 Gamma 分布 $\Gamma(b,a)$，证明给定 $\boldsymbol X=\boldsymbol x$ 时，$\lambda$ 的后验分布仍为 Gamma 分布。
+
+结论：后验密度为
+
+$$ \pi(\lambda\mid\boldsymbol x)=\frac{(n+a)^{n\bar x+b}}{\Gamma(n\bar x+b)}\lambda^{n\bar x+b-1}e^{-(n+a)\lambda}, $$
+
+即后验分布为 $\Gamma(n\bar x+b,n+a)$。这表明当样本分布为参数 $\lambda$ 的 Poisson 分布时，$\lambda$ 的共轭先验是 Gamma 分布族。
+
+**例 7.2.12** @294
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从 Gamma 分布 $\Gamma(r,\lambda)$ 中抽取的简单样本，其中 $r$ 已知。假定 $\lambda$ 的先验分布为 Gamma 分布 $\Gamma(b,a)$，证明给定 $\boldsymbol X$ 时，$\lambda$ 的后验分布仍为 Gamma 分布。
+
+结论：后验密度为
+
+$$ \pi(\lambda\mid\boldsymbol x)=\frac{(a+n\bar x)^{nr+b}}{\Gamma(nr+b)}\lambda^{nr+b-1}\exp\{-(a+n\bar x)\lambda\}, $$
+
+即后验分布为 $\Gamma(nr+b,a+n\bar x)$。这表明样本分布为 $\Gamma(r,\lambda)$、$r$ 已知时，$\lambda$ 的共轭先验是 Gamma 分布族；由于指数分布是 Gamma 分布的特例，样本分布为指数分布 $\mathrm{Exp}(\lambda)$ 时，$\lambda$ 的共轭先验也是 Gamma 分布族。
+
+**定义 7.2.4 (逆 Gamma 分布)** @294
+
+若样本 $X$ 的密度函数为
+
+$$ f(x\mid\lambda)=\frac{\lambda^{\alpha}}{\Gamma(\alpha)}x^{-(\alpha+1)}e^{-\frac{\lambda}{x}},\qquad x>0, $$
+
+则称随机变量 $X$ 的分布为逆 Gamma 分布，记为 $X\sim\Gamma^{-1}(\alpha,\lambda)$。
+
+**例 7.2.13** @294
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态分布 $N(\mu,\sigma^2)$ 中抽取的简单样本，其中 $\mu$ 已知，求 $\sigma^2$ 的共轭先验分布。
+
+结论：似然函数 $l(\sigma^2\mid\boldsymbol x)$ 作为 $\sigma^2$ 的函数为逆 Gamma 分布，故先验分布取为逆 Gamma 分布 $\Gamma^{-1}(\alpha,\lambda)$；后验密度为
+
+$$ \pi(\sigma^2\mid\boldsymbol x)=\frac{(\lambda+A)^{n/2+\alpha}}{\Gamma(n/2+\alpha)}(\sigma^2)^{-(n/2+\alpha+1)}e^{-\frac{\lambda+A}{\sigma^2}}, $$
+
+即后验分布为 $\Gamma^{-1}(n/2+\alpha,\lambda+A)$，$A=\sum_{i=1}^{n}(x_i-\mu)^2/2$。因此当样本分布为正态分布、均值参数已知时，$\sigma^2$ 的共轭先验是逆 Gamma 分布族。
+
+**注 7.2.5** @295
+
+共轭先验分布具有下列优点：① 计算方便；② 后验分布的某些参数常可以得到很好的解释。例如例 7.2.10 中，后验分布为 $N(\mu_n(\bar x),\eta_n^2)$，其后验均值可写成
+
+$$ \mu_n(\bar x)=\frac{\tau^2}{\sigma^2/n+\tau^2}\bar x+\frac{\sigma^2/n}{\sigma^2/n+\tau^2}\mu=r\bar x+(1-r)\mu, $$
+
+是样本均值 $\bar x$ 和先验均值 $\mu$ 的加权平均：若 $\sigma^2/n$ 很小，即样本信息量很大、相对的先验信息很少，后验均值主要由 $\bar x$ 决定；反之若 $\sigma^2/n$ 很大（即样本信息很少），后验均值主要由先验分布的均值 $\mu$ 决定。由此可见后验均值是样本均值和先验均值的一个折中。
+
+### 7.3 Bayes统计推断（p295–304）
+
+统计模型中参数的 Bayes 分析有两种方法：一种从后验分布出发考虑参数的统计推断问题，此时不考虑损失函数；另一种用统计决策的方法来考虑，需要损失函数。本节讨论前者，7.4 节讨论后者。
 
 #### 7.3.1 点估计 @296
 
-得到参数的后验分布后，可由后验分布构造点估计。常用方法包括：取后验密度最大的点（后验众数，亦称广义极大似然估计）、取后验分布的中位数，以及取后验分布的均值（后验均值）。三者统称 Bayes 估计。
+#### 1 . Bayes 点估计方法 @296
+
+有了后验分布后，可按经典方法（用后验分布代替通常的样本分布）求未知参数 $\theta$ 的点估计，如极大似然估计、后验中位数估计和后验期望估计等。
 
 **定义 7.3.1** @296
 
-若后验密度在 $\theta$ 处达到最大，则称 $\theta$ 为后验众数；后验分布的中位数称为后验中位数；后验分布的期望称为后验均值。相应地得到后验众数估计、后验中位数估计和后验均值估计。
+使后验密度 $\pi(\theta\mid x)$ 达到最大时 $\theta$ 的值称为后验分布的众数（mode），用后验分布的众数作为 $\theta$ 的估计称为后验众数估计，也称为广义极大似然（广义 MLE）估计，记为 $\hat\theta_{\mathrm{MD}}$；用后验分布的中位数（median）作为 $\theta$ 的估计，称为 $\theta$ 的后验中位数估计，记为 $\hat\theta_{\mathrm{ME}}$；用后验分布的期望（expectation）作为 $\theta$ 的估计称为后验期望估计（或后验均值估计），记为 $\hat\theta_E$。三个估计都称为 Bayes 估计，在不会引起混淆的情况下，上述三个估计皆用 $\hat\theta_B$ 来记。
 
-当后验分布关于某点对称时，后验众数、后验中位数与后验均值一致；否则应根据问题与损失函数选择适当的 Bayes 估计。
+**注 7.3.1** @296
 
-**例 7.3.1 (正态均值)** @296
+一般场合下这三种估计是不同的，但当后验密度为对称时，$\theta$ 的上述三种 Bayes 估计重合。使用时可根据需要选用其中的一种。一般来说，当先验分布为共轭先验时，求上述三种估计比较容易。
 
-设 $X_1,\ldots,X_n$ 来自 $N(\theta,\sigma^2)$，$\sigma^2$ 已知，且先验为 $\theta\sim N(\mu,\tau^2)$。后验分布仍为正态，其均值与方差为$$ \mu_n(x)=\frac{\sigma^2/n}{\sigma^2/n+\tau^2}\mu+ \frac{\tau^2}{\sigma^2/n+\tau^2}\bar x, \qquad \eta_n^2=\frac{(\sigma^2/n)\tau^2}{\sigma^2/n+\tau^2}. $$后验分布对称，因此三种 Bayes 点估计相同，等于 $\mu_n(x)$。它是先验均值与样本均值的加权平均。
+**例 7.3.1** @296
 
-对于二项分布 $X\sim b(n,\theta)$ 与 Beta 先验 $\theta\sim\mathrm{Be}(a,b)$，后验为 $\mathrm{Be}(x+a,n-x+b)$。由此可直接计算后验众数、中位数或均值；在参数边界处，后验众数需按密度的实际最大值确定。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态总体 $N(\theta,\sigma^2)$ 中抽取的简单样本，其中 $\sigma^2$ 已知。取 $\theta$ 的先验为共轭先验分布 $N(\mu,\tau^2)$，求 $\theta$ 的 Bayes 估计。
 
-**注 (Bayes估计的精度：估计误差)** @298
+后验分布为 $N(\mu_n(x),\eta_n^2)$，其中$$ \mu_n(x)=\frac{\sigma^2/n}{\sigma^2/n+\tau^2}\mu+\frac{\tau^2}{\sigma^2/n+\tau^2}\bar x, \qquad \eta_n^2=\frac{\sigma^2\tau^2}{n\tau^2+\sigma^2}. $$由于后验分布对称，三种 Bayes 估计相同，故$$ \hat\theta_B=\mu_n(x)=\frac{\sigma^2/n}{\sigma^2/n+\tau^2}\mu+\frac{\tau^2}{\sigma^2/n+\tau^2}\bar x. $$$\hat\theta_B$ 是 $\bar x$ 与 $\mu$ 的加权平均，是对样本信息和先验信息的综合。
 
-Bayes 点估计的精度可用后验均方误差（PMSE）衡量。对估计量 $\delta(x)$，定义$$ \operatorname{PMSE}(\delta(x))=E^\theta[(\theta-\delta(x))^2\mid x]. $$记后验均值为 $\mu(x)=E(\theta\mid x)$、后验方差为 $V(x)=\operatorname{Var}(\theta\mid x)$，则$$ \operatorname{PMSE}(\delta(x))=V(x)+[\mu(x)-\delta(x)]^2. $$因此后验均值使 PMSE 最小，最小值为后验方差。
+**例 7.3.2** @296
 
-#### 7.3.2 区间估计 @298
+为估计产品不合格品率 $\theta$，从一批产品中随机抽取 $n$ 件检查，检查结果为 $X_1,\cdots,X_n$，其中 $X_i=1$ 表示抽出的第 $i$ 件不合格，$X_i=0$ 表示抽出的第 $i$ 件合格，不合格品数 $X=\sum_{i=1}^n X_i$。若取 $\theta$ 的先验分布为共轭先验 $\mathrm{Be}(a,b)$，求 $\theta$ 的后验众数估计和后验均值估计，并比较这两个估计。
 
-后验分布可用于构造参数的可信区间。区间 $[a,b]$ 的后验概率为$$ P(a\le\theta\le b\mid x)=\int_a^b\pi(\theta\mid x)\,d\theta. $$给定可信水平 $1-\alpha$，选择区间使其后验概率为 $1-\alpha$。常用选择包括等尾区间，以及使区间长度较短的高后验密度区域。连续分布下，等尾区间端点由后验分布的 $\alpha/2$ 与 $1-\alpha/2$ 分位数给出。
+$X\sim b(n,\theta)$，后验分布为 $\mathrm{Be}(x+a,n-x+b)$，即$$ \pi(\theta\mid x)=\frac{\Gamma(n+a+b)}{\Gamma(x+a)\Gamma(n-x+b)} \theta^{x+a-1}(1-\theta)^{n-x+b-1}. $$两个估计分别为$$ \hat\theta_{\mathrm{MD}}=\frac{(x+a)-1}{(n-x+b)+(x+a)-2} =\frac{x+a-1}{n+a+b-2}, \qquad \hat\theta_E=\frac{x+a}{n+a+b}. $$特别当先验分布中取 $a=1,\ b=1$，即 $\pi(\theta)$ 为均匀分布 $U(0,1)$ 时，$$ \hat\theta_{\mathrm{MD}}=\frac{x}{n},\qquad \hat\theta_E=\frac{x+1}{n+2}. $$此时后验众数估计就是经典统计学中 $\theta$ 的极大似然估计，而后验期望估计在 $x=0$ 或 $x=n$ 时不取 $0$ 或 $1$，可看作对极端值的修正，因而作为 $\theta$ 的估计常优于后验众数估计。
 
-更一般地，若统计量 $\theta_L(x)$、$\theta_U(x)$ 满足$$ P(\theta_L(x)\le\theta\le\theta_U(x)\mid x)\ge 1-\alpha, $$则 $[\theta_L(x),\theta_U(x)]$ 称为后验可信区间；单侧形式分别给出可信下限和可信上限。可信区间的概率陈述针对给定样本后的参数后验分布。
+**例 7.3.3** @297
 
-#### 7.3.3 假设检验 @300
+设随机变量 $X\sim f(x\mid\theta)=e^{-(x-\theta)}I_{[\theta,\infty)}(x)$，此处 $-\infty<\theta<+\infty$ 为位置参数。取 $\theta$ 的先验分布为 Cauchy 分布，即先验密度 $\pi(\theta)=1/[\pi(1+\theta^2)]$，$-\infty<\theta<+\infty$，求 $\theta$ 的后验众数估计。
 
-设检验问题为 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_1$。可由后验分布计算$$ P(\theta\in\Theta_i\mid x)=\int_{\Theta_i}\pi(\theta\mid x)\,d\theta, \qquad i=0,1. $$记 $\alpha_i=P(\theta\in\Theta_i\mid x)$。Bayes 检验规则比较后验赔率 $\alpha_0/\alpha_1$ 与 1：当 $\alpha_0/\alpha_1>1$ 时接受 $H_0$，否则拒绝 $H_0$。它直接比较两个假设的后验概率，不需要选择检验统计量或显著性水平。
+$\theta$ 的后验密度在 $\theta\le x$ 范围内的导数非负，故 $\pi(\theta\mid x)$ 单调增，在 $\theta=x$ 处达到最大，即$$ \hat\theta_{\mathrm{MD}}=x $$是后验众数估计。本例中后验期望估计和后验中位数估计需通过数值计算得到，三种 Bayes 估计互不相同。
 
-#### 7.3.4 预测推断 @304
+#### 2 . Bayes 点估计的精度——估计的误差 @298
 
-设 $X$ 为已有样本，$Z$ 为未来观测。在给定参数 $\theta$ 时，未来变量的条件密度为 $g(z\mid\theta)$。对参数后验分布作平均，可得 $Z$ 的后验预测密度$$ p(z\mid x)=\int_\Theta g(z\mid\theta)\pi(\theta\mid x)\,d\theta. $$预测推断的目标是预测未来观测，而非直接估计参数。对于二项试验，若 $X=x$ 且先验为 $\mathrm{Be}(a,b)$，未来 $k$ 次试验的成功次数 $Z$ 的预测概率为$$ P(Z=z\mid X=x)=\int_0^1 {k\choose z}\theta^z(1-\theta)^{k-z} \,\pi(\theta\mid x)\,d\theta, \qquad z=0,1,\ldots,k. $$
+经典方法中衡量一个估计量的优劣看其均方误差（MSE）大小，一个估计量均方误差越小越好。对 Bayes 估计 $\delta(x)$，衡量优劣用如下定义的后验均方误差（posterior mean square error, PMSE）。
+
+**定义** @298
+
+设 $\theta$ 的后验分布为 $\pi(\theta\mid x)$，$\theta$ 的 Bayes 估计为 $\delta(x)$，称$$ \operatorname{PMSE}(\delta(x))=E^{\theta\mid x}[(\theta-\delta(x))^2] $$为 $\delta(x)$ 的后验均方误差，用以度量估计量的精度，PMSE 越小越好。特别若 $\delta(x)=E(\theta\mid x)$，则 $\delta(x)$ 的 PMSE 即后验方差：$$ \operatorname{PMSE}(\delta(x))=E^{\theta\mid x}[(\theta-\delta(x))^2]=D(\theta\mid x). $$
+
+**命题 (后验均方误差的分解)** @298
+
+记 $\theta$ 的后验均值 $E(\theta\mid x)=\mu^\pi(x)$，后验方差 $V^\pi(x)$，则$$ \begin{aligned} \operatorname{PMSE}(\delta(x)) &=E^{\theta\mid x}[(\theta-\delta(x))^2] =E^{\theta\mid x}[(\theta-\mu^\pi(x))+(\mu^\pi(x)-\delta(x))]^2\\ &=V^\pi(x)+(\mu^\pi(x)-\delta(x))^2\ge V^\pi(x), \end{aligned} $$且等号成立的充要条件是 $\delta(x)=\mu^\pi(x)$。即后验期望估计使 PMSE 达到最小，是 PMSE 准则下的最优估计；这就是习惯上常取后验均值 $\mu^\pi(x)=E(\theta\mid x)$ 作为 $\theta$ 的 Bayes 估计的原因。
+
+**例 7.3.4 (续 7.3.1)** @298
+
+设 $X\sim N(\theta,\sigma^2)$，$\sigma^2$ 已知，$\theta$ 未知，取 $\theta$ 的先验分布为 $\pi(\theta)\sim N(\mu,\tau^2)$，用$$ \hat\theta_E=\frac{\sigma^2\mu+\tau^2x}{\sigma^2+\tau^2} $$作为 $\theta$ 的估计，求估计量 $\hat\theta_E$ 的方差 $V^\pi(x)$，并将其与 $\theta$ 的经典估计 $\delta(x)=x$ 的 PMSE 进行比较。
+
+后验分布为 $N(\mu(x),\eta^2)$，后验期望 $\mu(x)=\hat\theta_E$，后验方差$$ V^\pi(x)=\eta^2=\frac{\sigma^2\tau^2}{\sigma^2+\tau^2}, $$而 $\delta(x)=x$ 的 PMSE 为$$ \operatorname{PMSE}(\delta(x))=V^\pi(x)+(\mu^\pi(x)-x)^2 =V^\pi(x)+\left(\frac{\sigma^2}{\sigma^2+\tau^2}\right)^2(\mu-x)^2\ge V^\pi(x). $$由此可见，Bayes 估计 $\hat\theta_E$ 比经典估计 $\delta(x)=x$ 的估计误差要小。
+
+**例 7.3.5** @299
+
+设 $X\sim N(\theta,\sigma^2)$，其中 $\sigma^2$ 已知。取 $\theta$ 的先验分布为无信息先验，即 $\pi(\theta)\equiv1$，求 $\theta$ 的后验期望估计。
+
+当 $n=1$ 时 $\theta$ 的后验分布是 $N(x,\sigma^2)$，$\theta$ 的后验期望估计是$$ \mu^\pi(x)=E(\theta\mid x)=x,\qquad V^\pi(x)=\sigma^2. $$即无信息先验下得到的 Bayes 估计与经典方法所得的估计一致。
+
+**例 7.3.6 (续 7.3.2)** @299
+
+在例 7.3.2 中，$X\sim b(n,\theta)$，$\theta$ 的先验分布是 $\mathrm{Be}(a,b)$，求 $\theta$ 后验期望估计的后验方差。又当取 $\theta$ 的先验分布是均匀分布 $U(0,1)$ 时，求后验期望估计的后验方差。
+
+后验分布是 $\mathrm{Be}(x+a,n-x+b)$，后验均值估计 $\hat\theta_E=(x+a)/(n+a+b)$，其后验方差为$$ V^\pi(x)=\frac{(x+a)(n-x+b)}{(a+b+n)^2(a+b+n+1)}. $$当先验为 $U(0,1)$，即 $\mathrm{Be}(1,1)$ 时，后验分布是 $\mathrm{Be}(x+1,n-x+1)$，$$ \hat\theta_E=\frac{x+1}{n+2},\qquad \hat\theta_{\mathrm{MD}}=\frac{x}{n}, $$此时$$ V^\pi(x)=\frac{(x+1)(n-x+1)}{(n+2)^2(n+3)}, $$而 $\hat\theta_{\mathrm{MD}}$ 的后验均方误差为$$ \operatorname{PMSE}(\hat\theta_{\mathrm{MD}}) =V^\pi(x)+(\hat\theta_{\mathrm{MD}}-\hat\theta_E)^2\ge V^\pi(x), $$即后验均值估计的精度比后验众数估计的精度高。
+
+#### *3. 多参数情形 @299
+
+本目原书标星号，属选读内容。
+
+若 $\boldsymbol\theta=(\theta_1,\cdots,\theta_p)'$ 是向量，$\boldsymbol\theta$ 的后验分布为 $\pi(\boldsymbol\theta\mid x)$，估计 $\boldsymbol\theta$ 的方法如下。
+
+(1) 后验众数估计，即从后验分布出发用广义极大似然估计（后验众数估计）；
+
+(2) 后验期望估计，$\boldsymbol\mu^\pi(x)=E(\boldsymbol\theta\mid x)=(\mu_1^\pi(x),\cdots,\mu_p^\pi(x))'$，估计量的精度用后验协方差阵（记为 $\operatorname{Cov}^\pi(x)$）来衡量：$$ \operatorname{Cov}^\pi(x)=E^{\theta\mid x}[(\boldsymbol\theta-\boldsymbol\mu^\pi(x))(\boldsymbol\theta-\boldsymbol\mu^\pi(x))']. $$
+
+**命题 (多参数后验协方差分解)** @300
+
+对 $\boldsymbol\theta$ 的任一估计 $\boldsymbol\delta(x)$，其后验协方差阵可分解为$$ \operatorname{Cov}^\pi_{\boldsymbol\delta}(x) =E^{\theta\mid x}[(\boldsymbol\theta-\boldsymbol\delta)(\boldsymbol\theta-\boldsymbol\delta)'] =\operatorname{Cov}^\pi(x)+(\boldsymbol\mu^\pi(x)-\boldsymbol\delta)(\boldsymbol\mu^\pi(x)-\boldsymbol\delta)', $$可见后验均值估计使后验协方差矩阵达到最小。
+
+#### 7.3.2 区间估计 @300
+
+对于区间估计问题，Bayes 方法具有处理方便和含义清晰的优点，而经典方法寻求的置信区间常受到批评。
+
+当 $\theta$ 的后验分布 $\pi(\theta\mid x)$ 获得后，若存在区间 $[a,b]$，使 $\theta$ 落在 $[a,b]$ 内的后验概率为 $1-\alpha$，即$$ P(a\le\theta\le b\mid x)=1-\alpha, $$则称 $[a,b]$ 为 $\theta$ 的 Bayes 区间估计，又称为可信区间。这是对 $\theta$ 的后验分布为连续情形而言；若 $\theta$ 为离散型随机变量，对给定概率 $1-\alpha$，上述区间不一定存在，而要将左边概率适当放大一点，使 $P(a\le\theta\le b\mid x)\ge1-\alpha$，这样的区间也是 $\theta$ 的 Bayes 可信区间。
+
+**定义 7.3.2 (可信区间)** @300
+
+设参数 $\theta$ 的后验分布为 $\pi(\theta\mid x)$，对给定的样本 $x$ 和 $0<\alpha<1$（通常 $\alpha$ 取较小的数），若存在两个统计量 $\hat\theta_1=\hat\theta_1(x)$ 和 $\hat\theta_2=\hat\theta_2(x)$，使得$$ P(\hat\theta_1\le\theta\le\hat\theta_2\mid x)\ge1-\alpha, $$则称 $[\hat\theta_1,\hat\theta_2]$ 为 $\theta$ 的可信水平为 $1-\alpha$ 的 Bayes 可信区间（Bayesian credible interval）。而满足$$ P(\theta\ge\hat\theta_L\mid x)\ge1-\alpha $$的 $\hat\theta_L=\hat\theta_L(x)$ 称为 $\theta$ 的可信水平为 $1-\alpha$ 的可信下限；满足$$ P(\theta\le\hat\theta_U\mid x)\ge1-\alpha $$的 $\hat\theta_U=\hat\theta_U(x)$ 称为 $\theta$ 的可信水平为 $1-\alpha$ 的可信上限。
+
+**注 (可信区间与置信区间的差别)** @301
+
+可信水平和可信区间与经典统计方法中的置信水平和置信区间是同类概念，但二者存在本质差别，主要表现在：
+
+(1) 可信区间基于后验分布 $\pi(\theta\mid x)$，在给定 $x$ 和 $1-\alpha$ 后求得，可以直接写成 $P(a\le\theta\le b\mid x)=1-\alpha$，因而既可以说“$\theta$ 属于这个区间的概率为 $1-\alpha$”，也可以说“$\theta$ 落入这个区间的概率为 $1-\alpha$”。对置信区间则不能这样说：经典统计方法认为 $\theta$ 为常数，它要么在该区间之内，要么在其外，只能说“$100$ 次重复使用这个置信区间，大约有 $100(1-\alpha)$ 次能覆盖 $\theta$”，这种频率解释对仅使用该区间一次或两次的人来说没有意义。
+
+(2) 经典统计方法寻求置信区间时要设法构造一个枢轴变量，要求它的表达式与 $\theta$ 有关而分布与 $\theta$ 无关，有时找这样的抽样分布相当困难；而寻求可信区间只需利用后验分布，不需要寻求另外的分布，与经典方法相比要简单得多。
+
+**例 7.3.7** @301
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态总体 $N(\theta,\sigma^2)$ 中抽取的简单样本，其中 $\sigma^2$ 已知。$\theta$ 的先验分布是 $N(\mu,\tau^2)$，其中 $\mu,\ \tau^2$ 已知，求 $\theta$ 的可信水平 $1-\alpha$ 的可信区间。
+
+$\theta$ 的后验分布是 $N(\mu_n(x),\eta_n^2)$，故$$ P\big(\mu_n(x)-\eta_nu_{\alpha/2}\le\theta\le\mu_n(x)+\eta_nu_{\alpha/2}\mid x\big)=1-\alpha, $$其中 $u_{\alpha/2}$ 为 $N(0,1)$ 的上侧 $\alpha/2$ 分位数。因此$$ [\mu_n(x)-\eta_nu_{\alpha/2},\ \mu_n(x)+\eta_nu_{\alpha/2}] $$就是 $\theta$ 的可信水平 $1-\alpha$ 的可信区间。
+
+书中以儿童智商测验为例（$n=1$，$X\sim N(\theta,100)$，先验 $N(100,225)$，$x=115$）算得后验分布 $N(110.38,8.32^2)$，可信系数 $0.95$ 的可信区间为 $[94.07,126.69]$；而不用先验信息的经典置信区间为 $[95.4,134.6]$。两个区间不同，可信区间长度短一些，这是由于利用了先验信息；但经典方法不能对区间作“$\theta$ 落入其中”的概率陈述。
+
+#### 7.3.3 假设检验 @302
+
+#### 1 . 假设检验的一般方法 @302
+
+设检验问题如式 (5.1.1) 所述，即$$ H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1. $$经典假设检验方法要通过犯第 I、II 型错误的概率大小来评价检验优劣。Bayes 方法处理假设检验问题是直截了当的：在求得 $\theta$ 的后验分布 $\pi(\theta\mid x)$ 后，计算 $\Theta_0$ 和 $\Theta_1$ 的后验概率$$ \alpha_0=P(\theta\in\Theta_0\mid x),\qquad \alpha_1=P(\theta\in\Theta_1\mid x). $$$\alpha_0$ 和 $\alpha_1$ 是综合样本信息和先验信息得出的两个假设实际发生的概率。
+
+**构造 (两假设的 Bayes 检验法则)** @302
+
+比较 $\alpha_0$ 和 $\alpha_1$ 的大小决定接受 $H_0$ 还是 $H_1$，检验法则为$$ \text{当}\ \frac{\alpha_0}{\alpha_1}>1\ \text{时接受}\ H_0,\ \text{否则拒绝}\ H_0. \tag{7.3.1} $$与频率方法相比，它无需选择检验统计量、确定抽样分布，无需给出显著性水平、确定否定域，而且容易推广到多重假设检验情形。
+
+**例 7.3.8** @302
+
+设随机变量 $X$ 是从二项分布 $b(n,\theta)$ 中抽取的一个样本，取 $\theta$ 的先验分布为均匀分布 $U(0,1)$，求下列检验问题：$$ H_0:\theta\le1/2\leftrightarrow H_1:\theta>1/2. $$
+
+后验分布为 $\mathrm{Be}(x+1,n-x+1)$，故$$ \alpha_0=P(\Theta_0\mid x) =\frac{\Gamma(n+2)}{\Gamma(x+1)\Gamma(n-x+1)}\int_0^{1/2}\theta^x(1-\theta)^{n-x}\,d\theta. $$取 $n=5$ 时算得各 $x$ 下的后验概率及后验机会比 $\alpha_0/\alpha_1$，结论是：当 $x=0,1,2$ 时接受 $H_0$，当 $x=3,4,5$ 时拒绝 $H_0$。
+
+**例 7.3.9** @303
+
+考虑对一个儿童作智力测验的情形。设测验结果 $X\sim N(\theta,100)$，其中 $\theta$ 为这个孩子测验中的智商 IQ 真值，$\theta$ 的先验分布为 $N(100,225)$。该儿童测验得分 $x=115$，求下列检验问题：$$ H_0:\theta\le100\leftrightarrow H_1:\theta>100. $$
+
+$\theta$ 的后验分布为 $N(110.38,8.32^2)$，查标准正态分布表得 $\alpha_0=P(\theta\le100\mid x)=0.106$，$\alpha_1=P(\theta>100\mid x)=0.894$，后验机会比 $\alpha_0/\alpha_1=1/8.44$。这一比值远小于 $1$，故否定 $H_0$。
+
+#### 2 . 多重假设检验 @303
+
+按 Bayes 分析的观点，多重假设检验并不比两个假设检验更困难，即直接计算每一个假设的后验概率，并比较其大小。设检验问题是$$ H_i:\theta\in\Theta_i,\quad i=1,\cdots,k, $$其中 $\Theta_1\cup\Theta_2\cup\cdots\cup\Theta_k=\Theta$，$\Theta_i\ (i=1,\cdots,k)$ 是 $\Theta$ 的非空真子集，且两两不相交。
+
+**构造 (多重假设检验的 Bayes 法则)** @303
+
+在求得 $\theta$ 的后验分布 $\pi(\theta\mid x)$ 后，计算 $\Theta_i$ 的后验概率$$ \alpha_i=P(\Theta_i\mid x),\quad i=1,\cdots,k, $$取其最大者，则认为相应的假设成立。
+
+**例 7.3.10 (续 7.3.9)** @303
+
+考虑对儿童作智力测验的情形，求下列多重检验问题：$$ H_1:\theta\le90,\qquad H_2:90<\theta<110,\qquad H_3:\theta\ge110. $$
+
+由于后验分布 $\pi(\theta\mid x)$ 是 $N(110.38,8.32^2)$，查标准正态分布表得$$ P(\theta\le90\mid x=115)=0.007,\quad P(90<\theta<110\mid x=115)=0.473,\quad P(\theta\ge110\mid x=115)=0.520. $$由于 $\Theta_3=\{\theta:\theta\ge110\}$ 的后验概率最大，故接受 $H_3$。
+
+#### *7.3.4 预测推断 @304
+
+本节原书标星号，属选读内容。
+
+一般预测问题的典型情况是：若 $X\sim f(x\mid\theta)$，$\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体 $X$ 中抽取的历史样本，对具有密度为 $g(z\mid\theta)$ 的随机变量 $Z$ 未来观察值作出预测。通常假定 $Z$ 和 $X$ 不相关，$f$ 和 $g$ 分别为密度函数。Bayes 预测的想法是：由 $\pi(\theta\mid x)$ 为 $\theta$ 的后验分布，$g(z\mid\theta)\pi(\theta\mid x)$ 为给定 $X=x$ 的条件下 $(Z,\theta)$ 的联合分布，把它对 $\theta$ 积分得到给定 $X=x$ 时 $Z$ 的边缘分布密度作为预测密度。
+
+**定义 7.3.3** @304
+
+设 $\theta$ 的后验密度是 $\pi(\theta\mid x)$。给定 $x$ 后，随机变量 $Z$ 的后验预测密度（posterior predictive density）定义为$$ p(z\mid x)=\int_\Theta g(z\mid\theta)\pi(\theta\mid x)\,d\theta. \tag{7.3.2} $$
+
+**例 7.3.11** @304
+
+一赌徒在过去 $10$ 次赌博中赢了 $3$ 次，现要对未来 $5$ 次赌博中他赢的次数 $Z$ 作出预测。问题的一般提法是：在 $n$ 次独立的 Bernoulli 试验中成功了 $X$ 次，现要对未来的 $k$ 次相互独立的 Bernoulli 试验中成功次数作预测。
+
+取 $\theta$ 的先验分布为共轭先验 $\mathrm{Be}(a,b)$，则后验密度为$$ \pi(\theta\mid x)=\frac{\Gamma(n+a+b)}{\Gamma(x+a)\Gamma(n-x+b)} \theta^{x+a-1}(1-\theta)^{n-x+b-1}. $$设 $Z$ 表示未来 $k$ 次相互独立的 Bernoulli 试验中成功的次数，其概率函数为$$ g(z\mid\theta)={k\choose z}\theta^z(1-\theta)^{k-z},\qquad z=0,1,\cdots,k. $$于是给定 $X=x$ 时 $Z$ 的后验预测密度为$$ p(z\mid x)=c\int_0^1\theta^{z+x+a-1}(1-\theta)^{k-z+n-x+b-1}\,d\theta =c\,\frac{\Gamma(z+x+a)\Gamma(k-z+n-x+b)}{\Gamma(k+n+a+b)}, $$其中$$ c={k\choose z}\frac{\Gamma(a+b+n)}{\Gamma(x+a)\Gamma(n-x+b)}. $$在本例中 $n=10,\ x=3,\ k=5$，取 $a=b=1$（即先验为 $\mathrm{Be}(1,1)=U(0,1)$），算得 $Z$ 的后验预测概率集中在 $Z=0,1,2,3$ 之间，$[0,3]$ 是 $Z$ 的 $92\%$ 预测区间，且分布的众数在 $z=1$ 处。
 
 ### 7.4 Bayes统计决策理论（p305–315）
 
+决策实际上是一个过程，可分为两部分：第一部分是把决策问题描述清楚；第二部分是如何作决策使得收益最大（或损失最小）。第二部分是研究的重点，但首先要把第一部分搞清楚，这就需要一些基本概念。
+
 #### 7.4.1 统计决策理论的若干基本概念 @305
 
-统计决策问题描述在不确定参数下如何选择行动。其基本要素包括参数空间 $\Theta$、样本空间 $\mathcal X$、行动空间 $\mathcal A$、样本的分布族 $\{f(x,\theta):\theta\in\Theta\}$ 和损失函数 $L(a,\theta)$。统计决策时先观察样本 $X=x$，再依据决策函数 $\delta(x)$ 选择行动 $a$。
+#### 1 . 决策问题 @305
 
-**定义 7.4.1 (决策函数)** @306
+**例 7.4.1** @305
 
-从样本空间 $\mathcal X$ 到行动空间 $\mathcal A$ 的函数 $\delta=\delta(x)$ 称为决策函数。
+一位投资者有一笔资金要进行投资，有如下几个投资方案可供选择：
+
+$a_1$：购买股票，根据市场情况可净赚 $5000$ 元，但也可能亏损 $10000$ 元；
+
+$a_2$：购买基金，根据市场情况可净赚 $3000$ 元，但也可能亏损 $8000$ 元；
+
+$a_3$：存入银行，不管市场情况如何，总可净赚 $1000$ 元。
+
+他应如何决策？
+
+这位投资者在与金融市场博弈。未来的金融市场也有两种情形：看涨（$\theta_1$）与看跌（$\theta_2$）。根据上述情况，可写出投资者的收益矩阵如表 7.4.1。
+
+表 7.4.1
+
+| 行动 | $a_1$ | $a_2$ | $a_3$ || --- | --- | --- | --- || $\theta_1$ | 5000 | 3000 | 1000 || $\theta_2$ | $-10000$ | $-8000$ | 1000 |
+
+**注 (决策问题与统计决策问题)** @305
+
+投资者将依据收益矩阵决定资金投向何方。这种人与自然（或社会）的博弈问题称为决策问题。在决策问题中，主要寻求人对自然界（或社会）的最优策略。决策问题也不一定要涉及统计方法：如果它满足以下条件，那就必然与统计方法有关，因而就可以称为统计决策问题。这条件是：在作出决策时所依据的事实中，至少有一个部分是受到随机性影响的观察值（或试验数据）。
+
+#### 2 . 统计决策三要素和贝叶斯统计决策四要素 @306
+
+(1) 样本空间和样本分布族。取值于样本空间 $\mathscr{X}$ 内的随机变量 $X$ 及其分布族是 $\{f(x,\theta),\ \theta\in\Theta\}$，构成统计决策问题的第一个要素，其中 $f(x,\theta)$ 是 $X$ 的概率函数，$\theta$ 是未知参数，$\Theta$ 为参数空间，$\boldsymbol X=(X_1,\cdots,X_n)$ 是总体 $X$ 的简单样本。
+
+(2) 行动空间。决策者或统计工作者对某个统计决策问题可能采取的行动所构成的非空集合，被称为行动空间（action space），记为 $\mathscr{A}$。在估计问题中，$\mathscr{A}$ 由一切估计量 $\delta(x)$ 构成，常取 $\mathscr{A}=\Theta$。在检验问题中 $\mathscr{A}$ 只有两个行动组成，即 $\mathscr{A}=\{a_0,a_1\}$，其中 $a_0$ 表示接受原假设 $H_0$；$a_1$ 表示拒绝 $H_0$，接受 $H_1$。
+
+(3) 损失函数。损失函数（loss function）是定义于 $\Theta\times\mathscr{A}$ 上的非负函数，记为 $L(a,\theta)$。它表示参数为 $\theta\in\Theta$ 时，采取行动 $a\in\mathscr{A}$ 所蒙受的损失。损失函数的类型很多，常用的有“平方损失”、“绝对值损失”和“线性损失”等。
+
+对 Bayes 统计决策问题，除上述三要素外还应增加第四个要素：
+
+(4) 先验分布。定义在参数空间 $\Theta$ 上的先验分布函数 $F^\pi(\theta)$ 或概率函数 $\pi(\theta)$。
+
+统计决策（贝叶斯统计决策）问题就是研究如何根据样本 $x$ 的值，恰当地选取行动 $a$，使得按样本分布（或后验分布）计算的平均损失最小。
+
+#### 3 . 风险函数和一致最优决策函数 @306
+
+**定义 7.4.1** @306
+
+定义于样本空间 $\mathscr{X}$ 内而取值于行动空间 $\mathscr{A}$ 内的函数 $\delta=\delta(x)$ 称为决策函数或判决函数（decision rules）。
+
+设 $\delta$ 是采取的决策行动，若参数为 $\theta$，则由此造成的损失是 $L(\delta,\theta)$，这个量与样本 $\boldsymbol X$ 有关，因而是随机的。故采取行动 $\delta$ 的效果用平均损失去度量是相对合理的，这就引入如下风险函数的概念。
 
 **定义 7.4.2 (风险函数)** @306
 
-决策函数 $\delta$ 的平均损失称为风险函数，记为$$ R(\delta,\theta)=E_\theta[L(\delta(X),\theta)] =\int_{\mathcal X}L(\delta(x),\theta)f(x,\theta)\,dx. $$风险函数将随机损失对样本分布取平均，是比较决策函数的依据。
+设 $\delta$ 是一个决策函数，称平均损失$$ R(\delta,\theta)=E[L(\delta(\boldsymbol X),\theta)] =\int_{\mathscr{X}}L(\delta(x),\theta)f(x,\theta)\,dx \tag{7.4.1} $$为 $\delta$ 的风险函数（risk function）。
+
+按照 Wald 的统计决策理论，评价一个决策函数的唯一依据就是其风险函数，风险函数越小越好。有了风险函数后可比较不同决策函数的优劣。
 
 **定义 7.4.3 (一致最优决策函数)** @307
 
-若决策函数 $\delta^*$ 满足$$ R(\delta^*,\theta)\le R(\delta,\theta),\qquad \forall\theta\in\Theta, $$对任意决策函数 $\delta$ 均成立，则称 $\delta^*$ 为一致最优决策函数。
+记 $R(\delta,\theta)$ 为决策函数 $\delta$ 的风险函数。若存在一个决策函数 $\delta^*$，使得对任一决策函数 $\delta$ 有$$ R(\delta^*,\theta)\le R(\delta,\theta),\quad\text{一切}\ \theta\in\Theta, \tag{7.4.2} $$则称 $\delta^*$ 为一致最优解或一致最优决策函数。
 
-一致最优决策函数通常不存在，因此需要采用风险函数的综合指标进行比较。
+**注 7.4.1** @307
 
-#### 7.4.2 Bayes准则 @307
+若一致最优解（或一致最优决策函数）存在，则毫无疑问应当采用它。但是除了某些例外情形，一致最优解通常不存在，因此必须把标准放宽些，引进一些比一致最优准则更弱的优良性准则。大致有两种途径，一是用某种方法制定优良性的综合指标，以之作为比较的标准，例如 Bayes 准则和 Minimax 准则就属于这一类；另一类制定优良性准则的方法是对决策函数提出合理的要求，缩小所考虑的决策函数的范围，从中找一致最优者，例如无偏性准则、UMVUE 以及同变性都属于这一类。
 
-给定参数 $\theta$ 的先验分布 $H(\theta)$，决策函数 $\delta$ 的 Bayes 风险定义为$$ R_H(\delta)=E^\theta[R(\delta,\theta)] =\int_\Theta R(\delta,\theta)\,dH(\theta). $$它是风险函数关于先验分布的平均。
+#### 4 . Bayes 准则 @307
 
-**定义 7.4.4 (Bayes风险下的优劣关系)** @307
+一致最优的决策函数通常不存在，故有必要把标准放宽些，引进一些条件更弱的优良性准则。下列定义的 Bayes 风险，就是制定一种优良性的综合指标，作为比较决策函数的标准。
 
-若决策函数 $\delta_1,\delta_2$ 满足$$ R_H(\delta_1)\le R_H(\delta_2), $$则称 $\delta_1$ 在 Bayes 风险意义下优于或等价于 $\delta_2$。
+**定义 7.4.4 (Bayes 风险)** @307
 
-**定义 7.4.5 (Bayes解)** @307
+设 $R(\delta,\theta)$ 为 $\delta$ 的风险函数，$H(\theta)$ 为 $\theta$ 的先验分布（若存在密度，用 $\pi(\theta)$ 表示），则称$$ R_H(\delta)=E^\theta[R(\delta,\theta)]=\int_\Theta R(\delta,\theta)\,dH(\theta) \tag{7.4.3} $$为 $\delta$ 的 Bayes 风险（Bayes risk）。
 
-若决策函数 $\delta^*$ 满足$$ R_H(\delta^*)=\inf_\delta R_H(\delta), $$则称 $\delta^*$ 为先验分布 $H$ 下的 Bayes 解。
+由定义可见，Bayes 风险是将风险函数以 $\theta$ 的先验分布 $H(\theta)$ 为权的一种加权平均。使 Bayes 风险达到最小的决策函数称为决策问题的 Bayes 解。
 
-#### 7.4.3 后验风险最小的原则 @308
+**定义 7.4.5 (Bayes 解)** @307
 
-设样本 $X=x$ 已观测，参数的后验分布为 $H(\theta\mid x)$。决策函数 $\delta$ 的后验风险定义为$$ R(\delta\mid x)=E^\theta[L(\delta(x),\theta)\mid x] =\int_\Theta L(\delta(x),\theta)\,dH(\theta\mid x). $$Bayes 风险可表示为后验风险对样本边际分布的平均：$$ R_H(\delta)=E^X[R(\delta\mid X)]. $$
+设 $\delta_1$ 和 $\delta_2$ 为 $\theta$ 的两个决策函数，若 $R_H(\delta_1)\le R_H(\delta_2)$，则称 $\delta_1$ 在 Bayes 风险下优于 $\delta_2$。若存在 $\delta^*$，使得对任一决策函数 $\delta$ 有$$ R_H(\delta^*)\le R_H(\delta), \tag{7.4.4} $$则称 $\delta^*$ 为所考虑的统计决策问题的 Bayes 解。
+
+#### 7.4.2 后验风险最小的原则 @307
+
+#### 1 . 后验风险 @307
+
+设给定 $\theta$ 时，随机变量 $X\sim f(x\mid\theta)$，$\theta$ 的先验分布是 $H(\theta)$（如有密度，用 $\pi(\theta)$ 记之），$\theta$ 的后验分布函数为 $H(\theta\mid x)$（如有后验密度，以 $\pi(\theta\mid x)$ 记之）。令 $L(\theta,\delta)$ 为损失函数，将其按后验分布 $H(\theta\mid x)$ 求平均，得到后验风险。
+
+**定义 7.4.6 (后验风险)** @308
+
+设 $H(\theta\mid x)$ 为 $\theta$ 的后验分布函数，$L(\delta,\theta)$ 为损失函数，则称$$ R(\delta\mid x)=E^{\theta\mid x}[L(\delta,\theta)] =\int_\Theta L(\delta,\theta)\,dH(\theta\mid x) \tag{7.4.5} $$为决策函数 $\delta$ 的后验风险（posterior risk）。
+
+**定义** @308
+
+若存在决策函数 $\delta^*$，使得对任一决策函数 $\delta$ 有$$ R(\delta^*\mid x)=\min_\delta R(\delta\mid x), \tag{7.4.6} $$则称 $\delta^*$ 为后验风险最小准则下的最优 Bayes 决策函数。
+
+#### 2 . 后验风险与 Bayes 风险的关系 @308
+
+由 Bayes 风险 $R_H(\delta)$ 的定义可知，它可写成对后验风险关于 $X$ 的绝对（边缘）分布求平均。
+
+**命题 (Bayes 风险的双重期望表示)** @308
+
+$$ \begin{aligned} R_H(\delta)&=E^\theta[R(\delta,\theta)] =\int_\Theta R(\delta,\theta)\,dH(\theta) =\int_\Theta\left[\int_{\mathscr{X}}L(\delta,\theta)\,dF(x\mid\theta)\right]dH(\theta)\\ &=\int_{\mathscr{X}}\left[\int_\Theta L(\delta,\theta)\,dH(\theta\mid x)\right]dF_m(x) =\int_{\mathscr{X}}R(\delta\mid x)\,dF_m(x)\\ &=E^X[R(\delta\mid X)], \end{aligned} \tag{7.4.7} $$其中 $F_m(x)$ 是 $X$ 的边缘分布（如有密度，以 $f_m(x)$ 记之），$E^\theta$ 表示“关于 $\theta$ 的先验分布”求期望，$E^X$ 表示“关于 $X$ 的绝对（边缘）分布”求期望。即 Bayes 风险既可以看成将风险函数关于 $\theta$ 的先验分布求平均，也可以看成是对后验风险关于 $X$ 的绝对（边缘）分布求平均。
+
+#### 3 . 后验风险最小的原则 @308
+
+后验风险最小准则下的决策函数就是 Bayes 解，Bayes 解的定义由式 (7.4.4) 给出，它是使 Bayes 风险达到最小的决策函数。
 
 **定理 7.4.1** @308
 
-若对每个 $x$，决策函数 $\delta_H(x)$ 都使后验风险 $R(\delta\mid x)$ 最小，则 $\delta_H$ 是 Bayes 解。
+对任何样本值 $x$，若存在决策函数 $\delta_H(x)$，满足条件$$ R(\delta_H\mid x)=\inf_{\delta\in\mathscr{D}}R(\delta\mid x), $$则 $\delta_H$ 为先验分布 $H(\theta)$ 之下的 Bayes 解。
 
-也就是说，Bayes 解可以通过逐个样本值最小化后验风险求得。
+**注 7.4.2** @309
 
-#### 一般损失函数下的Bayes估计 @309
+当 $\theta$ 的先验分布为广义先验分布时，定理的结果仍然是对的。此时后验风险最小准则下的决策函数，称为广义 Bayes 解。
 
-#### 平方损失 @309
+#### 7.4.3 一般损失函数下的 Bayes 估计 @309
 
-损失函数为 $L(a,\theta)=(a-\theta)^2$ 时，后验风险可写为$$ E[(a-\theta)^2\mid x] =\operatorname{Var}(\theta\mid x)+[a-E(\theta\mid x)]^2, $$故 Bayes 估计为后验均值$$ \hat\theta_B(x)=E(\theta\mid x). $$
+常见损失函数有平方损失、加权平方损失、绝对值损失等。下面分别讨论在这几种损失函数下的 Bayes 估计。
 
-#### 加权平方损失 @310
+#### 1 . 平方损失下的 Bayes 估计 @309
+
+**定理 7.4.2** @309
+
+设 $a=a(x)$ 为一决策函数，则在平方损失 $L(a,\theta)=(a-\theta)^2$ 下，$\theta$ 的 Bayes 估计为其后验期望，即$$ \hat\theta_B(x)=E(\theta\mid x). \tag{7.4.8} $$
+
+**例 7.4.2** @309
+
+设 $X\sim N(\theta,\sigma^2)$，其中 $\sigma^2$ 已知，$\theta$ 的先验分布是 $N(\mu,\tau^2)$，求平方损失下 $\theta$ 的 Bayes 估计。
+
+$\theta$ 的后验分布是 $N(\mu(x),\eta^2)$，其中$$ \mu(x)=\frac{\sigma^2}{\sigma^2+\tau^2}\mu+\frac{\tau^2}{\sigma^2+\tau^2}x, \qquad \eta^2=\frac{\sigma^2\tau^2}{\sigma^2+\tau^2}, $$由定理 7.4.2 可知，平方损失下 $\theta$ 的 Bayes 估计是$$ \hat\theta_B(x)=E(\theta\mid x)=\mu(x) =\frac{\sigma^2}{\sigma^2+\tau^2}\mu+\frac{\tau^2}{\sigma^2+\tau^2}x. $$
+
+**例 7.4.3** @309
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从 Poisson 分布 $P(\theta)$ 中抽取的简单样本。取 $\theta$ 的先验分布为 $\Gamma(\alpha,\lambda)$，即 $\pi(\theta)=(\lambda^\alpha/\Gamma(\alpha))\theta^{\alpha-1}e^{-\lambda\theta}I_{[\theta>0]}$，其中 $\lambda>0,\ \alpha>0$ 已知，求平方损失下 $\theta$ 的 Bayes 估计。
+
+$\theta$ 的后验分布为 $\Gamma(n\bar x+\alpha,\ n+\lambda)$，故 Bayes 估计$$ \hat\theta_B(x)=\frac{n\bar x+\alpha}{n+\lambda} =\frac{n}{n+\lambda}\bar x+\frac{\lambda}{n+\lambda}\cdot\left(\frac{\alpha}{\lambda}\right), $$其中 $\bar x$ 为样本均值，$\alpha/\lambda$ 为先验分布的均值。可见 $\theta$ 的 Bayes 估计为样本均值和先验均值的加权平均：当 $n\gg\lambda$ 时，样本均值 $\bar x$ 起主导作用；当 $\lambda\gg n$ 时，先验均值 $\alpha/\lambda$ 起主导作用。
+
+#### 2 . 加权平方损失下的 Bayes 估计 @310
 
 **定理 7.4.3** @310
 
-若损失函数为 $L(a,\theta)=w(\theta)(a-\theta)^2$，其中 $w(\theta)>0$，则 Bayes 估计为$$ \hat\theta_B(x)=\frac{E[\theta w(\theta)\mid x]}{E[w(\theta)\mid x]}. $$
+设 $a=a(x)$ 为一决策函数，则在加权平方损失 $L(a,\theta)=w(\theta)(a-\theta)^2$ 下，$\theta$ 的 Bayes 估计为$$ \hat\theta_B=\frac{E(\theta w(\theta)\mid x)}{E(w(\theta)\mid x)}, \tag{7.4.9} $$其中 $w(\theta)$ 为参数空间上的正值实函数。
 
-当 $w(\theta)=1/\theta^2$ 时，这给出相对平方误差损失下的估计。Bayes 估计通常可理解为样本信息和先验信息的折中；样本量增大时，样本信息的作用增强。
+**例 7.4.4** @310
 
-#### 绝对值损失 @311
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从下列指数分布中抽取的简单样本：$$ f(x\mid\theta)= \begin{cases} \theta^{-1}e^{-x/\theta}, & x>0,\\ 0, & \text{其他}, \end{cases} $$其中 $\theta>0$。设 $\theta$ 的先验分布服从逆 Gamma 分布 $\Gamma^{-1}(\alpha,\lambda)$，即先验密度是$$ \pi(\theta)= \begin{cases} \dfrac{\lambda^\alpha}{\Gamma(\alpha)}\theta^{-(\alpha+1)}e^{-\lambda/\theta}, & \theta>0,\\ 0, & \text{其他}. \end{cases} $$求 $\theta$ 在加权平方损失 $L(\delta,\theta)=(\theta-\delta)^2/\theta^2$ 下的 Bayes 估计。
+
+后验分布为$$ \pi(\theta\mid x)=\frac{(n\bar x+\lambda)^{n+\alpha}}{\Gamma(n+\alpha)} \theta^{-(n+\alpha+1)}e^{-(n\bar x+\lambda)/\theta}I_{(0,\infty)}(\theta), $$由式 (7.4.9) 给出 $\theta$ 的 Bayes 估计$$ \hat\theta_B=\frac{E(\theta w(\theta)\mid x)}{E(w(\theta)\mid x)} =\frac{(n+\alpha)/(n\bar x+\lambda)} {(n+\alpha+1)(n+\alpha)/(n\bar x+\lambda)^2} =\frac{n\bar x+\lambda}{n+\alpha+1}. $$
+
+#### 3 . 绝对值损失下的 Bayes 解 @311
 
 **定理 7.4.4** @311
 
-损失函数为 $L(\delta,\theta)=|\delta-\theta|$ 时，Bayes 估计为后验分布的中位数。
+设 $\delta=\delta(x)$ 为一决策函数，则在绝对损失 $L(\delta,\theta)=|\delta-\theta|$ 下，$\theta$ 的 Bayes 估计为后验中位数。
+
+**例 7.4.5** @311
+
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从均匀分布 $U(0,\theta)$ 中抽取的简单样本，$\theta$ 的先验分布是 Pareto 分布，其分布函数和密度函数为$$ H(\theta)=1-\left(\frac{\theta_0}{\theta}\right)^\alpha,\quad \theta>\theta_0; \qquad \pi(\theta)=\frac{\alpha\theta_0^\alpha}{\theta^{\alpha+1}},\quad \theta>\theta_0. $$求 $\theta$ 在绝对值损失下的 Bayes 估计。
+
+$X_1,\cdots,X_n$ 的联合密度（即似然函数）为$$ f(x\mid\theta)=\frac{1}{\theta^n}I_{(0,\theta)}(x_{(n)}), $$其中 $x_{(n)}=\max\{x_1,\cdots,x_n\}$，后验密度为$$ \pi(\theta\mid x)\propto\frac{1}{\theta^{n+\alpha+1}},\quad \theta>\max\{x_{(n)},\theta_0\}. $$记 $\theta_1=\max\{x_{(n)},\theta_0\}$，后验分布仍为 Pareto 分布，故上述先验分布是共轭先验分布。在绝对值损失下 Bayes 估计 $\hat\theta_B$ 是后验中位数，由 $1-(\theta_1/\theta)^{\alpha+n}=1/2$ 解得$$ \hat\theta_B=2^{\frac{1}{\alpha+n}}\cdot\theta_1. $$若取平方损失，则 $\theta$ 的 Bayes 估计为后验均值$$ \hat\theta_{B_1}=\frac{\alpha+n}{\alpha+n-1}\theta_1, $$它比经典方法中极大似然估计 $\hat\theta=\max(x_1,\cdots,x_n)$ 大些。
+
+**注 7.4.3** @312
+
+当后验分布是对称时，后验均值也是后验中位数，二者相同。例如在儿童智商测验的例子中，后验分布仍为正态，后验均值也是后验中位数，故绝对值损失下的 Bayes 解也为 $E(\theta\mid x)=\mu(x)$。
 
 #### 7.4.4 假设检验和有限行动（分类）问题 @312
 
-检验 $H_0:\theta\in\Theta_0$ 与 $H_1:\theta\in\Theta_1$ 时，若两类错误损失相同，则比较两假设的后验概率，接受后验概率较大的假设。若错误接受 $H_0$ 和错误接受 $H_1$ 的损失分别为 $k_0$、$k_1$，则按后验风险比较；等价地，可比较后验赔率与损失比。
+在估计问题中，一般有无穷多个行动可供选择。然而有很多重要的统计问题，只能在有限个行动中选择，最常见的有限行动问题是假设检验问题，这类问题用 Bayes 决策方法是容易解决的。设行动空间有 $r$ 个行动组成，即 $\mathscr{A}=\{a_1,\cdots,a_r\}$，令在参数为 $\theta$、行动为 $a_i$ 下的损失函数是 $L(a_i,\theta),\ i=1,\cdots,r$。按后验风险最小准则，Bayes 决策就是使后验风险 $R(a_i\mid x)=E^{\theta\mid x}[L(a_i,\theta)]$ 达到最小的那个行动。
 
-有限行动（分类）问题是多行动决策的情形。样本给出后验分布后，对每个可能行动计算后验风险，选择后验风险最小的行动。假设检验是只有两个行动的特例。
+#### 1 . 假设检验问题 @312
 
-#### 7.4.5 统计决策中的区间估计问题 @315
+设有如下的两个假设：$$ H_0:\theta\in\Theta_0\leftrightarrow H_1:\theta\in\Theta_1,\quad \text{且}\ \Theta_0\cup\Theta_1=\Theta. $$决策行动有两个：$a_0$ 和 $a_1$，其中 $a_i$ 表示接受 $H_i$ 的行动，$i=0,1$。决策者要在这两个行动中选择一个。以下就不同的损失函数来考虑。
 
-区间估计也可视为统计决策问题。设 $C(x)=[d_1(x),d_2(x)]$ 是参数 $\theta$ 的区间估计，可用区间长度和区间未覆盖参数的损失构造损失函数，例如$$ L(C(x),\theta)=m_1[d_2(x)-d_1(x)]+m_2\mathbf 1_{\{\theta\notin C(x)\}}, $$其中 $m_1,m_2>0$。相应风险为$$ R(C,\theta)=E_\theta[L(C(X),\theta)]. $$该形式同时惩罚区间过长和未覆盖参数；选择区间时需在二者之间权衡。
+**构造 (0-1 损失下的 Bayes 检验)** @312
 
-### 7.5 Minimax准则（p316–318）
+(1) 若为 $0\text{-}1$ 损失，$$ L(a_i,\theta)= \begin{cases} 0, & \theta\in\Theta_i,\\ 1, & \theta\notin\Theta_i, \end{cases} \qquad i=0,1. $$其后验风险为$$ R(a_0\mid x)=\int_\Theta L(a_0,\theta)\pi(\theta\mid x)\,d\theta =\int_{\Theta_1}\pi(\theta\mid x)\,d\theta=P(\Theta_1\mid x), $$类似可求 $R(a_1\mid x)=E^{\theta\mid x}[L(a_1,\theta)]=P(\Theta_0\mid x)$。按后验风险最小准则，若 $R(a_0\mid x)\ge R(a_1\mid x)$，则否定 $H_0$，即接受 $H_1$。等价地，若$$ P(\Theta_1\mid x)\ge P(\Theta_0\mid x)\ \text{时否定}\ H_0,\ \text{接受}\ H_1. \tag{7.4.10} $$因此 Bayes 决策就是接受具有较大后验概率的假设，这与 Bayes 统计推断中的结论是一致的。
+
+**构造 (0-$k_i$ 损失下的 Bayes 检验)** @313
+
+(2) 若为 $0\text{-}k_i$ 损失，$$ L(a_i,\theta)= \begin{cases} 0, & \theta\in\Theta_i,\\ k_i, & \theta\notin\Theta_i, \end{cases} \qquad i=0,1. $$此时后验风险分别为$$ R(a_0\mid x)=E^{\theta\mid x}[L(a_0,\theta)]=k_0P(\Theta_1\mid x), \qquad R(a_1\mid x)=E^{\theta\mid x}[L(a_1,\theta)]=k_1P(\Theta_0\mid x). $$按后验风险最小准则，若$$ R(a_0\mid x)>R(a_1\mid x) \tag{7.4.11} $$则否定 $H_0$；若不等式反向，则接受 $H_0$。式 (7.4.11) 的等价形式为 $k_0P(\Theta_1\mid x)>k_1P(\Theta_0\mid x)$，即当$$ \frac{k_0}{k_1}>\frac{P(\Theta_0\mid x)}{P(\Theta_1\mid x)} $$时否定 $H_0$。由于 $\Theta_0\cup\Theta_1=\Theta$，故有 $P(\Theta_0\mid x)=1-P(\Theta_1\mid x)$，所以上式可改写为$$ P(\Theta_1\mid x)>\frac{k_1}{k_0+k_1}\ \text{时否定}\ H_0,\ \text{否则接受}\ H_0. \tag{7.4.12} $$
+
+**例 7.4.6 (续儿童智力测验问题)** @313
+
+考虑对一个儿童作智力测验的情形。设测验结果 $X\sim N(\theta,100)$，其中 $\theta$ 为这个孩子测验中的智商 IQ 真值，$\theta$ 的先验分布为 $N(100,225)$。该儿童测验得分 $x=115$。取损失函数为 $0\text{-}1$ 损失，求下列检验问题：$$ H_0:\theta\le105\leftrightarrow H_1:\theta>105. $$
+
+后验分布 $\pi(\theta\mid x=115)$ 是 $N(110.38,8.32^2)$，查标准正态分布表得$$ P(\Theta_0\mid x=115)=P(\theta\le105\mid x=115)=\Phi(-5.38/8.32)=0.2578, $$$$ P(\Theta_1\mid x=115)=1-P(\Theta_0\mid x=115)=0.7422. $$由于 $P(\Theta_1\mid x=115)>P(\Theta_0\mid x=115)$，故由检验准则 (7.4.10) 可知，否定 $H_0$。
+
+#### 2 . 多行动（分类）问题 @314
+
+**注 (多行动与分类问题)** @314
+
+很多决策问题可能采取的行动多于两个。例如在假设检验问题中常常存在两者皆可的区域，即除 $\theta\in\Theta_0$ 及 $\theta\in\Theta_1$ 分别采取行动 $a_0$ 和 $a_1$ 之外，还存在第三个行动 $a_2$，它表示当 $\theta\in\Theta_2$ 时采取两者皆可的行动。例如要求检验两种药物的治愈率，合理的方法是检验下列三个假设：$$ H_0:\theta_1-\theta_2<-\varepsilon,\quad H_1:\theta_1-\theta_2>\varepsilon,\quad H_2:|\theta_1-\theta_2|\le\varepsilon, $$其中 $\varepsilon>0$ 的选择使得当 $|\theta_1-\theta_2|\le\varepsilon$ 时两种药物被认为等效。
+
+即使在经典的假设检验中，也有三个行动可供选择：$a_0$ 表示接受 $H_0$，$a_1$ 表示拒绝 $H_0$、接受 $H_1$，而 $a_2$ 表示接受 $H_0$ 或 $H_1$ 都无足够的证据。经典方法是通过犯错误概率来作选择，而 Bayes 统计决策方法采用后验风险最小的原则，即以后验风险达到最小的决策行动作为最优决策行动。
+
+常见的有限行动问题的另一个类型是分类问题：获得观测值后，将未知参数分到几个可能的区域中去。这与前面的多行动检验类似，采用的准则仍是后验风险最小的原则。
+
+**例 7.4.7 (续例 7.4.6)** @314
+
+在例 7.4.6 儿童作智力测验的例子中，对那个孩子的智商作出如下三个假设：$$ H_1:\theta<90,\qquad H_2:90\le\theta\le110,\qquad H_3:\theta>110. \tag{7.4.13} $$又设有三个行动 $a_1,a_2,a_3$，其中 $a_i$ 表示接受 $H_i,\ i=1,2,3$。选择下列损失函数是合适的：$$ L(a_1,\theta)= \begin{cases} 0, & \theta<90,\\ \theta-90, & 90\le\theta\le110,\\ 2(\theta-90), & \theta>110, \end{cases} $$$$ L(a_2,\theta)= \begin{cases} 90-\theta, & \theta<90,\\ 0, & 90\le\theta\le110,\\ \theta-110, & \theta>110, \end{cases} $$$$ L(a_3,\theta)= \begin{cases} 2(110-\theta), & \theta<90,\\ 110-\theta, & 90\le\theta\le110,\\ 0, & \theta>110. \end{cases} $$已知后验分布 $\pi(\theta\mid x)$ 是 $N(110.38,8.32^2)$，求多重检验问题 (7.4.13)。
+
+计算 $a_i,\ i=1,2,3$ 的后验风险，得 $R(a_1\mid x)=34.23$，$R(a_2\mid x)=3.55$，$R(a_3\mid x)=3.27$。按后验风险最小准则，采取行动 $a_3$，即接受 $H_3$，认为该儿童智商属于 $\theta\ge110$。
+
+#### *7.4.5 统计决策中的区间估计问题 @315
+
+本节原书标星号，属选读内容。
+
+区间估计问题也可以用统计决策的方法去考虑。为简单计，设 $C(x)=(d_1(x),d_2(x))$ 为 $\theta$ 的一个区间估计。
+
+**构造 (区间估计的损失函数)** @315
+
+损失函数的一种取法为$$ L(C(x),\theta)=m_1[d_2(x)-d_1(x)]+m_2[1-I_{C(x)}(\theta)], $$其中 $m_1>0,\ m_2>0$ 为给定常数。第一部分表示区间长度引起的损失，第二部分表示当 $\theta$ 不属于 $C(x)$ 引起的损失。按后验风险最小的原则，应使$$ R(C(x)\mid x)=E^{\theta\mid x}[L(C(x),\theta)] =m_1[d_2(x)-d_1(x)]+m_2P_{\theta\mid x}(\theta\notin C(x)) $$越小越好。但要找出最优解并非易事，优化问题能够得以解决的不多。
+
+### 7.5 Minimax准则（p316–319）
 
 #### 7.5.1 引言及定义 @316
 
-一致最优的决策函数通常不存在，因此需要引入比一致最优要求更弱的优良性准则。Bayes 准则以 Bayes 风险作为综合指标；本节以最大风险作为比较决策函数的标准，称为 **Minimax 准则**（极小极大准则）。
+一致最优的决策函数通常不存在，因此必须把标准放宽些，引进一些比一致最优准则更弱的优良性准则。途径之一是用某种方法制定优良性的综合指标，以之作为比较的标准，Bayes 准则属于这一类。和 Bayes 风险 $R_H(\delta)$ 一样，最大风险 $M(\delta)$ 也是一种优良性的综合指标，用它作为比较决策函数的标准，称为 Minimax 准则。因此 Minimax 准则从综合指标考虑是另一种优良性准则。
 
-设 $\delta$ 为一个决策函数，$R(\delta,\theta)$ 为其风险函数，定义最大风险$$ M(\delta)=\sup_{\theta\in\Theta}R(\delta,\theta). $$最大风险表示采用决策函数 $\delta$ 时可能遭受的最大风险。
+设 $\delta$ 为一决策函数，$R(\delta,\theta)$ 为其风险函数，令$$ M(\delta)=\sup_{\theta\in\Theta}R(\delta,\theta). $$$M(\delta)$ 表示采用决策函数 $\delta$ 时所遭受的最大风险。如果在某项应用中，使这个最大风险尽可能小是很重要的，就可以制定如下准则，通常称为 Minimax 准则或极小极大准则。
 
-**定义 7.5.1** @316
+**定义 7.5.1 (Minimax 解)** @316
 
-设 $\delta_1$ 和 $\delta_2$ 是同一统计决策问题的两个决策函数。若 $M(\delta_1)<M(\delta_2)$，称 $\delta_1$ 优于 $\delta_2$。若存在 $\delta^*$，使对任一决策函数 $\delta$ 都有$$ M(\delta^*)\le M(\delta), $$则称 $\delta^*$ 为该决策问题的 **Minimax 解**，也称 Minimax 决策函数。估计问题和检验问题中也分别称 Minimax 估计和 Minimax 检验。
+设 $\delta_1$ 和 $\delta_2$ 为同一个统计决策问题的两个决策函数，若 $M(\delta_1)<M(\delta_2)$，则称决策函数 $\delta_1$ 优于 $\delta_2$。如果存在某个决策函数 $\delta^*$，对任何决策函数 $\delta$ 都有$$ M(\delta^*)\le M(\delta), $$则称 $\delta^*$ 为该统计决策问题的 Minimax 解，也称 $\delta^*$ 为 Minimax 决策函数。当统计决策问题为估计或检验时，也称 $\delta^*$ 为 Minimax 估计或 Minimax 检验。
 
-以最大风险为比较标准体现了对最不利情形的考虑。它是一种较保守的准则：即使一个决策函数的最大风险较小，也不表示它对大多数参数值都更好。
+**注 7.5.1** @316
+
+以最大风险的大小作为评判决策函数的标准，是考虑最不利的情形，使最不利情形尽可能地好，因此 Minimax 准则是一种偏保守的准则。常有如图 7.5.1 的情形发生：其中 $M(\delta_1)<M(\delta_2)$，故按 Minimax 准则而言 $\delta_1$ 优于 $\delta_2$；但是仔细观看二者的风险函数，发现对大多数 $\theta$ 而言 $\delta_2$ 优于 $\delta_1$，仅当 $a<\theta<b$ 时 $\delta_1$ 优于 $\delta_2$。如果没有足够的先验信息说明 $\theta$ 处在 $a,b$ 之间，就很难说 $\delta_1$ 优于 $\delta_2$ 了。因此 Bayes 学派认为，只是在人们对 $\theta$ 的先验分布没很好把握的时候，作为一种替代，才使用 Minimax 解；只要对先验分布有一定把握，则宁肯采用 Bayes 准则。
 
 #### 7.5.2 Minimax 解的求法 @317
 
-直接求 Minimax 解往往困难。下面两个定理给出验证一个候选决策函数为 Minimax 解的办法。
+求 Minimax 解通常比较困难。下列两个定理与其说是求 Minimax 解的方法，不如说是验证某一特定的解为 Minimax 解的方法。
 
 **定理 7.5.1** @317
 
-设 $\delta^*$ 是某先验分布 $H(\theta)$ 下的 Bayes 解，且其风险函数为常数 $c$，即对任一 $\theta\in\Theta$，$$ R(\delta^*,\theta)=c, $$则 $\delta^*$ 是 Minimax 解。
+设 $\delta^*$ 为先验分布 $H(\theta)$ 之下的 Bayes 解，且 $\delta^*$ 的风险函数为常数 $c$，即对任何 $\theta\in\Theta$ 有 $R(\delta^*,\theta)=c$，则 $\delta^*$ 为一个 Minimax 解。
 
-**证明.** 若存在决策函数 $\delta$ 使 $\sup_{\theta\in\Theta}R(\delta,\theta)<c$，则对所有 $\theta$ 都有 $R(\delta,\theta)<c$。对先验分布 $H$ 积分，得到$$ R_H(\delta)=\int_\Theta R(\delta,\theta)\,dH(\theta) <c=\int_\Theta R(\delta^*,\theta)\,dH(\theta)=R_H(\delta^*), $$这与 $\delta^*$ 是 $H$ 下的 Bayes 解矛盾。故不存在最大风险小于 $c$ 的决策函数，$\delta^*$ 为 Minimax 解。$\square$
+**例 7.5.1** @317
 
-**例 7.5.1 (二项分布参数的 Minimax 估计)** @317
+设 $X\sim b(n,\theta)$，$\theta$ 的先验分布是 $\mathrm{Be}(a,b)$，损失函数为 $L(d,\theta)=(\theta-d)^2$，求 $\theta$ 的 Minimax 估计。当 $a=b=\sqrt n/2$ 时，$\theta$ 的 Minimax 估计为$$ \delta_{\sqrt n/2,\sqrt n/2}(x)=\frac{x+\sqrt n/2}{n+\sqrt n}. $$
 
-设 $X\sim b(n,\theta)$，先验分布为 $\mathrm{Be}(a,b)$，损失函数为平方损失 $L(d,\theta)=(d-\theta)^2$。后验分布为 $\mathrm{Be}(x+a,n-x+b)$，Bayes 估计为$$ \delta_{a,b}(x)=\frac{x+a}{n+a+b}. $$其风险函数可以写成$$ R(\delta_{a,b},\theta) =\frac{n\theta(1-\theta)}{(n+a+b)^2} +\left(\frac{a-(a+b)\theta}{n+a+b}\right)^2. $$取 $a=b=\sqrt n/2$，可得风险不依赖于 $\theta$，且$$ R\!\left(\delta_{\sqrt n/2,\sqrt n/2},\theta\right) =\frac{n}{4(n+\sqrt n)^2}. $$由定理 7.5.1，Minimax 估计为$$ \delta_{\sqrt n/2,\sqrt n/2}(x) =\frac{x+\sqrt n/2}{n+\sqrt n}. $$传统估计 $\bar X=X/n$ 的风险为 $\theta(1-\theta)/n$。Minimax 估计控制最大风险，但除非有关于 $\theta$ 的先验信息，否则不能据此认为它对大多数 $\theta$ 都优于 $\bar X$。
+**注 (Minimax 估计与传统估计的比较)** @318
+
+二项分布 $b(n,\theta)$ 中参数 $\theta$ 的传统估计 $\delta_2=\bar X$ 的风险函数为 $R(\delta_2,\theta)=\theta(1-\theta)/n$。Minimax 估计 $\delta_1=\delta_{\sqrt n/2,\sqrt n/2}(x)$ 与 $\delta_2$ 的风险函数图形与图 7.5.1 类似，所不同的是 $\delta_1$ 的风险函数是一条严格的水平直线。因此，尽管 $M(\delta_1)<M(\delta_2)$，但对大多数 $\theta$ 而言 $\delta_2$ 优于 $\delta_1$，仅当 $a<\theta<b$ 时 $\delta_1$ 优于 $\delta_2$，其中 $a,b$ 为两条风险曲线的交点。因此，除非有某种特殊的原因，人们宁可用 $\delta_2$ 而不用 $\delta_1$。
 
 **定理 7.5.2** @318
 
-设 $\delta_k$ 是同一统计决策问题在先验分布 $H_k$ 下的 Bayes 解，其 Bayes 风险为 $r_k$，且$$ \lim_{k\to\infty}r_k=r<\infty. $$若另有决策函数 $\delta^*$ 满足$$ M(\delta^*)\le r, $$则 $\delta^*$ 是 Minimax 解。
-
-**证明.** 若存在 $\delta$ 使 $M(\delta)<M(\delta^*)\le r$，则当 $k$ 充分大时 $M(\delta)<r_k$。因此$$ R_{H_k}(\delta) =\int_\Theta R(\delta,\theta)\,dH_k(\theta) \le M(\delta) <r_k =R_{H_k}(\delta_k), $$与 $\delta_k$ 是 $H_k$ 下的 Bayes 解矛盾。因此 $\delta^*$ 为 Minimax 解。$\square$
+设 $\delta_k$ 为一个统计决策问题在先验分布 $H_k$ 之下的 Bayes 解，假定 $\delta_k$ 的 Bayes 风险为 $r_k$，$k=1,2,\cdots$，且有$$ \lim_{k\to\infty}r_k=r<\infty. \tag{7.5.2} $$又设 $\delta^*$ 为同一问题的一个决策函数，满足条件$$ M(\delta^*)\le r, \tag{7.5.3} $$则 $\delta^*$ 为此统计决策问题的 Minimax 解。
 
 **例 7.5.2** @318
 
-设 $X_1,\ldots,X_n$ 是来自正态总体 $N(\theta,1)$ 的简单样本，损失函数为平方损失。考虑先验分布 $\theta\sim N(0,\tau^2)$。相应的 Bayes 估计为$$ \delta_\tau(X)=\frac{n\tau^2}{1+n\tau^2}\bar X, $$其风险为$$ R(\delta_\tau,\theta) =\frac{1}{n}\left(\frac{n\tau^2}{1+n\tau^2}\right)^2 +\left(\frac{1}{1+n\tau^2}\right)^2\theta^2. $$令 $\tau\to\infty$，Bayes 估计趋于 $\bar X$，其最大风险为 $1/n$；相应的 Bayes 风险趋于 $1/n$。由定理 7.5.2，$\bar X$ 是 Minimax 估计。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态总体 $N(\theta,1)$ 中抽取的简单样本，取损失函数为 $L(d,\theta)=(d-\theta)^2$，求 $\theta$ 的 Minimax 估计。$\theta$ 的 Minimax 估计为 $\delta^*=\bar X$。
 
 ### 7.6 同变估计及可容许性（p319–323）
 
 #### 7.6.1 同变估计及例子 @319
 
-前两节讨论的 Bayes 准则和 Minimax 准则都是用某种方法制定的优良性的综合指标 $R(\delta)$ 和 $M(\delta)$ 等，以其作为比较的准则。另一类制定优良性准则的方法是对决策函数提出合理的要求，缩小所考虑的决策函数的范围，从中找一致最优者，如无偏性准则就是这样一种要求，UMVUE 就是属于由这类准则获得的最优估计。本节介绍另一个这类准则，称为同变原理。
+前两节讨论的 Bayes 准则和 Minimax 准则，都是用某种方法制定优良性的综合指标 $R_H(\delta)$ 和 $M(\delta)$ 等，以其作为比较的准则。另一类制定优良性准则的方法是对决策函数提出合理的要求，缩小所考虑的决策函数的范围，从中找一致最优者；如无偏性准则就是这样一种要求，UMVUE 就是属于由这类准则获得的最优估计。本节介绍另一个这类准则，称为同变原理。
 
-**定义 (平移变换下的位置同变估计)** @320
+**例 (位置与刻度变换的同变要求)** @319
 
-对一切实数 $c$，要求估计量满足$$\delta(x_1+c,\cdots,x_n+c)=\delta(x_1,\cdots,x_n)+c. \tag{7.6.1}$$满足式 (7.6.1) 要求的估计量称为在平移变换下的位置同变估计（location equivariant estimation）。
+设要估计某物体的重量 $a$，把它放在某一架天平上称量 $n$ 次，得样本 $X_1,\cdots,X_n$，假定它们相互独立，同服从正态分布 $N(a,\sigma^2)$。若所用天平不精确，称出的数字系统地偏大 $c$，则得到数据 $X_i'=X_i+c$，$c>0$，$i=1,2,\cdots,n$。用 $\delta(x_1',\cdots,x_n')=\delta(x_1+c,\cdots,x_n+c)$ 估计 $a$ 会系统地偏高，其平均值应当是 $a+c$，因此应要求所用的估计量 $\delta$ 满足：对一切实数 $c$，$$ \delta(x_1',\cdots,x_n')=\delta(x_1+c,\cdots,x_n+c)=\delta(x_1,\cdots,x_n)+c. \tag{7.6.1} $$满足式 (7.6.1) 要求的估计量称为在平移变换下的位置同变估计（location equivariant estimation）。
 
-**定义 (刻度变换下的刻度同变估计)** @320
+若考虑另一种情形，如测量两地间的距离 $n$ 次，得样本 $X_1,\cdots,X_n$，假定它们相互独立，同服从正态分布 $N(b,\sigma^2)$。用原来长度单位（如 m）得到距离 $b$ 的估计值为 $\delta(x_1,\cdots,x_n)$；若把测量单位改变（如将 m 改为 cm），则得到数据 $X_i'=cX_i$，$i=1,2,\cdots,n$，$1<c<\infty$。用 $\delta(x_1',\cdots,x_n')=\delta(cx_1,\cdots,cx_n)$ 去估计 $b$ 显然偏高，它的平均值应当是 $cb$。因此，应当用 $\delta(x_1',\cdots,x_n')/c$ 作为 $b$ 的估计才与单位无关，即要求所用的估计量 $\delta$ 满足：对 $c>0$，$$ \delta(x_1',\cdots,x_n')=\delta(cx_1,\cdots,cx_n)=c\,\delta(x_1,\cdots,x_n). \tag{7.6.2} $$满足式 (7.6.2) 要求的估计量称为在刻度变换下的刻度同变估计（scale equivariant estimation）。
 
-对 $c>0$，要求估计量满足$$\delta(cx_1,\cdots,cx_n)=c\,\delta(x_1,\cdots,x_n). \tag{7.6.2}$$满足式 (7.6.2) 要求的估计量称为在刻度变换下的刻度同变估计（scale equivariant estimation）。
+综上所述，可以给出同变估计的一个描述性定义。
 
 **定义 7.6.1 (同变估计)** @320
 
 设 $\delta(x_1,\cdots,x_n)$ 是参数 $\theta$ 的一个估计量。假如对样本作了某种变换，估计量 $\delta(x_1,\cdots,x_n)$ 仍保持此变换的统计特性，则称 $\delta(x_1,\cdots,x_n)$ 是在该变换下 $\theta$ 的同变估计。在变换是明确无误的情形下，可简称 $\delta(x_1,\cdots,x_n)$ 是参数 $\theta$ 的同变估计。
 
+例如，若对样本作平移变换，则位置参数 $\theta$ 的同变估计满足性质 (7.6.1)；若对样本作刻度变换，则刻度参数 $\theta$ 的同变估计满足性质 (7.6.2)。
+
+引入损失函数后可以在同变估计类中找最优同变估计。设 $R(\delta,\theta)$ 为同变估计 $\delta$ 的风险函数，则有如下定义。
+
 **定义 7.6.2 (最优同变估计)** @320
 
-设 $\delta^*(x_1,\cdots,x_n)$ 是某特定变换下 $\theta$ 的一个同变估计，如果对此种变换下的任一同变估计 $\delta(x_1,\cdots,x_n)$，有$$R(\delta^*,\theta)\le R(\delta,\theta),\quad \text{一切 } \theta\in\Theta,$$则称 $\delta^*(x_1,\cdots,x_n)$ 是此种变换下 $\theta$ 的最优同变估计。
+设 $\delta^*(x_1,\cdots,x_n)$ 是某特定变换下 $\theta$ 的一个同变估计，如果对此种变换下的任一同变估计 $\delta(x_1,\cdots,x_n)$，有$$ R(\delta^*,\theta)\le R(\delta,\theta),\qquad \text{一切 }\theta\in\Theta, $$则称 $\delta^*(x_1,\cdots,x_n)$ 是此种变换下 $\theta$ 的最优同变估计。
+
+下面来看一个最优同变估计的例子，为此需要下述引理。
 
 **引理 7.6.1** @321
 
-设 $X=(X_1,\cdots,X_n)$ 为从正态总体 $N(a,\sigma^2)$ 中抽取的简单样本，而 $f(X_1,\cdots,X_n)$ 满足条件：$f(X_1+c,\cdots,X_n+c)=f(X_1,\cdots,X_n)$ 对任何实数 $c$ 成立，则 $\bar X$ 与 $f(X_1,\cdots,X_n)$ 独立。
+设 $\boldsymbol X=(X_1,\cdots,X_n)$ 为从正态总体 $N(a,\sigma^2)$ 中抽取的简单样本，而 $f(X_1,\cdots,X_n)$ 满足条件：$f(X_1+c,\cdots,X_n+c)=f(X_1,\cdots,X_n)$，对任何实数 $c$，则 $\bar X$ 与 $f(X_1,\cdots,X_n)$ 独立。
 
-**例 7.6.1 (样本均值是位置最优同变估计)** @321
+**例 7.6.1** @321
 
 设 $X_1,\cdots,X_n$ 为从正态总体 $N(a,\sigma^2)$ 中抽取的简单样本，则样本均值 $\bar X$ 是 $a$ 的平移变换下最优同变估计。
 
@@ -3002,19 +4398,35 @@ Bayes 点估计的精度可用后验均方误差（PMSE）衡量。对估计量 
 
 #### 1 . 可容许性的概念及判别方法 @321
 
-在统计决策问题中按风险函数越小越好的原则找一致最优的决策函数常常难以实现，于是降低要求，寻找可容许决策函数。容许性这个概念本身并不是一个优良性准则，但在很大程度上可以说，它是任何优良决策函数所应具备的条件。
+在统计决策问题中，按风险函数越小越好的原则找一致最优的决策函数常常难以实现，于是降低要求，寻找可容许决策函数。可容许性这个概念本身并不是一个优良性准则，但在很大程度上可以说，它是任何优良决策函数所应具备的条件。
 
-**定义 7.6.3 (可容许决策函数)** @321
+**定义 7.6.3 (可容许的决策函数)** @321
 
-记 $R(\delta,\theta)$ 为决策函数 $\delta$ 的风险函数。若存在 $\delta_1$ 使得(1) 对任何 $\theta\in\Theta$，$R(\delta_1,\theta)\le R(\delta,\theta)$；(2) 至少一个 $\theta_0\in\Theta$ 使 $R(\delta_1,\theta_0)<R(\delta,\theta_0)$，则称 $\delta_1$ 一致地优于 $\delta$，$\delta$ 为不可容许的；否则 $\delta$ 为可容许的决策函数（admissible decision rule）。
+记 $R(\delta,\theta)$ 为决策函数 $\delta$ 的风险函数。若存在决策函数 $\delta_1$ 使得
+
+(1) 对任何 $\theta\in\Theta$，有 $R(\delta_1,\theta)\le R(\delta,\theta)$；
+
+(2) 至少存在一个 $\theta_0\in\Theta$，使 $R(\delta_1,\theta_0)<R(\delta,\theta_0)$，
+
+则称 $\delta_1$ 一致地优于 $\delta$，而称 $\delta$ 是不可容许的决策函数。反之，若不存在一致地优于 $\delta$ 的决策函数，则称 $\delta$ 是可容许的决策函数（admissible decision rule）。
+
+确定一个决策函数是可容许或不可容许的并不容易，有时可限制在一定范围内讨论可容许性，例如限制在线性估计类中讨论。下面的几个定理分别讨论 Bayes 解和 Minimax 解的可容许性。
 
 **定理 7.6.1** @322
 
-在 Bayes 决策问题中，设 $\delta_H$ 为先验分布 $H(\theta)$ 下的 Bayes 解，若 $H(\theta)$ 和 $\delta_H$ 满足下列条件：(1) 先验分布 $H(\theta)$ 对参数空间 $\Theta$ 的任何非空开子集有正概率；(2) $\delta_H$ 的 Bayes 风险 $R_H(\delta_H)<\infty$；(3) 对任何决策函数 $\delta$，$R(\delta,\theta)$ 为 $\theta$ 的连续函数，则 $\delta_H$ 为可容许的。
+在 Bayes 决策问题中，设 $\delta_H$ 为先验分布 $H(\theta)$ 下的 Bayes 解，若 $H(\theta)$ 和 $\delta_H$ 满足下列条件：
+
+(1) 先验分布 $H(\theta)$ 对参数空间 $\Theta$ 的任何非空开子集有正概率；
+
+(2) $\delta_H$ 的 Bayes 风险 $R_H(\delta_H)<\infty$；
+
+(3) 对任何决策函数 $\delta$，$R(\delta,\theta)$ 为 $\theta$ 的连续函数，
+
+则 $\delta_H$ 为可容许的。
 
 **注 7.6.1** @322
 
-此定理虽简单，但实用价值很大：一大批 Bayes 估计都是可容许的，如共轭先验下的 Bayes 估计。它还给出证明思路：要证一个估计可容许，只需找到满足定理 7.6.1 的先验分布，使该先验下的 Bayes 估计恰为该估计。
+这个定理虽然简单，但有很大的实用价值。首先它说明一大批 Bayes 估计是可容许的，如由共轭先验分布得到的 Bayes 估计都是可容许的。其次，这个定理还指出：要证明“一个估计是可容许的”，只要找到满足定理 7.6.1 的先验分布，使得在此先验分布下的 Bayes 估计就是所讨论的估计即可。
 
 **定理 7.6.2** @323
 
@@ -3024,8 +4436,8 @@ Bayes 点估计的精度可用后验均方误差（PMSE）衡量。对估计量 
 
 在统计决策问题中，假如 $\delta_0$ 为参数 $\theta$ 的唯一 Minimax 估计，则 $\delta_0$ 也是 $\theta$ 的可容许估计。
 
-**例 7.6.2 (二项分布参数的 Minimax 估计可容许)** @323
+**例 7.6.2** @323
 
-设随机变量 $X\sim b(n,\theta)$，$\theta\sim \mathrm{Be}(a,b)$，损失函数 $L(d,\theta)=(d-\theta)^2$。试证参数 $\theta$ 的 Minimax 估计$$\delta_{\sqrt n/2,\sqrt n/2}(x)=\frac{x+\sqrt n/2}{n+\sqrt n} \tag{7.6.3}$$是可容许的。
+设随机变量 $X\sim b(n,\theta)$，$\theta\sim \mathrm{Be}(a,b)$，损失函数 $L(d,\theta)=(d-\theta)^2$。试证参数 $\theta$ 的 Minimax 估计$$ \delta_{\sqrt n/2,\sqrt n/2}(x)=\frac{x+\sqrt n/2}{n+\sqrt n/2} \tag{7.6.3} $$是可容许的。
 
 > 本书尚未录入习题。

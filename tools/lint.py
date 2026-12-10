@@ -25,6 +25,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 
+# 控制台编码（如 GBK）无法表示 ℓ 等符号时，替换而不是抛 UnicodeEncodeError。
+try:
+    sys.stdout.reconfigure(errors="replace")
+except (AttributeError, ValueError):
+    pass
+
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 
@@ -164,8 +170,8 @@ def main() -> int:
                 total_warn += len(warns)
             if sec_id and not args.length_only:
                 parts = sec_id.split(".")
-                if len(parts) == 2:
-                    sections_by_chapter.setdefault(parts[0], []).append((int(parts[0]), int(parts[1])))
+                if len(parts) == 2 and parts[1].isdigit():
+                    sections_by_chapter.setdefault(parts[0], []).append((parts[0], int(parts[1])))
 
         for ch, ids in sections_by_chapter.items():
             ids = sorted(ids)
