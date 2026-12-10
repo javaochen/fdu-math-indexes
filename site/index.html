@@ -8,7 +8,7 @@
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="description" content="本科数学教材的命题与习题索引，支持跨书搜索、按书序阅读和做题、多标签对照与随机自测。">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=study-timer-1">
+<link rel="stylesheet" href="assets/style.css?v=search-toolbar-1">
 </head>
 <body>
 <div id="app">
@@ -60,10 +60,16 @@
           <label class="look-row study-timer-setting"><input id="study-timer-auto" type="checkbox" checked>自动计时</label>
         </div>
       </div>
-      <button id="copy-btn" class="ghost-toggle" type="button" hidden>复制</button>
-      <button id="src-btn" class="ghost-toggle" type="button" title="整页切换 Markdown/LaTeX 源码（s）">&lt;/&gt; 源码</button>
     </header>
-    <div class="page-search"><label for="search">全文搜索</label><input id="search" type="search" placeholder="搜索命题、习题、术语（/ 聚焦）" autocomplete="off"><a id="study-index-btn" class="ghost-toggle" href="#/index">个人索引</a></div>
+    <div class="page-search">
+      <button id="search-toggle" type="button" aria-expanded="false" aria-controls="search" aria-keyshortcuts="/">全文搜索</button>
+      <input id="search" type="search" aria-label="全文搜索" placeholder="搜索命题、习题、术语" autocomplete="off" hidden>
+      <div class="page-search-actions">
+        <a id="study-index-btn" class="ghost-toggle" href="#/index">个人索引</a>
+        <button id="copy-btn" class="ghost-toggle" type="button" hidden>复制</button>
+        <button id="src-btn" class="ghost-toggle" type="button" title="整页切换 Markdown/LaTeX 源码（s）">&lt;/&gt; 源码</button>
+      </div>
+    </div>
     <div id="view"></div>
   </main>
 </div>
@@ -117,6 +123,6 @@
 <script src="assets/page-jump.js?v=study-timer-1"></script>
 <script src="assets/study-marks.js?v=study-timer-1"></script>
 <script src="assets/study-timer.js"></script>
-<script src="assets/app.js?v=study-timer-1"></script>
+<script src="assets/app.js?v=search-toolbar-1"></script>
 </body>
 </html>

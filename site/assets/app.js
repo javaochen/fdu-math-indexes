@@ -1565,6 +1565,7 @@
     if (sq !== null) {
       if (!sq) { history.replaceState(null, "", "#/"); renderHome(); return; }
       searchEl.value = sq;
+      setSearchOpen(true);
       query = sq;
       renderSearch(sq);
       return;
@@ -1793,6 +1794,19 @@
   });
 
   const searchEl = $("#search");
+  const searchToggle = $("#search-toggle");
+  function setSearchOpen(open) {
+    searchEl.hidden = !open;
+    searchToggle.setAttribute("aria-expanded", String(open));
+  }
+  function openSearch() {
+    setSearchOpen(true);
+    searchEl.focus();
+  }
+  searchToggle.addEventListener("click", () => {
+    if (searchEl.hidden) openSearch();
+    else setSearchOpen(false);
+  });
   const warmSearch = () => {
     if (SEARCH) return;
     const active = bookFromHash(location.hash);
@@ -1800,7 +1814,21 @@
   };
   searchEl.addEventListener("focus", warmSearch, { once: true });
   searchEl.addEventListener("pointerenter", warmSearch, { once: true });
+  searchEl.addEventListener("blur", (event) => {
+    if (!searchEl.value && event.relatedTarget !== searchToggle) setSearchOpen(false);
+  });
   let timer = null;
+
+  function clearSearch() {
+    clearTimeout(timer);
+    query = "";
+    lastSearch = "";
+    searchAll = false;
+    searchState = null;
+    if (location.hash.startsWith("#/search/")) history.replaceState(null, "", searchOrigin || "#/");
+    route();
+  }
+
   searchEl.addEventListener("input", () => {
     clearTimeout(timer);
     const v = searchEl.value;
@@ -1808,10 +1836,7 @@
       query = v.trim();
       searchAll = false;
       if (!query) {
-        lastSearch = "";
-        searchState = null;
-        if (location.hash.startsWith("#/search/")) history.replaceState(null, "", searchOrigin || "#/");
-        route();
+        clearSearch();
         return;
       }
       renderSearch(query);
@@ -1826,9 +1851,17 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer")) return;
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
-      if (e.key === "Escape" && e.target === searchEl) { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
+      if (e.key === "Escape" && e.target === searchEl) {
+        e.preventDefault();
+        setSearchOpen(false);
+        searchToggle.focus();
+        if (searchEl.value || searchHashQuery() !== null) {
+          searchEl.value = "";
+          clearSearch();
+        }
+      }
       return;
     }
     const horizontal = e.key === "ArrowLeft" || e.key === "ArrowRight";
@@ -1865,7 +1898,7 @@
     if (e.key === "/") {
       e.preventDefault();
       closeSidebar();
-      searchEl.focus(); return;
+      openSearch(); return;
     }
     if (!e.ctrlKey && !e.metaKey && !e.altKey) {
       if (e.key === "g") { e.preventDefault(); $("#jump-btn").click(); return; }
@@ -1947,7 +1980,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, [data-study-key], #study-timer")) b.blur();
+    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, [data-study-key], #study-timer, #search-toggle")) b.blur();
   });
 
   const srcBtn = $("#src-btn");
@@ -1985,8 +2018,10 @@
   bindToc();
 
   window.addEventListener("hashchange", () => {
+    clearTimeout(timer);
     query = "";
     searchEl.value = "";
+    setSearchOpen(false);
     route();
   });
 
@@ -2012,7 +2047,7 @@
       applyCardSize(qs.get("card") || savedCard);
       if (qs.get("src") === "1") setSrcAll(true);
       const qq = qs.get("q");
-      if (qq) { searchEl.value = qq; query = qq; renderSearch(qq); return; }
+      if (qq) { searchEl.value = qq; setSearchOpen(true); query = qq; renderSearch(qq); return; }
       const qb = qs.get("book");
       if (qb) {
         const b = BOOKS.find((x) => x.id === qb);
