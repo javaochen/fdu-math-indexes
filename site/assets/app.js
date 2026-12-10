@@ -725,42 +725,31 @@
     return items.filter((it) => f[2].includes(it.type));
   }
 
-  // 顶栏“复制”：桌面端用它替代节头里的按钮行，省一行高度；手机端顶栏放不下，仍用节头按钮。
-  function setTopbarCopy(kind) {
+  function setPageCommands(kind, source = kind === "section" || kind === "random") {
     const btn = $("#copy-btn");
-    if (!btn) return;
+    srcBtn.hidden = !source;
+    commandMenu.hidden = !kind && !source;
+    if (commandMenu.hidden) commandMenu.open = false;
     btn.hidden = !kind;
-    if (!kind) {
-      btn.disabled = false;
-      delete btn.dataset.copySection;
-      delete btn.dataset.copyExercises;
-      return;
-    }
-    const label = kind === "section" ? "复制小节" : kind === "chapter" ? "复制本章" : kind === "mixed" ? "复制综合" : "复制习题";
+    btn.onclick = null;
+    btn.disabled = false;
+    delete btn.dataset.copySection;
+    delete btn.dataset.copyExercises;
+    if (!kind) return;
+    const label = { section: "复制小节", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本次抽取" }[kind];
     btn.textContent = label;
     btn.dataset.label = label;
-    btn.title = kind === "section"
-      ? "复制本小节（含节级习题）的 Markdown/LaTeX 源码"
-      : kind === "mixed"
-        ? "复制本章未归入具体小节的综合题"
-        : "复制本节/本章习题的 Markdown/LaTeX 源码";
-    if (kind === "section") {
-      btn.dataset.copySection = "";
-      delete btn.dataset.copyExercises;
-    } else {
-      btn.dataset.copyExercises = "";
-      delete btn.dataset.copySection;
-    }
+    if (kind === "section") btn.dataset.copySection = "";
+    else if (kind !== "random") btn.dataset.copyExercises = "";
   }
 
   // 共用页头：正文、节习题、章习题、随机都用同一套结构（标题行、元信息、标签、头像）。
-  function pageHead({ book, title, meta, tagline = "", tabs = "", extra = "", copy = "", note = "" }) {
+  function pageHead({ book, title, meta, tagline = "", tabs = "", extra = "", note = "" }) {
     return `<div class="sec-head">
       <div class="sec-body">
         <div class="sec-main">
           <div class="sec-title-row">
             <h1 class="section-title">${title}</h1>
-            ${copy}
           </div>
           ${meta ? `<div class="meta">${meta}</div>` : ""}
           ${tagline ? `<p class="page-tagline">${esc(tagline)}</p>` : ""}
@@ -771,11 +760,6 @@
         ${book && book.author_img ? `<div class="sec-avatar">${avatar(book, "avatar-xl")}</div>` : ""}
       </div>
     </div>`;
-  }
-
-  function copyButton(kind, label, title) {
-    return `<div class="sec-actions"><button class="sec-copy" type="button" data-copy-${kind} data-label="${esc(label)}"
-      title="${esc(title)}">${esc(label)}</button></div>`;
   }
 
   const PHRASES = {
@@ -800,7 +784,7 @@
 
   function sectionHead(s, items) {
     setExerciseView(false);
-    setTopbarCopy("section");
+    setPageCommands("section");
     document.body.classList.remove("home-mode", "card-mode");
     const b = s.book;
     const chips = FILTERS.map(([key, label, types]) => {
@@ -814,7 +798,6 @@
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
       tabs: sectionTabs(s),
       extra: `<div class="filters">${chips}${defsBtn}${pickBtn}</div>`,
-      copy: copyButton("section", "复制本小节", "复制本小节全部条目（含小标题与导语）的 Markdown/LaTeX 源码"),
     });
   }
 
@@ -947,7 +930,7 @@
     window.StudyTimer?.clear();
     setBookBackground(meta);
     setExerciseView(false);
-    setTopbarCopy(null);
+    setPageCommands(null);
     document.body.classList.remove("home-mode", "card-mode");
     if (meta.id === "gailv" && !chapterNo && window.ProbabilityNetwork) {
       document.body.classList.add("network-home");
@@ -1005,7 +988,7 @@
   function renderEmptyBook(meta) {
     window.StudyTimer?.clear();
     setExerciseView(false);
-    setTopbarCopy(null);
+    setPageCommands(null);
     document.body.classList.remove("home-mode");
     $("#view").innerHTML = `
       <div class="sec-head"><h1>${esc(meta.title)}</h1>
@@ -1021,7 +1004,7 @@
     const token = ++loadToken;
     window.StudyTimer?.clear();
     setExerciseView(false);
-    setTopbarCopy(null);
+    setPageCommands(null);
     document.body.classList.remove("home-mode", "card-mode");
     const meta = currentMeta || BOOKS[0];
     if (!meta) return;
@@ -1080,7 +1063,6 @@
         <label for="random-count">抽取数量</label>
         <input id="random-count" type="number" min="1" max="${pool.length}" step="1" value="${count}" required>
         <button id="again" class="ghost-btn" type="submit">重抽（r）</button>
-        <button id="copy-random" class="ghost-btn" type="button">复制本次抽取</button>
       </form>`,
     });
     const items = picks.map(({ it, secId, kind, label }) =>
@@ -1098,12 +1080,14 @@
       await renderRandom();
       $("#again")?.focus({ preventScroll: true });
     };
-    $("#copy-random").onclick = () => {
+    setPageCommands("random");
+    const copy = $("#copy-btn");
+    copy.onclick = () => {
       const text = picks.map(({ it, secId, label }) => {
         const src = SRC.get(`${book.id}/${secId}/${it.anchor}`) || it.src || srcFromHtml(it.html);
         return `${itemHeadSrc(it)}\n\n${book.title} · ${label}\n\n${src}`;
       }).join("\n\n");
-      return copyText(text, $("#copy-random"));
+      return copyText(text, copy);
     };
     markActive();
     window.scrollTo({ top: 0 });
@@ -1223,7 +1207,7 @@
       }
     }
     updateDataLink();
-    setTopbarCopy(null);
+    setPageCommands(null);
     if (exerciseView) current = null;
     setExerciseView(false);
     document.body.classList.remove("home-mode");
@@ -1254,7 +1238,7 @@
     lastSearch = "";
     searchState = null;
     updateDataLink();
-    setTopbarCopy(null);
+    setPageCommands(null);
     setExerciseView(false);
     document.body.classList.add("home-mode");
     document.title = SITE.title || "数学命题索引";
@@ -1355,11 +1339,10 @@
       book: s.book,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)} · 习题`,
       tabs: sectionTabs(s, true),
-      copy: items.length ? copyButton("exercises", "复制本节习题", "复制本节全部习题的 Markdown/LaTeX 源码") : "",
     });
     $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
     updatePickBar();
-    setTopbarCopy(items.length ? "exercises" : null);
+    setPageCommands(items.length ? "exercises" : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · ${esc(s.id)} 习题`;
     markActive();
     typesetLazy($("#view"));
@@ -1422,11 +1405,10 @@
       book: s.book,
       title: `第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""} · 习题`,
       tabs: sectionTabs(s, true),
-      copy: allItems.length ? copyButton("exercises", mixed ? "复制综合习题" : "复制本章习题", mixed ? "复制本章未归入具体小节的综合题" : "复制本章全部习题（含所有主题）的 Markdown/LaTeX 源码") : "",
     });
     $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
     updatePickBar();
-    setTopbarCopy(allItems.length ? (mixed ? "mixed" : "chapter") : null);
+    setPageCommands(allItems.length ? (mixed ? "mixed" : "chapter") : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · 第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""}`;
     markActive();
     typesetLazy($("#view"));
@@ -1520,7 +1502,7 @@
     if (resumedTiming?.hash !== location.hash) resumedTiming = null;
     window.StudyTimer?.wait();
     updateDataLink();
-    setTopbarCopy(null);
+    setPageCommands(null);
     document.body.classList.remove("network-home");
     if (!BOOKS.length) {
       $("#view").innerHTML = `<div class="empty">还没有任何书。请在 content/ 下新建书目录。</div>`;
@@ -1531,6 +1513,7 @@
     if (studyIndexRoute() && window.StudyMarks) {
       setSelectMode(false);
       setExerciseView(false);
+      setPageCommands(null, true);
       document.body.classList.remove("home-mode", "card-mode");
       setBookBackground(null);
       current = null;
@@ -1851,7 +1834,13 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, [data-tab-grip]")) return;
+    if (e.key === "Escape" && commandMenu.open) {
+      e.preventDefault();
+      commandMenu.open = false;
+      commandToggle.focus();
+      return;
+    }
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, .commands, [data-tab-grip]")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) {
         e.preventDefault();
@@ -1951,6 +1940,8 @@
 
   const lookBtn = $("#look-btn");
   const lookPanel = $("#look-panel");
+  const commandMenu = $("#page-commands");
+  const commandToggle = $("#command-toggle");
   const THEMES = ["auto", "light", "dark"];
   function applyTheme(t) {
     if (t === "auto") delete document.documentElement.dataset.theme;
@@ -1966,6 +1957,7 @@
   }
   lookBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    commandMenu.open = false;
     lookPanel.hidden = !lookPanel.hidden;
     lookBtn.setAttribute("aria-expanded", String(!lookPanel.hidden));
   });
@@ -1979,8 +1971,9 @@
   });
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
+    if (!e.target.closest(".commands")) commandMenu.open = false;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, [data-study-key], #study-timer, #search-toggle")) b.blur();
+    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, .commands, [data-study-key], #study-timer, #search-toggle")) b.blur();
   });
 
   const srcBtn = $("#src-btn");
@@ -1988,6 +1981,8 @@
     if (exerciseView) return;
     srcAll = v;
     srcBtn.classList.toggle("active", v);
+    srcBtn.setAttribute("aria-pressed", String(v));
+    srcBtn.textContent = v ? "恢复公式显示" : "显示整页源码";
     document.querySelectorAll(".item").forEach(paintCard);
     try {
       const u = new URL(location.href);
@@ -1995,7 +1990,11 @@
       history.replaceState(null, "", u);
     } catch (_) { /* file:// 等场景忽略 */ }
   }
-  srcBtn.addEventListener("click", () => setSrcAll(!srcAll));
+  srcBtn.addEventListener("click", () => {
+    setSrcAll(!srcAll);
+    commandMenu.open = false;
+    commandToggle.focus();
+  });
 
   $("#about-btn").addEventListener("click", () => { closeSidebar(); $("#modal").hidden = false; });
   const goHome = () => {

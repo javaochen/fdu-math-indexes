@@ -123,20 +123,9 @@ async function start({ hash = "#/fanhan/1.1", search = "" } = {}) {
       });
       await settle();
     },
-    async copySection() {
-      const button = new Element();
-      button.closest = (selector) => selector === "[data-copy-section]" ? button : null;
-      await document.events.click({ target: button });
-      await settle();
-    },
-    async copyExercises() {
-      const button = new Element();
-      button.closest = (selector) => selector === "[data-copy-exercises]" ? button : null;
-      await document.events.click({ target: button });
-      await settle();
-    },
-    async copyTopbar() {
+    async copyCommand() {
       const button = element("#copy-btn");
+      assert.equal(button.hidden, false);
       button.closest = (selector) => {
         if (selector === "[data-copy-section]" && button.dataset.copySection !== undefined) return button;
         if (selector === "[data-copy-exercises]" && button.dataset.copyExercises !== undefined) return button;
@@ -228,8 +217,8 @@ async function main() {
   // Section with no independent exercises: statements only, exact payload.
   const none = findSection(fanhan, "F");
   const noneApp = await start({ hash: "#/fanhan/F" });
-  assert.match(noneApp.html(), /data-copy-section/, "Section header must offer the copy action");
-  await noneApp.copySection();
+  assert.doesNotMatch(noneApp.html(), /data-copy-section/, "The page-level copy lives in Commands only");
+  await noneApp.copyCommand();
   assert.equal(noneApp.clipboard.at(-1), expectedSectionText(none));
   assert.equal(noneApp.clipboard.at(-1), expectedStatements(none), "A section without exercises must copy statements only");
   assert.equal(noneApp.clipboard.length, 1);
@@ -240,7 +229,7 @@ async function main() {
   const withEx = findSection(fanhan, "C");
   const withExRecord = fanhanEx["C"];
   const withExApp = await start({ hash: "#/fanhan/C" });
-  await withExApp.copySection();
+  await withExApp.copyCommand();
   const withExCopied = withExApp.clipboard.at(-1);
   assert.equal(withExCopied, expectedSectionText(withEx));
   assert.ok(withExApp.requests.includes("data/fanhan-exercises.json"));
@@ -252,8 +241,7 @@ async function main() {
   const dense = findSection(fanhan, "1.1");
   const denseEx = fanhanEx["1.1"];
   const app = await start({ hash: "#/fanhan/1.1" });
-  assert.match(app.html(), /data-copy-section/);
-  await app.copySection();
+  await app.copyCommand();
   const copied = app.clipboard.at(-1);
   assert.equal(copied, expectedSectionText(dense), "Copy payload must match the documented section source");
   assert.ok(copied.startsWith("## 1.1 度量空间\n\n"));
@@ -271,15 +259,14 @@ async function main() {
   // The copy is the whole section, not the active type filter.
   await app.filter("定理");
   assert.match(app.html(), /class="chip active" type="button" data-filter="定理"/);
-  await app.copySection();
+  await app.copyCommand();
   const filtered = app.clipboard.at(-1);
   assert.equal((statementsPart(filtered, dense).match(/### /g) || []).length, dense.items.length,
     "Copy must ignore the type filter and include every item");
 
   // Card mode shares the same header and action.
   const cardApp = await start({ hash: "#/fanhan/1.1", search: "?mode=card" });
-  assert.match(cardApp.html(), /data-copy-section/);
-  await cardApp.copySection();
+  await cardApp.copyCommand();
   assert.equal(cardApp.clipboard.at(-1), expectedSectionText(dense));
 
   // Keyboard and footer use one sequence for statements and exercises.
@@ -319,23 +306,24 @@ async function main() {
   await mixed.key("ArrowLeft");
   assert.equal(mixed.location.hash, mixedPage, "Reverse navigation visits the same pages");
 
-  // The topbar button mirrors the section/exercise action and hides elsewhere.
+  // The shared copy command follows the active page and hides elsewhere.
   const topApp = await start({ hash: "#/fanhan/1.1" });
   const topBtn = topApp.element("#copy-btn");
   assert.equal(topBtn.hidden, false);
   assert.ok("copySection" in topBtn.dataset);
   assert.equal(topBtn.textContent, "复制小节");
-  await topApp.copyTopbar();
+  await topApp.copyCommand();
   assert.equal(topApp.clipboard.at(-1), expectedSectionText(dense));
   await topApp.navigate("#/");
-  assert.equal(topBtn.hidden, true, "The topbar copy button must disappear outside section pages");
+  assert.equal(topBtn.hidden, true, "The copy command must disappear outside section pages");
+  assert.equal(topApp.element("#page-commands").hidden, true);
 
   const topExApp = await start({ hash: "#/fanhan/1.1/exercises" });
   const topExBtn = topExApp.element("#copy-btn");
   assert.equal(topExBtn.hidden, false);
   assert.ok("copyExercises" in topExBtn.dataset);
   assert.equal(topExBtn.textContent, "复制习题");
-  await topExApp.copyTopbar();
+  await topExApp.copyCommand();
   assert.equal(topExApp.clipboard.at(-1), expectedExerciseSrc(dense, denseEx));
 
   const topChApp = await start({ hash: "#/gailv/chapter-4/exercises" });
@@ -344,7 +332,7 @@ async function main() {
   // Chapter-level exercise books: a section copy must not append the whole chapter's questions.
   const gailvSec = findSection(gailv, "7.3");
   const gailvApp = await start({ hash: "#/gailv/7.3" });
-  await gailvApp.copySection();
+  await gailvApp.copyCommand();
   assert.equal(gailvApp.clipboard.at(-1), expectedSectionText(gailvSec));
   assert.equal(gailvApp.clipboard.at(-1), expectedStatements(gailvSec));
   assert.ok(!gailvApp.requests.includes("data/gailv-exercises.json"),
@@ -353,7 +341,7 @@ async function main() {
   // A section without subheadings still copies cleanly.
   const plain = findSection(fanhan, "3.1");
   const plainApp = await start({ hash: "#/fanhan/3.1" });
-  await plainApp.copySection();
+  await plainApp.copyCommand();
   const plainCopied = plainApp.clipboard.at(-1);
   assert.equal(plainCopied, expectedSectionText(plain));
   assert.ok(plainCopied.startsWith("## 3.1 Baire 纲定理\n\n"));
@@ -362,9 +350,8 @@ async function main() {
 
   // Exercise page: copy the whole section question list.
   const exApp = await start({ hash: "#/fanhan/1.1/exercises" });
-  assert.match(exApp.html(), /data-copy-exercises/);
-  assert.match(exApp.html(), /复制本节习题/);
-  await exApp.copyExercises();
+  assert.doesNotMatch(exApp.html(), /data-copy-exercises/);
+  await exApp.copyCommand();
   assert.equal(exApp.clipboard.at(-1), expectedExerciseSrc(dense, denseEx));
   assert.ok(exApp.clipboard.at(-1).startsWith("## 1.1 度量空间 · 习题\n\n### 习题 1 @"));
 
@@ -373,9 +360,8 @@ async function main() {
   const ch4Record = gailvEx["chapter-4"];
   const chapterSection = { id: "chapter-4", scope: "chapter", chapter: "4", chapterTitle: ch4.title, title: "", items: [] };
   const chApp = await start({ hash: "#/gailv/chapter-4/exercises" });
-  assert.match(chApp.html(), /data-copy-exercises/);
-  assert.match(chApp.html(), /复制综合习题/);
-  await chApp.copyExercises();
+  assert.doesNotMatch(chApp.html(), /data-copy-exercises/);
+  await chApp.copyCommand();
   const chCopied = chApp.clipboard.at(-1);
   assert.equal(chCopied, expectedExerciseSrc(chapterSection, ch4Record));
   assert.ok(chCopied.startsWith(`## 第4章 ${ch4.title} · 习题\n\n`));
@@ -385,10 +371,10 @@ async function main() {
   // No copy button when there is nothing to copy.
   const noneExApp = await start({ hash: "#/fanhan/A/exercises" });
   assert.match(noneExApp.html(), /已核对原书，本节没有独立习题/);
-  assert.ok(!/data-copy-exercises/.test(noneExApp.html()), "A section without exercises must not offer the exercise copy");
+  assert.equal(noneExApp.element("#page-commands").hidden, true, "A section without exercises has no page commands");
   const unrecordedApp = await start({ hash: "#/gaodai/1.1/exercises" });
   assert.match(unrecordedApp.html(), /本节习题尚未录入/);
-  assert.ok(!/data-copy-exercises/.test(unrecordedApp.html()), "An unrecorded section must not offer the exercise copy");
+  assert.equal(unrecordedApp.element("#page-commands").hidden, true, "An unrecorded section has no page commands");
 
   console.log(`PASS: 复制本小节 (statements + section exercises), 复制本节习题, 复制本章习题; ${dense.items.length} statements + ${denseEx.items.length} questions, chapter ${ch4Record.items.length} questions; j/k and [ / ] section flips in read/exercise mode, g opens quick-jump; no button without exercises.`);
 }

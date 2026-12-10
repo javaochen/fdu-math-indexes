@@ -195,6 +195,7 @@ body.network-home::before { display: none; }
 .page-search { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 22px 0; max-width: 820px; }
 .network-home .page-search { max-width: 1200px; }
 .page-search-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-inline-start: auto; }
+.page-search-actions > * { flex: 0 0 auto; }
 #search-toggle {
   position: relative; display: inline-flex; align-items: center; min-height: 36px;
   border: 0; background: transparent; padding: 4px 4px 4px 22px;
@@ -367,7 +368,7 @@ body.network-home::before { display: none; }
 #topbar {
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; gap: 12px;
-  padding: 10px 26px;
+  min-height: 45px; padding: 6px 22px;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -460,8 +461,6 @@ body.select-mode #view { padding-bottom: 96px; }
 /* 节头动作：桌面端按钮在顶栏；手机端与标题同一行，省掉单独一行。 */
 .sec-title-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
 .sec-title-row .section-title { margin: 0; flex: 1 1 auto; min-width: 0; }
-.sec-title-row .sec-actions { margin-top: 0; }
-.sec-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
 .sec-copy {
   background: none; border: 1px solid var(--line); border-radius: 8px;
   color: var(--muted); font: inherit; font-size: 12px; padding: 4px 12px;
@@ -470,15 +469,10 @@ body.select-mode #view { padding-bottom: 96px; }
 .sec-copy:hover { border-color: var(--accent); color: var(--accent); }
 .sec-copy.copied { font-weight: 600; }
 
-/* 桌面端：标题由顶栏面包屑承担，复制按钮移到顶栏；节头不再重复大标题与按钮行。 */
+/* 桌面端的标题在标签栏显示。 */
 @media (min-width: 601px) {
   .sec-title-row { display: none; }
 }
-/* 移动端：顶栏放不下复制按钮，按钮留在标题行。 */
-@media (max-width: 600px) {
-  #copy-btn { display: none !important; }
-}
-
 /* 首页 */
 .brand { cursor: pointer; }
 .brand:hover .brand-title { color: var(--accent); }
@@ -761,7 +755,7 @@ kbd {
   #sidebar.open { transform: none; }
   .icon-btn { display: inline-block; }
   #view { padding: 18px 16px 80px; }
-  #topbar { padding: 8px 14px; }
+  #topbar { padding: 6px 14px; }
   .avatar-xl { width: 64px; height: 64px; font-size: 26px; }
   .sec-body { gap: 12px; }
   .bh-head { gap: 12px; }
@@ -787,7 +781,6 @@ kbd {
 .book-note { margin: 6px 0 0; padding: 5px 8px; font-size: 12px; }
 .filters { margin-top: 6px; gap: 5px; }
 .chip { padding: 2px 9px; font-size: 11.5px; }
-.sec-actions { margin-top: 6px; }
 .item { padding: 10px 14px 8px; margin: 0 0 6px; border-radius: 4px; }
 .item-head { margin-bottom: 3px; gap: 6px; }
 .badge { font-size: 11px; padding: 1px 6px; }
@@ -818,13 +811,25 @@ kbd {
 .book-note { background: var(--accent-soft); }
 
 /* 外观面板 */
-.look { position: relative; }
-.look-panel {
+.look, .commands { position: relative; }
+.look-panel, .command-panel {
   position: absolute; right: 0; top: calc(100% + 6px); z-index: 30;
   width: 258px; padding: 10px 12px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .14);
 }
+.commands > summary { list-style: none; }
+.commands > summary::-webkit-details-marker { display: none; }
+.commands > summary::after { content: "▾"; margin-left: .35em; }
+.commands[open] > summary::after { content: "▴"; }
+.command-panel { width: max-content; min-width: 150px; padding: 5px; }
+.command-panel button {
+  display: block; width: 100%; padding: 8px 9px; border: 0; border-radius: 4px;
+  background: transparent; color: var(--ink); text-align: left; white-space: nowrap; font: inherit; font-size: 13px; cursor: pointer;
+}
+.command-panel button[hidden] { display: none; }
+.command-panel button:hover, .command-panel button:focus-visible { background: var(--accent-soft); }
+.command-panel button.copied { color: var(--accent); font-weight: 600; }
 .look-panel[hidden] { display: none; }
 .look-row { display: flex; align-items: center; gap: 6px; margin: 7px 0; flex-wrap: wrap; }
 .study-timer-setting { color: var(--ink); font: 12px var(--sans); cursor: pointer; }
@@ -1148,27 +1153,11 @@ body.network-home { background: #f5f2e9; }
 
 @media (max-width: 600px) {
   #topbar { gap: 6px; padding-left: 10px; padding-right: 10px; }
-  #topbar:has(#open-pages:not([hidden])) {
-    display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-rows: 34px 32px; gap: 4px 6px; padding-block: 6px;
-  }
-  #topbar:has(#open-pages:not([hidden])) #menu-btn { grid-area: 1 / 1; }
-  #topbar:has(#open-pages:not([hidden])) #jump-btn { grid-area: 1 / 2; }
-  #topbar:has(#open-pages:not([hidden])) .modes { grid-area: 1 / 3; }
-  #topbar:has(#open-pages:not([hidden])) .mode { padding-inline: 5px; }
-  #topbar:has(#open-pages:not([hidden])) .look { grid-area: 1 / 4; }
-  #open-pages:not([hidden]) { grid-area: 2 / 1 / 3 / -1; }
-  #topbar:has(#open-pages:not([hidden])):has(#study-timer:not([hidden])) #open-pages { grid-column-end: 4; }
-  #topbar:has(#open-pages:not([hidden])) #study-timer { grid-area: 2 / 4; justify-self: end; }
   #open-page-list { line-height: 1.35; }
-  #main:has(#open-pages:not([hidden])) .sec-head { top: 84px; }
-  #main:has(#open-pages:not([hidden])) .item { scroll-margin-top: 108px; }
   .sec-head .sec-avatar { display: none; }
-  #topbar .crumbs { display: none; }
-  #topbar .modes { margin-left: auto; }
-  #topbar .mode { padding: 5px 7px; font-size: 12px; }
-  #topbar > .ghost-toggle, #look-btn { padding: 5px 7px; font-size: 12px; }
-  .page-search { padding: 8px 16px 4px; gap: 8px; }
+  .page-search { padding: 8px 12px 4px; gap: 6px; }
+  .page-search-actions { gap: 5px; margin-inline-start: 0; }
+  .page-search-actions :is(.mode, .ghost-toggle) { padding: 5px 7px; font-size: 12px; }
   #search { order: 1; flex-basis: 100%; font-size: 16px; padding: 9px; }
   #quick-jump { padding: 16px; }
   .jump-filters { align-items: stretch; flex-direction: column; gap: 10px; }
@@ -1178,6 +1167,6 @@ body.network-home { background: #f5f2e9; }
 
 @media (max-width: 360px) {
   #topbar { gap: 4px; padding-inline: 6px; }
-  #topbar .mode, #topbar > .ghost-toggle, #look-btn { padding-inline: 5px; }
+  .page-search-actions :is(.mode, .ghost-toggle) { padding-inline: 5px; }
   #study-timer:not([hidden]) { min-width: 49px; font-size: 13px; gap: 4px; }
 }

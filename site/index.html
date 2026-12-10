@@ -8,7 +8,7 @@
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="description" content="本科数学教材的命题与习题索引，支持跨书搜索、按书序阅读和做题、多标签对照与随机自测。">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=tab-order-1">
+<link rel="stylesheet" href="assets/style.css?v=command-bar-1">
 </head>
 <body>
 <div id="app">
@@ -32,42 +32,47 @@
 
   <main id="main">
     <header id="topbar">
-      <button id="menu-btn" class="icon-btn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <button id="study-timer" type="button" title="暂停计时" aria-label="暂停计时" hidden>00:00</button>
       <div id="crumbs" class="crumbs"></div>
       <nav id="open-pages" aria-label="打开的标签页" hidden><ul id="open-page-list" class="page-tab-list"></ul><button id="new-page-tab" type="button" class="ghost-toggle" aria-label="新建标签页" aria-keyshortcuts="Alt+Shift+N" title="新建标签页（Alt+Shift+N）">＋</button></nav>
-      <button id="jump-btn" class="ghost-toggle" type="button" aria-label="跳转和标签页" aria-haspopup="dialog" aria-controls="quick-jump" aria-expanded="false">跳转</button>
-      <div class="modes" role="group" aria-label="显示模式">
-        <button class="mode" data-mode="read" type="button">阅读</button>
-        <button class="mode" data-mode="random" type="button">随机</button>
-      </div>
-      <button id="study-timer" type="button" title="暂停计时" aria-label="暂停计时" hidden>00:00</button>
-      <div class="look">
-        <button id="look-btn" class="ghost-toggle" type="button" aria-expanded="false">外观</button>
-        <div id="look-panel" class="look-panel" hidden>
-          <div class="look-row">
-            <span class="look-label">主题</span>
-            <button class="look-opt" data-theme-opt="auto" type="button">自动</button>
-            <button class="look-opt" data-theme-opt="light" type="button">浅色</button>
-            <button class="look-opt" data-theme-opt="dark" type="button">深色</button>
-          </div>
-          <div class="look-row">
-            <span class="look-label">阅读字号</span>
-            <button class="look-opt" data-card-size="s" type="button">小</button>
-            <button class="look-opt" data-card-size="m" type="button">中</button>
-            <button class="look-opt" data-card-size="l" type="button">大</button>
-            <button class="look-opt" data-card-size="xl" type="button">特大</button>
-          </div>
-          <label class="look-row study-timer-setting"><input id="study-timer-auto" type="checkbox" checked>自动计时</label>
-        </div>
-      </div>
     </header>
     <div class="page-search">
+      <button id="menu-btn" class="icon-btn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">☰</button>
       <button id="search-toggle" type="button" aria-expanded="false" aria-controls="search" aria-keyshortcuts="/">全文搜索</button>
       <input id="search" type="search" aria-label="全文搜索" placeholder="搜索命题、习题、术语" autocomplete="off" hidden>
       <div class="page-search-actions">
+        <button id="jump-btn" class="ghost-toggle" type="button" aria-label="跳转和标签页" aria-haspopup="dialog" aria-controls="quick-jump" aria-expanded="false">跳转</button>
+        <div class="modes" role="group" aria-label="显示模式">
+          <button class="mode" data-mode="read" type="button">阅读</button>
+          <button class="mode" data-mode="random" type="button">随机</button>
+        </div>
         <a id="study-index-btn" class="ghost-toggle" href="#/index">个人索引</a>
-        <button id="copy-btn" class="ghost-toggle" type="button" hidden>复制</button>
-        <button id="src-btn" class="ghost-toggle" type="button" title="整页切换 Markdown/LaTeX 源码（s）">&lt;/&gt; 源码</button>
+        <details id="page-commands" class="commands" hidden>
+          <summary id="command-toggle" class="ghost-toggle">命令</summary>
+          <div class="command-panel">
+            <button id="copy-btn" type="button" hidden>复制</button>
+            <button id="src-btn" type="button" aria-pressed="false" aria-keyshortcuts="s" hidden>显示整页源码</button>
+          </div>
+        </details>
+        <div class="look">
+          <button id="look-btn" class="ghost-toggle" type="button" aria-expanded="false">外观</button>
+          <div id="look-panel" class="look-panel" hidden>
+            <div class="look-row">
+              <span class="look-label">主题</span>
+              <button class="look-opt" data-theme-opt="auto" type="button">自动</button>
+              <button class="look-opt" data-theme-opt="light" type="button">浅色</button>
+              <button class="look-opt" data-theme-opt="dark" type="button">深色</button>
+            </div>
+            <div class="look-row">
+              <span class="look-label">阅读字号</span>
+              <button class="look-opt" data-card-size="s" type="button">小</button>
+              <button class="look-opt" data-card-size="m" type="button">中</button>
+              <button class="look-opt" data-card-size="l" type="button">大</button>
+              <button class="look-opt" data-card-size="xl" type="button">特大</button>
+            </div>
+            <label class="look-row study-timer-setting"><input id="study-timer-auto" type="checkbox" checked>自动计时</label>
+          </div>
+        </div>
       </div>
     </div>
     <div id="view"></div>
@@ -109,8 +114,8 @@
     <p>正文内容由扫描页提取，可能存在公式或文字错误；发现错误请在仓库提 issue。</p>
     <p><kbd>←</kbd> <kbd>→</kbd> 按书序翻正文和习题，在个人索引里翻卡片页，在随机模式里重抽。<kbd>j</kbd>/<kbd>k</kbd> 或 <kbd>[</kbd>/<kbd>]</kbd> 也可按书序翻页。<kbd>/</kbd> 搜索，<kbd>g</kbd> 跳转，<kbd>空格</kbd> 显示或隐藏陈述，<kbd>r</kbd> 随机，<kbd>s</kbd> 源码。</p>
     <p>普通跳转在当前标签页打开。<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> 新建，<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> 关闭当前标签，<kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> 切换标签。标签页和阅读位置保存在当前浏览器。</p>
-    <p>条目可单独复制 Markdown/LaTeX。开启“多选”后，“复制选中”按原书顺序合并已勾选条目。也可复制整节、整组习题或本次随机抽取。</p>
-    <p>阅读模式下定义默认折叠（点“展开定义”可全部展开），定理与例直接显示。顶栏“外观”可切换自动、浅色、深色模式，并调整阅读字号。重点入口使用白底七彩边框，深色模式下的小型选中项也保持白底深色文字。</p>
+    <p>条目可单独复制 Markdown/LaTeX。开启「多选」后，「复制选中」按原书顺序合并已勾选条目。工具行的「命令」可复制整节、整组习题或本次随机抽取，也可切换整页源码。</p>
+    <p>阅读模式下定义默认折叠（点「展开定义」可全部展开），定理与例直接显示。「外观」可切换自动、浅色、深色模式，并调整阅读字号。重点入口使用白底七彩边框，深色模式下的小型选中项也保持白底深色文字。</p>
     <p>从书页打开个人索引，默认按整本书排列正文和习题，每页最多 4 张卡片。未设置掌握程度的条目默认为“不会”。标记和卡点保存在当前浏览器。</p>
   </div>
 </div>
@@ -123,6 +128,6 @@
 <script src="assets/page-jump.js?v=tab-order-1"></script>
 <script src="assets/study-marks.js?v=study-timer-1"></script>
 <script src="assets/study-timer.js"></script>
-<script src="assets/app.js?v=tab-order-1"></script>
+<script src="assets/app.js?v=command-bar-1"></script>
 </body>
 </html>

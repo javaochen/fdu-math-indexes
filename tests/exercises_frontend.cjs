@@ -328,7 +328,8 @@ async function main() {
   assert.equal(new Set(drawnKeys()).size, 12, "A single draw must not repeat entries");
   assert.match(randomApp.html(), /class="stmt hidden-stmt"/, "Batch review must still hide statement answers");
   assert.match(randomApp.html(), /data-type="习题"/, "Batch review must still include exercises");
-  randomApp.element("#copy-random").onclick();
+  assert.equal(randomApp.element("#copy-btn").textContent, "复制本次抽取");
+  randomApp.element("#copy-btn").onclick();
   assert.equal(randomApp.clipboard.at(-1).split("\n").filter((line) => line.startsWith("### ")).length, 12);
   assert.match(randomApp.clipboard.at(-1), /泛函分析 · /);
   const submitBeforeArrow = randomApp.element("#random-draw").onsubmit;
