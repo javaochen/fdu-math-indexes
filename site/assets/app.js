@@ -21,7 +21,7 @@
   let srcSet = new Set();
   let srcAll = false;
   let mode = "read";
-  let randomCount = 1;
+  let randomCount = 10;
   let cardIdx = 0;
   let resumedTiming;
   let defsOpen = false;
@@ -40,6 +40,7 @@
   let searchOrigin = "";        // 进入搜索前的页面，清空搜索时恢复
   let mathObserver = null;
   let loadToken = 0;
+  let stopBookEntries = null;
   let exerciseView = false;
   const EXERCISES = new Map(); // 单独懒加载，正文与搜索无需读取习题图片
   const collapsedChapters = new Set(); // `${bookId}/${chapterNo}`
@@ -646,7 +647,8 @@
           <button class="item-pick" type="button" data-pick="${esc(key)}" data-pick-section="${esc(it.secId || "")}"
             aria-pressed="${selectedItems.has(key) ? "true" : "false"}"
             title="选择该条">${selectedItems.has(key) ? "已选" : "选"}</button>
-          ${opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
+          ${opts.href ? `<a class="sr-src book-entry-source" href="${esc(opts.href)}">${esc(opts.label)}</a>`
+            : opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
           <span class="pageref">p.${it.page}</span>
           ${window.StudyMarks ? window.StudyMarks.button(key, it, opts.showStudyTags) : ""}
           ${foldable ? `<button class="src-toggle fold-btn" type="button" data-fold="${esc(key)}"
@@ -661,11 +663,11 @@
     const hide = opts.hidden && (opts.force || !!it.title);
     const body = hide
       ? `<div class="stmt hidden-stmt">${inner}</div>
-         <div class="reveal">点击或按 <kbd>空格</kbd> 显示陈述</div>`
+         <button class="reveal" type="button" aria-keyshortcuts="Space">显示陈述</button>`
       : `<div class="stmt">${inner}</div>${foldable ? `<div class="fold-hint">点击条目或“展开”查看陈述</div>` : ""}`;
     return `<article class="item${hide ? "" : " revealed"}${folded ? " folded" : ""}"${foldable ? ' data-foldable="1"' : ""}
       data-type="${esc(it.type)}" data-anchor="${esc(it.anchor)}" data-key="${esc(key)}"
-      id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${itemStarlight(key)}</article>`;
+      id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${opts.starlight === false ? "" : itemStarlight(key)}</article>`;
   }
 
   function blockHtml(block) {
@@ -689,20 +691,38 @@
 
   function spaceTarget() {
     if (mode === "card") return document.querySelector(".item[data-foldable]");
-    if (lastFoldCard && document.contains(lastFoldCard)) {
+    const random = mode === "random";
+    if (!random && lastFoldCard && document.contains(lastFoldCard)) {
       const r = lastFoldCard.getBoundingClientRect();
       if (r.bottom > 8 && r.top < window.innerHeight - 8) return lastFoldCard;
     }
-    const cards = [...document.querySelectorAll(".item[data-foldable]")];
+    const cards = [...document.querySelectorAll(random ? ".random-items .item:not(.revealed)" : ".item[data-foldable]")];
+    if (random && !cards.length) return null;
     if (!cards.length) return document.querySelector(".item:not(.revealed)");
     const mid = window.innerHeight / 2;
-    let best = cards[0], bestD = Infinity;
+    let best = null, bestD = Infinity;
     for (const el of cards) {
       const r = el.getBoundingClientRect();
+      if (random && (r.bottom <= 0 || r.top >= window.innerHeight)) continue;
       const d = Math.abs((r.top + r.bottom) / 2 - mid);
       if (d < bestD) { best = el; bestD = d; }
     }
     return best;
+  }
+
+  function revealItem(card) {
+    const button = card.querySelector(".reveal");
+    const hadFocus = button && button === document.activeElement;
+    card.classList.add("revealed");
+    button?.remove();
+    if (!card.classList.contains("math-done")) {
+      typeset(card);
+      card.classList.add("math-done");
+    }
+    if (hadFocus) {
+      card.tabIndex = -1;
+      card.focus({ preventScroll: true });
+    }
   }
 
   function paintCard(card) {
@@ -714,7 +734,7 @@
     const stmt = card.querySelector(".stmt");
     if (!stmt) return;
     stmt.innerHTML = show ? srcBlock(key) : rec.item.html;
-    if (!show) typeset(stmt);
+    if (!show && card.classList.contains("revealed")) typeset(stmt);
     const btn = card.querySelector("[data-src-toggle]");
     if (btn) btn.textContent = show ? "渲染" : "源码";
   }
@@ -727,8 +747,11 @@
 
   function setPageCommands(kind, source = kind === "section" || kind === "random") {
     const btn = $("#copy-btn");
+    const bookId = bookFromHash(location.hash);
+    const book = BOOKS.find((meta) => meta.id === bookId);
+    bookEntriesCommand.hidden = !(book?.count || book?.exercise_count);
     srcBtn.hidden = !source;
-    commandMenu.hidden = !kind && !source;
+    commandMenu.hidden = !kind && !source && bookEntriesCommand.hidden;
     if (commandMenu.hidden) commandMenu.open = false;
     btn.hidden = !kind;
     btn.onclick = null;
@@ -768,12 +791,6 @@
       "先猜结论，再对照原文。",
       "用结果自测：它属于哪一节？",
       "点开前，先说一遍条件。",
-    ],
-    random: [
-      "先答，再显示。",
-      "想清楚，再翻。",
-      "先写一句，再对照。",
-      "别急，先回忆。",
     ],
   };
 
@@ -1058,18 +1075,21 @@
       meta: `<span>${esc(book.title)}${book.author ? ` · ${esc(book.author)}` : ""}</span>
         <span>${count === 1 ? esc(pick.label) : `本次抽取 ${count} 条`}</span>
         <span>本书共 ${pool.length} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}</span>`,
-      tagline: pickPhrase("random"),
       extra: `<form id="random-draw" class="random-draw">
         <label for="random-count">抽取数量</label>
         <input id="random-count" type="number" min="1" max="${pool.length}" step="1" value="${count}" required>
         <button id="again" class="ghost-btn" type="submit">重抽（r）</button>
       </form>`,
     });
-    const items = picks.map(({ it, secId, kind, label }) =>
-      itemHtml({ ...it, bookId: book.id, secId }, { hidden: kind === "stmt", label: count > 1 ? label : "" })
+    const items = picks.map(({ it, secId, kind, label }, index) => `
+      <li><span class="random-number" aria-hidden="true">${index + 1}.</span>
+        ${itemHtml({ ...it, bookId: book.id, secId },
+          { hidden: kind === "stmt", label: count > 1 ? label : "", starlight: false })}</li>`
     ).join("");
-    $("#view").innerHTML = `${head}<div class="random-items">${items}</div>`;
-    typesetLazy($("#view"));
+    const numberWidth = String(count).length + 1;
+    $("#view").innerHTML = `<section class="random-paper">${head}
+      <ol class="random-items" role="list" style="--random-number-width:${numberWidth}ch">${items}</ol></section>`;
+    typesetLazy($("#view"), ".random-items .item.revealed");
     showStudyTimer(`random/${token}`);
     $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)} ${count === 1 ? esc(pick.crumb) : `${count} 条`}`;
     $("#random-draw").onsubmit = async (event) => {
@@ -1144,7 +1164,8 @@
   function bookFromHash(hash) {
     const raw = (hash || "").replace(/^#\/?/, "").split("/")[0];
     try {
-      const id = decodeURIComponent(raw);
+      const decoded = decodeURIComponent(raw);
+      const id = BOOK_ALIAS[decoded] || decoded;
       return BOOKS.some((b) => b.id === id) ? id : "";
     } catch (_) { return ""; }
   }
@@ -1192,6 +1213,7 @@
   }
 
   async function renderSearch(q) {
+    stopBookEntries?.();
     const token = ++loadToken;
     window.StudyTimer?.clear();
     setBookBackground({ id: "none" });
@@ -1231,6 +1253,7 @@
   }
 
   function renderHome() {
+    stopBookEntries?.();
     setSelectMode(false);
     window.StudyTimer?.clear();
     ++loadToken;
@@ -1458,19 +1481,25 @@
     return /^#\/?index(?:\/|$)/.test(location.hash);
   }
 
-  async function loadStudyCatalogue(meta) {
+  function bookEntriesRoute() {
+    return Boolean(bookFromHash(location.hash) && parseHash().secId === "entries");
+  }
+
+  async function loadStudyCatalogue(meta, type) {
     const chapters = meta.chapters || [];
     const hasExercises = chapters.some((ch) => ch.exercises?.status === "ready"
       || ch.sections.some((sec) => sec.exercises?.status === "ready"));
     const [book, exercises] = await Promise.all([
-      meta.count ? ensureBook(meta.id) : null,
-      hasExercises ? ensureExercises(meta.id) : {},
+      type !== "习题" && meta.count ? ensureBook(meta.id) : null,
+      (!type || type === "习题") && hasExercises ? ensureExercises(meta.id) : {},
     ]);
     const sections = new Map((book?.sections || []).map((sec) => [sec.id, sec.items]));
     const rows = [];
     const add = (section, items, exercise = false) => {
       const prefix = `${meta.id}/${section}${exercise ? "/exercises" : ""}`;
-      for (const item of items || []) rows.push({ key: `${prefix}/${item.anchor}`, item });
+      for (const item of items || []) {
+        if (!type || item.type === type) rows.push({ key: `${prefix}/${item.anchor}`, item });
+      }
     };
     for (const chapter of chapters) {
       for (const sec of chapter.sections) {
@@ -1481,6 +1510,102 @@
       add(id, exercises[id]?.items, true);
     }
     return rows;
+  }
+
+  async function renderBookEntries(book, type, token) {
+    setSelectMode(false);
+    setExerciseView(false);
+    window.StudyTimer?.clear();
+    document.body.classList.remove("home-mode", "card-mode");
+    current = null;
+    mode = "read";
+    document.querySelectorAll(".mode[data-mode]").forEach((button) =>
+      button.classList.toggle("active", button.dataset.mode === "read"));
+    markActive();
+    if (!Array.from(bookEntryType.options).some((option) => option.value === type)) {
+      $("#view").innerHTML = '<div class="empty">请在「命令」中选择条目类型。</div>';
+      return;
+    }
+    bookEntryType.value = type;
+    $("#crumbs").innerHTML = `<a class="crumb-home" href="#/${esc(book.id)}">${esc(book.title)}</a> · 全书${esc(type)}`;
+    showLoading();
+    window.scrollTo({ top: 0 });
+    const url = location.hash;
+    let rows;
+    try {
+      rows = await loadStudyCatalogue(book, type);
+    } catch (err) {
+      if (token === loadToken && location.hash === url) {
+        $("#view").innerHTML = `<div class="empty">加载失败：${esc(err.message)} <button type="button" class="ghost-btn" data-exercise-retry>重试</button></div>`;
+      }
+      return;
+    }
+    if (token !== loadToken || location.hash !== url) return;
+
+    $("#view").innerHTML = pageHead({
+      book,
+      title: `全书${esc(type)}`,
+      meta: `<span>${esc(book.title)}</span><span>共 ${rows.length} 条</span>`,
+    }) + (rows.length ? `
+      <div id="book-entries-items"></div>
+      <div id="book-entries-controls" class="book-entries-controls">
+        <button type="button" class="ghost-btn">继续显示</button><span></span>
+      </div>` : '<div class="empty">本书没有这一类型的条目。</div>');
+    if (!rows.length) return;
+
+    const list = $("#book-entries-items");
+    const controls = $("#book-entries-controls");
+    const next = controls.querySelector("button");
+    const progress = controls.querySelector("span");
+    const template = document.createElement("template");
+    let shown = 0;
+    let frame = 0;
+    const observer = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) schedule();
+      }, { rootMargin: "450px 0px" })
+      : null;
+
+    function schedule() {
+      if (!frame && shown < rows.length) frame = requestAnimationFrame(appendBatch);
+    }
+
+    function appendBatch() {
+      frame = 0;
+      if (token !== loadToken || location.hash !== url || !list.isConnected) return;
+      observer?.unobserve(controls);
+      const batch = document.createDocumentFragment();
+      const limit = Math.min(shown + 4, rows.length);
+      const deadline = performance.now() + 8;
+      // 至少显示一条。长公式用完本轮预算时，把其余条目留到下一帧。
+      do {
+        const { key, item } = rows[shown++];
+        const [, section] = key.split("/");
+        const exercise = type === "习题";
+        const sectionId = exercise ? `${section}/exercises` : section;
+        const href = `${sectionUrl(book.id, section, exercise)}/${encodeURIComponent(item.anchor)}`;
+        const label = section.startsWith("chapter-") ? `第 ${section.slice(8)} 章习题`
+          : exercise ? `${section} 习题` : section;
+        template.innerHTML = itemHtml({ ...item, bookId: book.id, secId: sectionId },
+          { href, label, showStudyTags: true, starlight: false });
+        const card = template.content.firstElementChild;
+        typeset(card);
+        card.classList.add("math-done");
+        batch.append(card);
+      } while (shown < limit && performance.now() < deadline);
+      list.append(batch);
+      progress.textContent = `已显示 ${shown} / ${rows.length}`;
+      next.hidden = shown === rows.length;
+      if (!next.hidden) observer?.observe(controls);
+    }
+
+    next.addEventListener("click", schedule);
+    stopBookEntries = () => {
+      if (frame) cancelAnimationFrame(frame);
+      observer?.disconnect();
+      stopBookEntries = null;
+    };
+    schedule();
   }
 
   async function studyCard(row) {
@@ -1498,6 +1623,7 @@
   }
 
   async function renderRoute() {
+    stopBookEntries?.();
     const token = ++loadToken;
     if (resumedTiming?.hash !== location.hash) resumedTiming = null;
     window.StudyTimer?.wait();
@@ -1557,6 +1683,10 @@
     const { bookId, secId, anchor, exercises } = parseHash();
     const meta = BOOKS.find((b) => b.id === bookId) || BOOKS[0];
     setBook(meta);
+    if (secId === "entries" && bookFromHash(location.hash)) {
+      await renderBookEntries(meta, anchor, token);
+      return;
+    }
     if (!secId) { current = null; renderBookHome(meta); return; }
     const exerciseChapter = (meta.chapters || []).find((ch) => chapterExerciseId(ch) === secId);
     if (exerciseChapter && !exercises) {
@@ -1738,12 +1868,7 @@
     }
 
     const reveal = e.target.closest(".reveal");
-    if (reveal) {
-      const card = reveal.closest(".item");
-      card.classList.add("revealed");
-      reveal.remove();
-      if (!card.classList.contains("math-done")) { typeset(card); card.classList.add("math-done"); }
-    }
+    if (reveal) revealItem(reveal.closest(".item"));
   });
 
   document.querySelectorAll(".mode").forEach((b) => {
@@ -1751,9 +1876,10 @@
       if (exerciseView) return;
       const m = b.dataset.mode;
       if (!m) return;
-      if (studyIndexRoute()) {
+      if (studyIndexRoute() || bookEntriesRoute()) {
+        const entriesBook = bookFromHash(location.hash);
         if (m === "random") {
-          const book = BOOKS.find((meta) => meta.id === window.StudyMarks?.indexBook())
+          const book = BOOKS.find((meta) => meta.id === (entriesBook || window.StudyMarks?.indexBook()))
             || BOOKS.find((meta) => meta.count);
           const section = book?.chapters.flatMap((chapter) => chapter.sections)[0];
           if (!section) return;
@@ -1761,7 +1887,7 @@
           b.classList.add("active");
           location.hash = sectionUrl(book.id, section.id);
         } else {
-          location.hash = indexBack;
+          location.hash = entriesBook ? `#/${entriesBook}` : indexBack;
         }
         return;
       }
@@ -1840,7 +1966,7 @@
       commandToggle.focus();
       return;
     }
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, .commands, [data-tab-grip]")) return;
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, .commands, [data-tab-grip], .random-paper button, .random-paper a")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) {
         e.preventDefault();
@@ -1903,8 +2029,9 @@
       }
       return;
     }
-    if (e.key === "s") { e.preventDefault(); setSrcAll(!srcAll); return; }
+    if (e.key === "s" && !bookEntriesRoute()) { e.preventDefault(); setSrcAll(!srcAll); return; }
     if (e.key === "r") {
+      if (bookEntriesRoute()) { document.querySelector('[data-mode="random"]')?.click(); return; }
       window.PageJump?.rememberTabPage?.();
       mode = "random";
       document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === "random"));
@@ -1917,9 +2044,7 @@
       if (!card) return;
       e.preventDefault();
       if (card.hasAttribute("data-foldable")) { toggleFold(card); return; }
-      card.classList.add("revealed");
-      card.querySelector(".reveal")?.remove();
-      if (!card.classList.contains("math-done")) { typeset(card); card.classList.add("math-done"); }
+      revealItem(card);
       return;
     }
     if (horizontal) {
@@ -1942,6 +2067,16 @@
   const lookPanel = $("#look-panel");
   const commandMenu = $("#page-commands");
   const commandToggle = $("#command-toggle");
+  const bookEntriesCommand = $("#book-entries-command");
+  const bookEntryType = $("#book-entry-type");
+  bookEntriesCommand.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const bookId = bookFromHash(location.hash);
+    if (!bookId) return;
+    commandMenu.open = false;
+    commandToggle.focus();
+    location.hash = `#/${encodeURIComponent(bookId)}/entries/${encodeURIComponent(bookEntryType.value)}`;
+  });
   const THEMES = ["auto", "light", "dark"];
   function applyTheme(t) {
     if (t === "auto") delete document.documentElement.dataset.theme;

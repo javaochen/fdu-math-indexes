@@ -371,10 +371,11 @@ async function main() {
   // No copy button when there is nothing to copy.
   const noneExApp = await start({ hash: "#/fanhan/A/exercises" });
   assert.match(noneExApp.html(), /已核对原书，本节没有独立习题/);
-  assert.equal(noneExApp.element("#page-commands").hidden, true, "A section without exercises has no page commands");
+  assert.equal(noneExApp.element("#copy-btn").hidden, true, "A section without exercises has nothing to copy");
+  assert.equal(noneExApp.element("#book-entries-command").hidden, false, "The book command is still available");
   const unrecordedApp = await start({ hash: "#/gaodai/1.1/exercises" });
   assert.match(unrecordedApp.html(), /本节习题尚未录入/);
-  assert.equal(unrecordedApp.element("#page-commands").hidden, true, "An unrecorded section has no page commands");
+  assert.equal(unrecordedApp.element("#copy-btn").hidden, true, "An unrecorded section has nothing to copy");
 
   console.log(`PASS: 复制本小节 (statements + section exercises), 复制本节习题, 复制本章习题; ${dense.items.length} statements + ${denseEx.items.length} questions, chapter ${ch4Record.items.length} questions; j/k and [ / ] section flips in read/exercise mode, g opens quick-jump; no button without exercises.`);
 }

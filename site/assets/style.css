@@ -675,7 +675,6 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   background: var(--panel); color: var(--ink); font: 16px var(--sans);
 }
 .random-draw button { min-height: 34px; }
-.random-items .sr-src { overflow-wrap: anywhere; }
 
 .stmt { font-family: var(--serif); font-size: var(--reading-size); line-height: 1.85; }
 .stmt p { margin: 0 0 .55em; }
@@ -788,6 +787,39 @@ kbd {
 .stmt p { margin: 0 0 .45em; }
 .mode { padding: 4px 10px; font-size: 12px; }
 
+/* ---------- 随机自测 ---------- */
+.random-paper {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--ink);
+  padding: clamp(10px, 2.4vw, 24px);
+}
+.random-paper .sec-head {
+  position: static; margin: 0; padding: 0 0 14px;
+  background: transparent; backdrop-filter: none;
+}
+.random-paper .sec-body { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
+.random-paper .sec-title-row { display: flex; margin-bottom: 6px; }
+.random-paper .avatar-xl { width: 44px; height: 44px; font-size: 18px; box-shadow: none; }
+.random-items { list-style: none; margin: 0; padding: 0; }
+.random-items > li {
+  display: grid; grid-template-columns: var(--random-number-width) minmax(0, 1fr);
+  align-items: start; gap: 8px; padding-block: 14px;
+}
+.random-items > li + li { border-block-start: 1px solid var(--line); }
+.random-number {
+  font: 700 15px/1.5 var(--serif); font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.random-items .item { padding: 0; margin: 0; border: 0; border-radius: 0; }
+.random-items .item:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.random-items .head-right { flex-wrap: wrap; }
+.random-items .sr-src { overflow-wrap: anywhere; }
+.random-items .reveal { background: transparent; }
+@media (max-width: 600px) {
+  #view:has(> .random-paper) { padding-inline: 10px; }
+}
+
 /* ---------- 单条卡片视图 ---------- */
 .card-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 4px 0 10px; }
 .card-nav {
@@ -830,6 +862,17 @@ kbd {
 .command-panel button[hidden] { display: none; }
 .command-panel button:hover, .command-panel button:focus-visible { background: var(--accent-soft); }
 .command-panel button.copied { color: var(--accent); font-weight: 600; }
+.book-entries-command { display: grid; gap: 5px; padding: 7px 9px; font-size: 13px; }
+.book-entries-command[hidden] { display: none; }
+.book-entries-command > div { display: flex; align-items: center; gap: 5px; }
+.book-entries-command select {
+  flex: 1; min-width: 0; padding: 4px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--panel); color: var(--ink); font: inherit;
+}
+.book-entries-command button { width: auto; }
+.book-entries-controls { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.book-entries-controls span { font-size: 13px; color: var(--muted); }
+.book-entry-source { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .15em; }
 .look-panel[hidden] { display: none; }
 .look-row { display: flex; align-items: center; gap: 6px; margin: 7px 0; flex-wrap: wrap; }
 .study-timer-setting { color: var(--ink); font: 12px var(--sans); cursor: pointer; }

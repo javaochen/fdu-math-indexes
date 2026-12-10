@@ -322,7 +322,11 @@ async function main() {
     await randomApp.element("#random-draw").onsubmit({ preventDefault() {} });
   };
   const drawnKeys = () => [...randomApp.html().matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(drawnKeys().length, 1);
+  assert.equal(drawnKeys().length, 10);
+  assert.equal(new Set(drawnKeys()).size, 10);
+  assert.match(randomApp.html(), /<ol class="random-items"/);
+  assert.deepEqual([...randomApp.html().matchAll(/class="random-number" aria-hidden="true">(\d+)\.<\/span>/g)]
+    .map((match) => Number(match[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   await draw(12);
   assert.equal(drawnKeys().length, 12);
   assert.equal(new Set(drawnKeys()).size, 12, "A single draw must not repeat entries");
