@@ -138,28 +138,34 @@ $$
 $$
 Z-\theta=S_2^*t_2-S_1^*t_1,\qquad \theta=Z-\left(S_2^*t_2-S_1^*t_1\right). \tag{4.4.11}
 $$
-一旦有了样本，算出 $Z=z$ 和 $S_i^*=s_i^*$，$i=1,2$，式 (4.4.11) 就表示了 $\theta$ 的信仰分布。式 (4.4.11) 右端是两个相互独立的 $t$ 变量的线性组合，可改写成
+### 推论 (Behrens-Fisher 问题中 $\theta$ 的信仰分布) @153
+
+一旦有了样本，算出 $Z=z$ 和 $S_i^*=s_i^*$，$i=1,2$，式 (4.4.11) 就表示了 $\theta$ 的信仰分布。其右端是两个相互独立的 $t$ 变量的线性组合，可改写成
 $$
 S_2^*t_2-S_1^*t_1=\gamma\left(t_2\cos\varphi-t_1\sin\varphi\right),
 $$
-其中 $\gamma=\sqrt{S_1^{*2}+S_2^{*2}}$，$\cos\varphi=S_2^*/\gamma$，$0<\varphi<\pi/2$。记 $W=t_2\cos\varphi-t_1\sin\varphi$，可以证明 $W$ 的分布关于原点对称，其分布函数只依赖于 $m,n$ 和 $\varphi$。以 $F_{m,n,\varphi}$ 记这一分布函数，找 $y_{m,n,\varphi,\alpha}>0$ 使
+其中 $\gamma=\sqrt{S_1^{*2}+S_2^{*2}}$，$\cos\varphi=S_2^*/\gamma$，$0<\varphi<\pi/2$。记 $W=t_2\cos\varphi-t_1\sin\varphi$，则 $W$ 的分布关于原点对称，其分布函数只依赖于 $m,n$ 和 $\varphi$，记为 $F_{m,n,\varphi}$。
+
+### 推论 (Behrens-Fisher 问题的信仰区间) @154
+
+在上述记号下，$\theta=\mu_2-\mu_1$ 的信仰分布由式 (4.4.11) 给出，其信仰系数为 $1-\alpha$ 的信仰区间为
 $$
-F_{m,n,\varphi}(y_{m,n,\varphi,\alpha})-F_{m,n,\varphi}(-y_{m,n,\varphi,\alpha})=1-\alpha,
+\left[Z-\gamma\,y_{m,n,\varphi,\alpha},\ Z+\gamma\,y_{m,n,\varphi,\alpha}\right], \tag{4.4.12}
 $$
-则由 $\theta$ 的信仰分布 (4.4.11) 可得
+其中
 $$
-\tilde P\left(|\theta-Z|\leqslant\gamma\,y_{m,n,\varphi,\alpha}\right)=P\left(|W|\leqslant y_{m,n,\varphi,\alpha}\right)=1-\alpha,
+\gamma=\sqrt{S_1^{*2}+S_2^{*2}},\qquad
+\cos\varphi=\frac{S_2^*}{\gamma},\qquad 0<\varphi<\frac{\pi}{2},\qquad
+S_1^*=\frac{S_1}{\sqrt m},\quad S_2^*=\frac{S_2}{\sqrt n},
 $$
-其等价形式为
+$Z=\bar Y-\bar X$，$y_{m,n,\varphi,\alpha}$ 由 $F_{m,n,\varphi}(y)-F_{m,n,\varphi}(-y)=1-\alpha$ 确定，$F_{m,n,\varphi}$ 为 $W=t_2\cos\varphi-t_1\sin\varphi$ 的分布函数；即
 $$
-\tilde P\left(Z-\gamma y_{m,n,\varphi,\alpha}<\theta<Z+\gamma y_{m,n,\varphi,\alpha}\right)=1-\alpha. \tag{4.4.12}
-$$
-因此 $\theta=\mu_2-\mu_1$ 的信仰系数为 $1-\alpha$ 的信仰区间为
-$$
-\left[Z-\gamma y_{m,n,\varphi,\alpha},\ Z+\gamma y_{m,n,\varphi,\alpha}\right].
+\tilde P\left(Z-\gamma y_{m,n,\varphi,\alpha}<\theta<Z+\gamma y_{m,n,\varphi,\alpha}\right)=1-\alpha.
 $$
 有了样本并给定 $\alpha$ 后，$Z,\gamma,y_{m,n,\varphi,\alpha}$ 都可定出，Fisher 和 Yates 曾给出 $y_{m,n,\varphi,\alpha}$ 的表。
 
-Neyman 通过计算证明：若把式 (4.4.12) 视为置信区间，其置信系数（而非信仰系数）并非 $1-\alpha$。他指出，区间 (4.4.12) 包含被估计的 $\theta=\mu_2-\mu_1$ 的概率（通常意义的概率）依赖于比值 $\rho=\sigma_1/\sigma_2$：就 $m=12$、$n=6$、$\alpha=0.05$ 的情况，算出 $\rho=0.1,1.0,10$ 时该概率分别为 $0.966,0.960,0.934$，而不是名义上的 $0.95$。这一批评的意义在于明确了本问题中"置信系数"和"信仰系数"的确不是"形异实同"的东西，因而 Fisher 的方法与 Neyman 的方法不是一回事；但 Neyman 算出的置信系数之值与 Fisher 信仰系数 $0.95$ 相去不远，因此人们觉得 Fisher 提供的解可以放心使用。
+### 注 (信仰推断法与 Neyman 方法的差异) @154
+
+Neyman 通过计算证明：若把式 (4.4.12) 视为置信区间，其置信系数（而非信仰系数）并非 $1-\alpha$。区间 (4.4.12) 包含被估计的 $\theta=\mu_2-\mu_1$ 的概率依赖于比值 $\rho=\sigma_1/\sigma_2$：就 $m=12$、$n=6$、$\alpha=0.05$ 的情况，算出 $\rho=0.1,1.0,10$ 时该概率分别为 $0.966,0.960,0.934$，而不是名义上的 $0.95$。这说明本问题中"置信系数"和"信仰系数"不是"形异实同"的东西，Fisher 的方法与 Neyman 的方法不是一回事；但 Neyman 算出的置信系数之值与 Fisher 信仰系数 $0.95$ 相去不远，因此人们觉得 Fisher 提供的解可以放心使用。
 
 Fisher 将信仰推断方法用于解决著名的 Behrens-Fisher 问题之后，信仰推断方法受到很大关注，说明它是解决区间估计问题的一个有效方法；且信仰推断方法直观，容易被实际工作者接受。但随着研究深入，人们发现了信仰推断方法的一些内在问题：信仰推断有两个根本问题未得到解决，还算不上是一个完善的统计推断的理论和方法。
