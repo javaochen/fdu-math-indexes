@@ -675,6 +675,9 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   background: var(--panel); color: var(--ink); font: 16px var(--sans);
 }
 .random-draw button { min-height: 34px; }
+.random-draw button:disabled { opacity: .45; cursor: default; }
+.random-controls { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.random-controls span { color: var(--muted); font-size: 13px; }
 
 .stmt { font-family: var(--serif); font-size: var(--reading-size); line-height: 1.85; }
 .stmt p { margin: 0 0 .55em; }

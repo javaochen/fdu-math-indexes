@@ -21,7 +21,9 @@
   let srcSet = new Set();
   let srcAll = false;
   let mode = "read";
-  let randomCount = 10;
+  const randomGroupDefaults = 10;
+  const unsavedRandomGroups = new Map();
+  let turnRandomGroup = null;
   let cardIdx = 0;
   let resumedTiming;
   let defsOpen = false;
@@ -759,7 +761,7 @@
     delete btn.dataset.copySection;
     delete btn.dataset.copyExercises;
     if (!kind) return;
-    const label = { section: "复制小节", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本次抽取" }[kind];
+    const label = { section: "复制小节", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本组" }[kind];
     btn.textContent = label;
     btn.dataset.label = label;
     if (kind === "section") btn.dataset.copySection = "";
@@ -1019,98 +1021,176 @@
 
   async function renderRandom() {
     const token = ++loadToken;
+    const hash = location.hash;
+    const active = () => token === loadToken && mode === "random" && location.hash === hash;
+    turnRandomGroup = active;
+    setSelectMode(false);
     window.StudyTimer?.clear();
     setExerciseView(false);
     setPageCommands(null);
     document.body.classList.remove("home-mode", "card-mode");
-    const meta = currentMeta || BOOKS[0];
-    if (!meta) return;
-    let book, records;
+    const book = currentMeta || BOOKS[0];
+    if (!book) { turnRandomGroup = null; return; }
+    showLoading();
+    let rows;
     try {
-      book = await ensureBook(meta.id);
-      if (token !== loadToken || mode !== "random") return;
-      records = meta.exercise_count ? await ensureExercises(meta.id) : {};
+      rows = await loadStudyCatalogue(book);
     } catch (err) {
-      if (token === loadToken && mode === "random") {
+      if (active()) {
+        turnRandomGroup = null;
         $("#view").innerHTML = `<div class="empty">加载失败：${esc(err.message)}</div>`;
       }
       return;
     }
-    if (token !== loadToken || mode !== "random") return;
+    if (!active()) return;
+    if (!rows.length) { turnRandomGroup = null; renderEmptyBook(book); return; }
 
-    const pool = book.sections.flatMap((s) => s.items.map((it) => ({
-      it, s, secId: s.id, kind: "stmt", label: `${s.id} ${s.title}`, crumb: s.id,
-    })));
-    let exerciseTotal = 0;
-    for (const [sid, rec] of Object.entries(records)) {
-      if (!rec.items || !rec.items.length) continue;
-      const chapter = rec.scope === "chapter"
-        ? book.chapters.find((ch) => String(ch.no) === String(rec.chapter)) : null;
-      const section = rec.scope === "chapter"
-        ? { id: sid, scope: "chapter", chapter: rec.chapter, chapterTitle: chapter ? chapter.title : "", title: "", book: meta }
-        : book.sections.find((s) => s.id === sid);
-      if (!section) continue;
-      const label = rec.scope === "chapter"
-        ? `第${rec.chapter}章${chapter && chapter.title ? ` ${chapter.title}` : ""} · 习题`
-        : `${section.id} ${section.title} · 习题`;
-      const crumb = rec.scope === "chapter" ? `第${rec.chapter}章 习题` : `${section.id} 习题`;
-      for (const it of rec.items) {
-        pool.push({ it, s: section, secId: `${sid}/exercises`, kind: "exercise", label, crumb });
+    const pool = new Map(rows.map((row) => [row.key, row.item]));
+    const sectionLabels = new Map();
+    for (const chapter of book.chapters || []) {
+      sectionLabels.set(chapterExerciseId(chapter),
+        `第${chapter.no}章${chapter.title ? ` ${chapter.title}` : ""}`);
+      for (const sec of chapter.sections) sectionLabels.set(sec.id, `${sec.id} ${sec.title}`);
+    }
+    const exerciseTotal = rows.filter(({ item }) => item.type === "习题").length;
+    const storageKey = `fa.randomGroups.v1.${book.id}`;
+    let raw = null;
+    let grouping = unsavedRandomGroups.get(book.id) || null;
+    try {
+      raw = localStorage.getItem(storageKey);
+      const saved = JSON.parse(raw);
+      if (!grouping && Array.isArray(saved?.keys) && saved.keys.length
+          && saved.keys.every((key) => typeof key === "string")
+          && Number.isSafeInteger(saved.size) && saved.size > 0) {
+        grouping = saved;
+        grouping.page = Number.isSafeInteger(saved.page)
+          ? Math.max(0, Math.min(saved.page, Math.ceil(saved.keys.length / saved.size) - 1)) : 0;
       }
-      exerciseTotal += rec.items.length;
+    } catch (_) { /* 无法读取时仍可在当前页面分组。 */ }
+
+    function save(regroup = false) {
+      try {
+        const previous = localStorage.getItem(storageKey);
+        if (!regroup && previous !== raw) {
+          const other = JSON.parse(previous);
+          // 另一窗口重新分组后，旧页面可以继续翻组，但不覆盖新题组。
+          if (other?.size !== grouping.size || other.keys?.length !== grouping.keys.length
+              || !grouping.keys.every((key, index) => key === other.keys[index])) return;
+        }
+        const next = JSON.stringify(grouping);
+        localStorage.setItem(storageKey, next);
+        raw = next;
+        unsavedRandomGroups.delete(book.id);
+      } catch (_) {
+        unsavedRandomGroups.set(book.id, grouping);
+      }
     }
-    if (!pool.length) { renderEmptyBook(meta); return; }
-    const count = Math.min(randomCount, pool.length);
-    // Partial Fisher–Yates shuffle: each position is drawn from the remaining entries.
-    for (let i = 0; i < count; i++) {
-      const j = i + Math.floor(Math.random() * (pool.length - i));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
+
+    function goTo(page, focus) {
+      if (!active() || !grouping || !Number.isSafeInteger(page) || page < 0
+          || page >= Math.ceil(grouping.keys.length / grouping.size) || page === grouping.page) return;
+      grouping.page = page;
+      save();
+      paint();
+      if (focus) {
+        const control = $(focus);
+        const opposite = focus === "#random-prev" ? "#random-next" : "#random-prev";
+        (control?.disabled ? $(opposite) : control)?.focus({ preventScroll: true });
+      }
     }
-    const picks = pool.slice(0, count);
-    const pick = picks[0];
-    current = pick.s;
-    const head = pageHead({
-      book,
-      title: "随机自测",
-      meta: `<span>${esc(book.title)}${book.author ? ` · ${esc(book.author)}` : ""}</span>
-        <span>${count === 1 ? esc(pick.label) : `本次抽取 ${count} 条`}</span>
-        <span>本书共 ${pool.length} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}</span>`,
-      extra: `<form id="random-draw" class="random-draw">
-        <label for="random-count">抽取数量</label>
-        <input id="random-count" type="number" min="1" max="${pool.length}" step="1" value="${count}" required>
-        <button id="again" class="ghost-btn" type="submit">重抽（r）</button>
-      </form>`,
-    });
-    const items = picks.map(({ it, secId, kind, label }, index) => `
-      <li><span class="random-number" aria-hidden="true">${index + 1}.</span>
-        ${itemHtml({ ...it, bookId: book.id, secId },
-          { hidden: kind === "stmt", label: count > 1 ? label : "", starlight: false })}</li>`
-    ).join("");
-    const numberWidth = String(count).length + 1;
-    $("#view").innerHTML = `<section class="random-paper">${head}
-      <ol class="random-items" role="list" style="--random-number-width:${numberWidth}ch">${items}</ol></section>`;
-    typesetLazy($("#view"), ".random-items .item.revealed");
-    showStudyTimer(`random/${token}`);
-    $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)} ${count === 1 ? esc(pick.crumb) : `${count} 条`}`;
-    $("#random-draw").onsubmit = async (event) => {
-      event.preventDefault();
-      const requested = $("#random-count").valueAsNumber;
-      if (!Number.isSafeInteger(requested) || requested < 1 || requested > pool.length) return;
-      randomCount = requested;
-      await renderRandom();
-      $("#again")?.focus({ preventScroll: true });
-    };
-    setPageCommands("random");
-    const copy = $("#copy-btn");
-    copy.onclick = () => {
-      const text = picks.map(({ it, secId, label }) => {
-        const src = SRC.get(`${book.id}/${secId}/${it.anchor}`) || it.src || srcFromHtml(it.html);
-        return `${itemHeadSrc(it)}\n\n${book.title} · ${label}\n\n${src}`;
-      }).join("\n\n");
-      return copyText(text, copy);
+
+    function paint() {
+      const total = grouping ? Math.ceil(grouping.keys.length / grouping.size) : 0;
+      const page = grouping?.page ?? 0;
+      const keys = grouping?.keys.slice(page * grouping.size, (page + 1) * grouping.size) || [];
+      const picks = keys.filter((key) => pool.has(key));
+      const size = Math.min(grouping?.size ?? randomGroupDefaults, pool.size);
+      const head = pageHead({
+        book,
+        title: "随机自测",
+        meta: `<span>${esc(book.title)}${book.author ? ` · ${esc(book.author)}` : ""}</span>
+          <span>本书共 ${pool.size} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}</span>`,
+        extra: `<div class="random-controls">
+          ${total ? `<form id="random-group" class="random-draw">
+            <button id="random-prev" class="ghost-btn" type="button" aria-label="上一组" ${page === 0 ? "disabled" : ""}>←</button>
+            <label for="random-group-number">组</label>
+            <input id="random-group-number" type="number" min="1" max="${total}" step="1" value="${page + 1}" required>
+            <span>/ ${total}</span>
+            <button id="random-go" class="ghost-btn" type="submit">跳转</button>
+            <button id="random-next" class="ghost-btn" type="button" aria-label="下一组" ${page + 1 === total ? "disabled" : ""}>→</button>
+          </form>` : ""}
+          <form id="random-draw" class="random-draw">
+            <label for="random-count">每组条数</label>
+            <input id="random-count" type="number" min="1" max="${pool.size}" step="1" value="${size}" required>
+            <button id="again" class="ghost-btn" type="submit">${grouping ? "重新分组" : "分组"}</button>
+          </form>
+        </div>`,
+      });
+      const describe = (key) => {
+        const [, sid, kind] = key.split("/");
+        const exercise = kind === "exercises";
+        const label = sectionLabels.get(sid) || sid;
+        return { secId: exercise ? `${sid}/exercises` : sid, exercise, label: exercise ? `${label} · 习题` : label };
+      };
+      const items = picks.map((key, index) => {
+        const { secId, exercise, label } = describe(key);
+        return `<li><span class="random-number" aria-hidden="true">${index + 1}.</span>
+          ${itemHtml({ ...pool.get(key), bookId: book.id, secId },
+            { hidden: !exercise, label, starlight: false })}</li>`;
+      }).join("");
+      $("#view").innerHTML = `<section class="random-paper">${head}
+        ${keys.length > picks.length ? `<p class="result-note">本组有 ${keys.length - picks.length} 条已无法定位。</p>` : ""}
+        ${items ? `<ol class="random-items" role="list" style="--random-number-width:${String(picks.length).length + 1}ch">${items}</ol>` : ""}</section>`;
+      typesetLazy($("#view"), ".random-items .item.revealed");
+      if (picks.length) showStudyTimer(`random/${book.id}/${page}`);
+      else window.StudyTimer?.clear();
+      $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)}${total ? ` · ${page + 1} / ${total}` : ""}`;
+
+      $("#random-draw").onsubmit = (event) => {
+        event.preventDefault();
+        const requested = $("#random-count").valueAsNumber;
+        if (!active() || !Number.isSafeInteger(requested) || requested < 1 || requested > pool.size) return;
+        const shuffled = [...pool.keys()];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        grouping = { keys: shuffled, size: requested, page: 0 };
+        save(true);
+        window.StudyTimer?.clear();
+        paint();
+        $("#again")?.focus({ preventScroll: true });
+      };
+      if (total) {
+        $("#random-prev").onclick = () => goTo(page - 1, "#random-prev");
+        $("#random-next").onclick = () => goTo(page + 1, "#random-next");
+        $("#random-group").onsubmit = (event) => {
+          event.preventDefault();
+          goTo($("#random-group-number").valueAsNumber - 1, "#random-go");
+        };
+      }
+      setPageCommands(picks.length ? "random" : null);
+      if (picks.length) {
+        const copy = $("#copy-btn");
+        copy.onclick = () => {
+          const text = picks.map((key) => {
+            const item = pool.get(key);
+            const src = SRC.get(key) || item.src || srcFromHtml(item.html);
+            return `${itemHeadSrc(item)}\n\n${book.title} · ${describe(key).label}\n\n${src}`;
+          }).join("\n\n");
+          return copyText(text, copy);
+        };
+      }
+      window.scrollTo({ top: 0 });
+    }
+
+    turnRandomGroup = (direction) => {
+      if (!active()) return false;
+      if (direction && grouping) goTo(grouping.page + direction);
+      return true;
     };
     markActive();
-    window.scrollTo({ top: 0 });
+    paint();
   }
 
   function highlight(text, terms) {
@@ -1894,8 +1974,12 @@
       window.PageJump?.rememberTabPage?.();
       mode = m;
       document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === m));
-      if (m === "random") renderRandom();
-      else if (query) renderSearch(query);
+      if (m === "random") {
+        if (!turnRandomGroup?.(0)) renderRandom();
+        return;
+      }
+      turnRandomGroup = null;
+      if (query) renderSearch(query);
       else if (!current) route();
       else if (m === "card") renderCard(0);
       else renderSection(current);
@@ -2019,7 +2103,8 @@
       if (e.key === "g") { e.preventDefault(); $("#jump-btn").click(); return; }
       if (e.key === "j" || e.key === "]" || e.key === "k" || e.key === "[") {
         e.preventDefault();
-        jumpPage(e.key === "j" || e.key === "]" ? 1 : -1);
+        const direction = e.key === "j" || e.key === "]" ? 1 : -1;
+        if (!turnRandomGroup?.(direction)) jumpPage(direction);
         return;
       }
     }
@@ -2032,6 +2117,7 @@
     if (e.key === "s" && !bookEntriesRoute()) { e.preventDefault(); setSrcAll(!srcAll); return; }
     if (e.key === "r") {
       if (bookEntriesRoute()) { document.querySelector('[data-mode="random"]')?.click(); return; }
+      if (turnRandomGroup?.(0)) return;
       window.PageJump?.rememberTabPage?.();
       mode = "random";
       document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === "random"));
@@ -2057,8 +2143,7 @@
         e.preventDefault();
         renderCard(cardIdx + dir);
       } else if (mode === "random") {
-        e.preventDefault();
-        if (!e.repeat) renderRandom();
+        if (!e.repeat && turnRandomGroup?.(dir)) e.preventDefault();
       }
     }
   });

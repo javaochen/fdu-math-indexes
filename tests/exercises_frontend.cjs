@@ -55,7 +55,7 @@ async function settle() {
   for (let i = 0; i < 10; i++) await new Promise((resolve) => setImmediate(resolve));
 }
 
-async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null } = {}) {
+async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map() } = {}) {
   const elements = new Map();
   const element = (selector) => {
     if (!elements.has(selector)) elements.set(selector, new Element());
@@ -100,7 +100,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     document, window, location, URLSearchParams, URL, Map, Set, console, Math: math,
     // Execute the search debounce without sleeping for wall-clock time.
     setTimeout(callback) { queueMicrotask(callback); return 1; }, clearTimeout() {},
-    localStorage: { getItem() { return null; }, setItem() {} },
+    localStorage: { getItem(key) { return storage.get(key) ?? null; }, setItem(key, value) { storage.set(key, value); } },
     navigator: { clipboard: { async writeText(text) { clipboard.push(text); } } },
     history: { replaceState() {}, pushState() {} },
     async fetch(url) {
@@ -307,56 +307,89 @@ async function main() {
   await app.navigate(`#/${exerciseHit[0]}/${exerciseHit[1]}/${exerciseHit[2]}`);
   assert.match(app.html(), /class="exercise-items"/);
   assert.ok(app.jumps.some((id) => id.endsWith(exerciseHit[2].split('/').pop())));
-  // Random view includes every statement and every exercise; 0.999 lands on an exercise.
-  const randomApp = await start({ hash: "#/fanhan/1.1", search: "?mode=random", random: 0.999 });
-  assert.match(randomApp.html(), /class="sec-body"/);
-  assert.match(randomApp.html(), /class="sec-title-row"/);
-  assert.match(randomApp.html(), /class="sec-avatar"/, "Random view must show the author avatar");
+  // A saved round covers the whole book and can be reopened at the same group.
+  const storage = new Map();
+  const randomOptions = { hash: "#/fanhan/1.1", search: "?mode=random", random: 0.999, storage };
+  const randomApp = await start(randomOptions);
+  assert.match(randomApp.html(), /class="sec-avatar"/);
   assert.match(randomApp.html(), /本书共 \d+ 个条目（含 315 道习题）/);
-  assert.match(randomApp.html(), /data-type="习题"/, "Random mode must be able to land on an exercise");
-  assert.match(randomApp.html(), /id="again"/);
-  assert.ok(randomApp.requests.includes("data/fanhan-exercises.json"),
-    "Random mode must load exercise data when the book has exercises");
-  const draw = async (n) => {
-    randomApp.element("#random-count").valueAsNumber = n;
-    await randomApp.element("#random-draw").onsubmit({ preventDefault() {} });
+  assert.match(randomApp.html(), /id="random-count"[^>]*value="10"/);
+  assert.ok(randomApp.requests.includes("data/fanhan-exercises.json"));
+  const storageKey = "fa.randomGroups.v1.fanhan";
+  const drawnKeys = (app = randomApp) => [...app.html().matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(drawnKeys(), []);
+  assert.equal(storage.has(storageKey), false, "Entering the mode must not reshuffle");
+  const draw = async (n, app = randomApp) => {
+    app.element("#random-count").valueAsNumber = n;
+    await app.element("#random-draw").onsubmit({ preventDefault() {} });
   };
-  const drawnKeys = () => [...randomApp.html().matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(drawnKeys().length, 10);
-  assert.equal(new Set(drawnKeys()).size, 10);
+  const jumpGroup = async (n, app = randomApp) => {
+    app.element("#random-group-number").valueAsNumber = n;
+    await app.element("#random-group").onsubmit({ preventDefault() {} });
+  };
+  const poolSize = fanhan.count + fanhan.exercise_count;
+  await draw(10);
+  const round = JSON.parse(storage.get(storageKey));
+  assert.equal(round.keys.length, poolSize);
+  assert.equal(new Set(round.keys).size, poolSize);
+  assert.equal(round.keys.filter((key) => key.includes("/exercises/")).length, fanhan.exercise_count);
+  assert.deepEqual(drawnKeys(), round.keys.slice(0, 10));
   assert.match(randomApp.html(), /<ol class="random-items"/);
   assert.deepEqual([...randomApp.html().matchAll(/class="random-number" aria-hidden="true">(\d+)\.<\/span>/g)]
     .map((match) => Number(match[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  await draw(12);
-  assert.equal(drawnKeys().length, 12);
-  assert.equal(new Set(drawnKeys()).size, 12, "A single draw must not repeat entries");
-  assert.match(randomApp.html(), /class="stmt hidden-stmt"/, "Batch review must still hide statement answers");
-  assert.match(randomApp.html(), /data-type="习题"/, "Batch review must still include exercises");
-  assert.equal(randomApp.element("#copy-btn").textContent, "复制本次抽取");
-  randomApp.element("#copy-btn").onclick();
-  assert.equal(randomApp.clipboard.at(-1).split("\n").filter((line) => line.startsWith("### ")).length, 12);
-  assert.match(randomApp.clipboard.at(-1), /泛函分析 · /);
-  const submitBeforeArrow = randomApp.element("#random-draw").onsubmit;
+  assert.match(randomApp.html(), /class="stmt hidden-stmt"/);
   await randomApp.key("ArrowLeft");
-  assert.equal(drawnKeys().length, 12);
-  assert.notEqual(randomApp.element("#random-draw").onsubmit, submitBeforeArrow);
+  assert.deepEqual(drawnKeys(), round.keys.slice(0, 10));
+  await randomApp.key("ArrowRight");
+  assert.deepEqual(drawnKeys(), round.keys.slice(10, 20));
+  await randomApp.key("r");
+  assert.deepEqual(drawnKeys(), round.keys.slice(10, 20), "Entering random again must keep the current group");
+  const reopened = await start(randomOptions);
+  assert.deepEqual(drawnKeys(reopened), drawnKeys());
+  await reopened.key("k");
+  assert.deepEqual(drawnKeys(reopened), round.keys.slice(0, 10));
+  const exerciseGroup = Math.floor(round.keys.findIndex((key) => key.includes("/exercises/")) / 10) + 1;
+  await jumpGroup(exerciseGroup);
+  assert.match(randomApp.html(), /data-type="习题"/);
+  assert.equal(randomApp.element("#copy-btn").textContent, "复制本组");
+  randomApp.element("#copy-btn").onclick();
+  assert.equal(randomApp.clipboard.at(-1).split("\n").filter((line) => line.startsWith("### ")).length, 10);
+  assert.match(randomApp.clipboard.at(-1), /泛函分析 · /);
+  const finalGroup = Math.ceil(poolSize / 10);
+  await jumpGroup(finalGroup);
+  assert.deepEqual(drawnKeys(), round.keys.slice((finalGroup - 1) * 10));
+  await randomApp.key("ArrowRight");
+  assert.deepEqual(drawnKeys(), round.keys.slice((finalGroup - 1) * 10));
+
   const readingApp = await start({ hash: "#/fanhan/1.1" });
   await readingApp.key("ArrowRight");
   assert.equal(readingApp.location.hash, "#/fanhan/1.1/exercises");
-  await randomApp.key("r");
-  assert.equal(drawnKeys().length, 12, "The redraw shortcut must reuse the selected count");
-  const poolSize = fanhan.count + fanhan.exercise_count;
-  assert.match(randomApp.html(), new RegExp(`id="random-count"[^>]*max="${poolSize}"`));
   const batch = drawnKeys();
   for (const invalid of [0, 2.5, NaN, poolSize + 1]) await draw(invalid);
-  assert.deepEqual(drawnKeys(), batch, "Invalid counts must leave the draw unchanged");
-  await draw(poolSize);
-  assert.equal(drawnKeys().length, poolSize);
-  assert.equal(new Set(drawnKeys()).size, poolSize, "The entire pool can be drawn without repeats");
-  // Chapter-level exercises (Probability) join the same book-wide pool.
-  const gailvRandom = await start({ hash: "#/gailv/1.2", search: "?mode=random", random: 0.999 });
+  assert.deepEqual(drawnKeys(), batch);
+  await draw(12);
+  const nextRound = JSON.parse(storage.get(storageKey));
+  assert.equal(nextRound.size, 12);
+  assert.equal(nextRound.page, 0);
+  assert.deepEqual(drawnKeys(), nextRound.keys.slice(0, 12));
+  // A stale tab can finish its current round without overwriting a new one.
+  await reopened.key("ArrowRight");
+  assert.deepEqual(JSON.parse(storage.get(storageKey)), nextRound);
+
+  const changed = { ...nextRound, keys: ["fanhan/no-longer-present", ...nextRound.keys.slice(1)] };
+  storage.set(storageKey, JSON.stringify(changed));
+  const updated = await start(randomOptions);
+  assert.deepEqual(drawnKeys(updated), changed.keys.slice(1, 12));
+  assert.match(updated.html(), /本组有 1 条已无法定位/);
+  await updated.key("ArrowRight");
+  assert.deepEqual(drawnKeys(updated), changed.keys.slice(12, 24));
+
+  const gailvRandom = await start({ hash: "#/gailv/1.2", search: "?mode=random", random: 0.999, storage });
   assert.match(gailvRandom.html(), /（含 278 道习题）/);
-  assert.match(gailvRandom.html(), /data-type="习题"/, "Chapter exercises must join the random pool too");
+  await draw(10, gailvRandom);
+  const gailvRound = JSON.parse(storage.get("fa.randomGroups.v1.gailv"));
+  assert.ok(gailvRound.keys.some((key) => /^gailv\/chapter-\d+\/exercises\//.test(key)));
+  assert.deepEqual(JSON.parse(storage.get(storageKey)).keys, changed.keys);
 
   await checkProbabilityChapters();
   const probabilityTotal = bookData.books.find((book) => book.id === "gailv").exercise_count;
