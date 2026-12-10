@@ -43,8 +43,11 @@
   let mathObserver = null;
   let loadToken = 0;
   let stopBookEntries = null;
+  let turnBookEntries = null;
+  const bookEntryItems = new WeakMap();
   let exerciseView = false;
   const EXERCISES = new Map(); // 单独懒加载，正文与搜索无需读取习题图片
+  const EXERCISE_LOADS = new Map();
   const collapsedChapters = new Set(); // `${bookId}/${chapterNo}`
 
   /* ---------------- 工具 ---------------- */
@@ -362,20 +365,31 @@
     return SEARCH_LOADING;
   }
 
+  function fetchExercises(id) {
+    if (EXERCISE_LOADS.has(id)) return EXERCISE_LOADS.get(id);
+    const request = (async () => {
+      const res = await fetch(`data/${id}-exercises.json`, { cache: "no-cache" });
+      if (!res.ok) throw new Error("无法加载本书习题，请稍后重试");
+      const data = await res.json();
+      return data.sections || {};
+    })();
+    EXERCISE_LOADS.set(id, request);
+    request.catch(() => EXERCISE_LOADS.delete(id));
+    return request;
+  }
+
   async function ensureExercises(id) {
     if (EXERCISES.has(id)) return EXERCISES.get(id);
-    const res = await fetch(`data/${id}-exercises.json`, { cache: "no-cache" });
-    if (!res.ok) throw new Error("无法加载本书习题，请稍后重试");
-    const data = await res.json();
-    for (const [sid, record] of Object.entries(data.sections || {})) {
+    const sections = await fetchExercises(id);
+    for (const [sid, record] of Object.entries(sections)) {
       for (const it of record.items || []) {
         const key = `${id}/${sid}/exercises/${it.anchor}`;
         INDEX.set(key, { item: it });
         SRC.set(key, it.src || srcFromHtml(it.html));
       }
     }
-    EXERCISES.set(id, data.sections || {});
-    return data.sections || {};
+    EXERCISES.set(id, sections);
+    return sections;
   }
 
   function setExerciseView(on) {
@@ -599,8 +613,12 @@
   }
 
   /* ---------------- 条目 ---------------- */
-  function srcBlock(key) {
-    return `<pre class="src">${esc(SRC.get(key) || "")}</pre>`;
+  function entrySource(key, item) {
+    return SRC.get(key) || item?.src || (item ? srcFromHtml(item.html) : "");
+  }
+
+  function srcBlock(key, item) {
+    return `<pre class="src">${esc(entrySource(key, item))}</pre>`;
   }
 
   function itemStarlight(key) {
@@ -661,7 +679,7 @@
             title="在渲染结果与 Markdown/LaTeX 源码之间切换">${showSrc ? "渲染" : "源码"}</button>
         </span>
       </div>`;
-    const inner = showSrc ? srcBlock(key) : it.html;
+    const inner = showSrc ? srcBlock(key, it) : it.html;
     const hide = opts.hidden && (opts.force || !!it.title);
     const body = hide
       ? `<div class="stmt hidden-stmt">${inner}</div>
@@ -730,13 +748,16 @@
   function paintCard(card) {
     if (!card) return;
     const key = card.dataset.key;
-    const rec = INDEX.get(key);
-    if (!rec) return;
+    const item = bookEntryItems.get(card) || INDEX.get(key)?.item;
+    if (!item) return;
     const show = srcAll || srcSet.has(key);
     const stmt = card.querySelector(".stmt");
     if (!stmt) return;
-    stmt.innerHTML = show ? srcBlock(key) : rec.item.html;
-    if (!show && card.classList.contains("revealed")) typeset(stmt);
+    stmt.innerHTML = show ? srcBlock(key, item) : item.html;
+    if (!show && card.classList.contains("revealed")) {
+      typeset(card.classList.contains("math-done") ? stmt : card);
+      card.classList.add("math-done");
+    }
     const btn = card.querySelector("[data-src-toggle]");
     if (btn) btn.textContent = show ? "渲染" : "源码";
   }
@@ -1570,10 +1591,14 @@
     const hasExercises = chapters.some((ch) => ch.exercises?.status === "ready"
       || ch.sections.some((sec) => sec.exercises?.status === "ready"));
     const [book, exercises] = await Promise.all([
-      type !== "习题" && meta.count ? ensureBook(meta.id) : null,
-      (!type || type === "习题") && hasExercises ? ensureExercises(meta.id) : {},
+      type !== "习题" && meta.count ? (type ? fetchBook(meta.id) : ensureBook(meta.id)) : null,
+      (!type || type === "习题") && hasExercises
+        ? (type ? fetchExercises(meta.id) : ensureExercises(meta.id)) : {},
     ]);
-    const sections = new Map((book?.sections || []).map((sec) => [sec.id, sec.items]));
+    const sections = new Map();
+    for (const chapter of book?.chapters || []) {
+      for (const sec of chapter.sections) sections.set(sec.id, sec.items);
+    }
     const rows = [];
     const add = (section, items, exercise = false) => {
       const prefix = `${meta.id}/${section}${exercise ? "/exercises" : ""}`;
@@ -1610,7 +1635,7 @@
     bookEntryType.value = type;
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/${esc(book.id)}">${esc(book.title)}</a> · 全书${esc(type)}`;
     showLoading();
-    window.scrollTo({ top: 0 });
+    if (window.scrollY) window.scrollTo({ top: 0, behavior: "instant" });
     const url = location.hash;
     let rows;
     try {
@@ -1631,6 +1656,7 @@
       meta: `<span>${esc(book.title)}</span><span>共 ${rows.length} 条</span>`,
     }) + (rows.length ? `
       <div id="book-entries-items" tabindex="-1"></div>
+      <div id="book-entries-tail" aria-hidden="true"></div>
       ${totalPages > 1 ? `<nav class="book-entries-controls" aria-label="筛选结果翻页">
         <button id="book-entries-prev" type="button" class="ghost-btn">上一页</button>
         <span id="book-entries-progress" role="status"></span>
@@ -1639,26 +1665,31 @@
     if (!rows.length) return;
 
     const list = $("#book-entries-items");
+    const tail = $("#book-entries-tail");
     const prev = $("#book-entries-prev");
     const next = $("#book-entries-next");
     const progress = $("#book-entries-progress");
-    const template = document.createElement("template");
     const active = () => token === loadToken && location.hash === url && list.isConnected;
     const exercise = type === "习题";
+    const hasMath = typeof window.renderMathInElement === "function";
+    const template = document.createElement("template");
     let page = 0;
-    let shown = 0;
+    let offset = 0;
     let end = 0;
+    let appendRequested = false;
     let frame = null;
+    let observer = null;
+    const pendingMath = new Set();
 
-    function appendBatch() {
-      frame = null;
-      if (!active()) return;
+    function schedule() {
+      if (frame === null && (pendingMath.size || appendRequested)) frame = requestAnimationFrame(paintMore);
+    }
+
+    function appendCards(count, eager = false) {
       const batch = document.createDocumentFragment();
-      const limit = Math.min(shown + 4, end);
-      const deadline = performance.now() + 8;
-      // 至少显示一条。长公式用完本轮预算时，把其余条目留到下一帧。
-      do {
-        const { key, item } = rows[shown++];
+      const limit = Math.min(offset + count, end);
+      while (offset < limit) {
+        const { key, item } = rows[offset++];
         const [, section] = key.split("/");
         const sectionId = exercise ? `${section}/exercises` : section;
         const href = `${sectionUrl(book.id, section, exercise)}/${encodeURIComponent(item.anchor)}`;
@@ -1667,20 +1698,59 @@
         template.innerHTML = itemHtml({ ...item, bookId: book.id, secId: sectionId },
           { href, label, showStudyTags: true, starlight: false });
         const card = template.content.firstElementChild;
-        typeset(card);
-        card.classList.add("math-done");
+        bookEntryItems.set(card, item);
+        if (hasMath) {
+          if (eager) {
+            typeset(card);
+            card.classList.add("math-done");
+          } else if (observer) observer.observe(card);
+          else pendingMath.add(card);
+        }
         batch.append(card);
-      } while (shown < limit && performance.now() < deadline);
+      }
       list.append(batch);
-      if (shown < end) frame = requestAnimationFrame(appendBatch);
+      if (offset < end) {
+        if (observer) observer.observe(tail);
+        else appendRequested = true;
+      }
+    }
+
+    function paintMore() {
+      frame = null;
+      if (!active()) return;
+      const deadline = performance.now() + 6;
+      for (const card of pendingMath) {
+        pendingMath.delete(card);
+        observer?.unobserve(card);
+        if (!card.classList.contains("math-done")) {
+          typeset(card);
+          card.classList.add("math-done");
+        }
+        if (performance.now() >= deadline) break;
+      }
+      if (appendRequested && performance.now() < deadline) {
+        appendRequested = false;
+        observer?.unobserve(tail);
+        appendCards(4);
+      }
+      schedule();
+    }
+
+    function clearMath() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      observer?.disconnect();
+      observer = null;
+      pendingMath.clear();
+      appendRequested = false;
     }
 
     function showPage(index, moveFocus = false) {
       if (!active() || index < 0 || index >= totalPages) return;
-      if (frame !== null) cancelAnimationFrame(frame);
+      clearMath();
       page = index;
-      shown = page * pageSize;
-      end = Math.min(shown + pageSize, rows.length);
+      offset = page * pageSize;
+      end = Math.min(offset + pageSize, rows.length);
       list.replaceChildren();
       if (progress) {
         progress.textContent = `第 ${page + 1} / ${totalPages} 页`;
@@ -1691,15 +1761,29 @@
         list.focus({ preventScroll: true });
         window.scrollTo({ top: 0, behavior: "instant" });
       }
-      frame = requestAnimationFrame(appendBatch);
+      if (typeof IntersectionObserver === "function") {
+        observer = new IntersectionObserver((entries, currentObserver) => {
+          if (!active() || observer !== currentObserver) return;
+          for (const entry of entries) {
+            if (entry.target === tail) appendRequested = entry.isIntersecting && offset < end;
+            else if (entry.isIntersecting) pendingMath.add(entry.target);
+            else pendingMath.delete(entry.target);
+          }
+          schedule();
+        }, { rootMargin: "240px 0px" });
+      }
+      appendCards(1, true);
+      schedule();
     }
 
-    if (prev) prev.onclick = () => showPage(page - 1, true);
-    if (next) next.onclick = () => showPage(page + 1, true);
+    turnBookEntries = (direction) => showPage(page + direction, true);
+    if (prev) prev.onclick = () => turnBookEntries(-1);
+    if (next) next.onclick = () => turnBookEntries(1);
     stopBookEntries = () => {
-      if (frame !== null) cancelAnimationFrame(frame);
+      clearMath();
       if (prev) prev.onclick = null;
       if (next) next.onclick = null;
+      turnBookEntries = null;
       stopBookEntries = null;
     };
     showPage(0);
@@ -1779,11 +1863,13 @@
     if (!raw) { renderHome(); return; }
     const { bookId, secId, anchor, exercises } = parseHash();
     const meta = BOOKS.find((b) => b.id === bookId) || BOOKS[0];
-    setBook(meta);
     if (secId === "entries" && bookFromHash(location.hash)) {
+      if (currentMeta !== meta || !$("#books .book-btn.active")) setBook(meta);
+      else setBookBackground(meta);
       await renderBookEntries(meta, anchor, token);
       return;
     }
+    setBook(meta);
     if (!secId) { current = null; renderBookHome(meta); return; }
     const exerciseChapter = (meta.chapters || []).find((ch) => chapterExerciseId(ch) === secId);
     if (exerciseChapter && !exercises) {
@@ -1859,7 +1945,10 @@
     if (copyBtn) { copyText(SRC.get(copyBtn.dataset.copy) || "", copyBtn); return; }
 
     const copySrc = e.target.closest("[data-copy-src]");
-    if (copySrc) { copyText(SRC.get(copySrc.dataset.copySrc) || "", copySrc); return; }
+    if (copySrc) {
+      copyText(entrySource(copySrc.dataset.copySrc, bookEntryItems.get(copySrc.closest(".item"))), copySrc);
+      return;
+    }
 
     const selectModeBtn = e.target.closest("[data-select-mode]");
     if (selectModeBtn) { setSelectMode(!selectMode); return; }
@@ -2121,7 +2210,9 @@
       if (e.key === "j" || e.key === "]" || e.key === "k" || e.key === "[") {
         e.preventDefault();
         const direction = e.key === "j" || e.key === "]" ? 1 : -1;
-        if (!turnRandomGroup?.(direction)) jumpPage(direction);
+        if (turnBookEntries) {
+          if (!e.repeat) turnBookEntries(direction);
+        } else if (!turnRandomGroup?.(direction)) jumpPage(direction);
         return;
       }
     }
@@ -2152,6 +2243,11 @@
     }
     if (horizontal) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (turnBookEntries) {
+        e.preventDefault();
+        if (!e.repeat) turnBookEntries(dir);
+        return;
+      }
       if (mode === "read") {
         if (!current) return;
         e.preventDefault();
@@ -2176,7 +2272,7 @@
     const bookId = bookFromHash(location.hash);
     if (!bookId) return;
     commandMenu.open = false;
-    commandToggle.focus();
+    commandToggle.focus({ preventScroll: true });
     location.hash = `#/${encodeURIComponent(bookId)}/entries/${encodeURIComponent(bookEntryType.value)}`;
   });
   const THEMES = ["auto", "light", "dark"];
