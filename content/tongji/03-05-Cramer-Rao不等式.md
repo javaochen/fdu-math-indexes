@@ -169,7 +169,11 @@ $$
 
 ## 3.5.3 多参数 C-R 不等式简介 @114
 
-以上讨论的都是参数 $\theta$ 为一维的情形，对 $\theta$ 为高维的情形也可以建立类似的结果。先引进一些记号：设 $A=(a_{ij})$ 和 $B=(b_{ij})$ 是同阶的非负定方阵，若 $A-B$ 是非负定的，则记为 $A\geqslant B$，这时必有 $a_{ii}\geqslant b_{ii}$，对一切 $i$。
+以上讨论的都是参数 $\theta$ 为一维的情形，对 $\theta$ 为高维的情形也可以建立类似的结果。先引进矩阵半序的记号。
+
+### 定义 (矩阵的半序) @114
+
+设 $A=(a_{ij})$ 和 $B=(b_{ij})$ 是同阶的非负定方阵，若 $A-B$ 是非负定的，则记为 $A\geqslant B$；这时必有 $a_{ii}\geqslant b_{ii}$ 对一切 $i$ 成立。
 
 设 $\boldsymbol\theta=(\theta_1,\cdots,\theta_k)$，总体概率函数记为 $f(x,\boldsymbol\theta)$，$\boldsymbol X=(X_1,\cdots,X_n)$ 为从总体中抽取的简单随机样本，$\hat{\boldsymbol\theta}=\hat{\boldsymbol\theta}(\boldsymbol X)=(\hat\theta_1,\cdots,\hat\theta_k)$ 是 $\boldsymbol\theta$ 的一个无偏估计。以 $\operatorname{Cov}_{\boldsymbol\theta}(\hat{\boldsymbol\theta})$ 记 $\hat{\boldsymbol\theta}$ 的协方差阵，它是一个 $k$ 阶非负定方阵，其 $(i,j)$ 元为 $E_{\boldsymbol\theta}[(\hat\theta_i-\theta_i)(\hat\theta_j-\theta_j)]$。
 
