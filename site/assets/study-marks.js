@@ -267,6 +267,7 @@
         status.textContent = "正在加载条目…";
         prev.disabled = next.disabled = true;
         state.keys = [];
+        state.onPage?.(state.keys);
       }
       try {
         catalogue = await catalogues.get(book);
@@ -305,6 +306,7 @@
     if (!rows.length) {
       state.keys = [];
       cards.innerHTML = book ? "" : '<p class="empty">选择一本书可查看尚未标记的条目。</p>';
+      state.onPage?.(state.keys);
       return;
     }
     const html = await Promise.all(rows.map(async (row) => {
@@ -324,6 +326,7 @@
     state.keys = rows.map((row) => row.key);
     cards.innerHTML = html.join("");
     state.rendered();
+    state.onPage?.(state.keys);
   }
 
   function recordLabel(row) {
@@ -345,7 +348,7 @@
     paintIndex(state);
   }
 
-  function mountIndex({ book, range, back, load, card, rendered }) {
+  function mountIndex({ book, range, back, load, card, rendered, onPage }) {
     hideQuick();
     const meta = bookDetails.find((item) => item.id === book)
       || (!records.size ? bookDetails.find((item) => item.count) : null);
@@ -372,7 +375,7 @@
     </section>`;
     const panel = view.firstElementChild;
     const state = mountedIndex = {
-      panel, load, card, rendered, book: meta?.id, page: 0, request: 0, keys: [],
+      panel, load, card, rendered, onPage, book: meta?.id, page: 0, request: 0, keys: [],
       fields: panel.querySelector("form"),
       status: panel.querySelector("[role=status]"),
       prev: panel.querySelector("[data-index-prev]"),

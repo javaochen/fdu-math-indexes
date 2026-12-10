@@ -111,7 +111,8 @@
 
     function remember() {
       if (!ready || !options.canPin() || !titleFor(current) || !saved.has(currentTab)) return;
-      saved.set(currentTab, { ...readingPosition(), href: current });
+      const timer = options.getTimer?.();
+      saved.set(currentTab, { ...readingPosition(), href: current, ...(timer ? { timer } : {}) });
       persist();
     }
 
@@ -161,7 +162,7 @@
       remember();
       ready = false;
       restoring = key;
-      options.open(tabHref(key));
+      options.open(tabHref(key), saved.get(key)?.timer);
     }
 
     function closeTab(key, source = barList) {

@@ -8,7 +8,7 @@
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="description" content="本科数学教材的命题与习题索引，支持跨书搜索、按书序阅读和做题、多标签对照与随机自测。">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=reading-size-1">
+<link rel="stylesheet" href="assets/style.css?v=study-timer-1">
 </head>
 <body>
 <div id="app">
@@ -40,6 +40,7 @@
         <button class="mode" data-mode="read" type="button">阅读</button>
         <button class="mode" data-mode="random" type="button">随机</button>
       </div>
+      <button id="study-timer" type="button" title="暂停计时" aria-label="暂停计时" hidden>00:00</button>
       <div class="look">
         <button id="look-btn" class="ghost-toggle" type="button" aria-expanded="false">外观</button>
         <div id="look-panel" class="look-panel" hidden>
@@ -56,6 +57,7 @@
             <button class="look-opt" data-card-size="l" type="button">大</button>
             <button class="look-opt" data-card-size="xl" type="button">特大</button>
           </div>
+          <label class="look-row study-timer-setting"><input id="study-timer-auto" type="checkbox" checked>自动计时</label>
         </div>
       </div>
       <button id="copy-btn" class="ghost-toggle" type="button" hidden>复制</button>
@@ -112,8 +114,9 @@
 <script src="vendor/katex/contrib/copy-tex.min.js"></script>
 <script src="assets/probability-network.js"></script>
 <script src="assets/drawer.js"></script>
-<script src="assets/page-jump.js?v=reading-size-1"></script>
-<script src="assets/study-marks.js?v=study-tags-1"></script>
-<script src="assets/app.js?v=reading-size-1"></script>
+<script src="assets/page-jump.js?v=study-timer-1"></script>
+<script src="assets/study-marks.js?v=study-timer-1"></script>
+<script src="assets/study-timer.js"></script>
+<script src="assets/app.js?v=study-timer-1"></script>
 </body>
 </html>

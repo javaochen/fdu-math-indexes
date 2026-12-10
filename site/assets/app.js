@@ -23,7 +23,7 @@
   let mode = "read";
   let randomCount = 1;
   let cardIdx = 0;
-  const cardTimer = { on: false, seconds: 0, id: null, section: "", cardIdx: null };
+  let resumedTiming;
   let defsOpen = false;
   let lastFoldCard = null;
   let typeFilter = "all";
@@ -273,7 +273,9 @@
     BOOKS = data.books || [];
     if (window.PageJump) window.PageJump.init(BOOKS, {
       canPin: () => exerciseView || mode === "read",
-      open: (hash) => {
+      getTimer: () => window.StudyTimer?.snapshot(),
+      open: (hash, timing) => {
+        resumedTiming = timing ? { hash, timing } : null;
         clearTimeout(timer);
         mode = "read";
         document.querySelectorAll(".mode[data-mode]").forEach((button) =>
@@ -873,7 +875,6 @@
   }
 
   function renderSection(s) {
-    stopCardTimer();
     const b = s.book;
     setPickPage(s.items, `${b.id}/${s.id}`);
     const items = filterItems(s.items);
@@ -905,47 +906,13 @@
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(s.id)} ${esc(s.title)}`;
     markActive();
     window.scrollTo({ top: 0 });
+    showStudyTimer(`read/${b.id}/${s.id}`);
   }
 
-  function formatCardTimer(seconds) {
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  }
-
-  function updateCardTimerButton() {
-    const btn = document.querySelector("[data-card-timer]");
-    if (!btn) return;
-    btn.textContent = `${cardTimer.on ? "停止" : "计时"} ${formatCardTimer(cardTimer.seconds)}`;
-    btn.setAttribute("aria-pressed", cardTimer.on ? "true" : "false");
-  }
-
-  function stopCardTimer() {
-    if (cardTimer.id) clearInterval(cardTimer.id);
-    cardTimer.id = null;
-    cardTimer.on = false;
-    cardTimer.seconds = 0;
-    cardTimer.section = "";
-    cardTimer.cardIdx = null;
-    updateCardTimerButton();
-  }
-
-  function startCardTimer() {
-    if (cardTimer.id) clearInterval(cardTimer.id);
-    cardTimer.on = true;
-    cardTimer.seconds = 0;
-    cardTimer.section = current ? current.id : "";
-    cardTimer.cardIdx = cardIdx;
-    updateCardTimerButton();
-    cardTimer.id = setInterval(() => {
-      cardTimer.seconds += 1;
-      updateCardTimerButton();
-    }, 1000);
-  }
-
-  function toggleCardTimer() {
-    if (cardTimer.on) stopCardTimer();
-    else startCardTimer();
+  function showStudyTimer(key) {
+    const saved = resumedTiming?.hash === location.hash ? resumedTiming.timing : null;
+    resumedTiming = null;
+    window.StudyTimer?.show(key, saved);
   }
 
   function renderCard(idx) {
@@ -954,10 +921,6 @@
     const items = filterItems(current.items);
     if (!items.length) { renderSection(current); return; }
     cardIdx = Math.max(0, Math.min(items.length - 1, idx | 0));
-    // 默认每张卡片独立计时：切到新卡片时归零并继续正计时。
-    if (cardTimer.on && (cardTimer.section !== current.id || cardTimer.cardIdx !== cardIdx)) {
-      startCardTimer();
-    }
     const it = items[cardIdx];
     const b = current.book;
     const head = sectionHead(current, items);
@@ -968,7 +931,6 @@
           <button class="card-nav" type="button" data-card="-1" ${cardIdx === 0 ? "disabled" : ""}>← 上一条</button>
           <span class="card-count">${cardIdx + 1} / ${items.length}</span>
           <button class="card-nav" type="button" data-card="1" ${cardIdx === items.length - 1 ? "disabled" : ""}>下一条 →</button>
-          <button class="card-nav card-timer" type="button" data-card-timer aria-pressed="${cardTimer.on}" title="正计时开关">${cardTimer.on ? "停止" : "计时"} ${formatCardTimer(cardTimer.seconds)}</button>
         </div>
         ${itemHtml({ ...it, bookId: b.id, secId: current.id }, { foldable: true, folded: true })}
         <p class="card-hint">← → 翻卡 · 空格 显示/隐藏 · j / k 翻页 · Esc 回到阅读</p>
@@ -977,11 +939,12 @@
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(current.id)} 卡片`;
     markActive();
     window.scrollTo({ top: 0 });
+    showStudyTimer(`card/${b.id}/${current.id}/${it.anchor}`);
   }
 
   function renderBookHome(meta, chapterNo = "") {
     setSelectMode(false);
-    stopCardTimer();
+    window.StudyTimer?.clear();
     setBookBackground(meta);
     setExerciseView(false);
     setTopbarCopy(null);
@@ -1040,6 +1003,7 @@
   }
 
   function renderEmptyBook(meta) {
+    window.StudyTimer?.clear();
     setExerciseView(false);
     setTopbarCopy(null);
     document.body.classList.remove("home-mode");
@@ -1055,7 +1019,7 @@
 
   async function renderRandom() {
     const token = ++loadToken;
-    stopCardTimer();
+    window.StudyTimer?.clear();
     setExerciseView(false);
     setTopbarCopy(null);
     document.body.classList.remove("home-mode", "card-mode");
@@ -1124,6 +1088,7 @@
     ).join("");
     $("#view").innerHTML = `${head}<div class="random-items">${items}</div>`;
     typesetLazy($("#view"));
+    showStudyTimer(`random/${token}`);
     $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)} ${count === 1 ? esc(pick.crumb) : `${count} 条`}`;
     $("#random-draw").onsubmit = async (event) => {
       event.preventDefault();
@@ -1206,7 +1171,6 @@
 
   function renderSearchResults(q, index, partial = false) {
     setSelectMode(false);
-    stopCardTimer();
     const terms = norm(q).split(" ").filter(Boolean);
     const hitIdx = [];
     for (let i = 0; i < index.entries.length && hitIdx.length < 200; i++) {
@@ -1245,6 +1209,7 @@
 
   async function renderSearch(q) {
     const token = ++loadToken;
+    window.StudyTimer?.clear();
     setBookBackground({ id: "none" });
     lastSearch = q;
     const h = `#/search/${encodeURIComponent(q)}`;
@@ -1283,7 +1248,7 @@
 
   function renderHome() {
     setSelectMode(false);
-    stopCardTimer();
+    window.StudyTimer?.clear();
     ++loadToken;
     setBookBackground(null);
     lastSearch = "";
@@ -1360,7 +1325,6 @@
   }
 
   function renderExercises(s, record, anchor = "", error = "") {
-    stopCardTimer();
     if (s.scope === "chapter") { renderChapterExercises(s, record, anchor, error); return; }
     setExerciseView(true);
     document.body.classList.remove("home-mode", "card-mode");
@@ -1403,6 +1367,8 @@
     const el = target && document.getElementById(`i-${s.book.id}-${s.id}/exercises-${target.anchor}`);
     if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "start" }); }
     else window.scrollTo({ top: 0 });
+    if (!error && items.length) showStudyTimer(`exercises/${s.book.id}/${s.id}`);
+    else window.StudyTimer?.clear();
   }
 
   function renderChapterExercises(s, record, anchor = "", error = "") {
@@ -1467,6 +1433,8 @@
     const el = target && document.getElementById(`i-${s.book.id}-${s.id}/exercises-${target.anchor}`);
     if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "start" }); }
     else window.scrollTo({ top: 0 });
+    if (!error && items.length) showStudyTimer(`exercises/${s.book.id}/${s.id}/${s.exerciseGroup}`);
+    else window.StudyTimer?.clear();
   }
 
   /* ---------------- 路由 ---------------- */
@@ -1549,6 +1517,8 @@
 
   async function renderRoute() {
     const token = ++loadToken;
+    if (resumedTiming?.hash !== location.hash) resumedTiming = null;
+    window.StudyTimer?.wait();
     updateDataLink();
     setTopbarCopy(null);
     document.body.classList.remove("network-home");
@@ -1559,7 +1529,6 @@
     const raw = location.hash.replace(/^#\/?/, "");
     const indexLink = $("#study-index-btn");
     if (studyIndexRoute() && window.StudyMarks) {
-      stopCardTimer();
       setSelectMode(false);
       setExerciseView(false);
       document.body.classList.remove("home-mode", "card-mode");
@@ -1574,6 +1543,11 @@
       await window.StudyMarks.mountIndex({
         book, range, back: indexBack, load: loadStudyCatalogue, card: studyCard,
         rendered: () => typesetLazy($("#view")),
+        onPage: keys => {
+          if (token !== loadToken) return;
+          if (keys.length) showStudyTimer(`index/${JSON.stringify(keys)}`);
+          else window.StudyTimer?.clear();
+        },
       });
       return;
     }
@@ -1724,9 +1698,6 @@
       return;
     }
 
-    const timerBtn = e.target.closest("[data-card-timer]");
-    if (timerBtn) { toggleCardTimer(); return; }
-
     const cardBtn = e.target.closest("[data-card]");
     if (cardBtn) { renderCard(cardIdx + Number(cardBtn.dataset.card)); return; }
 
@@ -1855,7 +1826,7 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel")) return;
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) { searchEl.value = ""; query = ""; searchEl.blur(); route(); }
       return;
@@ -1976,7 +1947,7 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".look")) lookPanel.hidden = true;
     const b = e.target.closest("button");
-    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, [data-study-key]")) b.blur();
+    if (b && !b.closest("#look-panel, #open-pages, #page-tabs, #study-dialog, #study-pick, #study-quick, .study-index, [data-study-key], #study-timer")) b.blur();
   });
 
   const srcBtn = $("#src-btn");

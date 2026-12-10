@@ -85,7 +85,9 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
       const el = new Element(); el.scrollIntoView = () => jumps.push(id); return el;
     },
   };
+  const timing = { key: null, show(key) { this.key = key; }, clear() { this.key = null; }, wait() {} };
   const window = {
+    StudyTimer: timing,
     events: {}, addEventListener(name, callback) { this.events[name] = callback; },
     scrollTo() {}, isSecureContext: true,
   };
@@ -114,7 +116,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   vm.runInNewContext(source, context, { filename: "site/assets/app.js" });
   await settle();
   return {
-    element, modes, src, document, location, requests, jumps, clipboard,
+    element, modes, src, document, location, requests, jumps, clipboard, timing,
     html: () => element("#view").innerHTML,
     async navigate(hash) { location.hash = hash; window.events.hashchange(); await settle(); },
     async search(value) { element("#search").value = value; element("#search").events.input(); await settle(); },
@@ -236,8 +238,13 @@ async function main() {
     "Escape after searching from exercises rendered an empty statement section (current.items was empty)");
 
   const timerApp = await start({ hash: "#/fanhan/1.1", search: "?mode=card" });
-  assert.match(timerApp.html(), /data-card-timer/);
-  assert.match(timerApp.html(), /计时 00:00/);
+  assert.match(timerApp.timing.key, /^card\/fanhan\/1\.1\//);
+  assert.match(appearanceHTML, /id="study-timer"/);
+  assert.doesNotMatch(timerApp.html(), /data-card-timer/);
+  await timerApp.navigate("#/fanhan/1.1/exercises");
+  assert.equal(timerApp.timing.key, "exercises/fanhan/1.1");
+  await timerApp.navigate("#/");
+  assert.equal(timerApp.timing.key, null);
 
   // 多选复制：开启多选 → 选一条 → 复制选中。
   const pickApp = await start({ hash: "#/fanhan/1.1" });
