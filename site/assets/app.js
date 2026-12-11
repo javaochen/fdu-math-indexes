@@ -24,6 +24,7 @@
   const randomGroupDefaults = 10;
   const unsavedRandomGroups = new Map();
   let turnRandomGroup = null;
+  let randomHash = null;
   let cardIdx = 0;
   let resumedTiming;
   let defsOpen = false;
@@ -283,9 +284,8 @@
       open: (hash, timing) => {
         resumedTiming = timing ? { hash, timing } : null;
         clearTimeout(timer);
-        mode = "read";
-        document.querySelectorAll(".mode[data-mode]").forEach((button) =>
-          button.classList.toggle("active", button.dataset.mode === mode));
+        leaveRandom();
+        setMode("read");
         if (hash !== location.hash) location.hash = hash;
         else route();
       },
@@ -396,7 +396,9 @@
     document.body.classList.remove("network-home");
     exerciseView = on;
     document.body.classList.toggle("exercise-mode", on);
-    document.querySelectorAll(".mode, #src-btn").forEach((el) => { el.disabled = on; });
+    document.querySelectorAll(".mode, #src-btn").forEach((el) => {
+      el.disabled = on && el.dataset.mode !== "random";
+    });
   }
 
   function sectionUrl(bookId, sectionId, exercises = false) {
@@ -1040,9 +1042,35 @@
     markActive();
   }
 
-  async function renderRandom() {
+  function setMode(next) {
+    mode = next;
+    document.querySelectorAll(".mode[data-mode]").forEach((button) =>
+      button.classList.toggle("active", button.dataset.mode === next));
+  }
+
+  function leaveRandom() {
+    randomHash = null;
+    turnRandomGroup = null;
+    if (mode === "random") setMode("read");
+  }
+
+  function enterRandom() {
+    if (turnRandomGroup?.(0)) return;
+    const bookId = studyIndexRoute() ? window.StudyMarks?.indexBook()
+      : bookFromHash(location.hash) || (query ? bookFromHash(searchOrigin) : "");
+    const book = BOOKS.find((meta) => meta.id === bookId) || currentMeta
+      || BOOKS.find((meta) => meta.count || meta.exercise_count);
+    if (!book) return;
+    window.PageJump?.rememberTabPage?.();
+    setMode("random");
+    renderRandom(book);
+  }
+
+  async function renderRandom(book = currentMeta || BOOKS[0]) {
+    stopBookEntries?.();
     const token = ++loadToken;
     const hash = location.hash;
+    randomHash = hash;
     const active = () => token === loadToken && mode === "random" && location.hash === hash;
     turnRandomGroup = active;
     setSelectMode(false);
@@ -1050,8 +1078,9 @@
     setExerciseView(false);
     setPageCommands(null);
     document.body.classList.remove("home-mode", "card-mode");
-    const book = currentMeta || BOOKS[0];
     if (!book) { turnRandomGroup = null; return; }
+    current = null;
+    if (currentMeta !== book || !$("#books .book-btn.active")) setBook(book);
     showLoading();
     let rows;
     try {
@@ -1127,11 +1156,11 @@
       const picks = keys.filter((key) => pool.has(key));
       const size = Math.min(grouping?.size ?? randomGroupDefaults, pool.size);
       const head = pageHead({
-        book,
-        title: "随机自测",
-        meta: `<span>${esc(book.title)}${book.author ? ` · ${esc(book.author)}` : ""}</span>
-          <span>本书共 ${pool.size} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}</span>`,
-        extra: `<div class="random-controls">
+        title: total ? `第 ${page + 1} 卷` : "随机自测",
+        meta: `<span>${esc(book.title)}</span>
+          <span>${total ? `共 ${keys.length} 条` : `本书共 ${pool.size} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}`}</span>`,
+      });
+      const controls = `<div class="random-controls">
           ${total ? `<form id="random-group" class="random-draw">
             <button id="random-prev" class="ghost-btn" type="button" aria-label="上一卷" ${page === 0 ? "disabled" : ""}>←</button>
             <label for="random-group-number">卷号</label>
@@ -1145,21 +1174,21 @@
             <input id="random-count" type="number" min="1" max="${pool.size}" step="1" value="${size}" required>
             <button id="again" class="ghost-btn" type="submit">${grouping ? "重新分试卷" : "分试卷"}</button>
           </form>
-        </div>`,
-      });
+        </div>`;
       const describe = (key) => {
-        const [, sid, kind] = key.split("/");
-        const exercise = kind === "exercises";
+        const [, sid, part, exerciseAnchor] = key.split("/");
+        const exercise = exerciseAnchor !== undefined;
         const label = sectionLabels.get(sid) || sid;
-        return { secId: exercise ? `${sid}/exercises` : sid, exercise, label: exercise ? `${label} · 习题` : label };
+        const href = `${sectionUrl(book.id, sid, exercise)}/${encodeURIComponent(exerciseAnchor ?? part)}`;
+        return { secId: exercise ? `${sid}/exercises` : sid, exercise, href, label: exercise ? `${label} · 习题` : label };
       };
       const items = picks.map((key, index) => {
-        const { secId, exercise, label } = describe(key);
+        const { secId, exercise, href, label } = describe(key);
         return `<li><span class="random-number" aria-hidden="true">${index + 1}.</span>
           ${itemHtml({ ...pool.get(key), bookId: book.id, secId },
-            { hidden: !exercise, label, starlight: false })}</li>`;
+            { hidden: !exercise, href, label, starlight: false })}</li>`;
       }).join("");
-      $("#view").innerHTML = `<section class="random-paper">${head}
+      $("#view").innerHTML = `${controls}<section class="random-paper">${head}
         ${keys.length > picks.length ? `<p class="result-note">本卷有 ${keys.length - picks.length} 条已无法定位。</p>` : ""}
         ${items ? `<ol class="random-items" role="list" style="--random-number-width:${String(picks.length).length + 1}ch">${items}</ol>` : ""}</section>`;
       typesetLazy($("#view"), ".random-items .item.revealed");
@@ -1314,6 +1343,7 @@
   }
 
   async function renderSearch(q) {
+    leaveRandom();
     stopBookEntries?.();
     const token = ++loadToken;
     window.StudyTimer?.clear();
@@ -1568,6 +1598,7 @@
   }
 
   async function route() {
+    if (randomHash !== null && randomHash !== location.hash) leaveRandom();
     const tabPage = window.PageJump?.beginTabPage?.(location.hash);
     try {
       await renderRoute();
@@ -1931,6 +1962,15 @@
 
   /* ---------------- 交互 ---------------- */
   document.addEventListener("click", async (e) => {
+    if (mode === "random" && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && !(e.button > 0)) {
+      const link = e.target.closest('a[href^="#/"]');
+      if (link && link.hash === location.hash) {
+        e.preventDefault();
+        leaveRandom();
+        route();
+        return;
+      }
+    }
     if (e.target.closest(".study-read-tags")) return;
     if (e.target.closest("[data-exercise-retry]")) { route(); return; }
     const srcBtn = e.target.closest("[data-src-toggle]");
@@ -2043,6 +2083,7 @@
         closeSidebar();
         const target = `#/${b.id}`;
         if (location.hash === target) {
+          leaveRandom();
           current = null;
           setBook(b);
           renderBookHome(b);
@@ -2059,32 +2100,21 @@
 
   document.querySelectorAll(".mode").forEach((b) => {
     b.addEventListener("click", () => {
-      if (exerciseView) return;
       const m = b.dataset.mode;
-      if (!m) return;
+      if (m === "random") { enterRandom(); return; }
+      if (!m || exerciseView) return;
+      if (mode === "random") {
+        leaveRandom();
+        route();
+        return;
+      }
       if (studyIndexRoute() || bookEntriesRoute()) {
         const entriesBook = bookFromHash(location.hash);
-        if (m === "random") {
-          const book = BOOKS.find((meta) => meta.id === (entriesBook || window.StudyMarks?.indexBook()))
-            || BOOKS.find((meta) => meta.count);
-          const section = book?.chapters.flatMap((chapter) => chapter.sections)[0];
-          if (!section) return;
-          mode = "random";
-          b.classList.add("active");
-          location.hash = sectionUrl(book.id, section.id);
-        } else {
-          location.hash = entriesBook ? `#/${entriesBook}` : indexBack;
-        }
+        location.hash = entriesBook ? `#/${entriesBook}` : indexBack;
         return;
       }
       window.PageJump?.rememberTabPage?.();
-      mode = m;
-      document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === m));
-      if (m === "random") {
-        if (!turnRandomGroup?.(0)) renderRandom();
-        return;
-      }
-      turnRandomGroup = null;
+      setMode(m);
       if (query) renderSearch(query);
       else if (!current) route();
       else if (m === "card") renderCard(0);
@@ -2186,10 +2216,6 @@
         location.hash = indexBack;
         return;
       }
-      if (e.key === "r") {
-        document.querySelector('[data-mode="random"]')?.click();
-        return;
-      }
     }
     if (e.key === "Escape") {
       $("#modal").hidden = true;
@@ -2206,6 +2232,7 @@
       openSearch(); return;
     }
     if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (e.key === "r") { enterRandom(); return; }
       if (e.key === "g") { e.preventDefault(); $("#jump-btn").click(); return; }
       if (e.key === "j" || e.key === "]" || e.key === "k" || e.key === "[") {
         e.preventDefault();
@@ -2223,15 +2250,6 @@
       return;
     }
     if (e.key === "s" && !bookEntriesRoute()) { e.preventDefault(); setSrcAll(!srcAll); return; }
-    if (e.key === "r") {
-      if (bookEntriesRoute()) { document.querySelector('[data-mode="random"]')?.click(); return; }
-      if (turnRandomGroup?.(0)) return;
-      window.PageJump?.rememberTabPage?.();
-      mode = "random";
-      document.querySelectorAll(".mode[data-mode]").forEach((x) => x.classList.toggle("active", x.dataset.mode === "random"));
-      renderRandom();
-      return;
-    }
     if (e.key === " ") {
       if (e.repeat) return;
       const card = spaceTarget();
@@ -2273,7 +2291,11 @@
     if (!bookId) return;
     commandMenu.open = false;
     commandToggle.focus({ preventScroll: true });
-    location.hash = `#/${encodeURIComponent(bookId)}/entries/${encodeURIComponent(bookEntryType.value)}`;
+    const target = `#/${encodeURIComponent(bookId)}/entries/${encodeURIComponent(bookEntryType.value)}`;
+    if (mode === "random" && location.hash === target) {
+      leaveRandom();
+      route();
+    } else location.hash = target;
   });
   const THEMES = ["auto", "light", "dark"];
   function applyTheme(t) {
@@ -2332,6 +2354,7 @@
   $("#about-btn").addEventListener("click", () => { closeSidebar(); $("#modal").hidden = false; });
   const goHome = () => {
     closeSidebar();
+    leaveRandom();
     if (location.hash === "#/" || !location.hash) { renderHome(); } else { location.hash = "#/"; }
   };
   $(".brand").addEventListener("click", goHome);

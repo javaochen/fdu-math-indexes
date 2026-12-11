@@ -174,10 +174,10 @@ async function main() {
   assert.match(app.html(), /class="sec-body"/);
   assert.match(app.html(), /class="sec-avatar"/, "Exercise pages must show the same author avatar as section pages");
   assert.ok(app.document.body.classList.contains("exercise-mode"));
-  assert.ok(app.modes.every((el) => el.disabled) && app.src.disabled);
+  assert.ok(app.modes.every((el) => el.disabled === (el.dataset.mode !== "random")) && app.src.disabled);
   assert.deepEqual(app.requests, ["data/books.json", "data/fanhan-exercises.json"]);
   await app.key("r");
-  assert.match(app.html(), /class="exercise-items"/);
+  assert.match(app.html(), /class="random-paper"/);
   await app.navigate("#/fanhan/1.1/exercises/p9");
   assert.ok(app.jumps.some((id) => id.startsWith("i-fanhan-1.1/exercises-")));
   await app.navigate("#/fanhan/1.1/exercises/习题-2");
@@ -311,7 +311,8 @@ async function main() {
   const storage = new Map();
   const randomOptions = { hash: "#/fanhan/1.1", search: "?mode=random", random: 0.999, storage };
   const randomApp = await start(randomOptions);
-  assert.match(randomApp.html(), /class="sec-avatar"/);
+  assert.match(randomApp.html(), /class="random-paper"/);
+  assert.match(randomApp.html(), /<h1 class="section-title">随机自测<\/h1>/);
   assert.match(randomApp.html(), /本书共 \d+ 个条目（含 315 道习题）/);
   assert.match(randomApp.html(), /id="random-count"[^>]*value="10"/);
   assert.match(randomApp.html(), /id="again"[^>]*>分试卷<\/button>/);
@@ -331,6 +332,8 @@ async function main() {
   const poolSize = fanhan.count + fanhan.exercise_count;
   await draw(10);
   assert.match(randomApp.html(), /id="again"[^>]*>重新分试卷<\/button>/);
+  assert.match(randomApp.html(), /<h1 class="section-title">第 1 卷<\/h1>/);
+  assert.match(randomApp.html(), /class="sr-src book-entry-source" href="#\/fanhan\//);
   const round = JSON.parse(storage.get(storageKey));
   assert.equal(round.keys.length, poolSize);
   assert.equal(new Set(round.keys).size, poolSize);
@@ -344,6 +347,7 @@ async function main() {
   assert.deepEqual(drawnKeys(), round.keys.slice(0, 10));
   await randomApp.key("ArrowRight");
   assert.deepEqual(drawnKeys(), round.keys.slice(10, 20));
+  assert.match(randomApp.html(), /<h1 class="section-title">第 2 卷<\/h1>/);
   await randomApp.key("r");
   assert.deepEqual(drawnKeys(), round.keys.slice(10, 20), "Entering random again must keep the current group");
   const reopened = await start(randomOptions);
@@ -392,6 +396,9 @@ async function main() {
   const gailvRound = JSON.parse(storage.get("fa.randomGroups.v1.gailv"));
   assert.ok(gailvRound.keys.some((key) => /^gailv\/chapter-\d+\/exercises\//.test(key)));
   assert.deepEqual(JSON.parse(storage.get(storageKey)).keys, changed.keys);
+  await gailvRandom.navigate("#/gailv/1.3");
+  assert.match(gailvRandom.html(), /class="section-tabs"/);
+  assert.doesNotMatch(gailvRandom.html(), /class="random-paper"/);
 
   await checkProbabilityChapters();
   const probabilityTotal = bookData.books.find((book) => book.id === "gailv").exercise_count;
@@ -540,7 +547,7 @@ async function checkProbabilityChapters() {
   assert.ok(app.html().includes("/exercises/topic-mixed\" aria-current=\"page\""));
   assert.ok(app.document.body.classList.contains("exercise-mode"));
   await app.key("r");
-  assert.match(app.html(), /class="exercise-items"/);
+  assert.match(app.html(), /class="random-paper"/);
   await app.navigate("#/gailv");
   assert.ok(app.html().includes(`习题 ${probability.exercise_count} 题`));
   assert.match(app.element("#data-btn").href, /\/site\/data\/gailv\.md$/, "Footer data link must follow the current book");
