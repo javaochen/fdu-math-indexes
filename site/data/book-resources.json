@@ -1,5 +1,21 @@
 {
+  "loufenxi": [
+    {
+      "title": "陈纪修《数学分析》",
+      "url": "https://www.bilibili.com/video/BV15v411g7VP/",
+      "source": "复旦大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "同校平行课程录像，可按主题对照阅读楼红卫的教材。"
+    }
+  ],
   "shufen": [
+    {
+      "title": "陈纪修《数学分析》",
+      "url": "https://www.bilibili.com/video/BV15v411g7VP/",
+      "source": "复旦大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "按 16 章分集，从集合与映射讲到 Fourier 级数。"
+    },
     {
       "title": "复旦大学数学分析精品课程",
       "url": "https://math.fudan.edu.cn/anal/",
@@ -13,9 +29,30 @@
       "source": "复旦大学",
       "kind": "习题参考",
       "description": "复旦精品课程的章节习题解答，可用来对照常见解法。"
+    },
+    {
+      "title": "华东师范大学《数学分析》系列",
+      "url": "https://math.ecnu.edu.cn/education03.html",
+      "source": "华东师范大学数学科学学院",
+      "kind": "系列公开课",
+      "description": "学院在线课程目录汇集六门数学分析课，覆盖实数与极限、一元和多元微积分、级数。"
+    },
+    {
+      "title": "史济怀《数学分析》第一学期",
+      "url": "https://www.bilibili.com/video/BV1ns41147Gm/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "学期录像",
+      "description": "第一学期 76 段录像，配合常庚哲、史济怀《数学分析教程》学习。"
     }
   ],
   "xiehuimin": [
+    {
+      "title": "陈纪修《数学分析》",
+      "url": "https://www.bilibili.com/video/BV15v411g7VP/",
+      "source": "复旦大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "按 16 章分集，从集合与映射讲到 Fourier 级数。"
+    },
     {
       "title": "数学分析习题全解",
       "url": "https://math.fudan.edu.cn/anal/34390/list.htm",
@@ -32,6 +69,13 @@
     }
   ],
   "gaodai": [
+    {
+      "title": "丘维声《高等代数》",
+      "url": "https://www.bilibili.com/video/BV1jR4y1M78W/",
+      "source": "丘维声主讲 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "151 段板书录像，可按线性空间、矩阵与二次型等主题跟学。"
+    },
     {
       "title": "复旦大学高等代数学",
       "url": "https://xueyuan.yooc.me/courses/FDDX/FDDXLG1743/20160505/about",
@@ -62,6 +106,13 @@
     }
   ],
   "gaodai_fudao": [
+    {
+      "title": "丘维声《高等代数》",
+      "url": "https://www.bilibili.com/video/BV1jR4y1M78W/",
+      "source": "丘维声主讲 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "151 段板书录像，可按线性空间、矩阵与二次型等主题跟学。"
+    },
     {
       "title": "复旦大学高等代数习题课",
       "url": "https://www.bilibili.com/video/av90771191/",
@@ -95,6 +146,13 @@
   ],
   "choudai": [
     {
+      "title": "抽象代数",
+      "url": "https://www.bilibili.com/video/BV1iQpEe8EoN/",
+      "source": "我真的不懂分析 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "60 段课堂录像，从第一周讲到第十六周。"
+    },
+    {
       "title": "近世代数",
       "url": "https://www.icourse163.org/course/NJU-1462062161",
       "source": "南京大学 · 中国大学 MOOC",
@@ -103,6 +161,13 @@
     }
   ],
   "fubian": [
+    {
+      "title": "刘太顺《复变函数》",
+      "url": "https://www.bilibili.com/video/BV1DL4y157Jr/",
+      "source": "刘太顺主讲 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "70 段录像，从复数的运算讲到解析函数、级数和留数等主题。"
+    },
     {
       "title": "复分析（2025）",
       "url": "https://www.bilibili.com/video/BV13Bw9eeEtP/",
@@ -120,6 +185,13 @@
   ],
   "shibian": [
     {
+      "title": "于树澄《实分析》",
+      "url": "https://www.bilibili.com/video/BV1LRJHz9Eub/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "2025 年春季课程，共 27 段。可配合同页的于树澄讲义使用。"
+    },
+    {
       "title": "实变函数",
       "url": "https://www.icourse163.org/course/CHD-1461562165",
       "source": "长安大学 · 中国大学 MOOC",
@@ -132,9 +204,30 @@
       "source": "于树澄 · 中国科学技术大学",
       "kind": "课程讲义",
       "description": "本科实分析课程的配套讲义。"
+    },
+    {
+      "title": "张祥《实变函数》",
+      "url": "https://www.bilibili.com/video/BV1ut411P7RX/",
+      "source": "上海交通大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "上海交大实变函数课程的 64 段录像。"
+    },
+    {
+      "title": "张祖锦《实变函数与泛函分析》",
+      "url": "https://www.bilibili.com/video/BV18W4y167fY/",
+      "source": "张祖锦 · 哔哩哔哩",
+      "kind": "学期录像",
+      "description": "从 8 月到 12 月的 31 次课程录像，串起实变函数和泛函分析。"
     }
   ],
   "tuopu": [
+    {
+      "title": "王彦英、王向军《拓扑学》",
+      "url": "https://www.bilibili.com/video/av20066472/",
+      "source": "高校精品课程录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "56 段录像，前 28 段是点集拓扑，后 28 段是代数拓扑。"
+    },
     {
       "title": "点集拓扑 · 熊金城版",
       "url": "https://www.bilibili.com/video/BV12dfjY1Ezu/",
@@ -144,6 +237,34 @@
     }
   ],
   "gailv": [
+    {
+      "title": "应坚刚《概率论》教材勘误",
+      "url": "https://faculty.fudan.edu.cn/yingjiangang/zh_CN/zdylm/643983/list/index.htm",
+      "source": "应坚刚 · 复旦大学",
+      "kind": "作者勘误",
+      "description": "本书作者公开的勘误，页面上方列有「概率论勘误」。"
+    },
+    {
+      "title": "何书元《概率论》",
+      "url": "https://www.bilibili.com/video/BV1F4411f7m3/",
+      "source": "北京大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "北大概率论 112 讲，包含大数定律、中心极限定理与随机变量的收敛性。"
+    },
+    {
+      "title": "北京大学《概率论》授课幻灯片",
+      "url": "https://math.pku.edu.cn/teachers/zhangfxi/homepage/slidesProb.htm",
+      "source": "北京大学数学科学学院",
+      "kind": "课程课件",
+      "description": "四章课件，涵盖事件与概率、随机变量、数学期望与特征函数、极限定理。"
+    },
+    {
+      "title": "缪柏其《概率论与数理统计》",
+      "url": "https://www.bilibili.com/video/BV19b41157xW/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "从第 1 讲到第 33 讲，适合串起概率论与数理统计。"
+    },
     {
       "title": "概率论与数理统计（2026）",
       "url": "https://www.bilibili.com/video/BV19LAUz7E4T/",
@@ -161,6 +282,13 @@
   ],
   "fanhan": [
     {
+      "title": "刘聪文《泛函分析》",
+      "url": "https://www.bilibili.com/video/BV1aFWwzeEPN/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "2025 年秋季课程，共 29 段。"
+    },
+    {
       "title": "泛函分析（H）",
       "url": "https://mooc.course.ustc.edu.cn/course/419670000000711.html?articleId=5690&edit=false",
       "source": "黄文 · 中国科学技术大学",
@@ -173,9 +301,30 @@
       "source": "电子科技大学",
       "kind": "课程课件",
       "description": "按章节查看赋范线性空间、算子理论及后续专题。"
+    },
+    {
+      "title": "中国科学院大学《泛函分析》",
+      "url": "https://www.bilibili.com/video/BV1pD4y1i7by/",
+      "source": "中国科学院大学实景课堂 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "34 段课堂录像，覆盖 Hahn–Banach 定理、紧算子与谱理论。"
+    },
+    {
+      "title": "西北大学《泛函分析—算子理论》",
+      "url": "https://www.icourse163.org/course/NWU-1470414184",
+      "source": "孙宜民 · 中国大学 MOOC",
+      "kind": "专题公开课",
+      "description": "集中讲授有界线性算子、一致有界原理、开映射定理、闭图像定理与对偶。"
     }
   ],
   "weifenjihe": [
+    {
+      "title": "中国科学院大学《微分几何》",
+      "url": "https://www.bilibili.com/video/BV1Wa411K7eh/",
+      "source": "中国科学院大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "从第 1 讲至第 32 讲的课堂录像。"
+    },
     {
       "title": "微分几何",
       "url": "https://www.icourse163.org/course/NWPU-1463191166",
@@ -204,6 +353,13 @@
   ],
   "kongzhi": [
     {
+      "title": "卢京潮《自动控制原理》",
+      "url": "https://www.bilibili.com/video/BV1XA411T743/",
+      "source": "西北工业大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "40 节课分成 80 段，含控制系统建模、时域与频域分析及总复习。"
+    },
+    {
       "title": "自动控制原理及案例分析",
       "url": "https://www.icourse163.org/course/SCU-1003503004",
       "source": "四川大学 · 中国大学 MOOC",
@@ -213,6 +369,13 @@
   ],
   "shuwuli": [
     {
+      "title": "周蜀林《偏微分方程》配套讲解",
+      "url": "https://www.bilibili.com/video/BV1B3411V7Ko/",
+      "source": "按周蜀林教材组织 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "26 段，依次讲引言、位势方程、热方程和波动方程，附勘误与习题参考。"
+    },
+    {
       "title": "数学物理方程",
       "url": "https://www.icourse163.org/course/NJTU-1461171171",
       "source": "北京交通大学 · 中国大学 MOOC",
@@ -221,6 +384,13 @@
     }
   ],
   "youhua": [
+    {
+      "title": "优化方法",
+      "url": "https://www.bilibili.com/video/BV15F41147id/",
+      "source": "大连理工大学课程录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "27 段已完结，涵盖无约束优化、KKT 条件、二次规划和 SQP。"
+    },
     {
       "title": "最优化教材配套资料",
       "url": "https://faculty.bicmr.pku.edu.cn/~wenzw/optbook.html",
@@ -237,6 +407,20 @@
     }
   ],
   "xushengzhi": [
+    {
+      "title": "于树澄《实分析》",
+      "url": "https://www.bilibili.com/video/BV1LRJHz9Eub/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "2025 年春季课程，共 27 段。可配合同页的于树澄讲义使用。"
+    },
+    {
+      "title": "刘聪文《泛函分析》",
+      "url": "https://www.bilibili.com/video/BV1aFWwzeEPN/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "2025 年秋季课程，共 29 段。"
+    },
     {
       "title": "实分析讲义",
       "url": "https://faculty.ustc.edu.cn/yushucheng/zh_CN/skxx/995942/content/3765.htm",
@@ -261,6 +445,13 @@
   ],
   "tongji": [
     {
+      "title": "缪柏其《概率论与数理统计》",
+      "url": "https://www.bilibili.com/video/BV19b41157xW/",
+      "source": "中国科学技术大学课堂录像 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "从第 1 讲到第 33 讲，适合串起概率论与数理统计。"
+    },
+    {
       "title": "数理统计",
       "url": "https://www.icourse163.org/course/BIT-1466041162?tid=1470992476",
       "source": "北京理工大学 · 中国大学 MOOC",
@@ -276,6 +467,20 @@
     }
   ],
   "nndl": [
+    {
+      "title": "李宏毅《机器学习》（2021）",
+      "url": "https://www.bilibili.com/video/BV1JA411c7VT/",
+      "source": "Datawhale 授权搬运 · 哔哩哔哩",
+      "kind": "完整录像",
+      "description": "41 段中文主讲录像，从深度学习基础到强化学习、元学习与课程结语。"
+    },
+    {
+      "title": "李沐《动手学深度学习》",
+      "url": "https://courses.d2l.ai/zh-v2/",
+      "source": "李沐 · 动手学深度学习",
+      "kind": "完整录像",
+      "description": "中文版官方课表，从课程介绍到结课总结，按课次提供视频和教材内容。"
+    },
     {
       "title": "神经网络与深度学习",
       "url": "https://nndl.ai/nndl-v2/",
