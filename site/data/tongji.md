@@ -300,6 +300,24 @@ $$ \mathscr{F}=\{f(x,\lambda):\lambda>0\}, $$
 
 数理统计学与数学的其他学科有密切的关系。数理统计学中用到很多近代数学知识，主要的如数学分析与函数论、矩阵代数、组合数学，也用到泛函分析、拓扑学和抽象代数的知识，但与数理统计关系最密切的是概率论。数理统计进行统计推断的第一步是利用概率论提供的种种模型对数据建模。在统计推断中，一旦确定了模型，就必须把数据看成来自具有一定概率模型的总体，概率论中关于这种模型的理论结果，就可用于统计推断的目的。统计推断则致力于通过数据去检验选定的模型与实际数据是否符合，以及确定模型中某些未知的参数。因此在很大程度上可以说：概率论是数理统计学的基础，数理统计学是概率论的一种应用。但是，它们是两个并列的数学分支学科，并无从属关系。
 
+#### 习题（p22）
+
+**习题 1** @22
+
+试举出一个有限总体的例子，并指出其概率分布。
+
+**习题 2** @22
+
+试举出一个无限总体的例子，并指出其概率分布。
+
+**习题 3** @22
+
+一个总体有 $N$ 个元素，其指标分别为 $a_1>a_2>\cdots>a_N$。指定自然数 $M<N$、$n<N$，并设 $m=nM/N$ 为整数。从 $(a_1,\ldots,a_M)$ 中不放回地随机抽出 $m$ 个，从 $(a_{M+1},\ldots,a_N)$ 中不放回地随机抽出 $n-m$ 个。写出所得样本的分布。
+
+**习题 4** @22
+
+物体的重量 $a$ 未知。两架天平的随机误差分别服从 $N(0,\sigma_1^2)$ 和 $N(0,\sigma_2^2)$，两个方差都未知。先用第一架称两次，得 $X_1,X_2$，再用第二架称两次，得 $X_3,X_4$。若 $|X_1-X_2|\le |X_3-X_4|$，用第一架再称 $n-4$ 次，否则用第二架再称 $n-4$ 次，得到 $X_5,\ldots,X_n$。写出 $(X_1,\ldots,X_n)$ 的密度。
+
 ### 1.3 统计量（p17–21）
 
 #### 1.3.1 统计量的定义 @17
@@ -494,6 +512,54 @@ $$ D_n=\sup_{-\infty<x<\infty}\left|F_n(x)-F(x)\right|, $$
 
 $$ P\left(\lim_{n\to\infty}D_n=0\right)=1. $$
 
+#### 习题（p22–23）
+
+**习题 5** @22
+
+设总体 $X$ 服从两点分布 $b(1,p)$，即 $P(X=1)=p$、$P(X=0)=1-p$，其中 $p$ 未知。$\boldsymbol X=(X_1,\ldots,X_5)$ 为从该总体抽取的简单样本。
+
+(1) 写出样本空间 $\mathcal X$ 和 $\boldsymbol X$ 的概率分布。
+
+(2) 判断 $X_1+X_2$、$\min_{1\le i\le5}X_i$、$X_5+2p$、$X_5-E(X_1)$、$(X_5-X_1)^2/D(X_1)$ 哪些是统计量，并说明理由。
+
+(3) 若样本观察值 $(X_1,\ldots,X_n)$ 中有 $m$ 个 $1$、$n-m$ 个 $0$，求此样本的经验分布函数。
+
+**习题 6** @22
+
+设 $a\ne0$ 和 $b$ 为常数，令 $y_i=ax_i+b$，$i=1,\ldots,n$。证明两组数据的样本均值和样本方差满足
+
+$$\bar y=a\bar x+b,\qquad S_y^2=a^2S_x^2.$$
+
+利用适当的变换，求数据 $480,550,500,590,510,560,490,600,580$ 的样本均值和样本方差。
+
+**习题 7** @22
+
+样本容量为 $10$，观察值为 $0.5,0.7,0.2,0.7,0.4,2.5,1.5,-0.2,-0.5,0.1$。绘出经验分布函数的图形。
+
+**习题 8** @22
+
+设 $X_1,\ldots,X_n$ 取自分布函数为 $F(x)$ 的总体，$F_n(x)$ 为其经验分布函数。证明对任意给定的实数 $x$，
+
+$$P\!\left(\lim_{n\to\infty}F_n(x)=F(x)\right)=1,$$
+
+$$P\!\left(\lim_{n\to\infty}F_n(x+0)=F(x+0)\right)=1.$$
+
+**习题 9** @23
+
+从正态总体 $N(50,6^2)$ 抽取容量为 $36$ 的简单样本，求样本均值 $\bar X$ 落在 $50.6$ 和 $51.8$ 之间的概率。
+
+**习题 10** @23
+
+设 $X_1,\ldots,X_{100}$ 取自总体 $X\sim N(\mu,1)$。确定常数 $c$，使任意 $\mu>0$ 下 $P(|\bar X|<c)$ 都不超过 $0.05$。
+
+**习题 11** @23
+
+设 $X_1,\ldots,X_n$ 是取自总体 $X\sim N(\mu,\sigma^2)$ 的简单样本。若要求以 $99.7\%$ 的概率保证 $|\bar X-\mu|<0.1$，在 $\sigma^2=0.5$ 时，样本容量 $n$ 应取多大？
+
+**习题 12** @23
+
+用切比雪夫不等式求均匀硬币需抛掷多少次，才能使样本均值 $\bar X$ 落在 $0.4$ 和 $0.6$ 之间的概率至少为 $0.9$。这里 $X_i=1$ 表示第 $i$ 次出现正面，否则 $X_i=0$，$i=1,\ldots,n$。若改用中心极限定理，需要抛掷多少次？
+
 ## 第2章 抽样分布及若干预备知识
 
 ### 2.1 引言（p24–24）
@@ -564,6 +630,38 @@ $$ \operatorname{Cov}(Y_i,Y_j)=\sigma^2\sum_{k=1}^{n}a_{ik}a_{jk}. $$
 
 此处 $\chi^2_{n-1}$ 表示自由度为 $n-1$ 的卡方分布，它是通过 $n-1$ 个相互独立的标准正态随机变量平方和的分布来定义的（参见定义 2.4.1）。
 
+#### 习题（p64）
+
+**习题 1** @64
+
+设从正态总体 $N(20,9)$ 中分别抽取容量为 10 和 15 的两组独立样本，记这两组样本的样本均值和样本方差分别为 $\bar X,\bar Y$ 和 $S_X^2,S_Y^2$。
+
+(1) 求样本均值差的绝对值大于 $0.3$ 的概率；
+
+(2) 求 $9S_X^2+14S_Y^2$ 大于 164 的概率。
+
+**习题 2** @64
+
+设 $X_1,\ldots,X_n$ 和 $Y_1,\ldots,Y_n$ 分别是从正态总体 $N(\mu,\sigma^2)$ 中抽取的两组简单样本，且二者相互独立。令 $\bar X$ 和 $\bar Y$ 分别为这两组样本的样本均值，试确定样本大小 $n$ 的近似值，使得 $P(|\bar X-\bar Y|>\delta)\approx0.01$。
+
+**习题 3** @64
+
+设 $X_1,\ldots,X_n$ 为从下列总体中抽取的简单样本，利用特征函数求样本均值 $\bar X$ 的分布：
+
+(1) 正态总体 $N(a,\sigma^2)$；
+
+(2) 参数为 $\lambda$ 的 Poisson 总体 $P(\lambda)$；
+
+(3) 参数为 $\lambda$ 的指数分布。
+
+**习题 4** @64
+
+设 $X_1,\ldots,X_n$ 是从两点分布 $b(1,p)$ 中抽取的简单样本，$0<p<1$，$\bar X$ 和 $S_n^2$ 为样本均值和样本方差，其中$$ S_n^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2. $$求 $S_n^2$ 的分布。（提示：$S_n^2=\bar X(1-\bar X)$。）
+
+**习题 5** @64
+
+设 $X_1,X_2$ 为取自正态总体 $X\sim N(0,\sigma^2)$ 的一个样本，证明统计量 $X_1/X_2$ 和 $\sqrt{X_1^2+X_2^2}$ 相互独立。
+
 ### 2.3 次序统计量的分布（p28–32）
 
 本节导出在 $F$ 有密度时单个次序统计量的分布、次序统计量的联合分布和极差的分布。$F$ 有密度的情形 $X_{(1)}<X_{(2)}<\cdots<X_{(n)}$ 几乎处处成立。
@@ -627,6 +725,38 @@ $V$ 的密度为$$ g_V(v)=\int_{-\infty}^{\infty}g_{ij}(v,z)\,dz. $$特别地，
 **命题 ($U(0,1)$ 中差与极差的分布)** @32
 
 在式 (2.3.7) 中令 $F(z)=z$（$0<z<1$）、$F(v+z)=v+z$（$0<v+z<1$），得到 $(V,Z)$ 的联合密度$$ g_{ij}(v,z)= \begin{cases} \dfrac{n!}{(i-1)!(j-i-1)!(n-j)!}z^{i-1}v^{j-i-1}[1-(v+z)]^{n-j}, & 0<z<1,\ 0<v+z<1,\\[6pt] 0, & \text{其他}. \end{cases} \tag{2.3.12} $$此时通过计算积分 $\int_0^{1-v}g_{ij}(v,z)\,dz$ 得 $V=X_{(j)}-X_{(i)}$ 的边缘密度$$ g_{ij}(v)= \begin{cases} \dfrac{n!}{(j-i-1)!(n-j+i)!}v^{j-i-1}(1-v)^{n-j+i}, & 0<v<1,\\ 0, & \text{其他}. \end{cases} \tag{2.3.13} $$特别地，极差 $R=X_{(n)}-X_{(1)}$ 的密度函数 $g_R(r)=g_{1n}(r)$，将式 (2.3.13) 中的 $v$ 换成 $r$、$j$ 和 $i$ 分别用 $n$ 和 $1$ 代替，得$$ g_R(r)= \begin{cases} n(n-1)r^{n-2}(1-r), & 0<r<1,\\ 0, & \text{其他}. \end{cases} \tag{2.3.14} $$
+
+#### 习题（p64–65）
+
+**习题 6** @64
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim F$，$(X_{(1)},X_{(2)},\ldots,X_{(n)})$ 是其次序统计量。已知$$ P(X_{(m)}<x)=\sum_{i=m}^n\binom ni[F(x)]^i[1-F(x)]^{n-i}, $$证明下列恒等式：$$ \sum_{i=m}^n\binom ni p^i(1-p)^{n-i} =m\binom nm\int_0^p t^{m-1}(1-t)^{n-m}\,dt. $$（提示：证明左右两边关于 $p$ 的导数一样，注意 $p=0$ 时两边相等。）
+
+**习题 7** @64
+
+设随机变量 $X$ 的分布函数为 $F(x)$、密度函数为 $f(x)$，$X_1,\ldots,X_n$ i.i.d. $\sim f$。证明$$ \int_{a<x_1<\cdots<x_n<b}f(x_1)\cdots f(x_n)\,dx_1\cdots dx_n =\frac1{n!}[F(b)-F(a)]^n. $$次序统计量 $(X_{(1)},\ldots,X_{(n)})$ 的联合分布由式 (2.3.4) 给出，$X_{(m)}$ 的分布可视为 $(X_{(1)},\ldots,X_{(n)})$ 联合分布的边缘分布。利用这一事实和上述恒等式求出 $X_{(m)}$ 的密度函数。
+
+**习题 8** @65
+
+设 $X_{(1)},\ldots,X_{(n)}$ 为从均匀分布 $U(0,1)$ 中抽取的次序统计量。
+
+(1) 样本容量 $n$ 为多大时，才能使 $P(X_{(n)}\ge0.99)\ge0.95$？
+
+(2) 求极差 $R_n=X_{(n)}-X_{(1)}$ 的密度函数；
+
+(3) 证明统计量 $Z=2n(1-R_n)$ 极限分布为 $\chi_4^2$。
+
+**习题 9** @65
+
+设总体 $X\sim N(0,1)$，令 $F$ 为其分布函数。从这总体中取得一组样本观察值：$$ X_1=0,\ X_2=0.2,\ X_3=0.25,\ X_4=-0.3,\ X_5=-0.1,\ X_6=2,\ X_7=0.15,\ X_8=1,\ X_9=-0.7,\ X_{10}=-1. $$(1) 求上述样本的经验分布函数；
+
+(2) 计算 $E\{F(X_{(6)})\}$、$D\{F(X_{(6)})\}$，$X_{(6)}$ 为容量是 10 的次序统计量；
+
+(3) 计算容量 $n=10$ 的样本中次序统计量 $X_{(6)}$ 的分布函数在 0.2 处的值。
+
+**习题 10** @65
+
+设总体 $X$ 服从威布尔分布，其分布函数为$$ F(x)=\begin{cases} 1-\exp\{-(x/\beta)^\alpha\},&x\ge0,\\ 0,&x<0, \end{cases} $$其中 $\alpha$ 为形状参数，$\beta$ 为刻度参数。$(X_1,\ldots,X_n)$ 为从此总体中抽取的简单样本，试证明 $Y=\min(X_1,\ldots,X_n)$ 仍服从威布尔分布，并指出 $Y$ 的分布的形状参数和刻度参数是什么？
 
 ### 2.4 $\chi^2$ 分布、$t$ 分布和 $F$ 分布（p32–43）
 
@@ -808,6 +938,112 @@ $F$ 分布的密度函数如图 2.4.5 所示。注意 $F$ 分布的自由度 $m$
 
 设 $X_1,X_2,\cdots,X_n$ i.i.d. 服从指数分布 $f(x,\lambda)=\lambda e^{-\lambda x}I_{(0,\infty)}(x)$，则有$$ 2\lambda n\bar X=2\lambda\sum_{i=1}^nX_i\sim\chi_{2n}^2. $$由命题及 $X_1,\cdots,X_n$ 的相互独立性、$\chi^2$ 分布的可加性即可得到。
 
+#### 习题（p65–67）
+
+**习题 11** @65
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，且$$ \bar X=\frac1n\sum_{i=1}^nX_i,\qquad S_n^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2, $$又设 $X_{n+1}\sim N(a,\sigma^2)$ 且与 $X_1,\ldots,X_n$ 独立，试求统计量$$ \frac{X_{n+1}-\bar X}{S_n}\sqrt{\frac{n-1}{n+1}} $$的分布。
+
+**习题 12** @65
+
+设 $X_1,\ldots,X_m$ i.i.d. $\sim N(\mu_1,\sigma^2)$，$Y_1,\ldots,Y_n$ i.i.d. $\sim N(\mu_2,\sigma^2)$，且两组样本相互独立。记 $\bar X$ 和 $\bar Y$ 分别为它们的样本均值，$S_{1m}^2$ 和 $S_{2n}^2$ 定义类似上题中的 $S_n^2$。$\alpha$ 和 $\beta$ 是两个给定的实数，试求$$ T=\frac{\alpha(\bar X-\mu_1)+\beta(\bar Y-\mu_2)} {\sqrt{\dfrac{mS_{1m}^2+nS_{2n}^2}{n+m-2}\left(\dfrac{\alpha^2}{m}+\dfrac{\beta^2}{n}\right)}} $$的分布。
+
+**习题 13** @65
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，$\bar X=n^{-1}\sum_iX_i$，$S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$，记 $\xi=(X_1-\bar X)/S$。试找出 $\xi$ 与 $t$ 分布的联系，因而求出 $\xi$ 的密度。（提示：作正交变换 $Y_1=\sqrt n\bar X$，$Y_2=\sqrt{n/(n-1)}(X_1-\bar X)$，$Y_i=\sum_{j=1}^n c_{ij}X_j$，$i=3,\ldots,n$，利用定理 2.2.3。）
+
+**习题 14*** @65
+
+设 $X_1,\ldots,X_n$ 独立，$X_i\sim N(0,\sigma_i^2)$，$i=1,\ldots,n$，定义$$ \xi=\sum_{i=1}^n\frac{(X_i-Z)^2}{\sigma_i^2},\qquad Z=\frac{\sum_{i=1}^n X_i/\sigma_i^2}{\sum_{i=1}^n1/\sigma_i^2}. $$求 $\xi$ 的分布（提示：作适当的正交变换）。
+
+**习题 15** @66
+
+若 $X$ 服从自由度为 $n$ 的 $\chi^2$ 分布，求证：
+
+(1) $X$ 的特征函数为 $\varphi(t)=(1-2it)^{-n/2}$；
+
+(2) $EX=n$，$D(X)=2n$；
+
+(3) 如果 $X_1,\ldots,X_k$ 相互独立且 $X_i\sim\chi_{n_i}^2$，则 $\sum_{i=1}^kX_i\sim\chi_n^2$，此处 $n=\sum_{i=1}^kn_i$。
+
+**习题 16** @66
+
+设 $X_1,\ldots,X_n$ 是从总体 $X\sim\chi_m^2$ 中抽取的大小为 $n$ 的简单样本，试求样本均值 $\bar X$ 的概率分布。
+
+**习题 17** @66
+
+计算自由度为 $n$ 的 $\chi^2$ 分布的变异系数和峰度。
+
+**习题 18** @66
+
+设 $X\sim\chi_{2n}^2$，$Y$ 服从参数为 $\lambda$ 的 Poisson 分布 $P(\lambda)$，则有 $P(X<2\lambda)=P(Y\ge n)$。
+
+**习题 19** @66
+
+设 $\xi\sim\chi_n^2$，$r$ 为常数，计算 $E(\xi^r)$ 和 $D(\xi^r)$，并指出 $r$ 取哪些值时这些量才存在？又问 $\xi$ 的密度的最大值在哪一点达到？
+
+**习题 20*** @66
+
+设 $X=(X_1,\ldots,X_n)'$ 服从 $n$ 元正态分布，$EX=\mu_{n\times1}$，$\operatorname{Cov}(X)=\Sigma_{n\times n}>0$，则$$ U=(X-\mu)'\Sigma^{-1}(X-\mu) $$服从自由度为 $n$ 的 $\chi^2$ 分布。
+
+**习题 21** @66
+
+若随机变量 $X$ 服从自由度 $n$ 的 $t$ 分布，$n>1$，证明对 $r<n$，$E(X^r)$ 存在且$$ E(X^r)=\begin{cases} \displaystyle n^{r/2}\frac{\Gamma((r+1)/2)\Gamma((n-r)/2)}{\Gamma(n/2)\Gamma(1/2)},&r\text{ 为偶数},\\ 0,&r\text{ 为奇数}. \end{cases} $$
+
+**习题 22** @66
+
+设随机变量 $\xi_n\sim t_n$，计算 $\xi_n$ 的方差 $D(\xi_n)$，并说明 $n$ 取何值时 $D(\xi_n)$ 存在。
+
+**习题 23** @66
+
+证明当 $n\to\infty$ 时，$t_n$ 分布趋于标准正态分布。
+
+**习题 24** @66
+
+设随机变量 $X$ 服从参数为 $\alpha,p$ 的 Gamma 分布 $\Gamma(p,\alpha)$，求证：
+
+(1) $\Gamma(p,\alpha)$ 的特征函数为 $\varphi(t)=(\alpha/(\alpha-it))^p$；
+
+(2) $E(X)=p/\alpha$，$D(X)=p/\alpha^2$；
+
+(3) 如果 $X_i\sim\Gamma(p_i,\alpha)$，$i=1,2,\ldots,k$，且 $X_1,\ldots,X_k$ 相互独立，记 $p=\sum_{i=1}^kp_i$，则 $\sum_{i=1}^kX_i\sim\Gamma(p,\alpha)$；
+
+(4) 若取 $\alpha=1/2$、$p=n/2$，则 $\Gamma(n/2,1/2)$ 是 $\chi_n^2$ 分布。
+
+**习题 25*** @66
+
+设 $Y$ 服从参数为 $\lambda$ 的 Poisson 分布 $P(\lambda)$，当给定 $Y=k$ 时，$X$ 的条件分布为 $\chi_{n+2k}^2$，则 $X$ 服从自由度为 $n$、非中心参数为 $\sqrt{2\lambda}$ 的非中心 $\chi^2$ 分布。
+
+**习题 26** @66
+
+某电子元件寿命服从指数分布，其密度函数为$$ f(x)=\begin{cases} \lambda^{-1}e^{-x/\lambda},&0<x<\infty,\\ 0,&x\le0. \end{cases} $$从这批产品中抽取 $n$ 个作寿命试验，规定到第 $r$ 个（$0<r\le n$）电子元件失效时就停止试验。这样获得前 $r$ 个次序统计量 $X_{(1)}\le X_{(2)}\le\cdots\le X_{(r)}$ 和 $n$ 个电子元件总试验时间$$ T=\sum_{i=1}^rX_{(i)}+(n-r)X_{(r)}. $$证明 $2T/\lambda$ 服从自由度为 $2r$ 的 $\chi^2$ 分布，即 $2T/\lambda\sim\chi_{2r}^2$。
+
+**习题 27** @67
+
+设总体 $X$ 服从双指数分布，其分布函数为$$ F(x)=\begin{cases} 1-\exp\{-(x-\mu)/\sigma\},&x>\mu,\\ 0,&x\le\mu, \end{cases} $$其中 $-\infty<\mu<+\infty$，$0<\sigma<+\infty$。$X_{(1)}\le\cdots\le X_{(n)}$ 是样本 $X_1,\ldots,X_n$ 的次序统计量，试证明$$ \frac{2(n-i+1)}{\sigma}(X_{(i)}-X_{(i-1)}) $$服从自由度为 2 的 $\chi^2$ 分布（$i=2,\ldots,n$）。
+
+**校注**（第 67 页）：原书称“双指数分布”，题中给出的分布函数对应带位置参数的指数分布，与第 52 题的模型同型。
+
+**习题 28** @67
+
+设 $X_1\sim\Gamma(\alpha_1,\lambda)$、$X_2\sim\Gamma(\alpha_2,\lambda)$，且 $X_1$ 与 $X_2$ 独立，则 $Y_1=X_1+X_2$ 与 $Y_2=X_1/(X_1+X_2)$ 亦独立，且 $Y_1\sim\Gamma(\alpha_1+\alpha_2,\lambda)$、$Y_2\sim\operatorname{Be}(\alpha_1,\alpha_2)$。
+
+**习题 29** @67
+
+证明定理 2.4.2。
+
+**习题 30** @67
+
+证明定理 2.4.3。
+
+**习题 31** @67
+
+设随机变量 $\xi\sim F_{m,n}$，求 $E(\xi)$ 和 $D(\xi)$，并指出 $m,n$ 取什么值时这些量才存在？
+
+**习题 32** @67
+
+若 $X\sim F_{m,n}$，记 $A=F_{m,n}(1-\alpha)$（即 $\int_0^A f_{m,n}(x)\,dx=\alpha$），证明$$ F_{m,n}(1-\alpha)=\frac1{F_{n,m}(\alpha)}. $$
+
 ### 2.5 统计量的极限分布（p43–45）
 
 #### 2.5.1 定义 @43
@@ -849,6 +1085,28 @@ $F$ 分布的密度函数如图 2.4.5 所示。注意 $F$ 分布的自由度 $m$
 **例 2.5.3 (样本中位数的极限分布)** @45
 
 本例原书标星号，属选读内容。设总体 $X$ 有密度 $f$，$X_1,\cdots,X_n$ i.i.d. $\sim X$。令总体 $X$ 的中位数为 $\xi_{1/2}$，即 $\xi_{1/2}$ 满足 $\int_{-\infty}^{\xi_{1/2}}f(x)\,dx=1/2$，且假定 $f$ 在 $\xi_{1/2}$ 点连续非 $0$（由此可知 $\xi_{1/2}$ 为 $f$ 唯一的中位数）。设 $m_{1/2}$ 为样本中位数，则当 $n\to\infty$ 时有$$ 2\sqrt nf(\xi_{1/2})(m_{1/2}-\xi_{1/2})\xrightarrow{\mathscr{L}}N(0,1), \tag{2.5.3} $$此处样本中位数 $m_{1/2}$ 的定义由式 (1.3.1) 给出。此例表明当 $n$ 充分大时，样本中位数 $m_{1/2}$ 的分布可用 $N\left(\xi_{1/2},1/[4nf^2(\xi_{1/2})]\right)$ 来近似。
+
+#### 习题（p67）
+
+**习题 33** @67
+
+设总体 $X$ 的 $2k$ 阶原点矩 $\alpha_{2k}=E(X^{2k})<\infty$，证明样本的 $k$ 阶原点矩 $A_k=n^{-1}\sum_{i=1}^nX_i^k$ 的渐近分布为$$ N\!\left(\alpha_k,\frac{\alpha_{2k}-\alpha_k^2}{n}\right) $$（即证明 $\sqrt n(A_k-\alpha_k)/\sqrt{\alpha_{2k}-\alpha_k^2}\xrightarrow{\mathcal D}N(0,1)$）。
+
+**习题 34** @67
+
+设 $\xi_n\sim\chi_n^2$，证明当 $n\to\infty$ 时$$ \frac{\xi_n-n}{\sqrt{2n}}\xrightarrow{\mathcal D}N(0,1). $$利用这一事实给出 $\chi_n^2$ 的 $p$ 分位点与 $N(0,1)$ 的 $p$ 分位点之间的一个近似关系。
+
+**习题 35** @67
+
+设 $X_1,\ldots,X_n$ 为来自均匀分布总体 $U(0,\theta)$ 的简单样本，根据中心极限定理，求样本均值 $\bar X$ 的渐近分布。
+
+**习题 36** @67
+
+若 $X_1,\ldots,X_n$ 为取自 Poisson 总体 $P(\lambda)$ 的样本，试证$$ \frac{\bar X-\lambda}{\sqrt{\bar X/n}} $$的极限分布为 $N(0,1)$。
+
+**习题 37** @67
+
+设 $X_1,\ldots,X_m$ 和 $Y_1,\ldots,Y_n$ 分别为取自正态总体 $N(\mu,\sigma_1^2)$ 和 $N(\mu,\sigma_2^2)$ 的样本，试证明当 $m,n$ 都趋于无穷时，统计量$$ \frac{\bar X-\bar Y}{\sqrt{S_X^2/m+S_Y^2/n}} \xrightarrow{\mathcal D}N(0,1), $$其中 $S_X^2$ 和 $S_Y^2$ 分别为两组样本的样本方差。
 
 ### 2.6 指数族（p45–50）
 
@@ -909,6 +1167,24 @@ Poisson 分布族 $\{P(\theta):\theta>0\}$ 是指数族。
 **定理 2.6.2 (积分号下求导)** @49
 
 设指数族的自然形式中，自然参数空间有内点，其内点集为 $\Theta_0$。设 $g(x)$ 为任一实函数，使得积分$$ G(\theta)=\int_{\mathscr{X}}g(x)\exp\left\{\sum_{j=1}^k\theta_jT_j(x)\right\}h(x)\,dx $$在 $\Theta_0$ 内存在有限，则 $G(\theta)$ 的任意阶偏导数在 $\Theta_0$ 内存在且可在积分号下求得，即$$ \frac{\partial^mG(\theta)}{\partial\theta_1^{m_1}\cdots\partial\theta_k^{m_k}}=\int_{\mathscr{X}}\frac{\partial^m}{\partial\theta_1^{m_1}\cdots\partial\theta_k^{m_k}}\left[g(x)\exp\left\{\sum_{j=1}^k\theta_jT_j(x)\right\}h(x)\right]dx, $$其中 $\sum\limits_{j=1}^km_j=m$，即对 $G(\theta)$ 关于 $\theta$ 的任意阶偏导数可在积分下求得。此定理一般的叙述及其证明见文献 [1] 第 21 页定理 1.2.1。
+
+#### 习题（p67）
+
+**习题 38** @67
+
+分别举出一个单参数指数族和多参数指数族的例子。
+
+**习题 39** @67
+
+将负二项分布和指数分布写成指数族的标准形式，并求出其自然参数空间。
+
+**习题 40** @67
+
+设指数族的自然形式为$$ f(x,\theta)=C(\theta)\exp\!\left\{\sum_{j=1}^k\theta_jT_j(x)\right\}h(x), $$证明$$ E_\theta(T_j(X))=-\frac{\partial\log C(\theta)}{\partial\theta_j} =-\frac1{C(\theta)}\frac{\partial C(\theta)}{\partial\theta_j}, $$$$ \operatorname{Cov}_\theta(T_j(X),T_s(X)) =-\frac{\partial^2\log C(\theta)}{\partial\theta_j\partial\theta_s}. $$
+
+**习题 41** @67
+
+证明指数族的自然参数空间为凸集。
 
 ### 2.7 充分统计量（p50–58）
 
@@ -995,6 +1271,32 @@ Poisson 分布族 $\{P(\theta):\theta>0\}$ 是指数族。
 **命题 (完全统计量必是极小充分的)** @58
 
 常用的出现在前面例子中的充分统计量都是极小的，它们常可用因子分解定理求出。可以证明：一个完全统计量（统计量完全性的概念见 2.8 节）必是极小充分的，反之不必对（见文献 [17]）。
+
+#### 习题（p68）
+
+**习题 42** @68
+
+设 $X=(X_1,\ldots,X_n)$ 是从 Poisson 分布 $P(\lambda)$ 中抽取的简单样本，从定义出发证明$$ T(X)=\sum_{i=1}^nX_i $$为充分统计量，再用因子分解定理证明之。
+
+**习题 43** @68
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim$ 几何分布。试用两种方法证明 $T(X)=\sum_{i=1}^nX_i$ 是充分统计量：
+
+(1) 从定义出发；
+
+(2) 用因子分解定理。
+
+**习题 44** @68
+
+设 $T=T(X)$ 是充分统计量，且 $S(X)=G(T(X))$，其中函数 $S=G(T)$ 是一一对应的（即 $T_1\ne T_2\Rightarrow G(T_1)\ne G(T_2)$），则 $S$ 也是充分统计量。
+
+**习题 45** @68
+
+设 $X_1,\ldots,X_n$ i.i.d. 服从指数分布 $f(x,\lambda)=\lambda e^{-\lambda x}I_{[x>0]}$，用因子分解定理证明 $\bar X$ 是充分统计量。
+
+**习题 46** @68
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(\theta,\theta^2)$，$\theta>0$，问 $\bar X$ 是否为充分统计量？
 
 ### 2.8 完全统计量（p58–63）
 
@@ -1110,6 +1412,50 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 
 独立，此处 $\lambda_1,\cdots,\lambda_n$ 为任意实数。
 
+#### 习题（p68）
+
+**习题 47** @68
+
+设 $X_1,\ldots,X_m$ i.i.d. $\sim N(a,\sigma^2)$，$Y_1,\ldots,Y_n$ i.i.d. $\sim N(b,\sigma^2)$，且两组样本独立。记 $\bar X=m^{-1}\sum_{i=1}^mX_i$、$\bar Y=n^{-1}\sum_{j=1}^nY_j$，且$$ S^2=\frac1{n+m-2}\left[\sum_{i=1}^m(X_i-\bar X)^2+\sum_{j=1}^n(Y_j-\bar Y)^2\right]. $$证明 $(\bar X,\bar Y,S^2)$ 为充分完全统计量。
+
+**习题 48** @68
+
+设 $X_1,\ldots,X_n$ 是从下列总体中抽取的样本，其密度函数为$$ f(x,\theta)=\frac1{2\theta}\exp\left\{-\frac{|x|}{\theta}\right\}, \qquad -\infty<x<+\infty,\quad\theta>0. $$证明 $T=\sum_{i=1}^n|X_i|$ 是 $\theta$ 的充分完全统计量。
+
+**习题 49** @68
+
+设 $X_1,\ldots,X_n$ 为取自下列指数分布总体的简单样本，$$ f(x,\theta)=\exp\{-(x-\theta)\},\qquad x>\theta, $$其中 $-\infty<\theta<+\infty$ 为位置参数。证明 $T(X)=X_{(1)}$ 为充分完全统计量。
+
+**习题 50** @68
+
+设 $X=(X_1,\ldots,X_n)$ 为从均匀分布 $U(-\theta/2,\theta/2)$、$0<\theta<\infty$ 中抽取的简单样本，证明 $(X_{(1)},X_{(n)})$ 为充分统计量，但不是完全统计量。
+
+**习题 51** @68
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim U(\theta,2\theta)$，$\theta>0$，证明 $(X_{(1)},X_{(n)})$ 是充分统计量，但不是完全统计量。
+
+**习题 52** @68
+
+设 $X_1,\ldots,X_n$ i.i.d. 服从两参数的指数分布，其密度函数为$$ f(x;\lambda,\mu)=\lambda^{-1}\exp\left\{-\frac{x-\mu}{\lambda}\right\}I_{[x>\mu]}, $$其中 $-\infty<\mu<+\infty$、$0<\lambda<+\infty$。设 $X_{(1)}\le\cdots\le X_{(n)}$ 是样本的次序统计量，证明：
+
+(1) $\left(X_{(1)},\sum_{i=1}^nX_{(i)}\right)$ 是 $(\lambda,\mu)$ 的充分统计量；
+
+（*）(2) $X_{(1)}$ 与 $\sum_{i=1}^n(X_i-X_{(1)})$ 独立。
+
+### 第2章 习题（p69）
+
+**习题 53** @69
+
+设 $X_1,\ldots,X_n$ 为来自 $N(a,\sigma^2)$ 的 i.i.d. 样本，证明 $\bar X$ 和 $X_{(n)}-X_{(1)}$ 独立。
+
+**习题 54** @69
+
+设 $X=(X_1,\ldots,X_n)$ 是从 $N(a,\sigma_1^2)$ 中抽取的简单样本，$Y=(Y_1,\ldots,Y_n)$ 是从 $N(b,\sigma_2^2)$ 中抽取的简单样本，且样本 $X_1,\ldots,X_n;Y_1,\ldots,Y_n$ 相互独立。证明 $T(X,Y)=(\bar X,\bar Y,Q_1^2,Q_2^2)$ 与$$ r(X,Y)=\frac{\sum_{i=1}^n(X_i-\bar X)(Y_i-\bar Y)}{\sqrt{Q_1^2Q_2^2}} $$独立，其中$$ \bar X=\frac1n\sum_{i=1}^nX_i,\quad \bar Y=\frac1n\sum_{i=1}^nY_i,\quad Q_1^2=\sum_{i=1}^n(X_i-\bar X)^2,\quad Q_2^2=\sum_{i=1}^n(Y_i-\bar Y)^2. $$
+
+**习题 55*** @69
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，$\bar X$ 为样本均值，$\xi=f(x_1,\ldots,x_n)$ 满足条件$$ f(x_1+c,\ldots,x_n+c)=f(x_1,\ldots,x_n) $$对任意常数 $c$ 成立。证明 $\xi$ 与 $\bar X$ 独立。（提示：方法一，用 Basu 定理；方法二，作类似定理 2.2.3 的正交变换，将 $\xi$ 表示为 $Y_1,\ldots,Y_n$ 的函数，证明此函数只依赖于 $Y_2,\ldots,Y_n$，而 $\bar X$ 只依赖于 $Y_1$，且 $Y_1,\ldots,Y_n$ 相互独立。）
+
 ## 第3章 点估计
 
 ### 3.1 引言（p70–74）
@@ -1179,6 +1525,34 @@ $$ \sum_{i=1}^{n}\lambda_iX_i^2\Big/\sum_{i=1}^{n}X_i^2 $$
 **例 3.1.2** @74
 
 设 $\boldsymbol X=(X_1,\ldots,X_n)$ 为从均匀分布 $U(0,\theta)$ 中抽取的简单样本，$\theta$ 为未知参数。试证$$ T(\boldsymbol X)=\left(\prod_{i=1}^n X_i\right)^{1/n} $$是 $g(\theta)=\theta e^{-1}$ 的强相合估计。
+
+#### 习题（p121）
+
+**习题 1** @121
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，样本方差 $S^2=\sum_{i=1}^n(X_i-\bar X)^2/(n-1)$ 是 $\sigma^2$ 的无偏估计，证明 $S^2$ 是 $\sigma^2$ 的强相合估计和均方相合估计。
+
+**习题 2** @121
+
+证明 $\hat\theta_n$ 是 $\theta$ 的均方相合估计的充要条件为：$\hat\theta_n$ 是渐近无偏的且 $\lim_{n\to\infty}D_\theta(\hat\theta_n)=0$，对任何 $\theta\in\Theta$。
+
+**习题 3** @121
+
+设 $X=(X_1,\ldots,X_n)$ 是从某总体中抽取的简单样本，满足 $E(X_1)=\mu<\infty$、$E(X_1^2)<\infty$，证明$$ T(X)=\frac{2\sum_{i=1}^niX_i}{n(n+1)} $$是 $\mu$ 的弱相合估计。
+
+**习题 4** @121
+
+设 $X_n\xrightarrow{\mathrm{a.s.}}X$，$g(x)$ 为 $x$ 的连续函数，则 $g(X_n)\xrightarrow{\mathrm{a.s.}}g(X)$。
+
+**习题 5** @121
+
+设总体 $X$ 服从均匀分布 $U(0,2\theta)$，令 $X_1,\ldots,X_n$ 为从总体 $X$ 中抽取的简单样本。
+
+(1) 证明 $\hat\theta_1=\bar X$ 和 $\hat\theta_2=(n+1)X_{(n)}/(2n)$ 为 $\theta$ 的无偏估计。
+
+(2) 证明 $\hat\theta_1$ 为 $\theta$ 的强相合估计，$\hat\theta_2^*=X_{(n)}/2$ 为 $\theta$ 的弱相合估计。
+
+(3) 求 $\hat\theta_1$ 和 $\hat\theta_2$ 的方差，问哪一个更有效？
 
 ### 3.2 矩估计（p75–84）
 
@@ -1317,6 +1691,32 @@ $m_{n\nu}$（$\nu\ge2$）是 $\mu_\nu$ 的渐近无偏估计，例如$$ \lim_{n\
 **例 3.2.10** @84
 
 继续考虑例 3.2.5。被估计的量 $g(\theta)$ 为偏度 $\beta_1$、峰度 $\beta_2$ 和变异系数 $\nu$，其矩估计量由例 3.2.5 可知为$$ \hat\beta_1=\frac{m_{n3}}{m_{n2}^{3/2}},\qquad \hat\beta_2=\frac{m_{n4}}{m_{n2}^2}-3,\qquad \hat\nu=\frac{\sqrt{m_{n2}}}{\bar X}. $$讨论它们的渐近正态性。按定理 3.2.3，$$ \sqrt n(\hat\beta_1-\beta_1)\xrightarrow{\mathscr L}N(0,6),\quad \sqrt n(\hat\beta_2-\beta_2)\xrightarrow{\mathscr L}N(0,24),\quad \sqrt n(\hat\nu-\nu)\xrightarrow{\mathscr L}N\!\left(0,\frac{\nu^2}{2}+\nu^4\right). $$
+
+#### 习题（p121）
+
+**习题 6** @121
+
+设总体 $X$ 服从二项分布 $b(k,p)$，$k$ 是正整数，$0<p<1$，二者都是未知参数。$X_1,\ldots,X_n$ 为从中抽取的简单样本，求 $k$ 和 $p$ 的矩估计。
+
+**习题 7** @121
+
+设 $X_1,\ldots,X_n$ 为抽自对数级数分布$$ P(X=k)=-\frac1{\ln(1-p)}\frac{p^k}{k},\qquad 0<p<1,\quad k=1,2,\ldots $$的随机样本，求参数 $p$ 的矩估计量。
+
+**习题 8** @121
+
+设样本 $X_1,\ldots,X_n$ 抽自正态分布 $N(0,\sigma^2)$，求 $\sigma$ 的矩估计量：
+
+(1) 利用 $E|X_1|=\sqrt{2/\pi}\,\sigma$；
+
+(2) 利用 $\sigma=\sqrt{D(X_1)}$。
+
+**习题 9** @121
+
+设 $X_1,\ldots,X_n$ 是来自正态总体 $N(a,\sigma^2)$ 的简单样本，求 $P(X>1)$ 的矩估计量。
+
+**习题 10** @121
+
+设 $X_1,\ldots,X_n$ i.i.d. 服从伽马分布 $\Gamma(r,\lambda)$，其中 $r$ 已知，求 $\lambda$ 的矩估计量，并讨论它的无偏性。
 
 ### 3.3 极大似然估计（p84–96）
 
@@ -1512,6 +1912,68 @@ $$ \sqrt n(\hat\theta^*-\theta)\xrightarrow{\mathcal{L}}N\left(0,\frac{1}{I(\the
 
 设 $X_1,\cdots,X_n$ 是取自正态总体 $N(\mu,\sigma^2)$ 的样本。试证 $\mu$ 和 $\sigma^2$ 的极大似然估计分别具有渐近正态性。
 
+#### 习题（p122–123）
+
+**习题 14** @122
+
+设随机变量 $X$ 的密度函数为$$ f(x,\theta)=\begin{cases}\dfrac{x}{\theta^2}\exp\{-x^2/(2\theta^2)\},&x>0,\\0,&x\le0,\end{cases}\qquad \theta>0. $$设 $X_1,\ldots,X_n$ 为从总体 $X$ 中抽取的随机样本，求 $\theta$ 的 MLE。
+
+**习题 15** @122
+
+设 $X_1,\ldots,X_n$ 是来自双参数指数分布$$ f(x,\mu,\sigma)=\frac1\sigma\exp\left\{-\frac{x-\mu}{\sigma}\right\},\qquad x\ge\mu, $$的简单随机样本，其中 $-\infty<\mu<+\infty$、$\sigma>0$。记 $\theta=(\mu,\sigma)$，求 $\mu$、$\sigma$ 和 $P_\theta(X_1\ge t)$（$t>\mu$）的矩估计和极大似然估计。
+
+**习题 16** @122
+
+设总体 $X$ 服从 Weibull 分布，密度函数为$$ f(x,\lambda)=\begin{cases}\lambda\alpha x^{\alpha-1}e^{-\lambda x^\alpha},&x>0,\\0,&\text{其他},\end{cases}\qquad \lambda>0,\ \alpha>0. $$设 $X_1,\ldots,X_n$ 为此总体中抽取的简单样本。若 $\alpha$ 已知，求 $\lambda$ 的 MLE。
+
+**习题 17** @122
+
+设 $X_1,\ldots,X_n$ 为从总体 $X$ 中抽取的随机样本，$X$ 服从均匀分布 $U(\theta-1/2,\theta+1/2)$，求 $\theta$ 的 MLE。
+
+**习题 18** @122
+
+设 $X_1,\ldots,X_n$ 是来自均匀分布 $U(0,\theta)$ 的简单随机样本，其中 $0<\theta<+\infty$，求 $\theta$ 的 MLE。它是 $\theta$ 的无偏估计吗？如果不是，试对它略作修改，得到 $\theta$ 的一个无偏估计。
+
+**习题 19** @122
+
+设 $X_1,\ldots,X_m$ 和 $Y_1,\ldots,Y_n$ 分别来自总体 $N(\mu_1,\sigma^2)$ 和 $N(\mu_2,\sigma^2)$ 的两组独立样本，求 $\mu_1,\mu_2$ 和 $\sigma^2$ 的 MLE。
+
+**习题 20** @122
+
+为了估计湖中有多少条鱼，从中捞出 1000 条，标上记号后放回湖中，然后再捞出 150 条鱼，发现其中有 10 条鱼有记号。问湖中有多少条鱼，才能使 150 条鱼中出现 10 条带记号的鱼的概率最大？
+
+**习题 21** @123
+
+一个罐子中装着黑白两种球，含有放回地抽取一个大小为 $n$ 的样本，其中有 $k$ 个白球，求罐中黑白球之比的极大似然估计。
+
+**习题 22** @123
+
+设 $X_1,\ldots,X_n$ 为抽自下列指数分布的简单样本：$$ f(x,\theta)=\begin{cases}e^{-(x-\mu)},&x>\mu,\\0,&\text{其他},\end{cases} \qquad -\infty<\mu<+\infty. $$(1) 试求 $\mu$ 的极大似然估计 $\hat\mu^*$。$\hat\mu^*$ 是 $\mu$ 的无偏估计吗？如果不是，试对它作修改，以得到 $\mu$ 的无偏估计 $\hat\mu^{**}$；
+
+(2) 试求 $\mu$ 的矩估计 $\hat\mu$，并证明它是 $\mu$ 的无偏估计；
+
+(3) 试问 $\hat\mu^{**}$ 和 $\hat\mu$ 哪一个有效？
+
+**习题 23** @123
+
+设 $X_1,\ldots,X_n$ i.i.d. 服从均匀分布 $U(0,\theta)$，求 $\theta$ 的 MLE $\hat\theta_n$，证明 $\hat\theta_n$ 是 $\theta$ 的强相合估计和 $r$（$r>0$）阶矩相合估计。（提示：证明强相合估计要用到 Borel–Cantelli 引理：证明对任给 $\varepsilon>0$，有 $\sum_{n=1}^\infty P(|\hat\theta_n-\theta|\ge\varepsilon)<\infty$。）
+
+**习题 24** @123
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(\theta,\sigma^2)$，$\sigma>0$，试求 $\sigma^2$ 的 MLE $\hat\sigma^2$，并证明 $\hat\sigma$ 为 $\sigma$ 的弱相合估计。
+
+**习题 25** @123
+
+设总体 $X$ 为下列 0-1 分布族：$$ P_\theta(X=1)=1-P_\theta(X=0)=\begin{cases}\theta,&\theta\text{ 为有理数},\\1-\theta,&\theta\text{ 为无理数}. \end{cases} $$设 $X_1,\ldots,X_n$ 为从总体 $X$ 中抽取的简单样本，证明 $\theta$ 的 MLE 不是相合估计。
+
+**习题 26*** @123
+
+设 $X_1,\ldots,X_n$ 是来自伽马分布 $\Gamma(\alpha,\lambda)$ 的简单样本，试证明：
+
+(1) 当 $\lambda=1$ 时，记 $\alpha$ 的 MLE 为 $\hat\alpha$，则$$ \sqrt n(\hat\alpha-\alpha)\xrightarrow{\mathcal D} N\!\left(0,\left[E\left(\frac{\partial\log g(x,\alpha)}{\partial\alpha}\right)^2\right]^{-1}\right), $$此处 $g(x,\alpha)$ 是参数分别为 $\alpha,\lambda=1$ 的伽马分布的密度函数；
+
+(2) 当 $\alpha$ 已知时，$\lambda$ 的 MLE $\hat\lambda$ 近似服从 $N(\lambda,\lambda^2/(n\alpha))$，即 $\sqrt n(\hat\lambda-\lambda)\xrightarrow{\mathcal D}N(0,\lambda^2/\alpha)$。
+
 ### 3.4 一致最小方差无偏估计（p96–108）
 
 本节原书标星号，属选读内容。
@@ -1649,6 +2111,96 @@ $$ \sqrt n(\hat\theta^*-\theta)\xrightarrow{\mathcal{L}}N\left(0,\frac{1}{I(\the
 用 Lehmann-Scheffé 定理求例 3.4.5 中均匀分布 $U(0,\theta)$ 中参数 $\theta$ 的 UMVUE。
 
 所求 UMVUE 为 $h(T)=(n+1)T/n$，其中 $T=X_{(n)}$。
+
+#### 习题（p123–125）
+
+**习题 27** @123
+
+考虑均匀分布族 $\{U(0,\theta):\theta>0\}$，则不管样本容量 $n$ 有多大，$g(\theta)=1/\theta$ 不是可估参数。试以 $n=1$ 为例，证明这个结论。
+
+**校注**（第 123 页）：原书称“不管样本容量 $n$ 有多大”。该断言在 $n\ge 2$ 时不成立。本题所要求证明的 $n=1$ 情形仍按原题保留。
+
+**习题 28** @123
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(\theta,1)$，证明 $g(\theta)=|\theta|$ 没有无偏估计，即 $g(\theta)$ 不是可估参数。（提示：利用 $g(\theta)$ 在 $\theta=0$ 处不可导。）
+
+**习题 29** @123
+
+试证明定理 3.4.1 逆成立：若 $\hat g$ 为 $g(\theta)$ 的 UMVUE，$D_\theta(\hat g)<\infty$ 对任何 $\theta\in\Theta$，则当 $E_\theta(\hat h)=0$ 且 $D_\theta(\hat h)<\infty$ 对一切 $\theta\in\Theta$ 成立时，必有 $\operatorname{Cov}_\theta(\hat g,\hat h)=0$ 对一切 $\theta\in\Theta$。（提示：用反证法。若存在 $\theta_0$ 使 $\operatorname{Cov}_{\theta_0}(\hat g,\hat h)\ne0$，则存在常数 $\delta$，$|\delta|$ 充分小，使 $D_{\theta_0}(\hat g+\delta\hat h)<D_{\theta_0}(\hat g)$，因为 $\hat g+\delta\hat h$ 仍为无偏估计，得到矛盾。）
+
+**习题 30** @123
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，用零无偏估计法证明$$ S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2 $$为 $\sigma^2$ 的 UMVUE。
+
+**习题 31** @124
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(0,\sigma^2)$，$\sigma^2>0$ 为未知参数，试求：
+
+(1) $\sigma^2$ 的充分完全统计量；
+
+(2) $\sigma$ 和 $3\sigma^4$ 的 UMVUE。
+
+**习题 32** @124
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(\mu,\sigma^2)$，$-\infty<\mu<+\infty$、$\sigma^2>0$ 都是未知参数，试求参数函数：
+
+(1) $3\mu+4\sigma^2$；
+
+(2) $\mu^2/(4\sigma^2)$
+
+的 UMVUE。
+
+**习题 33** @124
+
+设 $X_1,\ldots,X_n$ i.i.d. 服从两点分布 $b(1,p)$，$0<p<1$ 是未知参数，试求：
+
+(1) $p^s$ 的 UMVUE；
+
+(2) $p^s+(1-p)^{n-s}$ 的 UMVUE（$0<s<n$ 为整数）。
+
+**习题 34** @124
+
+设 $X_1,\ldots,X_m$ i.i.d. $\sim N(a,\sigma^2)$，$Y_1,\ldots,Y_n$ i.i.d. $\sim N(a,2\sigma^2)$，且两组样本独立，求 $a$ 和 $\sigma^2$ 的 UMVUE。
+
+**习题 35** @124
+
+设 $X_1,\ldots,X_n$ i.i.d. 服从几何分布$$ P(X_1=i)=\theta(1-\theta)^{i-1},\qquad i=1,2,\ldots,\quad0<\theta<1. $$(1) 试证明 $T=\sum_{i=1}^nX_i$ 是 $\theta$ 的充分完全统计量，且服从负二项分布$$ P_\theta(T=t)=\binom{t-1}{n-1}\theta^n(1-\theta)^{t-n}, \qquad t=n,n+1,n+2,\ldots; $$
+
+(2) 计算 $E_\theta T$，并由此求 $\theta^{-1}$ 的 UMVUE；
+
+(3) 试证明$$ \psi(X_1)=\begin{cases}1,&X_1=1,\\0,&X_1=2,3,\ldots\end{cases} $$是 $\theta$ 的无偏估计，计算 $E_\theta(\psi(X_1)\mid T=t)$，并由此求得 $\theta$ 的 UMVUE。
+
+**习题 36** @124
+
+设有分布族 $\{\theta e^{-\theta x}I_{(0,\infty)}(x),\theta>0\}$，$X_1,\ldots,X_n$ 为从中抽取的简单样本，求 $e^{-\theta\tau}$ 的 UMVUE（注意：$e^{-\theta\tau}=P_\theta(X_1>\tau)$，此处 $\tau>0$ 为给定的数）。
+
+**习题 37*** @124
+
+设 $X_1,\ldots,X_n$ 是来自均匀分布总体 $U(\theta_1,\theta_2)$ 的简单随机样本。
+
+(1) 求 $\theta_1$ 和 $\theta_2$ 的 MLE $\hat\theta_1$ 和 $\hat\theta_2$；
+
+(2) $\hat\theta_1$ 和 $\hat\theta_2$ 分别是 $\theta_1$ 和 $\theta_2$ 的无偏估计吗？如果不是，请加以修正，以获得 $\theta_1$ 和 $\theta_2$ 的无偏估计（提示：确定 $a$ 和 $b$，使得 $a\hat\theta_1+b\hat\theta_2$ 是 $\theta_1$（或 $\theta_2$）的无偏估计）；
+
+(3) 若 $\hat\theta_1$ 和 $\hat\theta_2$ 为充分完全统计量，由 (2) 得到的无偏估计是否分别为 $\theta_1$ 和 $\theta_2$ 的 UMVUE？
+
+(4) 试分别求出中点 $(\theta_1+\theta_2)/2$ 和变程 $\theta_2-\theta_1$ 的 UMVUE。
+
+**习题 46** @125
+
+设 $X_1,X_2,X_3$ i.i.d. 服从均匀分布 $U(0,\theta)$，试证 $\frac43\max_{1\le i\le3}X_i$ 及 $4\min_{1\le i\le3}X_i$ 都是 $\theta$ 的无偏估计量，哪个更有效？
+
+**习题 47** @125
+
+设 $\hat\theta_1$ 及 $\hat\theta_2$ 是参数 $\theta$ 的两个独立无偏估计量，且 $\hat\theta_1$ 的方差是 $\hat\theta_2$ 的方差的 2 倍，试确定常数 $c_1$ 及 $c_2$，使得 $c_1\hat\theta_1+c_2\hat\theta_2$ 为参数 $\theta$ 的无偏估计量并且在所有这样的线性估计中方差最小。
+
+**习题 48** @125
+
+设总体 $X$ 的数学期望为 $a$，$\hat a_1$ 及 $\hat a_2$ 分别为 $a$ 的两个无偏估计量，它们的方差分别为 $\sigma_1^2$ 和 $\sigma_2^2$，相关系数为 $\rho$，试确定常数 $c_1>0,c_2>0,c_1+c_2=1$，使得 $c_1\hat a_1+c_2\hat a_2$ 有最小方差。
+
+**习题 49** @125
+
+设 $T_1,\ldots,T_m$ 为 $g(\theta)$ 的 $m$ 个独立线性无偏估计，$D(T_i)=\sigma^2<\infty$，$i=1,2,\ldots,m$，则 $\bar T=m^{-1}\sum_{i=1}^mT_i$ 为 $T_1,\ldots,T_m$ 的线性组合类中 $g(\theta)$ 的最小方差无偏估计（所谓线性无偏估计，即 $T_i$ 为 $X_1,\ldots,X_n$ 的线性函数且 $E(T_i)=g(\theta)$）。
 
 ### 3.5 Cramer-Rao不等式（p108–116）
 
@@ -1798,6 +2350,44 @@ Poisson 分布族为指数族，C-R 正则条件成立，$$ I(\lambda)=E_\lambda
 
 上述分布族不是 C-R 正则族，即 C-R 正则条件不成立：密度函数的支撑集 $\{x:f(x,a)>0\}=\{x:x>a\}$ 与未知参数 $a$ 有关，因此它至少不满足 C-R 正则条件 (2)，不能用 C-R 不等式来求 $a$ 的 UMVUE。样本的最小次序统计量 $X_{(1)}$ 是 $a$ 的充分完全统计量，其密度为 $f(y,a)=ne^{-n(y-a)}I_{(a,\infty)}(y)$，于是$$ E(X_{(1)})=n\int_a^\infty ye^{-n(y-a)}dy=a+\frac{1}{n}, $$故由 Lehmann-Scheffé 定理可知 $\hat a(\boldsymbol X)=X_{(1)}-1/n$ 是 $a$ 的 UMVUE；但不可以讨论 $\hat a(\boldsymbol X)$ 是否为有效估计，因为 C-R 正则条件不成立，去讨论 C-R 下界就失去了意义。
 
+#### 习题（p124–125）
+
+**习题 38** @124
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(\theta,1)$，求 $\theta^2$ 的 UMVUE。证明此 UMVUE 达不到 C-R 不等式的下界，即它不是有效估计。
+
+**习题 39** @125
+
+证明均匀分布族 $\mathcal F=\{U(0,\theta):0<\theta<\infty\}$ 不是 C-R 正则分布族。
+
+**习题 40** @125
+
+设 $X_1,\ldots,X_n$ 为自下列总体中抽取的简单样本，$$ f(x,\theta)=\begin{cases}\theta^{-1}e^{-x/\theta},&x>0,\\0,&\text{其他},\end{cases} $$其中 $\theta>0$ 为未知参数，求 $\theta$ 的无偏估计的方差下限和 $\theta$ 的 UMVUE，并比较 $\theta$ 的 UMVUE 方差与 C-R 下界。
+
+**习题 41** @125
+
+设 $X_1,\ldots,X_n$ 是来自伽马分布族 $\{\Gamma(\alpha,\lambda):\alpha\text{ 已知},\lambda>0\}$ 的简单随机样本，试证 $\bar X/\alpha$ 是 $g(\lambda)=1/\lambda$ 的有效估计。
+
+**习题 42** @125
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(0,\sigma^2)$，$\sigma^2>0$ 为未知参数，
+
+(1) 求 $\sigma^2$ 的无偏估计方差的 C-R 下界；
+
+(2) 求 $\sigma^2$ 的一致最小方差无偏估计及它的效率。
+
+**习题 43** @125
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(a,\sigma^2)$，$a$ 已知，证明$$ \frac1n\sqrt{\frac\pi2}\sum_{i=1}^n|X_i-a| $$为 $\sigma$ 的无偏估计量，且有效率为 $1/(\pi-2)$。
+
+**习题 44** @125
+
+设 $X_1,\ldots,X_n$ i.i.d. $\sim N(0,\sigma^2)$，证明$$ \hat\sigma=\frac{\Gamma(n/2)}{\sqrt2\,\Gamma((n+1)/2)} \left(\sum_{i=1}^nX_i^2\right)^{1/2} $$是 $\sigma$ 的 UMVUE，试求其效率。
+
+**习题 45*** @125
+
+设 $X_1,\ldots,X_n$ 自下列总体中抽取的简单样本，$$ f(x,\theta)=\begin{cases}1,&\theta-\frac12\le x\le\theta+\frac12,\\0,&\text{其他},\end{cases}\qquad -\infty<\theta<+\infty. $$证明样本均值 $\bar X$ 及$$ \frac12\left(\max_{1\le i\le n}X_i+\min_{1\le i\le n}X_i\right) $$都是 $\theta$ 的无偏估计，问何者更有效？
+
 ### 3.6 概率密度函数的核估计（p117–120）
 
 概率密度函数的估计方法有多种，其中使用最广泛的是“直方图”法。7.2 节将介绍如何利用直方图估计先验密度，对一般的概率密度函数的估计同样适用，故本节略去对这一方法的介绍。概率密度函数估计的其他方法有核估计方法和近邻估计方法等，本节只介绍概率密度函数的核估计方法。概率密度函数的核估计方法与经验分布函数有关；关于经验分布函数及其性质已在 1.3 节中介绍，此处不再重复。
@@ -1913,6 +2503,36 @@ Poisson 分布族为指数族，C-R 正则条件成立，$$ I(\lambda)=E_\lambda
 **命题** @120
 
 下列命题由证明中的中间断言整理，原书未编号。设 $f_n(x)$ 为式 (3.6.2) 给出的核估计，则对任一 $n$ 有$$ E[f_n(x)]=\frac{1}{h_n}\int_{-\infty}^{\infty}K\left(\frac{x-y}{h_n}\right)f(y)dy=\int_{-\infty}^{\infty}K(u)f(x-h_nu)du. \tag{3.6.4} $$
+
+#### 习题（p126）
+
+**习题 50** @126
+
+设概率密度函数 $f(x)$ 的核估计 $f_n(x)$ 的定义由式 (3.6.2) 给出，在定理 3.6.2 的条件下证明 $f_n(x)$ 的均方相合性，即证明$$ \lim_{n\to\infty}E|f_n(x)-f(x)|^2=0. $$
+
+**习题 51** @126
+
+设概率密度函数 $f(x)$ 的核估计 $f_n(x)$ 的定义由式 (3.6.2) 给出，在定理 3.6.2 的条件下证明 $f_n(x)$ 的弱相合性，即证明对 $\forall\varepsilon>0$ 有$$ \lim_{n\to\infty}P(|f_n(x)-f(x)|\ge\varepsilon)=0. $$
+
+### 第3章 习题（p122）
+
+**习题 11** @122
+
+若 $X=e^\xi$，而 $\xi\sim N(a,\sigma^2)$，则随机变量 $X$ 的分布称为对数正态分布，求出 $X$ 的密度函数。设 $X_1,\ldots,X_n$ 是从总体 $X$ 抽取的简单随机样本，求 $a$ 和 $\sigma^2$ 的矩估计和极大似然估计。
+
+**习题 12** @122
+
+设 $X_1,\ldots,X_n$ 是从总体 $X$ 中抽取的简单样本，$X$ 的分布为下列之一，试分别用矩估计法和极大似然法求 $\theta$ 的估计量：
+
+(1) $f(x,\theta)=\begin{cases}(\theta+1)x^{\theta-1}(1-x),&0<x<1,\theta>0,\\0,&\text{其他};\end{cases}$
+
+(2) $f(x,\theta)=(\theta+1)x^\theta,\quad 0<x<1,\quad\theta>-1$；
+
+(3) $f(x,\theta)=\begin{cases}\dfrac{\theta^{-r}}{\Gamma(r)}x^{r-1}\exp\{-x/\theta\},&x>0,\\0,&\text{其他},\end{cases}$，其中 $r>0$ 已知。
+
+**习题 13** @122
+
+设总体 $X$ 的密度为 $f(x)=\dfrac1{2\sigma}\exp\{-|x-a|/\sigma\}$，其中 $\sigma>0$ 和 $-\infty<a<\infty$ 为未知参数。设 $X_1,\ldots,X_n$ 为抽自总体的简单随机样本，求 $a$ 和 $\sigma$ 的矩估计和极大似然估计。
 
 ## 第4章 区间估计
 
@@ -2138,6 +2758,96 @@ $$ F_{m,n}(1-\alpha/2)=\frac{1}{F_{n,m}(\alpha/2)}. \tag{4.2.12} $$
 
 所求置信区间为 $[0.257,\ 0.541]$。
 
+#### 习题（p162–164）
+
+**习题 1** @162
+
+对物体某指标测量 5 次，数据为 4.781，4.795，4.769，4.792，4.779。设指标值服从 $N(\mu,\sigma^2)$，其中 $\sigma=0.01$。求该指标平均值的 0.95 置信区间。
+
+**习题 2** @162
+
+在上题中设 $\sigma$ 未知，分别求置信系数为 0.95 和 0.99 的置信区间。
+
+**习题 3** @162
+
+某种电子管的寿命服从正态分布，随机抽取 15 个试验，样本均值为 1950 小时，样本标准差为 300 小时。求整批电子管平均使用寿命的 95% 置信区间。
+
+**习题 4** @162
+
+设 $X_1,\ldots,X_n$ 取自 $N(\mu,16)$。要使 $[\bar X-1,\bar X+1]$ 为 $\mu$ 的 0.90 置信区间，样本容量 $n$ 至少应为多少？
+
+**习题 5** @162
+
+设 $X_1,\ldots,X_n$ 取自 $N(\mu,16)$。要使 $\mu$ 的 $1-\alpha$ 置信区间的长度不大于给定的 $L$，样本容量至少应为多少？
+
+**习题 7** @162
+
+调查 10 家企业的研究经费，数据如下：
+
+$$ \begin{array}{c|rrrrrrrrrr} \text{企业}&1&2&3&4&5&6&7&8&9&10\\ \hline \text{研究经费所占比例}&2&0&6&3&4&2&6&8&7&4 \end{array} $$
+
+假设该比例服从正态分布，求方差的 0.95 置信区间。
+
+**习题 8** @162
+
+某电子产品的一项参数服从正态分布。从某天生产的产品中抽取 15 只，测得 3.0，2.7，2.9，2.8，3.1，2.6，2.5，2.8，2.4，2.9，2.7，2.6，3.2，3.0，2.8。分别求其均值和方差的 95% 置信区间。
+
+**习题 9** @162
+
+从三个方差相同的正态总体各取一个样本，$Q^2=\sum_{i=1}^n(X_i-\bar X)^2$。数据如下：
+
+$$ \begin{array}{c|rrr} n&6&3&8\\ \hline Q^2&40&20&50 \end{array} $$
+
+求共同方差 $\sigma^2$ 的 0.95 单侧置信上限。
+
+**习题 10** @163
+
+设 $X_1,\ldots,X_n$ 取自正态总体 $N(\mu,\sigma^2)$。要使 $\big[\sum_{i=1}^n(X_i-\bar X)^2\big]^{1/2}/4$ 成为 $\sigma$ 的单侧 0.95 置信下限，$n$ 至少应为多少？
+
+**习题 11** @163
+
+随机从 A 批导线抽取 4 根，从 B 批抽取 5 根，电阻（$\Omega$）如下：
+
+$$ \begin{array}{c|rrrrr} \text{A 批导线}&0.143&0.142&0.143&0.137&\\ \text{B 批导线}&0.140&0.142&0.136&0.138&0.140 \end{array} $$
+
+数据分别服从 $N(a_1,\sigma^2)$ 和 $N(a_2,\sigma^2)$，两组独立，$a_1,a_2,\sigma^2$ 均未知。求 $a_1-a_2$ 的 95% 置信区间。
+
+**习题 12** @163
+
+两种枪弹的速度（m/s）服从正态分布。在相同条件下得到枪弹甲 $m=110,\bar X=2805,S_1=120.41$，枪弹乙 $n=100,\bar Y=2680,S_2=105.00$。求平均速度之差的近似 95% 置信区间。
+
+**习题 13** @163
+
+从两种型号的电子产品随机抽样，所测参数如下：
+
+- 型号甲：10.1，10.3，10.4，9.7，9.8。- 型号乙：12.5，12.2，12.1，12.0，11.9，11.8，12.8。
+
+假设两种型号的该项参数均服从正态分布且方差相等，求均值之差的 95% 置信区间。
+
+**习题 14*** @163
+
+两组独立简单随机样本 $X_1,\ldots,X_m$、$Y_1,\ldots,Y_n$ 分别取自 $N(a,\sigma_1^2)$ 和 $N(b,\sigma_2^2)$。设 $\sigma_2^2/\sigma_1^2=\lambda$ 且 $\lambda$ 已知，求 $b-a$ 的 $1-\alpha$ 置信区间。
+
+**习题 15** @163
+
+甲、乙两台机床加工同样的产品。随机抽样测量直径，甲机床 $m=8,\bar x=30.97,S_1=36.7$，乙机床 $n=7,\bar y=21.99,S_2=8.1$。设直径服从正态分布，求：
+
+(1) 平均直径之差的近似 95% 置信区间。
+
+(2) 加工精度（即方差）之比的 90% 置信区间。
+
+**习题 16** @163
+
+两名化验员 A、B 各自用同样的方法对某种聚合物的含氮量独立测量 10 次，样本方差分别为 0.5419 和 0.6065。设两人的测量总体均为正态分布，方差分别为 $\sigma_A^2,\sigma_B^2$。求 $\sigma_A^2/\sigma_B^2$ 的 95% 置信区间。
+
+**习题 17** @164
+
+从两台机器生产的滚珠轴承中各抽取容量为 10 的样本，直径的样本标准差为 $S_1=0.042$ cm、$S_2=0.035$ cm。假定直径服从正态分布，求两总体方差之比的 0.99 置信区间。
+
+**习题 18*** @164
+
+设 $X_1,\ldots,X_n$ 取自 $N(\mu,\sigma^2)$，求 $\theta=(\mu,\sigma^2)$ 的 $1-\alpha$ 置信域。
+
 ### 4.3 枢轴变量法——非正态总体参数的置信区间（p141–148）
 
 利用枢轴变量法构造置信区间的方法在 4.2 节已介绍。本节讨论几个非正态总体参数的置信区间问题。若枢轴变量的精确分布容易求得，可用小样本方法获得精确的置信区间；若枢轴变量的精确分布不易求得，或其精确分布虽可求得但表达式很复杂、使用不方便，则可用枢轴变量的极限分布来构造有关参数近似的置信区间。
@@ -2206,6 +2916,74 @@ $$ F_{m,n}(1-\alpha/2)=\frac{1}{F_{n,m}(\alpha/2)}. \tag{4.2.12} $$
 
 设总体 $F$ 有均值 $\theta_F$ 和方差 $\sigma_F^2$，二者皆未知，$X_1,\cdots,X_n$ 为简单随机样本，$S$ 为样本标准差。由中心极限定理及 $S\xrightarrow{P}\sigma_F$，当 $n\to\infty$ 时$$ \frac{\sqrt n(\bar X-\theta_F)}{S}\xrightarrow{\mathscr L}N(0,1), \tag{4.3.20} $$故 $\theta_F$ 的置信系数近似为 $1-\alpha$ 的置信区间为$$ \left[\bar X-\frac{S}{\sqrt n}u_{\alpha/2},\ \bar X+\frac{S}{\sqrt n}u_{\alpha/2}\right], \tag{4.3.21} $$其单侧置信上、下限为 $\bar X\pm Su_\alpha/\sqrt n$，其中"$+$"号是置信上限。
 
+#### 习题（p164–165）
+
+**习题 19*** @164
+
+设 $X_1,\ldots,X_n$ 取自 $U(\theta_1,\theta_2)$，$-\infty<\theta_1<\theta_2<\infty$，次序统计量记为 $X_{(1)}\le\cdots\le X_{(n)}$。
+
+(1) 求 $\theta_2-\theta_1$ 的 $1-\alpha$ 置信区间。提示：证明 $[(\theta_2-\theta_1)-(X_{(n)}-X_{(1)})]/(\theta_2-\theta_1)$ 的分布与两个参数无关。
+
+(2) 求 $[X_{(1)}+X_{(n)}-(\theta_1+\theta_2)]/(X_{(n)}-X_{(1)})$ 的分布。
+
+(3) 求 $(\theta_1+\theta_2)/2$ 的 $1-\alpha$ 置信区间。
+
+**习题 20*** @164
+
+两组独立样本 $X_1,\ldots,X_m$ 与 $Y_1,\ldots,Y_n$ 分别独立同分布于 $U(0,\theta_1)$ 与 $U(0,\theta_2)$，$\theta_1,\theta_2>0$ 均未知。求 $\theta_1/\theta_2$ 的 $1-\alpha$ 置信区间。提示：令 $T_1=X_{(m)},T_2=Y_{(n)}$，证明 $T_2\theta_1/(T_1\theta_2)$ 的分布与两参数无关。
+
+**习题 21** @164
+
+设 $X_1,\ldots,X_n$ 取自 $U(\theta-1/2,\theta+1/2)$，求 $\theta$ 的 $1-\alpha$ 置信区间。
+
+**习题 22*** @164
+
+设随机变量 $X$ 的 Weibull 密度为$$ f(x,\theta_1,\theta_2)= \begin{cases} \dfrac{\theta_2}{\theta_1}(x/\theta_1)^{\theta_2-1}e^{-(x/\theta_1)^{\theta_2}}, & x>0,\\ 0,& x\le0. \end{cases} $$其中 $\theta_1,\theta_2>0$ 均未知，从此总体抽取简单随机样本 $X_1,\ldots,X_n$。
+
+(1) 写出估计 $\theta_1,\theta_2$ 的似然方程。
+
+(2) 令 $Y_i=(X_i/\theta_1)^{\theta_2}$，证明 $Y_i$ 独立同分布，且其分布与 $\theta_1,\theta_2$ 无关。
+
+(3) 将似然方程转化到 $Y_1,\ldots,Y_n$，证明若 $\hat\theta_2$ 为似然方程对 $\theta_2$ 的解，则 $\hat\theta_2/\theta_2$ 的分布与 $\theta_1,\theta_2$ 无关。
+
+(4) 指出如何用 (3) 的结果构造 $\theta_2$ 的置信区间。
+
+**习题 23** @164
+
+设 $X_1,\ldots,X_n$ 来自密度 $f(x,\theta)=e^{-(x-\theta)}I_{\{x>\theta\}}$ 的总体，$\theta\in\mathbb R$ 未知。
+
+(1) 证明 $X_{(1)}-\theta$ 的分布与 $\theta$ 无关，并求该分布，其中 $X_{(1)}=\min\{X_1,\ldots,X_n\}$。提示：记 $X_i'=X_i-\theta$，证明其分布与 $\theta$ 无关，并注意 $X_{(1)}-\theta=X'_{(1)}$。
+
+(2) 求 $\theta$ 的 $1-\alpha$ 置信区间。
+
+**习题 24** @164
+
+设 $X_1,\ldots,X_n$ 取自密度 $f(x,\theta)=\theta x^{-2}I_{\{0<\theta<x<\infty\}}$ 的总体，求 $\theta$ 的 $1-\alpha$ 置信区间。
+
+**习题 25** @165
+
+某校为了解学生对郊游活动的支持程度，随机调查 100 人，其中 22 人支持。记全校支持比例为 $p$，并假设全校学生足够多。
+
+(1) 求 $p$ 的 0.99 置信区间。
+
+(2) 只关心 $p$ 的下限时，求 0.95 置信下限。
+
+**习题 26** @165
+
+设 $X\sim b(m,p_1)$、$Y\sim b(n,p_2)$ 且相互独立，$m,n$ 很大，$p_1,p_2$ 未知。根据 $X,Y$ 构造 $p_2-p_1$ 的近似 $1-\alpha$ 置信区间。
+
+**习题 27** @165
+
+从位置参数分别为 $\theta_1,\theta_2$ 的 Cauchy 总体抽取独立简单随机样本 $X_1,\ldots,X_m$ 与 $Y_1,\ldots,Y_n$。当 $m,n$ 很大时，求 $\theta_2-\theta_1$ 的近似 $1-\alpha$ 置信区间。密度为 $f(x,\theta)=1/\{\pi[1+(x-\theta)^2]\}$，$-\infty<x<\infty$。提示：利用样本中位数及其极限分布。
+
+**习题 28** @165
+
+电话总机单位时间内收到的呼叫次数服从 Poisson 分布 $P(\lambda)$。作 40 次观测，结果如下：
+
+$$ \begin{array}{c|rrrrrrrr} \text{呼叫次数}&0&1&2&3&4&5&6&7\\ \hline \text{观察次数}&5&10&12&8&3&2&0&0 \end{array} $$
+
+求 $\lambda$ 的近似 0.95 置信区间。
+
 ### 4.4 Fisher的信仰推断法（p148–154）
 
 本节原书标星号，属选读内容。
@@ -2269,6 +3047,28 @@ Fisher 认为，在有了样本 $\boldsymbol x$ 后就有了参数 $\theta$ 的�
 Neyman 通过计算证明：若把式 (4.4.12) 视为置信区间，其置信系数（而非信仰系数）并非 $1-\alpha$。区间 (4.4.12) 包含被估计的 $\theta=\mu_2-\mu_1$ 的概率依赖于比值 $\rho=\sigma_1/\sigma_2$：就 $m=12$、$n=6$、$\alpha=0.05$ 的情况，算出 $\rho=0.1,1.0,10$ 时该概率分别为 $0.966,0.960,0.934$，而不是名义上的 $0.95$。这说明本问题中"置信系数"和"信仰系数"不是"形异实同"的东西，Fisher 的方法与 Neyman 的方法不是一回事；但 Neyman 算出的置信系数之值与 Fisher 信仰系数 $0.95$ 相去不远，因此人们觉得 Fisher 提供的解可以放心使用。
 
 Fisher 将信仰推断方法用于解决著名的 Behrens-Fisher 问题之后，信仰推断方法受到很大关注，说明它是解决区间估计问题的一个有效方法；且信仰推断方法直观，容易被实际工作者接受。但随着研究深入，人们发现了信仰推断方法的一些内在问题：信仰推断有两个根本问题未得到解决，还算不上是一个完善的统计推断的理论和方法。
+
+#### 习题（p165）
+
+**习题 29** @165
+
+$X_1,\ldots,X_m$ 和 $Y_1,\ldots,Y_n$ 分别取自参数为 $\lambda_1,\lambda_2$ 的指数分布，对应密度 $f(x,\lambda_i)=\lambda_i e^{-\lambda_i x}I_{\{x>0\}}$，$i=1,2$。两组均为独立同分布样本且相互独立。求 $\lambda_2-\lambda_1$ 的一个 $1-\alpha$ 信仰区间。提示：利用 $2\lambda_1m\bar X\sim\chi^2_{2m}$ 和 $2\lambda_2n\bar Y\sim\chi^2_{2n}$，指出方法即可。
+
+**习题 30** @165
+
+设 $X_1,\ldots,X_m$ 独立同分布于 $F_1$，$Y_1,\ldots,Y_n$ 独立同分布于 $F_2$，两组样本独立。仿照上题求：
+
+(1) 若 $F_1,F_2$ 分别为 $N(a,\sigma_1^2)$ 和 $N(b,\sigma_2^2)$，$a,b,\sigma_1^2,\sigma_2^2$ 均未知，求 $\sigma_2^2-\sigma_1^2$ 的 $1-\alpha$ 信仰区间。
+
+(2) 若 $F_1,F_2$ 分别为 $U(0,\theta_1)$ 和 $U(0,\theta_2)$，$\theta_1,\theta_2>0$ 均未知，求 $\theta_2-\theta_1$ 的 $1-\alpha$ 信仰区间。
+
+**习题 31** @165
+
+设 $X_1,\ldots,X_n$ 为指数分布的简单随机样本，密度为 $f(x,\lambda)=\lambda e^{-\lambda x}I_{(0,\infty)}(x)$。求 $\lambda$ 的信仰分布，并求最短的 $1-\alpha$ 信仰区间。提示：使用充分统计量 $\bar X$。
+
+**习题 32** @165
+
+在上题的模型下，求形如 $c\bar X$ 的水平 $(1-\beta,1-\gamma)$ 容忍上限和下限，并用引理 4.5.1 求同一水平的容忍区间。
 
 ### 4.5 容忍区间与容忍限（p154–161）
 
@@ -2367,6 +3167,36 @@ $X_{(i)}$ 是 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍上限，当且仅当$
 **命题 (以 $[X_{(1)},X_{(n)}]$ 为容忍区间所需的最小样本容量)** @161
 
 若取 $[X_{(1)},X_{(n)}]$ 作为 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍区间，则须$$ P\left\{F(X_{(n)})-F(X_{(1)})\geqslant1-\beta\right\}=P\left(U_{(n)}-U_{(1)}\geqslant1-\beta\right)\geqslant1-\gamma. \tag{4.5.16} $$$(U_{(1)},U_{(n)})$ 的联合密度由式 (2.3.10) 给出，取 $i=1$、$j=n$ 即$$ p(y_1,y_2)=n(n-1)(y_2-y_1)^{n-2}I_{[0<y_1<y_2<1]}, $$故式 (4.5.16) 等价于$$ \int_0^\beta\int_{y_1+(1-\beta)}^1n(n-1)(y_2-y_1)^{n-2}dy_2dy_1\geqslant1-\gamma, $$解之得$$ n(1-\beta)^{n-1}-(n-1)(1-\beta)^n\leqslant\gamma. $$对给定的 $\beta$ 和 $\gamma$（或等价的 $1-\beta,1-\gamma$）可由该不等式解出 $n$。
+
+#### 习题（p165–166）
+
+**习题 33** @165
+
+某型号玻璃纸的横向延伸率（%）服从正态分布。从一批玻璃纸中随机抽取 8 个样品，测得 35.5，39.5，43.5，41.5，47.5，37.5，49.5，45.5。求水平 $(0.95,0.95)$ 的容忍区间。
+
+**习题 34** @166
+
+某型号圆钢的硬度（$\mathrm{kg/mm^2}$）服从正态分布。从一批圆钢中随机抽取 12 个样品，测得 $\bar X=207,S=65$。求硬度的水平 $(0.90,0.95)$ 容忍下限。
+
+**习题 35** @166
+
+(1) 为使 $X_{(1)}$ 成为 $F(x)$ 的水平 $(0.95,0.99)$ 容忍下限，样本容量至少应为多少？
+
+(2) 为使 $X_{(n)}$ 成为 $F(x)$ 的水平 $(0.90,0.95)$ 容忍上限，样本容量至少应为多少？
+
+**习题 36** @166
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(0,\theta)$，$\theta>0$ 未知。用统计量 $\max_{1\le i\le n}X_i$ 构造水平 $(1-\beta,1-\gamma)$ 的容忍上限和下限。
+
+### 第4章 习题（p162）
+
+**习题 6** @162
+
+设 $X_1,\ldots,X_m$ 独立同分布于 $N(a,\sigma_1^2)$，$Y_1,\ldots,Y_n$ 独立同分布于 $N(ca,\sigma_2^2)$，两组样本独立。$c,\sigma_1^2,\sigma_2^2$ 已知，$c\ne0$，$a$ 未知。
+
+(1) 求 $a$ 的 UMVUE。
+
+(2) 基于此 UMVUE 构造 $a$ 的 $1-\alpha$ 置信区间。
 
 ## 第5章 参数假设检验
 
@@ -2473,6 +3303,58 @@ $X_{(i)}$ 是 $F$ 的水平 $(1-\beta,1-\gamma)$ 的容忍上限，当且仅当$
 (3) 选取适当水平，利用检验统计量的分布求出临界值 $A$；
 
 (4) 由样本 $\boldsymbol X$ 算出检验统计量 $T(\boldsymbol X)$ 的具体值，代入到否定域中，与临界值相比较，作出接受或者拒绝原假设 $H_0$ 的结论。
+
+#### 习题（p225–226）
+
+**习题 1** @225
+
+从两点分布 $B(1,p)$ 中抽取简单样本 $X=(X_1,\ldots,X_{20})$。检验 $H_0:p=0.2$ 对 $H_1:p\ne0.2$，当 $\sum_{i=1}^{20}x_i\ge7$ 或 $\sum_{i=1}^{20}x_i\le1$ 时令 $\phi(x)=1$，其余情况令 $\phi(x)=0$。
+
+(1) 求在 $p=0,0.1,0.2,\ldots,0.9,1$ 处的功效并作图。
+
+(2) 求检验水平 $\alpha$，以及 $p=0.05$ 时犯第二类错误的概率。
+
+**习题 2** @225
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,9)$，$\mu$ 未知。检验 $H_0:\mu=\mu_0$ 对 $H_1:\mu\ne\mu_0$，拒绝域为 $\{(X_1,\ldots,X_n):|\bar X-\mu_0|\ge c\}$。
+
+(1) 确定 $c$，使检验水平 $\alpha=0.05$。
+
+(2) 求功效函数 $\beta(\mu)$。
+
+(3) 固定 $n=25$，分析两种错误的概率 $\alpha$ 与 $\beta$ 的关系。
+
+**习题 3** @225
+
+设 $X_1,\ldots,X_n$ 取自 $U(0,\theta)$，$\theta$ 未知。记 $X_{(n)}=\max\{X_1,\ldots,X_n\}$。对 $H_0:\theta\le\theta_0$ 与 $H_1:\theta>\theta_0$，当 $X_{(n)}\ge c$ 时令 $\varphi(x)=1$，其余情况令 $\varphi(x)=0$。
+
+(1) 求功效函数，证明它随 $\theta$ 单调递增。
+
+(2) 对 $H_0:\theta\le1/2$ 与 $H_1:\theta>1/2$，如何选择 $c$ 才能使检验水平恰为 0.05？
+
+(3) 当 $n=20$ 时，粗略画出 (2) 所指定检验的功效函数。
+
+(4) $n$ 应取多大，才能使 (2) 的检验在 $\theta=3/4$ 时的功效为 0.98？
+
+**习题 4** @225
+
+设 $X_1,\ldots,X_n$ 取自 $U(0,\theta)$，$\theta>0$ 未知。记 $X_{(n)}=\max\{X_1,\ldots,X_n\}$。检验 $H_0:\theta\ge2$ 对 $H_1:\theta<2$，拒绝域为 $W=\{(X_1,\ldots,X_n):X_{(n)}\le1.5\}$。求此检验犯第一类错误的最大概率。
+
+**习题 5** @226
+
+设 $X_1,\ldots,X_{10}$ 取自 Poisson 分布 $P(\lambda)$。
+
+(1) 用直观方法构造检验 $H_0:\lambda\le0.1$ 对 $H_1:\lambda>0.1$ 的水平 $\alpha=0.05$ 检验。
+
+(2) 求 $\lambda=0.05,0.2,0.3,\ldots,0.9$ 时的功效 $\beta(\lambda)$，并画出其图像。
+
+**习题 6** @226
+
+设 $X_1,\ldots,X_n$ 取自两点分布 $b(1,p)$。
+
+(1) 用直观方法构造 $H_0:p\le0.01$ 对 $H_1:p>0.01$ 的水平 $\alpha=0.05$ 检验。
+
+(2) 若要求在 $p=0.08$ 时犯第二类错误的概率不超过 0.10，样本容量 $n$ 应为多大？
 
 ### 5.2 正态总体参数的假设检验（p174–192）
 
@@ -2676,6 +3558,116 @@ $F$ 分布的上侧分位数满足$$ F_{n,m}(1-\alpha)=\frac{1}{F_{m,n}(\alpha)}
 
 设 $X_1,\cdots,X_m$ i.i.d. $\sim b(1,p_1)$，$Y_1,\cdots,Y_n$ i.i.d. $\sim b(1,p_2)$，且样本 $X_1,\cdots,X_m$ 和 $Y_1,\cdots,Y_n$ 独立。求检验问题$$ H_0:p_2-p_1=0\ \leftrightarrow\ H_1:p_2-p_1\ne0,\tag{5.2.24} $$检验水平 $\alpha$ 给定。记 $\bar X$ 和 $\bar Y$ 分别为两组样本的均值。由中心极限定理可知$$ \frac{\bar Y-\bar X-(p_2-p_1)}{\sqrt{p_1(1-p_1)/m+p_2(1-p_2)/n}}\overset{\mathcal L}{\longrightarrow}N(0,1),\qquad n,m\to\infty. $$当 $H_0$ 成立，即 $p_1=p_2=p$ 时，将 $p$ 用合样本估计，即取$$ \hat p=\frac{1}{m+n}\left(\sum_{i=1}^mX_i+\sum_{j=1}^nY_j\right). $$显然 $\hat p$ 为 $p$ 的相合估计，故由引理 2.5.1 可知，当 $m,n\to\infty$ 时有$$ \tilde U=\frac{\bar Y-\bar X}{\sqrt{\hat p(1-\hat p)}}\sqrt{\frac{mn}{m+n}}\overset{\mathcal L}{\longrightarrow}N(0,1). $$取 $\tilde U$ 为检验统计量。当 $m,n$ 都较大时 $\tilde U$ 近似服从 $N(0,1)$ 分布，由 $U$ 检验法得到双边检验问题 (5.2.24) 的检验水平近似为 $\alpha$ 的否定域为$$ D_1=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):|\tilde U|>u_{\alpha/2}\right\}. $$类似可得两个单边检验问题及水平近似为 $\alpha$ 的否定域：$$ H_0':p_2\le p_1\ \leftrightarrow\ H_1':p_2>p_1,\qquad D_2=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):\tilde U>u_\alpha\right\}; $$$$ H_0'':p_2\ge p_1\ \leftrightarrow\ H_1'':p_2<p_1,\qquad D_3=\left\{(X_1,\cdots,X_m;Y_1,\cdots,Y_n):\tilde U<-u_\alpha\right\}. $$Poisson 分布的两样本检验问题可用类似方法讨论，检验统计量的选取和检验否定域的形式留给读者作为练习。
 
+#### 习题（p226–229）
+
+**习题 7** @226
+
+某切割机正常工作时，每段金属棒长度（cm）服从 $N(10.5,0.15^2)$。随机测量 15 段，结果为 10.4，10.6，10.1，10.4，10.5，10.3，10.3，10.2，10.9，10.6，10.8，10.5，10.7，10.2，10.7。问该机工作是否正常（$\alpha=0.05$）？
+
+**习题 8** @226
+
+某产品指标服从正态分布，已知标准差 $\sigma=150$。抽取容量为 26 的样本，样本均值为 1637。在 5% 显著性水平下，能否认为该批产品的指标期望 $\mu$ 不大于 1600？
+
+**习题 9** @226
+
+某纺织厂正常运行时，平均每台布机每小时经纱断头 0.973 根，各台断头数的方差为 0.162。为减少上浆率，改进工艺后在 200 台布机上试验，平均每台每小时断头 0.994 根。假定每台布机断头数服从正态分布，问能否推广新工艺的上浆率（$\alpha=0.05$）？
+
+**习题 10** @226
+
+设某瓦厂砖的抗断强度 $X$ 服从方差为 $\sigma^2$ 的正态分布。随机抽取 6 块，测得强度（$\mathrm{kg/cm^2}$）为 32.56，29.66，31.64，30.00，31.87，31.03。问这批砖的平均抗断强度可否认为是 $32.50\,\mathrm{kg/cm^2}$（$\alpha=0.01$）？
+
+**习题 11** @226
+
+10 次测定某溶液水分，得 $\bar X=0.452\%,S=0.037\%$。设总体为 $N(a,\sigma^2)$。在水平 $\alpha=0.05$ 下检验：
+
+(1) $H_0:a\le0.5\%$ 对 $H_1:a>0.5\%$。
+
+(2) $H'_0:\sigma\ge0.04\%$ 对 $H'_1:\sigma<0.04\%$。
+
+**习题 12** @227
+
+甲、乙两位实验员对相同的试样进行分析，结果如下，假设分析结果服从正态分布。
+
+$$ \begin{array}{c|rrrrrrrr} &1&2&3&4&5&6&7&8\\ \hline \text{甲}&4.3&3.2&3.8&3.5&3.5&4.8&3.3&3.9\\ \text{乙}&3.7&4.1&3.8&3.8&4.6&3.9&2.8&4.4 \end{array} $$
+
+试比较两位实验员的结果是否有显著差异（$\alpha=0.05$）。
+
+**习题 13** @227
+
+据说一定剂量的新安眠药能比某种旧安眠药平均增加睡眠时间 3 小时。旧药的平均睡眠时间为 20.8 小时。使用新药后测得睡眠时间（小时）为 26.7，22.0，24.1，21.0，27.2，25.0，23.4。假设睡眠时间服从正态分布，在 $\alpha=0.05$ 下检验新药是否达到所述疗效。
+
+**习题 14** @227
+
+某工厂生产的细纱支数服从标准差为 1.2 的正态分布。某日从一批产品中随机抽取 16 缕，测得支数的样本标准差为 2.1。问纱的均匀度是否变劣（$\alpha=0.05$）？
+
+**习题 15** @227
+
+某批电子产品的寿命 $T$ 的密度为 $f(t,\theta)=\theta^{-1}\exp(-t/\theta)I_{(0,\infty)}(t)$。以往平均寿命为 2000 小时。抽取 10 件做寿命试验，直至全部失效，失效寿命之和为 30200。试在 $\alpha=0.05$ 下检验 $H_0:\theta=2000$ 对 $H_1:\theta\ne2000$。
+
+**习题 16** @227
+
+设 $X_1,\ldots,X_9$ 独立同分布于 $N(a,2.5^2)$，$Y_1,\ldots,Y_{16}$ 独立同分布于 $N(b,3.4^2)$，测得 $\bar x=49,\bar y=44$。在水平 $\alpha=0.05$ 下检验 $H_0:a\ge b$ 对 $H_1:a<b$。
+
+**习题 17** @227
+
+用两种方法测定冷却至 $-0.72^\circ\mathrm C$ 的冰溶解成 $0^\circ\mathrm C$ 的水时的热量变化，数据（cal/g）如下：
+
+- 方法 I：79.98，80.04，80.02，80.04，80.03，80.03，80.04，79.97，80.05，80.03，80.02，80.00，80.02。- 方法 II：80.02，79.94，79.98，79.97，80.03，79.95，79.97，79.97。
+
+设两种方法测定值均服从正态分布且方差相同。在水平 $\alpha=0.05$ 下，两方法的平均性能有无显著差异？
+
+**习题 18** @227
+
+从甲、乙两台机床加工的同类产品中随机抽样，测得直径（mm）如下：
+
+- 机床甲：20.5，29.8，19.7，20.4，20.1，20.0，19.0，19.9。- 机床乙：19.7，20.8，20.5，19.8，19.4，20.6，19.2。
+
+设产品直径服从正态分布且两总体方差相同，比较两台机床的加工质量有无显著差异（$\alpha=0.05$）。
+
+**习题 19** @228
+
+假设甲、乙两煤矿的煤含灰率分别服从 $N(a,\sigma^2)$ 和 $N(b,\sigma^2)$。随机抽样后的分析结果（%）如下：
+
+- 甲矿：24.3，18.8，22.7，19.3，20.4。- 乙矿：25.2，28.9，24.2，26.7，22.3，20.4。
+
+在 $\alpha=0.05$ 水平下检验两矿煤的含灰量是否有差异。
+
+**习题 20** @228
+
+两台机床加工同一种零件，各取 6 个和 9 个，测量长度 $X_i$（$i=1,\ldots,6$）与 $Y_j$（$j=1,\ldots,9$），得 $Q_1^2=\sum_{i=1}^6(X_i-\bar X)^2=1.725$、$Q_2^2=\sum_{j=1}^9(Y_j-\bar Y)^2=2.856$。设零件长度服从正态分布，能否认为两台机床所加工零件的长度方差无显著差异（$\alpha=0.02$）？
+
+**习题 21** @228
+
+两位化验员 A、B 各用同一方法独立测定 5 次某矿砂的含铁量，得到样本方差 0.4322 和 0.5006。设测定值的总体均为正态分布，其方差分别为 $\sigma_A^2,\sigma_B^2$。在 $\alpha=0.10$ 下检验 $H_0:\sigma_A^2=\sigma_B^2$。
+
+**习题 22** @228
+
+医院测量了 I、II 期矽肺患者各 33 人的肺活量，I 期患者的均值为 2710 mL、标准差为 147 mL，II 期为 2830 mL、118 mL。设肺活量服从正态分布，在 $\alpha=0.10$ 下检验两个时期患者的肺活量有无显著差异。
+
+**习题 23** @228
+
+在相同条件下测量两种枪弹的速度（m/s），甲的结果为 $n_1=120,\bar x=2805,s_1=120.41$，乙为 $n_2=60,\bar y=2680,s_2=90.00$。在 $\alpha=0.05$ 下，两种枪弹在速度和均匀性方面是否有显著差异？
+
+**习题 24** @228
+
+在 10 块土地上同时种植甲、乙两个品种的作物，设两种产量服从正态分布，测得 $\bar X=30.97,\bar Y=21.79,S_x=26.7,S_y=10.1$。两种作物的产量有无显著差异（$\alpha=0.02$）？提示：用 Behrens–Fisher 小样本近似。
+
+**习题 25** @228
+
+对 1000 株植物做施肥试验，未施肥的 100 株中 53 株长势良好，施肥的 900 株中 783 株长势良好。问施肥效果是否显著（$\alpha=0.01$）？
+
+**习题 26** @228
+
+两个工厂生产同一种产品。欲检验两厂废品率 $p_1,p_2$ 相等的假设 $H$。从两厂分别独立抽取 $n_1=1500$ 件和 $n_2=1800$ 件，发现废品 300 件和 320 件。在 5% 水平下应接受还是拒绝 $H$？
+
+**习题 27** @228
+
+两组样本相互独立，其中 $X_1,\ldots,X_m$ 独立同分布于 $P(\lambda_1)$，$Y_1,\ldots,Y_n$ 独立同分布于 $P(\lambda_2)$。给定 $\alpha$，用大样本方法检验 $H_0:\lambda_2-\lambda_1=0$ 对 $H_1:\lambda_2-\lambda_1\ne0$。
+
+**习题 28** @229
+
+两组样本相互独立，其中 $X_1,\ldots,X_m$ 独立同分布于 $b(1,p_1)$，$Y_1,\ldots,Y_n$ 独立同分布于 $b(1,p_2)$。给定 $\alpha$ 和 $p_0$，用大样本方法检验 $H_0:p_2-p_1=p_0$ 对 $H_1:p_2-p_1\ne p_0$。
+
 ### 5.3 似然比检验（p193–201）
 
 #### 5.3.1 似然比检验的定义 @193
@@ -2765,6 +3757,56 @@ Wilks 定理的确切陈述需要关于总体概率分布的一组假定。其�
 设样本 $\boldsymbol X_i=(X_{i1},\cdots,X_{in_i})$，$i=1,\cdots,m$，为自正态总体 $N(\mu_i,\sigma_i^2)$ 中抽取的简单样本，且全部样本独立。要检验假设$$ H_0:\sigma_1^2=\cdots=\sigma_m^2 \leftrightarrow H_1:\sigma_1^2,\cdots,\sigma_m^2\ \text{不完全相同}. $$
 
 结论：记$$ \bar X_i=\frac{1}{n_i}\sum_{j=1}^{n_i}X_{ij},\qquad S_i^2=\frac{1}{n_i}\sum_{j=1}^{n_i}(X_{ij}-\bar X_i)^2,\qquad S^2=\frac{1}{n}\sum_{i=1}^m n_iS_i^2,\qquad n=\sum_{i=1}^m n_i, \tag{5.3.13} $$则似然比 $\lambda=S^n\Big/\prod\limits_{i=1}^mS_i^{n_i}$。令$$ Y_n\equiv2\log\lambda(\boldsymbol x_1,\cdots,\boldsymbol x_m) =n\log S^2-\sum_{i=1}^m n_i\log s_i^2 . $$由定理 5.3.1 可知，当 $H_0$ 成立且 $\min\{n_1,n_2,\cdots,n_m\}\to\infty$ 时，$$ Y_n\xrightarrow{\mathscr{L}}\chi_t^2=\chi_{m-1}^2, $$其中 $t=k-s=2m-(m+1)=m-1$。由此得到大样本检验有水平近似为 $\alpha$ 的否定域$$ D=\{(\boldsymbol X_1,\cdots,\boldsymbol X_m):Y_n>\chi_{m-1}^2(\alpha)\}. $$
+
+#### 习题（p229）
+
+**习题 29** @229
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,\sigma^2)$，$\sigma^2$ 已知。求 $H_0:\mu=0$ 对 $H_1:\mu\ne0$ 的似然比检验。
+
+**习题 30** @229
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,\sigma^2)$，$\mu\in\mathbb R$、$\sigma^2>0$ 均未知。求 $H_0:\sigma^2\le\sigma_0^2$ 对 $H_1:\sigma^2>\sigma_0^2$ 的水平 $\alpha$ 似然比检验。
+
+**习题 31** @229
+
+两组样本相互独立，其中 $X_1,\ldots,X_m$ 独立同分布于 $N(\mu_1,\sigma^2)$，$Y_1,\ldots,Y_n$ 独立同分布于 $N(\mu_2,\sigma^2)$。求 $H_0:\mu_2-\mu_1=0$ 对 $H_1:\mu_2-\mu_1\ne0$ 的水平 $\alpha$ 似然比检验。
+
+**习题 32** @229
+
+两组样本相互独立，其中 $X_1,\ldots,X_m$ 独立同分布于 $N(\mu_1,\sigma_1^2)$，$Y_1,\ldots,Y_n$ 独立同分布于 $N(\mu_2,\sigma_2^2)$。求 $H:\sigma_1^2=\sigma_2^2$ 对 $K:\sigma_1^2\ne\sigma_2^2$ 的水平 $\alpha$ 似然比检验。
+
+**习题 33** @229
+
+从 $k$ 个方差相同的正态总体中各取一个容量为 $n$ 的样本。导出检验“所有均值均为 0”的似然比判别式，证明该判别式可表示为一个服从 $F$ 分布的统计量的函数。
+
+**习题 34** @229
+
+设为正态两样本情形，给定 $c>0$。求 $H_0:\sigma_1^2=c\sigma_2^2$ 对 $H_1:\sigma_1^2\ne c\sigma_2^2$ 的水平 $\alpha$ 似然比检验。
+
+**习题 35** @229
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $\operatorname{Exp}(\lambda)$。分别求下列检验的水平 $\alpha$ 似然比检验：
+
+(1) $H_0:\lambda=\lambda_0$ 对 $H_1:\lambda\ne\lambda_0$。
+
+(2) $H_0:\lambda\le\lambda_0$ 对 $H_1:\lambda>\lambda_0$。
+
+**习题 36** @229
+
+设 $X_1,\ldots,X_n$ 的总体密度为 $f(x,\mu)=\exp[-(x-\mu)]$（$x\ge\mu,\ -\infty<\mu<\infty$），其余处为零。求 $H_0:\mu=\mu_0$ 对 $H_1:\mu\ne\mu_0$ 的水平 $\alpha$ 似然比检验。
+
+**习题 37** @229
+
+相互独立的两组简单随机样本 $X_1,\ldots,X_m$ 与 $Y_1,\ldots,Y_n$ 分别取自指数分布，密度为 $f(x,\theta_1)=\theta_1^{-1}\exp(-x/\theta_1)$ 和 $f(x,\theta_2)=\theta_2^{-1}\exp(-x/\theta_2)$，$\theta_1,\theta_2$ 未知。求 $H_0:\theta_1=\theta_2$ 对 $H_1:\theta_1\ne\theta_2$ 的似然比检验。
+
+**习题 38** @229
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $B(1,p)$。用大样本方法求 $H:p=p_0$ 对 $K:p\ne p_0$ 的水平 $\alpha$ 似然比检验。
+
+**习题 39** @229
+
+设 $X_1,\ldots,X_n$ 独立同分布于成功概率为 $p$ 的几何分布。用大样本方法求 $H_0:p=p_0$ 对 $H_1:p\ne p_0$ 的水平 $\alpha$ 似然比检验。
 
 ### 5.4 一致最优检验与无偏检验（p202–216）
 
@@ -2932,6 +3974,80 @@ UMPT 存在的情形是很少的例外，作为一致最优检验的准则，它
 
 任一 UMPT 必为 UMPUT。说明如下：记 UMPT $\varphi$ 的功效函数为 $\beta_\varphi(\theta)$。由 UMPT 的定义可知 $\beta_\varphi(\theta)\le\alpha$ 对一切 $\theta\in\Theta_0$；又显见 $\varphi^*\equiv\alpha$ 是水平为 $\alpha$ 的检验，由 UMPT 的定义可知 $\beta_\varphi(\theta)\ge\beta_{\varphi^*}(\theta)\equiv\alpha$ 对一切 $\theta\in\Theta_1$。可见$$ \beta_\varphi(\theta_1)\ge\alpha\ge\beta_\varphi(\theta_0),\qquad \forall\theta_0\in\Theta_0,\ \theta_1\in\Theta_1, $$故检验 $\varphi$ 是无偏的；又它是 UMPT，因此必为 UMPUT。
 
+#### 习题（p229–231）
+
+**习题 40** @229
+
+设 $0<\alpha<1$，$\varphi$ 是检验 $H:\theta=\theta_0$ 对 $K:\theta=\theta_1$ 的水平 $\alpha$ 的 UMPT，且 $\beta=E_K[\varphi(X)]<1$。证明 $1-\varphi$ 是检验 $K$ 对 $H$ 的水平 $1-\beta$ 的 UMPT。
+
+**习题 41** @229
+
+设 $X=(X_1,\ldots,X_n)$ 从总体分布族 $\{f(x,\theta):\theta\in\Theta\}$ 抽取，$T=T(X_1,\ldots,X_n)$ 为 $\theta$ 的充分统计量。证明 Neyman–Pearson 引理所确定的检验函数 $\varphi(x)$ 是 $T$ 的函数。
+
+**习题 42** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(0,\theta)$。求下列检验问题的水平 $\alpha$ 的 UMPT：
+
+(1) $H_0:\theta=1$ 对 $H_1:\theta=2$。
+
+(2) $H'_0:\theta=1$ 对 $H'_1:\theta=1/2$。
+
+**习题 43** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,1)$。给定水平 $\alpha$，求 $H_0:\mu\ge\mu_0$ 对 $H_1:\mu<\mu_0$ 的 UMPT。
+
+**习题 44** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $P(\lambda)$。给定水平 $\alpha$，求 $H_0:\lambda\ge\lambda_0$ 对 $H_1:\lambda<\lambda_0$ 的 UMPT。
+
+**习题 45** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(0,\sigma^2)$。给定水平 $\alpha$，求 $H_0:\sigma^2\le\sigma_0^2$ 对 $H_1:\sigma^2>\sigma_0^2$ 的 UMPT。
+
+**习题 46** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $b(1,p)$。给定水平 $\alpha$，求 $H_0:p\ge1/2$ 对 $H_1:p<1/2$ 的 UMPT。
+
+**习题 47** @230
+
+设 $k$ 为已知自然数。为检验某事件的概率是否满足 $p\le p_0$，独立重复试验直至事件发生 $k$ 次，记此时试验次数为 $X$。
+
+(1) 证明 $P(X=x)=\binom{x-1}{k-1}p^k(1-p)^{x-k}$，$x=k,k+1,\ldots$。
+
+(2) 给定 $p_0,\alpha$，求 $H_0:p\le p_0$ 对 $H_1:p>p_0$ 的水平 $\alpha$ 的 UMPT。
+
+**习题 48** @230
+
+设 $X_1,\ldots,X_n$ 取自 $\operatorname{Exp}(\lambda)$，$\lambda>0$ 未知。给定 $\lambda_0,\alpha$，求 $H_0:\lambda\ge\lambda_0$ 对 $H_1:\lambda<\lambda_0$ 的水平 $\alpha$ 的 UMPT。
+
+**习题 49** @230
+
+设 $X_1,\ldots,X_n$ 为受试元件的寿命，服从 $\operatorname{Exp}(\lambda)$。试验在第 $r$ 个元件失效时停止，所观测寿命从小到大记为 $X_{(1)}\le\cdots\le X_{(r)}$。求基于这些数据检验 $H_0:\lambda\le\lambda_0$ 对 $H_1:\lambda>\lambda_0$ 的 UMPT。提示：由例 3.3.5 可证 $T=\sum_{i=1}^rX_{(i)}+(n-r)X_{(r)}$ 充分，且 $2\lambda T\sim\chi^2_{2r}$。
+
+**习题 50** @230
+
+设 $\varphi(x)$ 为检验函数，$T=T(X)$ 为充分统计量。证明 $E_\theta[\varphi(X)\mid T]$ 也是检验函数，并且功效函数与 $\varphi$ 相同。这说明什么问题？提示：利用充分性说明该条件期望与 $\theta$ 无关，再由 $\varphi$ 的取值范围证明它是检验函数。
+
+**习题 51** @230
+
+设两组样本独立，$X_1,\ldots,X_m$ 独立同分布于 $N(a,1)$，$Y_1,\ldots,Y_n$ 独立同分布于 $N(b,1)$。证明 $H_0:b\le a$ 对 $H_1:b>a$ 的 UMPT 存在，且拒绝域形如 $\bar Y-\bar X>c$。提示：利用上题结果。
+
+**习题 52** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(0,\theta)$。给定水平 $\alpha$，求 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$ 的 UMPT 并求其功效函数。
+
+**习题 53*** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(\theta,2\theta)$，$\theta>0$。指定 $\theta_0>0$，问 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$ 的 UMPT 是否存在？提示：取 $\theta_1>\theta_0$，考虑 $H'_0:\theta=\theta_0$ 对 $H'_1:\theta=\theta_1$。证明所得水平 $\alpha$ 的 UMPT 与 $\theta_1$ 无关，再证明功效函数 $\beta(\theta)$ 单调递增。
+
+**习题 54*** @230
+
+设 $X_1,\ldots,X_n$ 独立同分布，密度为 $f(x)=e^{-(x-\theta)}I_{(\theta,\infty)}(x)$。求 $H_0:\theta=\theta_0$ 对 $H_1:\theta\ne\theta_0$ 的水平 $\alpha$ 的 UMPT。
+
+**习题 55*** @231
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $U(0,\theta)$，给定 $\theta_0$。证明 $H_0:\theta=\theta_0$ 对 $H_1:\theta\ne\theta_0$ 的 UMPT 存在。提示：分别取 $\theta_1>\theta_0$ 和 $\theta_1<\theta_0$，考虑 $H_0:\theta=\theta_0$ 对 $H_1:\theta=\theta_1$。
+
 ### 5.5 假设检验与区间估计（p217–224）
 
 假设检验与区间估计这两个统计推断的形式表面上看起来好像完全不同，而实际上两者之间有着非常密切的关系。由单参数假设检验问题的水平为 $\alpha$ 的双边检验和单边检验，可以分别得到该参数的置信系数为 $1-\alpha$ 的置信区间和置信限，反之亦然。
@@ -3031,6 +4147,16 @@ $p$ 值的意义解释如下：当获得一组具体样本，算得样本均值 
 **例 5.5.4** @224
 
 从电信公司每月长途电话的账单中随机抽取 $25$ 张，算得月平均费用 $\bar X=32.80$ 元，$S=20.80$ 元。假定每月长途电话费用服从正态分布 $N(\mu,\sigma^2)$，$\sigma^2$ 未知，要检验假设$$ H_0:\mu=30\leftrightarrow H_1:\mu\ne30, $$试按表 5.5.1 计算检验的 $p$ 值。
+
+#### 习题（p231）
+
+**习题 56** @231
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\mu,\sigma^2)$，$\mu,\sigma^2$ 均未知。用假设检验方法导出 $\sigma^2$ 的 $1-\alpha$ 置信区间、置信上限及置信下限。
+
+**习题 57** @231
+
+两组样本独立，$X_1,\ldots,X_m$ 独立同分布于 $N(\mu_1,\sigma_1^2)$，$Y_1,\ldots,Y_n$ 独立同分布于 $N(\mu_2,\sigma_2^2)$。用假设检验方法求 $\sigma_1^2/\sigma_2^2$ 的 $1-\alpha$ 置信区间、置信上限及置信下限。
 
 ## 第6章 非参数假设检验
 
@@ -3154,6 +4280,24 @@ $p$ 值的意义解释如下：当获得一组具体样本，算得样本均值 
 
 设某工厂甲、乙两种不同工艺生产的啤酒，找了 100 名品酒师品尝，将两种啤酒得分之差的绝对值按大小排序，获得乙种啤酒的符号秩和 $W^+=2200$。问这两种啤酒是否有显著差异（$\alpha=0.10$）？
 
+#### 习题（p273）
+
+**习题 2** @273
+
+从某铜矿东西两段各抽取容量为 10 的样本，随机配成 10 对，数据如下：
+
+$$ \begin{array}{lrrrrrrrrrr} \text{对子} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \text{东段含铜量} & 28 & 20 & 4 & 32 & 8 & 12 & 16 & 48 & 8 & 20 \\ \text{西段含铜量} & 20 & 11 & 13 & 10 & 45 & 15 & 11 & 13 & 25 & 8 \end{array} $$
+
+用符号检验法，在水平 $\alpha=0.10$ 下检验东西段含铜量无显著差异的假设。
+
+**习题 3** @273
+
+比较新旧两种饲料对猪的催肥效果，用饲养一段时间后的增重衡量。猪的体质，特别是初始重量，对催肥有重要影响，因此选取体质尽可能相同的两头猪作对比试验。9 个对比试验的增重记录如下，单位为斤：
+
+$$ \begin{array}{lrrrrrrrrr} \text{试验号} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \text{$x_i$（新饲料）} & 35 & 24 & 24 & 33 & 30 & 24 & 29 & 37 & 21 \\ \text{$y_i$（旧饲料）} & 30 & 26 & 24 & 29 & 28 & 25 & 26 & 30 & 27 \end{array} $$
+
+用符号检验和符号秩和检验判断新饲料能否推广，取 $\alpha=0.05$。
+
 ### 6.3 Wilcoxon两样本秩和检验（p241–247）
 
 **定义 (两样本问题)** @241
@@ -3219,6 +4363,28 @@ $p$ 值的意义解释如下：当获得一组具体样本，算得样本均值 
 **注 (结内取平均秩)** @247
 
 结外的 $x_i$ 的秩唯一确定，如上述例子中 $x_2$、$x_5$ 和 $x_3$ 的秩分别为 $1$、$4$ 和 $5$。结内的 $x_i$ 的秩就不清楚了，此时取这些相继秩数的平均值作为结内各个 $x_i$ 的秩：如上述例子中 $x_1$ 和 $x_4$ 占有秩 $2$ 和 $3$，取 $2.5$ 分别作为 $x_1$ 和 $x_4$ 的秩。对所有的结作处理之后，按前面所述的方法讨论两样本秩和检验问题。
+
+#### 习题（p273）
+
+**习题 4** @273
+
+甲、乙两厂均生产电视机显像管。从甲厂抽取 8 只，从乙厂抽取 10 只，测得寿命如下，单位为月：
+
+- 甲：32，25，40，31，35，29，37，39。- 乙：41，39，36，47，45，34，48，44，30，33。
+
+在水平 $\alpha=0.10$ 下用 Wilcoxon 秩和检验法检验两厂显像管平均寿命相同的假设。
+
+**习题 5** @273
+
+用两种材料的灯丝制造灯泡。设甲材料灯泡的寿命分布为 $F(x)$，乙材料灯泡的寿命分布为 $F(x-\theta)$。分别随机抽取若干灯泡作试验，得到寿命如下，单位为小时：
+
+- 甲材料：1610，1650，1680，1710，1750，1720，1800。- 乙材料：1580，1600，1640，1630，1700。
+
+用 Wilcoxon 秩和检验法检验两种材料对灯泡寿命的影响有无显著差异，取 $\alpha=0.05$。
+
+**习题 6** @273
+
+分别在甲、乙两厂生产的电子元器件中抽取 150 个和 130 个进行寿命试验，算出乙厂样本秩和 $W=20251$。在水平 $\alpha=0.05$ 下检验假设 $H$：两厂电子元器件的寿命无显著差异。
 
 ### 6.4 拟合优度检验（p247–257）
 
@@ -3368,6 +4534,58 @@ Pearson 在 1900 年的工作中认为，在理论分布带未知参数的情形
 
 作正交变换$$ \boldsymbol Z=(Z_1,\cdots,Z_r)'=B\boldsymbol Y, \tag{6.4.25} $$其中 $B$ 为正交阵，其第一行为 $\boldsymbol\alpha'$，则有$$ Z_1=\boldsymbol\alpha'\boldsymbol Y=\sum_{j=1}^r\sqrt{p_j}Y_j=0. $$故由变换的正交性，有$$ K_n=\sum_{j=1}^rY_j^2=\boldsymbol Y'\boldsymbol Y=\boldsymbol Z'\boldsymbol Z=\sum_{i=2}^rZ_i^2. \tag{6.4.26} $$注意到 $B\boldsymbol\alpha=(1,0,\cdots,0)'$，故由 (6.4.24) 可得 $Q(B'\boldsymbol u)=\sum\limits_{j=2}^ru_j^2$，从而$$ \lim_{n\to\infty}\psi(\boldsymbol u)=\exp\left\{-\frac12(u_2^2+\cdots+u_r^2)\right\}, $$其中 $\psi$ 为 $\boldsymbol Z$ 的特征函数。由特征函数的连续性定理，$(Z_2,\cdots,Z_r)'$ 的分布弱收敛到相互独立的标准正态分布 $N(0,1)$。因此$$ K_n=\sum_{j=2}^rZ_j^2\xrightarrow{\mathscr{L}}\chi^2_{r-1}. $$
 
+#### 习题（p274）
+
+**习题 7** @274
+
+掷骰子 300 次，得到以下频数：
+
+$$ \begin{array}{lrrrrrr} \text{点数} & 1 & 2 & 3 & 4 & 5 & 6 \\ \text{频数} & 43 & 49 & 56 & 45 & 66 & 41 \end{array} $$
+
+在水平 $\alpha=0.05$ 下检验此骰子是均匀的这一假设。
+
+**习题 8** @274
+
+64 只某种杂交的几内亚猪后代中，34 只红、10 只黑、20 只白。遗传学模型给出的比例为 $9:3:4$。问数据是否在 $\alpha=0.05$ 水平下与模型相符。
+
+**习题 9** @274
+
+从生产同一产品的甲、乙两厂各抽出 $n$ 个产品组成 $n$ 对，由 $n$ 个人每人评判一对。每人的评判为「甲好」「乙好」「甲乙一样」之一。根据评判结果，用 $\chi^2$ 检验法检验两厂产品质量无差别的假设。
+
+**习题 10** @274
+
+某种配偶的后代按体格属性分为三类，各类个数为 10、53、46。某遗传学模型给出的相对频率比为 $p^2:2p(1-p):(1-p)^2$。问数据是否在 $\alpha=0.05$ 水平下与模型相符。
+
+**习题 11** @274
+
+用运动手枪对 100 个靶子各射击 10 发，只记录命中与否，结果如下：
+
+$$ \begin{array}{lrrrrrrrrrrr} \text{命中数} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \text{靶数} & 0 & 2 & 4 & 10 & 22 & 26 & 18 & 12 & 4 & 2 & 0 \end{array} $$
+
+用 $\chi^2$ 检验法检验射击结果是否服从二项分布，取 $\alpha=0.05$。
+
+**习题 12** @274
+
+观察某城市每日交通情况，210 天的记录如下：
+
+$$ \begin{array}{lrrrrrr} \text{事故数} & 0 & 1 & 2 & 3 & 4 & \ge 5 \\ \text{天数} & 109 & 65 & 22 & 3 & 4 & 7 \end{array} $$
+
+初步推测每日事故数服从 Poisson 分布，用 $\chi^2$ 检验法检验，取 $\alpha=0.05$。
+
+**习题 13** @274
+
+卢瑟福观察某放射性物质每 $1/8$ 分钟放射的粒子数，共观察 2612 次，结果如下：
+
+$$ \begin{array}{lrrrrrrrrrrrr} \text{粒子数} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\ \text{频数} & 57 & 203 & 383 & 525 & 532 & 408 & 273 & 139 & 49 & 27 & 10 & 6 \end{array} $$
+
+问数据是否在 $\alpha=0.10$ 水平下与 Poisson 分布相符。
+
+**习题 14** @274
+
+某型号电介容器标准容量为 $100\mu$。下表列出 100 只容器的实测电容量。问电容量分布是否为正态分布，取 $\alpha=0.05$。
+
+$$ \begin{array}{lrrrrrrrrrrrrrr} \text{电容量} & 101 & 102 & 103 & 104 & 105 & 106 & 107 & 108 & 109 & 110 & 111 & 112 & 113 & 114 \\ \text{电容个数} & 1 & 2 & 3 & 3 & 7 & 16 & 13 & 17 & 11 & 9 & 10 & 3 & 4 & 1 \end{array} $$
+
 ### 6.5 列联表中的独立性和齐一性检验（p258–264）
 
 #### 6.5.1 列联表中的独立性检验——$\chi^2$ 检验的应用 @258
@@ -3447,6 +4665,30 @@ Pearson 在 1900 年的工作中认为，在理论分布带未知参数的情形
 设一工厂分三班生产，产品分成 $1,2,\cdots,6$ 等 $6$ 个等级。要检验三个班产品质量是否相同。为此在甲、乙和丙三班中分别抽取 $83$、$95$ 和 $83$ 个产品来检查，结果见表 6.5.5（取 $\alpha=0.01$）。
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | $\sum$ || --- | --- | --- | --- | --- | --- | --- | --- || 甲 | 11 | 23 | 8 | 5 | 18 | 18 | 83 || 乙 | 17 | 29 | 10 | 17 | 7 | 15 | 95 || 丙 | 6 | 21 | 8 | 24 | 15 | 9 | 83 || $\sum$ | 34 | 73 | 26 | 46 | 40 | 42 | 261 |
+
+#### 习题（p274–275）
+
+**习题 15** @274
+
+证明 $2\times 2$ 列联表的检验统计量为
+
+$$K^*=\frac{n(n_{11}n_{22}-n_{12}n_{21})^2}{n_{1\cdot}n_{2\cdot}n_{\cdot 1}n_{\cdot 2}}.$$
+
+**习题 16** @275
+
+为研究慢性气管炎与吸烟量的关系，调查 272 人，结果如下：
+
+$$ \begin{array}{lrrr} \text{吸烟量（支/日）} & \text{0–9} & \text{10–19} & \text{20 以上} \\ \text{患者人数} & 22 & 98 & 25 \\ \text{健康者人数} & 22 & 89 & 16 \end{array} $$
+
+问慢性气管炎与吸烟量是否有关，取 $\alpha=0.05$。
+
+**习题 17** @275
+
+在 500 人身上试验某种血清预防感冒的作用，将他们一年的记录与另外 500 名未用血清处理者比较，结果如下：
+
+$$ \begin{array}{lrrr} \text{分组} & \text{未感冒} & \text{感冒一次} & \text{感冒两次以上} \\ \text{处理} & 252 & 145 & 103 \\ \text{未处理} & 224 & 136 & 140 \end{array} $$
+
+两组中未感冒、感冒一次及感冒两次以上的人所占比例是否分别相同，取 $\alpha=0.05$。
 
 ### 6.6 其他的非参数检验方法（p265–272）
 
@@ -3576,6 +4818,54 @@ $W$ 是 $n$ 个数对之间的相关系数的平方，因此 $0\le W\le1$。在�
 
 现在统计软件的使用已很方便。可以用统计软件（如 R）将数据输入计算机后作出正态性检验的 Q-Q 图，如果 Q-Q 图上的点近似在一条直线附近，则可认为样本来自正态总体。
 
+#### 习题（p275）
+
+**习题 18** @275
+
+使用柯尔莫哥洛夫检验检验下列 25 个已按大小排列的数据是否与 $N(0,1)$ 相符，取 $\alpha=0.05$：
+
+$$ \begin{gathered} -2.46,\ -2.11,\ -1.23,\ -0.99,\ -0.42,\ -0.39,\ -0.21,\ -0.15,\ -0.10,\\ -0.07,\ -0.02,\ 0.27,\ 0.40,\ 0.42,\ 0.44,\ 0.70,\ 0.81,\ 0.88,\\ 1.07,\ 1.39,\ 1.40,\ 1.47,\ 1.62,\ 1.64,\ 1.76. \end{gathered} $$
+
+**习题 19** @275
+
+在 $\pi$ 的前 800 位小数中，数字 $0,1,2,\ldots,9$ 相应出现了 74、92、83、79、80、73、77、75、76、91 次。用柯氏检验法检验这些数据与 $[0,10]$ 上的均匀分布相适合的假设，取 $\alpha=0.05$。
+
+**习题 20** @275
+
+抽查用克矽平治疗的矽肺患者 10 名，治疗前后血红蛋白的差（单位：$\mathrm{g}\%$）如下：
+
+$$2.7,\ -1.2,\ -1.0,\ 0,\ 0.07,\ 2.0,\ 3.7,\ -0.6,\ 0.8,\ -0.3.$$
+
+用 $W$ 检验法检验治疗前后血红蛋白差服从正态分布的假设，取 $\alpha=0.05$。
+
+**习题 21** @275
+
+为检验一批地砖的抗压强度是否服从正态分布，从中抽取 20 块，所得抗压强度由小到大为：
+
+$$ \begin{gathered} 57,\ 62,\ 66,\ 67,\ 74,\ 76,\ 77,\ 80,\ 81,\ 86,\\ 87,\ 89,\ 91,\ 94,\ 95,\ 96,\ 97,\ 103,\ 109,\ 112. \end{gathered} $$
+
+用 $W$ 检验判断这些数据是否与正态分布相符，取 $\alpha=0.05$。
+
+**习题 22** @275
+
+下表为 200 个零件的直径（单位：cm）：
+
+$$ \begin{array}{lrrrrrrrr} \text{直径} & 2.25 & 2.35 & 2.45 & 2.55 & 2.65 & 2.75 & 2.85 & 2.95 \\ \text{频数} & 3 & 4 & 5 & 11 & 12 & 17 & 19 & 26 \\ \text{直径} & 3.05 & 3.15 & 3.25 & 3.35 & 3.45 & 3.55 & 3.65 & 3.75 \\ \text{频数} & 24 & 22 & 19 & 13 & 13 & 7 & 3 & 2 \end{array} $$
+
+用 $D$ 检验判断这批数据是否与正态分布相符，取 $\alpha=0.05$。
+
+### 第6章 习题（p272）
+
+**习题 1** @272
+
+在 8 块土地上同时试种甲、乙两种品种的作物。每块分成大小、形状一样的两小块，随机将其中一小块派给甲、另一小块派给乙。产量如下：
+
+$$ \begin{array}{lrrrrrrrr} \text{编号} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \text{品种甲} & 209 & 200 & 177 & 169 & 159 & 187 & 169 & 198 \\ \text{品种乙} & 151 & 168 & 147 & 164 & 166 & 176 & 169 & 188 \end{array} $$
+
+(1) 假定两种作物产量之差服从正态分布，在 $\alpha=0.05$ 下判定甲品种是否是对乙品种的改良。
+
+(2) 去掉 (1) 中的正态假定，分别用符号检验和符号秩和检验判别甲品种是否是对乙品种的改良，取 $\alpha=0.05$。
+
 ## 第7章 Bayes方法和统计决策理论
 
 ### 7.1 引言和若干基本概念（p276–280）
@@ -3645,6 +4935,38 @@ $$ m(x)=\int_{\Theta}f(x\mid\theta)\pi(\theta)\,d\theta $$
 **注 (两派争论的焦点)** @279
 
 两派的共同点是都承认样本有概率分布、概率的计算遵循共同准则；分歧在于把未知参数 $\theta$ 看成一个未知的固定量，还是看成一个随机变量，其余分歧多由此派生，争论的最终裁判是应用结果。频率学派批评 Bayes 学派集中在主观概率以及相应先验分布的确定上：事件概率应以大量重复试验下的频率解释，不应因人而异；主观概率只是认识主体对事件发生机会的个人信念，不同的人对同一事件可得到不同结果；且许多情况下把 $\theta$ 视为随机变量并不合理，$\theta$ 的先验知识往往不能确切到可以提出一定先验分布的程度，指定的先验不免带有人为性。Bayes 学派则指出，许多应用问题是一次性的，在严格或大致相同条件下重复事实上不可能，频率解释没有实际意义；并认为经典统计中一些推断方法之所以能站住脚，只是暗合了某个合理的 Bayes 解，例如 $N(\theta,1)$ 中 $\theta$ 的无偏估计 $\bar X$，恰好是 $\theta$ 取广义先验密度 $\pi(\theta)\equiv1$（即无信息先验分布）之下的 Bayes 解。
+
+#### 习题（p324–325）
+
+**习题 3** @324
+
+设某批产品不合格率 $\theta$ 为 0.1 或 0.2，先验分布为 $\pi(0.1)=0.7$、$\pi(0.2)=0.3$。从该批中随机抽检 8 件，发现 2 件不合格，求 $\theta$ 的后验分布。
+
+**习题 4** @324
+
+一卷磁带上的缺陷数服从 Poisson 分布 $P(\lambda)$，其中 $\lambda$ 取 1.0 或 1.5，先验分布为 $\pi(1.0)=0.4$、$\pi(1.5)=0.6$。若检查一卷磁带发现 3 个缺陷，求 $\lambda$ 的后验分布。
+
+**习题 5** @325
+
+给定 $\theta$，试验结果 $X$ 的密度为
+
+$$p(x\mid\theta)=2x/\theta^2,\qquad 0<x<\theta<1.$$
+
+(1) 若 $\theta$ 的先验分布是 $(0,1)$ 上的均匀分布，求其后验分布。
+
+(2) 若先验密度为 $\pi(\theta)=3\theta^2$，$0<\theta<1$，求 $\theta$ 的后验分布。
+
+**习题 12** @325
+
+从一批产品中抽检 100 件，发现 3 件不合格。设不合格率 $\theta$ 的先验分布为 $\mathrm{Be}(2,200)$，求 $\theta$ 的后验分布。
+
+**习题 13** @325
+
+设 $X_1,\ldots,X_n$ 从正态总体 $N(\theta,2^2)$ 中抽取，$\theta$ 的先验分布为正态分布。
+
+(1) 若 $n=100$，证明不论先验标准差为多少，后验标准差均小于 $1/5$。
+
+(2) 若 $\theta$ 的先验标准差为 1，要使后验方差不超过 0.1，至少需要多大的样本容量？
 
 ### 7.2 先验分布的确定（p281–295）
 
@@ -3948,6 +5270,58 @@ $$ \mu_n(\bar x)=\frac{\tau^2}{\sigma^2/n+\tau^2}\bar x+\frac{\sigma^2/n}{\sigma
 
 是样本均值 $\bar x$ 和先验均值 $\mu$ 的加权平均：若 $\sigma^2/n$ 很小，即样本信息量很大、相对的先验信息很少，后验均值主要由 $\bar x$ 决定；反之若 $\sigma^2/n$ 很大（即样本信息很少），后验均值主要由先验分布的均值 $\mu$ 决定。由此可见后验均值是样本均值和先验均值的一个折中。
 
+#### 习题（p324–325）
+
+**习题 1** @324
+
+设参数 $\theta$ 的先验分布为 Beta 分布 $\mathrm{Be}(\alpha,\beta)$，已知其均值和方差分别为 $1/3$ 与 $1/45$，确定该先验分布。
+
+**习题 2** @324
+
+设 $\theta$ 的先验分布为 Gamma 分布，其均值为 10、方差为 5，确定 $\theta$ 的先验分布。
+
+**习题 6** @325
+
+分别用 Fisher 信息量确定下列分布中未知参数的 Jeffreys 无信息先验：
+
+(1) Poisson 分布 $P(\lambda)$；
+
+(2) 二项分布 $b(n,\theta)$，其中 $n$ 已知；
+
+(3) Gamma 分布 $\Gamma(\alpha,\lambda)$，其中 $\alpha$ 已知。
+
+**习题 7** @325
+
+设 $X$ 服从负二项分布，其概率分布为
+
+$$f(x\mid p)=\binom{x-1}{k-1}p^k(1-p)^{x-k},\qquad x=k,k+1,\ldots.$$
+
+证明成功概率 $p$ 的共轭先验分布族为 Beta 分布族。
+
+**习题 8** @325
+
+设 $X$ 服从指数分布 $\operatorname{Exp}(\lambda)$。证明参数 $\lambda$ 的共轭先验分布族为 Gamma 分布族。
+
+**习题 9** @325
+
+设 $X$ 服从指数型分布，密度为 $f(x\mid\theta)=\exp\{a(\theta)b(x)+c(\theta)+d(x)\}$，其中 $a(\theta),c(\theta)$ 是 $\theta$ 的函数，$b(x),d(x)$ 是 $x$ 的函数。证明 $h(\theta)=Ae^{k_1a(\theta)+k_2c(\theta)}$ 是 $\theta$ 的共轭先验分布，其中 $A,k_1,k_2$ 为常数，$k_1,k_2$ 与 $\theta$ 无关。
+
+**习题 10** @325
+
+设 $X$ 的密度为
+
+$$f(x\mid\lambda)=\begin{cases}\lambda^{-1}e^{-x/\lambda},&0<x<\infty,\\0,&x\le 0.\end{cases}$$
+
+证明 $\lambda$ 的共轭先验分布族为逆 Gamma 分布族。
+
+**习题 11** @325
+
+设 $X=(X_1,\ldots,X_n)$ 是从 $U(0,\theta)$ 中抽取的简单样本，$\theta$ 的先验分布为 Pareto 分布，密度为
+
+$$\pi(\theta)=\begin{cases}\dfrac{\alpha\theta_0^\alpha}{\theta^{\alpha+1}},&\theta>\theta_0,\\0,&\theta\le\theta_0,\end{cases}$$
+
+其中 $\theta_0>0,\ \alpha>0$。证明 Pareto 分布是 $U(0,\theta)$ 中端点 $\theta$ 的共轭先验分布。
+
 ### 7.3 Bayes统计推断（p295–304）
 
 统计模型中参数的 Bayes 分析有两种方法：一种从后验分布出发考虑参数的统计推断问题，此时不考虑损失函数；另一种用统计决策的方法来考虑，需要损失函数。本节讨论前者，7.4 节讨论后者。
@@ -4105,6 +5479,36 @@ $\theta$ 的后验分布为 $N(110.38,8.32^2)$，查标准正态分布表得 $\a
 一赌徒在过去 $10$ 次赌博中赢了 $3$ 次，现要对未来 $5$ 次赌博中他赢的次数 $Z$ 作出预测。问题的一般提法是：在 $n$ 次独立的 Bernoulli 试验中成功了 $X$ 次，现要对未来的 $k$ 次相互独立的 Bernoulli 试验中成功次数作预测。
 
 取 $\theta$ 的先验分布为共轭先验 $\mathrm{Be}(a,b)$，则后验密度为$$ \pi(\theta\mid x)=\frac{\Gamma(n+a+b)}{\Gamma(x+a)\Gamma(n-x+b)} \theta^{x+a-1}(1-\theta)^{n-x+b-1}. $$设 $Z$ 表示未来 $k$ 次相互独立的 Bernoulli 试验中成功的次数，其概率函数为$$ g(z\mid\theta)={k\choose z}\theta^z(1-\theta)^{k-z},\qquad z=0,1,\cdots,k. $$于是给定 $X=x$ 时 $Z$ 的后验预测密度为$$ p(z\mid x)=c\int_0^1\theta^{z+x+a-1}(1-\theta)^{k-z+n-x+b-1}\,d\theta =c\,\frac{\Gamma(z+x+a)\Gamma(k-z+n-x+b)}{\Gamma(k+n+a+b)}, $$其中$$ c={k\choose z}\frac{\Gamma(a+b+n)}{\Gamma(x+a)\Gamma(n-x+b)}. $$在本例中 $n=10,\ x=3,\ k=5$，取 $a=b=1$（即先验为 $\mathrm{Be}(1,1)=U(0,1)$），算得 $Z$ 的后验预测概率集中在 $Z=0,1,2,3$ 之间，$[0,3]$ 是 $Z$ 的 $92\%$ 预测区间，且分布的众数在 $z=1$ 处。
+
+#### 习题（p326）
+
+**习题 14** @326
+
+设 $X$ 服从几何分布 $p(x\mid\theta)=P(X=x\mid\theta)=\theta(1-\theta)^{x-1}$，$x=1,2,\ldots$。参数 $\theta$ 的先验分布为 $U(0,1)$。
+
+(1) 若只观测一次，观测值为 3，求 $\theta$ 的后验期望估计。
+
+(2) 若观测三次，观测值为 3、2、5，求 $\theta$ 的后验期望估计。
+
+**习题 15** @326
+
+对正态总体 $N(\theta,1)$ 作三次观测，观测值为 2、4、3。若 $\theta$ 的先验分布为 $N(3,1)$，求其可信系数为 0.95 的可信区间。
+
+**习题 16** @326
+
+从船运来的一大批零件中抽检 5 件，设次品数 $X\sim b(5,\theta)$。由往批资料得知 $\theta$ 的先验分布为 $\mathrm{Be}(1,9)$。若观测值 $X=0$，求 $\theta$ 的可信系数为 95% 且长度最短的可信区间。
+
+**习题 17** @326
+
+设 $X$ 为抽自总体的样本，总体密度和 $\theta$ 的先验密度分别为
+
+$$ f(x\mid\theta)=\begin{cases}e^{-(x-\theta)},&x>\theta,\\0,&x\le\theta,\end{cases} \qquad \pi(\theta)=\begin{cases}e^{-\theta},&\theta>0,\\0,&\theta\le0.\end{cases} $$
+
+求解检验问题 $H_0:\theta\le1\leftrightarrow H_1:\theta>1$。
+
+**习题 18** @326
+
+设 $X_1,\ldots,X_m$ 独立同分布于 $N(a,1)$，$Y_1,\ldots,Y_n$ 独立同分布于 $N(b,1)$，所有样本观测相互独立。令 $\theta=(a,b)$，其先验分布满足 $a,b$ 独立，$a\sim N(\mu_1,\tau_1^2)$、$b\sim N(\mu_2,\tau_2^2)$。求解检验问题 $H_0:a-b\le0\leftrightarrow H_1:a-b>0$。
 
 ### 7.4 Bayes统计决策理论（p305–315）
 
@@ -4318,6 +5722,70 @@ $X_1,\cdots,X_n$ 的联合密度（即似然函数）为$$ f(x\mid\theta)=\frac{
 
 损失函数的一种取法为$$ L(C(x),\theta)=m_1[d_2(x)-d_1(x)]+m_2[1-I_{C(x)}(\theta)], $$其中 $m_1>0,\ m_2>0$ 为给定常数。第一部分表示区间长度引起的损失，第二部分表示当 $\theta$ 不属于 $C(x)$ 引起的损失。按后验风险最小的原则，应使$$ R(C(x)\mid x)=E^{\theta\mid x}[L(C(x),\theta)] =m_1[d_2(x)-d_1(x)]+m_2P_{\theta\mid x}(\theta\notin C(x)) $$越小越好。但要找出最优解并非易事，优化问题能够得以解决的不多。
 
+#### 习题（p326–327）
+
+**习题 19** @326
+
+设 $X_1,\ldots,X_n$ 是来自 $N(\mu,1)$ 的样本，$\mu$ 的先验分布为 $N(0,1)$。在平方损失 $L(\mu,\hat\mu)=(\mu-\hat\mu)^2$ 下，求 $\mu$ 的 Bayes 估计。
+
+**习题 20** @326
+
+设 $X_1,\ldots,X_n$ 来自参数为 $\theta$ 的几何分布（见习题 14），$\theta$ 的先验分布为 $\mathrm{Be}(\alpha,\beta)$。在平方损失下求 $\theta$ 的 Bayes 估计。
+
+**习题 21** @326
+
+设 $X_1,\ldots,X_n$ 抽自参数为 $\theta$ 的 Poisson 分布，$\theta$ 的先验分布为 Gamma 分布，密度为
+
+$$h(\theta)=\begin{cases}\theta e^{-\theta},&\theta>0,\\0,&\theta\le0.\end{cases}$$
+
+在平方损失下求 $\theta$ 的 Bayes 估计。
+
+**习题 22** @326
+
+某产品的寿命服从 $\operatorname{Exp}(\theta)$，对 $n$ 件产品进行寿命试验得到样本 $X_1,\ldots,X_n$。设 $\theta$ 的先验分布为 Gamma 分布 $\Gamma(\beta,\alpha)$。在平方损失下求 $\theta$ 与 $1/\theta$ 的 Bayes 估计。
+
+**习题 23** @326
+
+设 $X_1,\ldots,X_n$ 是从 $U(0,\theta)$（$\theta>0$）中抽取的简单样本，$\theta$ 的先验分布为 $U(0,a)$，$a>0$ 已知。求平方损失下 $\theta$ 的 Bayes 估计。
+
+**习题 24** @326
+
+设 $X_1,\ldots,X_n$ 来自 $N(0,\tau)$，方差 $\tau$ 的先验分布为逆 Gamma 分布：
+
+$$h(\tau)=\begin{cases}\dfrac{\alpha^\beta}{\Gamma(\beta)}\tau^{-(\beta+1)}e^{-\alpha/\tau},&\tau>0,\\0,&\tau\le0.\end{cases}$$
+
+在加权平方损失 $L(\tau,\hat\tau)=(\tau-\hat\tau)^2/\tau^2$ 下，求 $\tau$ 的 Bayes 估计。
+
+**习题 25** @327
+
+设 $X\sim b(n,\theta)$，$\theta\sim\mathrm{Be}(\alpha,\beta)$。在损失函数
+
+$$L(a,\theta)=\frac{(\theta-a)^2}{\theta(1-\theta)}$$
+
+下，求 $\theta$ 的 Bayes 估计。
+
+**习题 26** @327
+
+从船运来的一大批零件中抽检 5 件，设不合格品数 $X\sim b(5,\theta)$。由往批资料确定 $\theta$ 的先验分布为 $\mathrm{Be}(1,9)$。若观测值为 $x=0$，分别在下列损失函数下求解检验问题
+
+$$H_0:0\le\theta\le0.15\leftrightarrow H_1:\theta>0.15.$$
+
+设行动 $a_i$ 表示接受 $H_i$，$i=0,1$。
+
+(1)
+
+$$ L(a_0,\theta)=\begin{cases}0,&\theta\le0.15,\\1,&\theta>0.15,\end{cases} \qquad L(a_1,\theta)=\begin{cases}2,&\theta\le0.15,\\0,&\theta>0.15.\end{cases} $$
+
+(2)
+
+$$ L(a_0,\theta)=\begin{cases}0,&\theta\le0.15,\\1,&\theta>0.15,\end{cases} \qquad L(a_1,\theta)=\begin{cases}0.15-\theta,&\theta\le0.15,\\0,&\theta>0.15.\end{cases} $$
+
+**习题 27** @327
+
+在上题中取 0–1 损失，其他条件不变，考虑检验问题
+
+$$H_0:0\le\theta\le0.15\leftrightarrow H_1:\theta>0.15.$$
+
 ### 7.5 Minimax准则（p316–319）
 
 #### 7.5.1 引言及定义 @316
@@ -4357,6 +5825,16 @@ $X_1,\cdots,X_n$ 的联合密度（即似然函数）为$$ f(x\mid\theta)=\frac{
 **例 7.5.2** @318
 
 设 $\boldsymbol X=(X_1,\cdots,X_n)$ 是从正态总体 $N(\theta,1)$ 中抽取的简单样本，取损失函数为 $L(d,\theta)=(d-\theta)^2$，求 $\theta$ 的 Minimax 估计。$\theta$ 的 Minimax 估计为 $\delta^*=\bar X$。
+
+#### 习题（p327）
+
+**习题 28** @327
+
+设 $X\sim b(n,\theta)$，$0<\theta<1$。证明 $d(x)=x/n$ 在损失 $L(d,\theta)=(d-\theta)^2/[\theta(1-\theta)]$ 下是 $\theta$ 的极小极大估计。提示：取均匀先验分布。
+
+**习题 29** @327
+
+设 $X_1,\ldots,X_n$ 是从 $N(0,\sigma^2)$ 中抽取的独立同分布样本，取 $\tau=\sigma^2$ 的无信息先验 $\pi(\tau)=(1/\tau)I_{(0,\infty)}(\tau)$。在损失 $L(d,\tau)=(d-\tau)^2/\tau^2$ 下，求 $\tau$ 的 Bayes 估计 $\hat\tau_B$，并证明它也是 $\tau$ 的 Minimax 估计。
 
 ### 7.6 同变估计及可容许性（p319–323）
 
@@ -4440,4 +5918,8 @@ $X_1,\cdots,X_n$ 的联合密度（即似然函数）为$$ f(x\mid\theta)=\frac{
 
 设随机变量 $X\sim b(n,\theta)$，$\theta\sim \mathrm{Be}(a,b)$，损失函数 $L(d,\theta)=(d-\theta)^2$。试证参数 $\theta$ 的 Minimax 估计$$ \delta_{\sqrt n/2,\sqrt n/2}(x)=\frac{x+\sqrt n/2}{n+\sqrt n/2} \tag{7.6.3} $$是可容许的。
 
-> 本书尚未录入习题。
+#### 习题（p327）
+
+**习题 30** @327
+
+设 $X_1,\ldots,X_n$ 独立同分布于 $N(\theta,1)$，用平方损失估计 $\theta$，取估计量 $\hat\theta_n=c_1X_1+\cdots+c_nX_n$。证明若 $c_1+\cdots+c_n=1$，则除非 $c_1=\cdots=c_n=1/n$，$\hat\theta_n$ 不可容许。

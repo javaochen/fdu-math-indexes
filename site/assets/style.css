@@ -641,6 +641,7 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 .item[data-type="引理"] { border-left-color: var(--lem); }
 .item[data-type="推论"] { border-left-color: var(--cor); }
 .item[data-type="例"]   { border-left-color: var(--ex); }
+.item[data-type="另解"] { border-left-color: var(--ex); }
 .item[data-type="反例"] { border-left-color: var(--cex); }
 .item[data-type="注"],
 .item[data-type="构造"],
@@ -659,6 +660,7 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 .item[data-type="引理"] .badge { color: var(--lem); }
 .item[data-type="推论"] .badge { color: var(--cor); }
 .item[data-type="例"] .badge { color: var(--ex); }
+.item[data-type="另解"] .badge { color: var(--ex); }
 .item[data-type="反例"] .badge { color: var(--cex); }
 .item[data-type="注"] .badge, .item[data-type="构造"] .badge, .item[data-type="公理"] .badge { color: var(--remark); }
 .num { font-weight: 700; font-size: 14.5px; font-variant-numeric: tabular-nums; }
