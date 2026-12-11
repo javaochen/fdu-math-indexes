@@ -130,7 +130,7 @@
     }
     return `<div class="pn-home" data-pn-app="${app.id}" data-pn-selected="${esc(selected.id)}">
       <header class="pn-hero">
-        <div class="pn-hero-copy"><p class="pn-eyebrow">概率论 / ${esc(meta.author)}</p>
+        <div class="pn-hero-copy"><p class="pn-eyebrow"><a href="#/${esc(meta.id)}">概率论首页</a> / ${esc(meta.author)}</p>
           <h1><span>偶然之中，</span><span>看见规律。</span></h1>
           <p class="pn-lede">从一个你在意的问题出发。<br>让分散的概念，连成可以走进去的世界。</p>
           <div class="pn-hero-meta"><span>${meta.chapters.length} 章 · ${nodes.length} 个小节</span><span>${meta.count} 条命题 · 习题 ${meta.exercise_count || 0} 题</span></div>

@@ -65,6 +65,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     const el = new Element(); el.dataset.mode = mode; return el;
   });
   const src = element("#src-btn");
+  element("#bh-resources").isConnected = true;
   const jumps = [];
   const document = {
     body: new Element(), documentElement: new Element(), events: {}, listeners: {},
@@ -227,7 +228,10 @@ async function main() {
   assert.match(app.html(), /class="section-tabs"/);
   assert.match(app.html(), /class="item/);
   await app.navigate("#/fanhan");
-  assert.match(app.html(), /class="bh-exercises"/);
+  assert.match(app.html(), /开始做题/);
+  assert.match(app.html(), /全书一览/);
+  assert.doesNotMatch(app.html(), /class="bh-secs"/);
+  assert.match(app.element("#bh-resources").innerHTML, /泛函分析课件/);
 
   // Regression: the prior card preference must not render a lightweight,
   // empty exercise section after searching and pressing Escape outside input.
@@ -492,7 +496,8 @@ async function checkProbabilityChapters() {
     assert.equal(app.clipboard.at(-1), lastItem.src, "Copy must use original Markdown/LaTeX after topic switching");
     await app.navigate(`#/gailv/${info.id}`);
     assert.match(app.html(), /class="book-home"/);
-    assert.ok(app.jumps.includes(info.id), "Returning to a chapter scrolls to its real book index entry");
+    assert.ok(app.html().includes(`id="${info.id}"`), "Returning to an exercise chapter opens its directory");
+    assert.equal((app.html().match(/class="bh-chap"/g) || []).length, 1);
     for (const group of record.groups) assert.ok(app.html().includes(`#/gailv/${info.id}/exercises/topic-${group.id}`));
 
     const related = record.groups.find((group) => group.sections && group.sections.length);
@@ -549,9 +554,14 @@ async function checkProbabilityChapters() {
   await app.key("r");
   assert.match(app.html(), /class="random-paper"/);
   await app.navigate("#/gailv");
+  assert.match(app.html(), /href="#\/gailv\/network"/);
+  assert.match(app.element("#bh-resources").innerHTML, /BV19LAUz7E4T/);
   assert.ok(app.html().includes(`习题 ${probability.exercise_count} 题`));
   assert.match(app.element("#data-btn").href, /\/site\/data\/gailv\.md$/, "Footer data link must follow the current book");
   assert.ok(!app.html().includes("习题 138 题"), "Chapter summaries must not be counted once per section");
+  await app.navigate("#/gailv/network");
+  assert.match(app.html(), /class="pn-home"/);
+  assert.ok(app.html().includes('href="#/gailv">概率论首页</a>'));
   await app.navigate("#/");
   assert.match(app.element("#data-btn").href, /\/site\/data\/books\.json$/, "Home must fall back to the catalog data");
   const expectedTotal = bookData.books.reduce((sum, book) => sum + (book.exercise_count || 0), 0);

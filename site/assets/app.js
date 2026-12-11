@@ -967,25 +967,54 @@
     showStudyTimer(`card/${b.id}/${current.id}/${it.anchor}`);
   }
 
-  function renderBookHome(meta, chapterNo = "") {
+  let bookResourcesRequest;
+
+  async function renderBookResources(bookId, host) {
+    if (!host) return;
+    if (!bookResourcesRequest) {
+      bookResourcesRequest = fetch("data/book-resources.json").then((response) => {
+        if (!response.ok) throw new Error("无法加载课程与讲义");
+        return response.json();
+      }).catch(() => {
+        bookResourcesRequest = null;
+        return {};
+      });
+    }
+    const catalogue = await bookResourcesRequest;
+    if (!host.isConnected) return;
+    const links = (catalogue[bookId] || []).filter(({ url }) => url.startsWith("https://"));
+    if (!links.length) return;
+    host.innerHTML = `<h2 id="bh-resources-title">课程与讲义</h2>
+      <ul class="bh-resource-list">${links.map(({ title, url, source, kind, description }) =>
+        `<li><a class="bh-resource" href="${esc(url)}" target="_blank" rel="noopener noreferrer external">
+          <span class="bh-resource-meta">${esc(kind)} · ${esc(source)}</span>
+          <strong>${esc(title)} <span aria-hidden="true">↗</span></strong>
+          <span class="bh-resource-description">${esc(description)}</span>
+        </a></li>`).join("")}</ul>`;
+    host.hidden = false;
+  }
+
+  function renderBookHome(meta, { chapterNo = "", network = false } = {}) {
     setSelectMode(false);
     window.StudyTimer?.clear();
     setBookBackground(meta);
     setExerciseView(false);
     setPageCommands(null);
     document.body.classList.remove("home-mode", "card-mode");
-    if (meta.id === "gailv" && !chapterNo && window.ProbabilityNetwork) {
+    if (network && window.ProbabilityNetwork) {
       document.body.classList.add("network-home");
       window.ProbabilityNetwork.mount($("#view"), meta);
-      $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.title)}</b>`;
+      $("#crumbs").innerHTML = `<a class="crumb-home" href="#/${esc(meta.id)}">${esc(meta.title)}</a> · <b>知识网络</b>`;
       window.scrollTo({ top: 0 });
       return;
     }
-    const secs = (meta.chapters || []).flatMap((c) => c.sections);
+    const chapters = meta.chapters || [];
+    const chapter = chapters.find((ch) => String(ch.no) === String(chapterNo));
+    const secs = chapters.flatMap((c) => c.sections);
     const exerciseCount = meta.exercise_count || 0;
-    const first = secs[0];
-    const firstExercise = firstExerciseLink(meta);
-    const blocks = (meta.chapters || []).map((ch) => `
+    const first = chapter ? chapter.sections[0] : secs[0];
+    const firstExercise = firstExerciseLink(chapter ? { ...meta, chapters: [chapter] } : meta);
+    const blocks = (chapter ? [chapter] : []).map((ch) => `
       <section class="bh-chap" id="chapter-${esc(String(ch.no))}">
         <h2 class="bh-chap-head"><span class="bh-chap-no">${esc(String(ch.no))}</span>
           <span class="bh-chap-name">${esc(ch.title || "未命名章")}</span>
@@ -1002,29 +1031,40 @@
           <ul class="bh-exercise-topics">${(ch.exercises.groups || []).map((group) => `<li><a href="${esc(topicUrl(meta.id, chapterExerciseId(ch), group.id))}"><span>${esc(group.title)}${group.sections && group.sections.length ? `<em class="bh-topic-secs">${esc(group.sections.join(" · "))}</em>` : ""}</span><span>${group.count} 题</span></a></li>`).join("")}</ul>
         </div>` : ""}
       </section>`).join("");
+    const overview = chapters.length ? `<section class="bh-contents" aria-labelledby="bh-contents-title">
+      <h2 id="bh-contents-title">全书一览</h2>
+      <ol>${chapters.map((ch) => `<li><a href="${esc(sectionUrl(meta.id, chapterExerciseId(ch)))}">
+        <span class="bh-chap-no">${esc(String(ch.no))}</span><span>${esc(ch.title || "未命名章")}</span>
+      </a></li>`).join("")}</ol>
+    </section>` : "";
     $("#view").innerHTML = `
       <div class="book-home">
         <header class="bh-head" data-cover="${esc(BOOK_BG[meta.id] || "library")}">
           ${coverMark(meta)}
           <div class="bh-info">
-            <h1>${esc(meta.title)}</h1>
-            <div class="bh-meta">${esc(meta.author || "作者待确认")} · ${(meta.chapters || []).length} 章 · ${secs.length} 节 · ${meta.count || 0} 条${exerciseCount ? ` · 习题 ${exerciseCount} 题` : ""}</div>
-            ${meta.note ? `<p class="bh-note">${esc(meta.note)}</p>` : ""}
+            <h1>${esc(chapter ? chapter.title || "未命名章" : meta.title)}</h1>
+            <div class="bh-meta">${chapter ? `${esc(meta.title)} · ${chapter.sections.length} 节`
+              : `${esc(meta.author || "作者待确认")} · ${chapters.length} 章 · ${secs.length} 节 · ${meta.count || 0} 条${exerciseCount ? ` · 习题 ${exerciseCount} 题` : ""}`}</div>
+            ${!chapter && meta.note ? `<details class="bh-note">
+              <summary>版本与录入说明</summary><p>${esc(meta.note)}</p>
+            </details>` : ""}
             ${first ? `<nav class="bh-start" aria-label="进入书籍">
               <a class="bh-read" href="${esc(sectionUrl(meta.id, first.id))}">开始阅读 <span aria-hidden="true">→</span></a>
               ${firstExercise ? `<a href="${esc(firstExercise)}">开始做题 <span aria-hidden="true">→</span></a>` : ""}
+              ${chapter ? `<a href="#/${encodeURIComponent(meta.id)}">书首页</a>` : ""}
+              ${!chapter && meta.id === "gailv" && window.ProbabilityNetwork ? '<a href="#/gailv/network">知识网络</a>' : ""}
             </nav>` : ""}
           </div>
         </header>
         ${first ? "" : `<div class="empty">这本书还没有录入条目。</div>`}
-        <div class="bh-index">${blocks}</div>
+        ${chapter ? `<div class="bh-index">${blocks}</div>` : `${overview}
+          <section id="bh-resources" class="bh-resources" aria-labelledby="bh-resources-title" hidden></section>`}
       </div>`;
+    if (!chapter) renderBookResources(meta.id, $("#bh-resources"));
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.short || meta.title)}</b>`;
     document.querySelectorAll(".book-btn").forEach((x) => x.classList.toggle("active", x.dataset.book === meta.id));
     document.querySelectorAll(".sec-link").forEach((x) => x.classList.remove("active"));
-    const chapterElement = chapterNo && document.getElementById(`chapter-${chapterNo}`);
-    if (chapterElement) chapterElement.scrollIntoView({ block: "start" });
-    else window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }
 
   function renderEmptyBook(meta) {
@@ -1902,9 +1942,12 @@
     }
     setBook(meta);
     if (!secId) { current = null; renderBookHome(meta); return; }
+    if (meta.id === "gailv" && secId === "network" && !exercises) {
+      current = null; renderBookHome(meta, { network: true }); return;
+    }
     const exerciseChapter = (meta.chapters || []).find((ch) => chapterExerciseId(ch) === secId);
     if (exerciseChapter && !exercises) {
-      current = null; renderBookHome(meta, exerciseChapter.no); return;
+      current = null; renderBookHome(meta, { chapterNo: exerciseChapter.no }); return;
     }
     if (exercises) {
       const chapter = exerciseChapter || (meta.chapters || []).find((ch) => ch.sections.some((s) => s.id === secId));

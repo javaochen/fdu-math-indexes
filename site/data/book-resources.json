@@ -1,0 +1,294 @@
+{
+  "shufen": [
+    {
+      "title": "复旦大学数学分析精品课程",
+      "url": "https://math.fudan.edu.cn/anal/",
+      "source": "复旦大学",
+      "kind": "公开课",
+      "description": "按 16 章组织的授课录像，配套教案、课件、习题与试卷资料。"
+    },
+    {
+      "title": "数学分析习题全解",
+      "url": "https://math.fudan.edu.cn/anal/34390/list.htm",
+      "source": "复旦大学",
+      "kind": "习题参考",
+      "description": "复旦精品课程的章节习题解答，可用来对照常见解法。"
+    }
+  ],
+  "xiehuimin": [
+    {
+      "title": "数学分析习题全解",
+      "url": "https://math.fudan.edu.cn/anal/34390/list.htm",
+      "source": "复旦大学",
+      "kind": "习题参考",
+      "description": "复旦精品课程的章节习题解答，可用来对照常见解法。"
+    },
+    {
+      "title": "复旦大学数学分析精品课程",
+      "url": "https://math.fudan.edu.cn/anal/",
+      "source": "复旦大学",
+      "kind": "公开课",
+      "description": "按 16 章组织的授课录像，配套教案、课件、习题与试卷资料。"
+    }
+  ],
+  "gaodai": [
+    {
+      "title": "复旦大学高等代数学",
+      "url": "https://xueyuan.yooc.me/courses/FDDX/FDDXLG1743/20160505/about",
+      "source": "复旦大学 · 易班优课",
+      "kind": "公开课",
+      "description": "谢启鸿主讲，按本书章节组织板书课程。"
+    },
+    {
+      "title": "谢启鸿高等代数博客",
+      "url": "https://www.cnblogs.com/torsor/",
+      "source": "谢启鸿",
+      "kind": "作者博客",
+      "description": "教材说明、课程与习题课资料，以及「每周一题」。"
+    },
+    {
+      "title": "Linear Algebra Done Right",
+      "url": "https://ladr.pretext.plus/",
+      "source": "Sheldon Axler",
+      "kind": "英文在线名著",
+      "description": "第 4 版 HTML 全书，适合对照线性映射、特征值和内积空间。"
+    },
+    {
+      "title": "Linear Algebra Done Right 中文译本",
+      "url": "https://linear.axler.net/index.html",
+      "source": "Sheldon Axler",
+      "kind": "中文电子教材",
+      "description": "作者网站列有开放获取的第 4 版中文 PDF。"
+    }
+  ],
+  "gaodai_fudao": [
+    {
+      "title": "复旦大学高等代数习题课",
+      "url": "https://www.bilibili.com/video/av90771191/",
+      "source": "谢启鸿 · 哔哩哔哩",
+      "kind": "习题课",
+      "description": "谢启鸿课程说明所列的配套习题课视频。"
+    },
+    {
+      "title": "谢启鸿高等代数博客",
+      "url": "https://www.cnblogs.com/torsor/",
+      "source": "谢启鸿",
+      "kind": "作者博客",
+      "description": "教材说明、课程与习题课资料，以及「每周一题」。"
+    },
+    {
+      "title": "复旦大学高等代数学",
+      "url": "https://xueyuan.yooc.me/courses/FDDX/FDDXLG1743/20160505/about",
+      "source": "复旦大学 · 易班优课",
+      "kind": "公开课",
+      "description": "谢启鸿主讲，按本书章节组织板书课程。"
+    }
+  ],
+  "changwei": [
+    {
+      "title": "常微分方程",
+      "url": "https://www.bilibili.com/video/BV1mT411M7yj/",
+      "source": "我真的不懂分析 · 哔哩哔哩",
+      "kind": "公开课",
+      "description": "按周编排的课堂录像，从第一讲起。"
+    }
+  ],
+  "choudai": [
+    {
+      "title": "近世代数",
+      "url": "https://www.icourse163.org/course/NJU-1462062161",
+      "source": "南京大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "以群、环、域为主线，包含例题与理论推导。"
+    }
+  ],
+  "fubian": [
+    {
+      "title": "复分析（2025）",
+      "url": "https://www.bilibili.com/video/BV13Bw9eeEtP/",
+      "source": "我真的不懂分析 · 哔哩哔哩",
+      "kind": "公开课",
+      "description": "从第一周开始的 58 段课堂录像。"
+    },
+    {
+      "title": "复变函数",
+      "url": "https://www.icourse163.org/course/NUDT-1002675006",
+      "source": "国防科技大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "可按主题复习解析函数、复积分、级数与留数。"
+    }
+  ],
+  "shibian": [
+    {
+      "title": "实变函数",
+      "url": "https://www.icourse163.org/course/CHD-1461562165",
+      "source": "长安大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "测度、可测函数与勒贝格积分的系统课程。"
+    },
+    {
+      "title": "实分析讲义",
+      "url": "https://faculty.ustc.edu.cn/yushucheng/zh_CN/skxx/995942/content/3765.htm",
+      "source": "于树澄 · 中国科学技术大学",
+      "kind": "课程讲义",
+      "description": "本科实分析课程的配套讲义。"
+    }
+  ],
+  "tuopu": [
+    {
+      "title": "点集拓扑 · 熊金城版",
+      "url": "https://www.bilibili.com/video/BV12dfjY1Ezu/",
+      "source": "无尽沙砾 · 哔哩哔哩",
+      "kind": "公开课",
+      "description": "按《点集拓扑讲义》第五版逐节讲解。"
+    }
+  ],
+  "gailv": [
+    {
+      "title": "概率论与数理统计（2026）",
+      "url": "https://www.bilibili.com/video/BV19LAUz7E4T/",
+      "source": "我真的不懂分析 · 哔哩哔哩",
+      "kind": "公开课",
+      "description": "45 段课堂录像合集，从第一周开始。"
+    },
+    {
+      "title": "随机过程讲义",
+      "url": "https://faculty.fudan.edu.cn/__local/A/D3/8D/8DB75E2C760CF5DD7E79A61B576_E3A91534_E2DE8.pdf",
+      "source": "应坚刚 · 复旦大学",
+      "kind": "进阶讲义",
+      "description": "学完本书后可接着读随机游动、鞅、马氏链和布朗运动。"
+    }
+  ],
+  "fanhan": [
+    {
+      "title": "泛函分析（H）",
+      "url": "https://mooc.course.ustc.edu.cn/course/419670000000711.html?articleId=5690&edit=false",
+      "source": "黄文 · 中国科学技术大学",
+      "kind": "公开课",
+      "description": "中国科大荣誉课程的章节与教学视频。"
+    },
+    {
+      "title": "泛函分析课件",
+      "url": "https://i.study.uestc.edu.cn/FUNANALYSIS/menu/teaching-courseware",
+      "source": "电子科技大学",
+      "kind": "课程课件",
+      "description": "按章节查看赋范线性空间、算子理论及后续专题。"
+    }
+  ],
+  "weifenjihe": [
+    {
+      "title": "微分几何",
+      "url": "https://www.icourse163.org/course/NWPU-1463191166",
+      "source": "西北工业大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "以经典曲线论与曲面论为主线。"
+    }
+  ],
+  "NumericalDE": [
+    {
+      "title": "偏微分方程数值解法",
+      "url": "https://www.bilibili.com/video/BV17441187gb/",
+      "source": "大连理工大学课程录像 · 哔哩哔哩",
+      "kind": "公开课",
+      "description": "22 讲课程录像，包含有限差分与有限元入门。"
+    }
+  ],
+  "feixianxing": [
+    {
+      "title": "非线性动力学和混沌",
+      "url": "https://www.bilibili.com/video/BV1t5RUYFEGT/",
+      "source": "林夕洋 · 哔哩哔哩",
+      "kind": "专题讲座",
+      "description": "中文系列讲座，可配合阅读动力系统与混沌。"
+    }
+  ],
+  "kongzhi": [
+    {
+      "title": "自动控制原理及案例分析",
+      "url": "https://www.icourse163.org/course/SCU-1003503004",
+      "source": "四川大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "通过案例复习控制系统建模、分析和设计。"
+    }
+  ],
+  "shuwuli": [
+    {
+      "title": "数学物理方程",
+      "url": "https://www.icourse163.org/course/NJTU-1461171171",
+      "source": "北京交通大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "配合复习常见数学物理方程和定解问题。"
+    }
+  ],
+  "youhua": [
+    {
+      "title": "最优化教材配套资料",
+      "url": "https://faculty.bicmr.pku.edu.cn/~wenzw/optbook.html",
+      "source": "文再文 · 北京大学",
+      "kind": "配套资料",
+      "description": "本书作者维护的电子教案、代码和习题资料。"
+    },
+    {
+      "title": "最优化方法",
+      "url": "https://faculty.bicmr.pku.edu.cn/~wenzw/opt-2023-fall.html",
+      "source": "文再文 · 北京大学",
+      "kind": "课程讲义",
+      "description": "按授课周次列出讲义、阅读章节与演示代码。"
+    }
+  ],
+  "xushengzhi": [
+    {
+      "title": "实分析讲义",
+      "url": "https://faculty.ustc.edu.cn/yushucheng/zh_CN/skxx/995942/content/3765.htm",
+      "source": "于树澄 · 中国科学技术大学",
+      "kind": "课程讲义",
+      "description": "本科实分析课程的配套讲义。"
+    },
+    {
+      "title": "实变函数",
+      "url": "https://www.icourse163.org/course/CHD-1461562165",
+      "source": "长安大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "测度、可测函数与勒贝格积分的系统课程。"
+    },
+    {
+      "title": "泛函分析课件",
+      "url": "https://i.study.uestc.edu.cn/FUNANALYSIS/menu/teaching-courseware",
+      "source": "电子科技大学",
+      "kind": "课程课件",
+      "description": "按章节查看赋范线性空间、算子理论及后续专题。"
+    }
+  ],
+  "tongji": [
+    {
+      "title": "数理统计",
+      "url": "https://www.icourse163.org/course/BIT-1466041162?tid=1470992476",
+      "source": "北京理工大学 · 中国大学 MOOC",
+      "kind": "公开课",
+      "description": "配合学习参数估计、区间估计与假设检验。"
+    },
+    {
+      "title": "概率论与数理统计（2026）",
+      "url": "https://www.bilibili.com/video/BV19LAUz7E4T/",
+      "source": "我真的不懂分析 · 哔哩哔哩",
+      "kind": "公开课",
+      "description": "45 段课堂录像合集，从第一周开始。"
+    }
+  ],
+  "nndl": [
+    {
+      "title": "神经网络与深度学习",
+      "url": "https://nndl.ai/nndl-v2/",
+      "source": "邱锡鹏 · 蒲公英书",
+      "kind": "教材官网",
+      "description": "第 2 版教材主页与相关学习资料。"
+    },
+    {
+      "title": "神经网络与深度学习：案例与实践",
+      "url": "https://github.com/nndl/nndl-practice",
+      "source": "蒲公英书作者团队",
+      "kind": "配套实践",
+      "description": "第 2 版 PyTorch 实践教材、Notebook 与代码。"
+    }
+  ]
+}
