@@ -170,7 +170,7 @@ def load_book(book_dir: Path, problems: list[str]) -> dict | None:
         "author_img": meta.get("author_img", ""),
         "source": meta.get("source", ""),
         "note": meta.get("note", ""),
-        "order": int(meta.get("order") or 99),
+        "order": int(meta["order"]) if str(meta.get("order", "")).strip() else 99,
         "chapters": [],
     }
 

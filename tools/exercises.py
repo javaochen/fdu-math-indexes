@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HEAD_RE = re.compile(r"^###\s+习题\s+(?P<number>\d+\*?)\s*(?:[（(](?P<title>.*)[）)])?\s*@(?P<page>\d+)\s*$")
+HEAD_RE = re.compile(r"^###\s+习题\s+(?P<number>[0-9A-Za-z]+(?:[.\-][0-9A-Za-z]+)*\*?)\s*(?:[（(](?P<title>.*)[）)])?\s*@(?P<page>\d+)\s*$")
 
 
 def summary(section: dict | None) -> dict:
@@ -124,10 +124,14 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 heads.append((i, head))
         if not heads or "\n".join(lines[:heads[0][0]]).strip():
             raise ValueError(f"{where}: 必须有题目，且必要定义应放入对应题干")
-        items, previous = [], lo
+        items, previous, seen_numbers = [], lo, set()
         for n, (start, head) in enumerate(heads):
             number, title, page = head["number"], (head["title"] or "").strip(), int(head["page"])
-            if int(number.rstrip("*")) != first_no + n:
+            if number in seen_numbers:
+                raise ValueError(f"{where}: 题号 {number} 重复")
+            seen_numbers.add(number)
+            stem = number.rstrip("*")
+            if stem.isdigit() and int(stem) != first_no + n:
                 raise ValueError(f"{where}: 题号缺漏或重复，期望 {first_no+n}，实际 {number}")
             if not (previous <= page <= hi):
                 raise ValueError(f"{where}: 习题 {number} 印刷页码越界或倒退")

@@ -1513,7 +1513,10 @@
       }
     }
     if (!rows.length) return fallbackRows;
-    rows.sort((a, b) => parseInt(a.it.number, 10) - parseInt(b.it.number, 10));
+    rows.sort((a, b) => {
+      const na = Number(a.it.number), nb = Number(b.it.number);
+      return Number.isFinite(na) && Number.isFinite(nb) ? na - nb : 0;
+    });
     return rows;
   }
 

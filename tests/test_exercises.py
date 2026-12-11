@@ -58,6 +58,17 @@ class ExerciseMarkdownTests(unittest.TestCase):
         self.assertEqual(data["items"][1]["number"], "2*")
         self.assertEqual(data["items"][1]["anchor"], "习题-2-star")
         self.assertIn("$x=x$", data["items"][0]["src"])
+
+    def test_letter_numbers_keep_book_labels(self):
+        self.body = ("### 习题 A-1 @8\n\n证明 $x=x$。\n\n"
+                     "### 习题 A-2 @8\n\n求 $y$。\n\n"
+                     "### 习题 B-1 @9\n\n求 $z$。\n")
+        self.write(body=self.body, pages="8–9")
+        data = exercises.build_data("sample", {"1.1"})["sections"]["1.1"]
+        self.assertEqual([it["number"] for it in data["items"]], ["A-1", "A-2", "B-1"])
+        self.assertEqual([it["anchor"] for it in data["items"]],
+                         ["习题-A-1", "习题-A-2", "习题-B-1"])
+        self.assertEqual(data["count"], 3)
         self.assertIn("<p>", data["items"][0]["html"])
         self.assertNotIn("scans", data)
 
