@@ -1998,6 +1998,612 @@ $f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}$。则 $\lim\limits_{x\to0}\lim\limits_{y\to0}f
 
 方向极限存在且相等，不能保证二次极限的存在性；同样，二次极限存在且相等，也不能保证方向极限的存在性。
 
+## 第4章 导数与微分
+
+### 4.1 导数与微分（p171–181）
+
+#### 一元向量值函数的导数 @171
+
+**定义 4.1.1 (导数与单侧导数)** @171
+
+设 $E\subseteq\mathbb{R}$，$f:E\to\mathbb{R}^n$ 在点 $x_0$ 附近有定义。若极限
+
+$$A=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$$
+
+存在，则称 $f$ 在点 $x_0$ 可导，$A$ 为 $f$ 在 $x_0$ 的导数，记作 $f'(x_0)$。若 $f$ 在 $E$ 上处处可导，则得到导函数 $f':E\to\mathbb{R}^n$，也记作 $\frac{\mathrm{d}f}{\mathrm{d}x}$。把上述极限换为单侧极限，即得右导数 $f'_+(x_0)$ 与左导数 $f'_-(x_0)$。
+
+**定理 4.1.1 (单调可导函数的导数非负)** @172
+
+设实函数 $f$ 在 $(a,b)$ 内单增且可导，则 $f'(x)\geqslant 0\ (\forall x\in(a,b))$。
+
+**定理 4.1.2 (导数符号与单调性)** @172
+
+设实函数 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导。(i) 若 $f'(x)>0\ (\forall x\in(a,b))$，则 $f$ 在 $[a,b]$ 上严格单增；(ii) 若 $f'(x)\geqslant 0\ (\forall x\in(a,b))$，则 $f$ 在 $[a,b]$ 上单增；(iii) 对 $a\leqslant\alpha<\beta\leqslant b$ 成立
+
+$$\inf_{t\in(a,b)}f'(t)\leqslant\frac{f(\beta)-f(\alpha)}{\beta-\alpha}\leqslant\sup_{t\in(a,b)}f'(t); \tag{4.1.3}$$
+
+(iv) 若 $f'(x)=0\ (\forall x\in(a,b))$，则 $f$ 在 $[a,b]$ 上恒为常数。
+
+**定理 4.1.3 (单侧导数与单调性)** @172
+
+设实函数 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内存在右导数。(i) 若 $f'_+(x)>0\ (\forall x\in(a,b))$，则 $f$ 在 $[a,b]$ 上严格单增；(ii) 若 $f'_+(x)\geqslant 0$，则 $f$ 在 $[a,b]$ 上单增；(iii) 对 $a\leqslant\alpha<\beta\leqslant b$ 成立
+
+$$\inf_{t\in(a,b)}f'_+(t)\leqslant\frac{f(\beta)-f(\alpha)}{\beta-\alpha}\leqslant\sup_{t\in(a,b)}f'_+(t); \tag{4.1.4}$$
+
+(iv) 若 $f'_+(x)=0\ (\forall x\in(a,b))$，则 $f$ 在 $[a,b]$ 上恒为常数。
+
+**注 4.1.1 (单侧导数的替换)** @173
+
+定理 4.1.3 中的右导数可换成左导数而结论不变。另一方面，严格单增的可导函数其导数在某些点可以为零；原书脚注指出，引入 Lebesgue 测度后可构造出在一个正测度集上导数为零的严格单增函数。
+
+#### 方向导数与偏导数 @173
+
+**定义 4.1.2 (方向导数与偏导数)** @173
+
+设 $E\subseteq\mathbb{R}^n$，$f:E\to\mathbb{R}^m$，$x_0\in E$，$e\in S^{n-1}$。若
+
+$$\lim_{t\to0^+}\frac{f(x_0+te)-f(x_0)}{t}$$
+
+存在，则称之为 $f$ 在 $x_0$ 沿方向 $e$（或沿射线 $\ell=\{x_0+te\mid t\geqslant0\}$）的方向导数，记作 $\frac{\partial f}{\partial e}(x_0)$ 或 $\frac{\partial f}{\partial\ell}(x_0)$。取 $e=e_k$ 而相应极限为双侧时，称之为 $f$ 在 $x_0$ 关于分量 $x_k$ 的偏导数，记作 $\frac{\partial f}{\partial x_k}(x_0)$、$f'_{x_k}(x_0)$ 或 $f_{x_k}(x_0)$。
+
+**注 (偏导数与方向导数的差别)** @174
+
+偏导数之值与沿对应坐标轴方向的方向导数相同，但偏导数取双侧极限，方向导数一般指单侧的。若 $f=(f^1,\cdots,f^m)^T$，则
+
+$$\frac{\partial f}{\partial e}=\left(\frac{\partial f^1}{\partial e},\cdots,\frac{\partial f^m}{\partial e}\right)^T,$$
+
+故向量值函数的方向导数与偏导数可按分量逐个求。
+
+#### 全导数, 微分 @174
+
+**定义 4.1.3 (线性变换)** @174
+
+称 $T:\mathbb{R}^n\to\mathbb{R}^m$ 为线性变换或线性算子，若对任何 $x,y\in\mathbb{R}^n$ 及 $\alpha\in\mathbb{R}$ 成立 (i)（可加性）$T(x+y)=T(x)+T(y)$；(ii)（齐次性）$T(\alpha x)=\alpha T(x)$。此时 $T(x)$ 常简记为 $Tx$。
+
+**定理 4.1.4 (线性变换的矩阵表示)** @174
+
+映射 $T:\mathbb{R}^n\to\mathbb{R}^m$ 是线性变换当且仅当存在矩阵 $A\in\mathbb{R}^{m\times n}$，使 $Tx=Ax\ (\forall x\in\mathbb{R}^n)$。此 $A$ 称为 $T$（对应于基 $e_1,\cdots,e_n$）的表示矩阵，它由 $Te_k\ (k=1,\cdots,n)$ 这 $n$ 个向量完全确定。
+
+**定义 4.1.4 (可微与全导数)** @175
+
+设 $E\subseteq\mathbb{R}^n$，$f:E\to\mathbb{R}^m$，$x_0\in E^\circ$。若存在线性变换 $T$ 使
+
+$$\lim_{x\to x_0}\frac{|f(x)-f(x_0)-T(x-x_0)|}{|x-x_0|}=0, \tag{4.1.7}$$
+
+则称 $f$ 在 $x_0$ 可微或可导，$T$ 称为 $f$ 在 $x_0$ 的微分或全导数，记作 $\mathrm{d}_{x_0}f$，时常写作 $\mathrm{d}f(x)$。按 (4.1.7) 可定义更抽象的映射的导数，称为 Fréchet（弗雷歇）导数。记 $r(x)=f(x)-f(x_0)-T(x-x_0)$，则 (4.1.7) 等价于 $\lim_{x\to x_0}\frac{|r(x)|}{|x-x_0|}=0$。
+
+**注 4.1.2 (非内点的情形)** @175
+
+与连续性类似，对 $x_0$ 为非内点的情形也可定义函数在该点的可微性、偏导数与方向导数。本课程通常只考虑定义域为凸集或边界足够光滑等结构较简单的情形。
+
+**定理 4.1.5 (可微的必要条件)** @175
+
+设 $f$ 在点 $x_0$ 可微，微分为 $T$，$A$ 为 $T$ 的表示矩阵，则 (i) $f$ 在 $x_0$ 连续；(ii) $f$ 在 $x_0$ 的各偏导数存在，且
+
+$$f_{x_k}(x_0)=Te_k=Ae_k,\qquad k=1,2,\cdots,n; \tag{4.1.10}$$
+
+(iii) $f$ 在 $x_0$ 沿各方向的方向导数存在，且
+
+$$\frac{\partial f}{\partial e}(x_0)=Ae; \tag{4.1.11}$$
+
+(iv) 若记 $f=(f^1,\cdots,f^m)^T$，则
+
+$$A=f_x(x_0)\equiv\frac{\partial f}{\partial x}(x_0)=\begin{pmatrix}f^1_{x_1}(x_0)&\cdots&f^1_{x_n}(x_0)\\ \vdots&&\vdots\\ f^m_{x_1}(x_0)&\cdots&f^m_{x_n}(x_0)\end{pmatrix}, \tag{4.1.12}$$
+
+此时 $f(x)=f(x_0)+f_x(x_0)(x-x_0)+r(x)$（式 (4.1.13)）。
+
+**例 4.1.1 (方向导数存在而不连续)** @176
+
+设 $f(x,y)=\dfrac{xy^3}{x^2+y^6}\ ((x,y)\neq(0,0))$，$f(0,0)=0$。则 $f$ 在 $(0,0)$ 处所有方向导数均为零，但 $f$ 在 $(0,0)$ 不连续（仿例 3.4.1 可证）。故方向导数存在既不蕴含连续，也不蕴含可微。
+
+**例 4.1.2 (连续且各方向导数为零但不可微)** @176
+
+取过原点、不太直又不太绕的曲线 $C$（每条直线与 $C$ 只有有限个交点，如 $y=x^2$），令 $f=\max\{|x|,|y|\}$ 于 $C$ 上、$f=0$ 于 $C$ 外。则 $f$ 在 $(0,0)$ 连续，各方向导数均为零，但在 $C$ 上
+
+$$|f(x,y)|\geqslant\sqrt{\frac{x^2+y^2}{2}},$$
+
+故 $f$ 在 $(0,0)$ 不可微。
+
+**定理 4.1.6 (偏导数连续蕴含可微)** @177
+
+设 $E\subseteq\mathbb{R}^n$，$x_0\in E^\circ$，$f:E\to\mathbb{R}^m$ 在 $x_0$ 附近的偏导数都存在，且这些偏导数在 $x_0$ 连续，则 $f$ 在 $x_0$ 可微。原书指出，其证明（$n=2$ 情形）没有用到 $f_x$ 在 $(0,0)$ 的连续性，但用到了 $f_y$ 的连续性。
+
+**定义 (连续可微)** @178
+
+若 $f$ 的偏导数均连续，则称 $f$ 为连续可微的或连续可导的。定理 4.1.6 表明连续可微蕴含可微，从而给出了比定义 4.1.4 更易验证的可微性条件。
+
+**定义 (梯度)** @178
+
+设 $m=1$，$f:E\to\mathbb{R}$ 在 $x_0$ 可微，记
+
+$$\nabla f(x_0)=(f_{x_1}(x_0),\cdots,f_{x_n}(x_0))^T=f_x(x_0)^T, \tag{4.1.14}$$
+
+由 (4.1.11) 得
+
+$$\frac{\partial f}{\partial e}(x_0)=\langle\nabla f(x_0),e\rangle\leqslant|\nabla f(x_0)|, \tag{4.1.15}$$
+
+当 $\nabla f(x_0)\neq0$ 时末一不等号取等号当且仅当 $e=\dfrac{\nabla f(x_0)}{|\nabla f(x_0)|}$。故 $\nabla f(x_0)$（也记 $\operatorname{grad}f(x_0)$）的方向是方向导数最大、函数值增长最快的方向，称之为 $f$ 在 $x_0$ 的梯度。
+
+**注 (微分的坐标表示与微商)** @178
+
+对 $\varphi_k(x)=x_k$ 有 $\mathrm{d}_{x_0}\varphi_k(X)=e_k^TX\ (\forall X\in\mathbb{R}^n)$，与 $x_0$ 无关，简记作 $\mathrm{d}x_k$，并记 $\mathrm{d}x=(\mathrm{d}x_1,\cdots,\mathrm{d}x_n)^T$。于是
+
+$$\mathrm{d}_{x_0}f=\sum_{k=1}^{n}f_{x_k}(x_0)\mathrm{d}x_k=f_x(x_0)\mathrm{d}x. \tag{4.1.17}$$
+
+特别地，一元实函数有 $\mathrm{d}f(x)=f'(x)\mathrm{d}x$，故导数又称微商。
+
+#### 导数的四则运算 @178
+
+**命题 4.1.7 (导数的四则运算)** @178
+
+设一元实函数 $f,g$ 在点 $x_0$ 可导，$\alpha\in\mathbb{R}$，则 (i) $f+g$ 在 $x_0$ 可导，$(f+g)'(x_0)=f'(x_0)+g'(x_0)$；(ii) $\alpha f$ 在 $x_0$ 可导，$(\alpha f)'(x_0)=\alpha f'(x_0)$；(iii) $fg$ 在 $x_0$ 可导，且
+
+$$(fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0); \tag{4.1.18}$$
+
+(iv) 若 $g(x_0)\neq0$，则 $\dfrac{f}{g}$ 在 $x_0$ 可导，且
+
+$$\left(\frac{f}{g}\right)'(x_0)=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g^2(x_0)}. \tag{4.1.19}$$
+
+#### 关于记号 @179
+
+**注 (导数与梯度的记号)** @179
+
+有的书用 $f_x(x_0)$ 表示 (4.1.12) 式矩阵的转置
+
+$$\begin{pmatrix}f^1_{x_1}(x_0)&\cdots&f^m_{x_1}(x_0)\\ \vdots&&\vdots\\ f^1_{x_n}(x_0)&\cdots&f^m_{x_n}(x_0)\end{pmatrix}, \tag{4.1.20}$$
+
+本书则始终按 (4.1.12) 式定义 $f_x(x_0)$ 与 $\frac{\partial f}{\partial x}(x_0)$：$m=1$ 时它为行向量，相应的列向量记作 $\nabla f(x_0)=(f_x(x_0))^T$。$\nabla$ 总是作为整体看待，如 $\nabla f(2x)$ 表示 $(f_x(2x))^T$，含参时记 $\nabla_xf(x,y)=(f_x(x,y))^T$。为避免与方向导数记号冲突，方向用 $e,\tau,\ell,\mu,\nu$ 表示，自变量用 $x,y,z,u,v$ 表示。
+
+### 4.2 反函数、复合函数和隐函数的导数（p182–190）
+
+#### 一元实函数反函数的导数 @182
+
+**定理 4.2.1 (反函数的导数)** @182
+
+设 $\delta>0$，$f$ 是 $[x_0-\delta,x_0+\delta]$ 上连续且严格单调的实函数，$f'(x_0)$ 存在且不为零，则 $f$ 的反函数 $\varphi$ 在 $y_0=f(x_0)$ 可导，且
+
+$$\varphi'(y_0)=\frac{1}{f'(x_0)}. \tag{4.2.1}$$
+
+即反函数的导数等于原函数导数的倒数；对可微函数 $y=y(x)$，将其反函数写作 $x=x(y)$ 时，$\dfrac{\mathrm{d}x}{\mathrm{d}y}=1\Big/\dfrac{\mathrm{d}y}{\mathrm{d}x}$。
+
+#### 复合函数的导数 @182
+
+**定理 4.2.2 (复合函数求导的链式法则)** @182
+
+设 $E\subseteq\mathbb{R}^n$，$F\subseteq\mathbb{R}^k$，$x_0\in E^\circ$，$y_0\in F^\circ$，$f:F\to\mathbb{R}^m$ 在 $y_0$ 可微，$g:E\to F$ 在 $x_0$ 可微，$g(x_0)=y_0$。则 $f\circ g:E\to\mathbb{R}^m$ 在 $x_0$ 可微，且
+
+$$(f\circ g)_x(x_0)=f_y(y_0)g_x(x_0). \tag{4.2.2}$$
+
+**注 (链式法则的写法与一阶微分形式的不变性)** @183
+
+把 $y=g(x)$ 记作 $y=y(x)$（$y$ 称为中间变量），则 (4.2.2) 可写为
+
+$$\frac{\partial f(y(x))}{\partial x}=\frac{\partial f}{\partial y}(y(x))\frac{\partial y}{\partial x}(x), \tag{4.2.4}$$
+
+在 $f,y$ 均处处可微时成立，此即复合函数求导的链式法则。结合 (4.1.17) 可见，不论 $y$ 作为中间变量还是自变量，均有
+
+$$\mathrm{d}f(y)=\frac{\partial f(y)}{\partial y}\mathrm{d}y, \tag{4.2.5}$$
+
+这一性质称为一阶微分形式的不变性。
+
+**注 4.2.1 (减弱为偏导数存在)** @183
+
+若把定理 4.2.2 中 $g$ 在 $x_0$ 的可微性减弱为 $g$ 在 $x_0$ 关于 $x_k\ (1\leqslant k\leqslant n)$ 的偏导数 $g_{x_k}(x_0)$ 存在，则 $f\circ g$ 在 $x_0$ 关于 $x_k$ 的偏导数存在，且
+
+$$\frac{\partial f(g(x))}{\partial x_k}(x_0)=\frac{\partial f}{\partial y}(y_0)\frac{\partial g}{\partial x_k}(x_0). \tag{4.2.6}$$
+
+#### 隐函数求导 @184
+
+**定义 (隐函数)** @184
+
+若代数方程 $F(x,y)=0$ 确定一个函数关系 $x\mapsto y=\varphi(x)$，则称 $y=\varphi(x)$ 为由 $F(x,y)=0$ 确定的隐函数。
+
+**命题 4.2.3 (隐函数求导公式)** @184
+
+设 $1\leqslant k\leqslant n$，$E\subseteq\mathbb{R}^n$，$D\subseteq\mathbb{R}^m$，$x_0\in E^\circ$，$y_0\in D^\circ$，$F:E\times D\to\mathbb{R}^m$ 在 $(x_0,y_0)$ 可微，$y:E\to D$ 在 $x_0$ 关于 $x_k$ 的偏导数存在，$y_0=y(x_0)$，且
+
+$$F(x,y(x))=0,\qquad \forall x\in E. \tag{4.2.7}$$
+
+若 $F_y(x_0,y_0)$ 可逆，则
+
+$$y_{x_k}=-(F_y(x_0,y_0))^{-1}F_{x_k}(x_0,y_0). \tag{4.2.8}$$
+
+#### 基本初等函数的导数 @184
+
+**例 (幂函数的导数)** @184
+
+设 $\alpha\in\mathbb{R}$，$f(x)=x^\alpha$。$x_0\neq0$ 且 $f(x_0)$ 有定义时，由定义得
+
+$$(x^\alpha)'=\alpha x^{\alpha-1}. \tag{4.2.9}$$
+
+$x_0=0$ 时需在极限意义下理解：$\alpha=1$ 时 $f'(0)=1$；$\alpha>1$ 时 $f'_+(0)=0$，若 $\alpha$ 还是分母为奇数的有理数（含整数），则 $f'(0)=0$。
+
+**例 (指数函数与对数函数的导数)** @185
+
+$$(\mathrm{e}^x)'=\mathrm{e}^x. \tag{4.2.10}$$
+
+且 $(a^x)'=(\mathrm{e}^{x\ln a})'=a^x\ln a\ (a>0)$。又 $x>0$ 时 $(\ln x)'=\dfrac{1}{x}$，故 $(\log_ax)'=\dfrac{1}{x\ln a}$；对 $x<0$ 用链式法则得
+
+$$(\ln|x|)'=\frac{1}{x},\qquad x\neq0. \tag{4.2.11}$$
+
+也可用反函数公式：$y=\ln x$ 的反函数为 $x=\mathrm{e}^y$，故 $(\ln x)'=1\Big/\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac{1}{\mathrm{e}^y}=\dfrac{1}{x}$。
+
+**例 (三角函数的导数)** @185
+
+$$(\sin x)'=\cos x, \tag{4.2.12}$$
+
+$$(\cos x)'=-\sin x, \tag{4.2.13}$$
+
+$$(\tan x)'=\sec^2x, \tag{4.2.14}$$
+
+$$(\cot x)'=-\csc^2x, \tag{4.2.15}$$
+
+$$(\sec x)'=\sec x\tan x, \tag{4.2.16}$$
+
+$$(\csc x)'=-\csc x\cot x. \tag{4.2.17}$$
+
+后四式由商的求导公式及 $(\sin x)'=\cos x$ 得到。
+
+**例 (反三角函数的导数)** @186
+
+由反函数公式，$y=\arcsin x$ 时 $x=\sin y$，当 $\cos y\neq0$（即 $|x|<1$）有
+
+$$(\arcsin x)'=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}; \tag{4.2.18}$$
+
+同法得
+
+$$(\arccos x)'=-\frac{1}{\sqrt{1-x^2}}, \tag{4.2.19}$$
+
+$$(\arctan x)'=\frac{1}{\sec^2y}=\frac{1}{1+x^2}, \tag{4.2.20}$$
+
+$$(\operatorname{arccot}x)'=-\frac{1}{1+x^2}. \tag{4.2.21}$$
+
+#### 对数求导法 @186
+
+**例 4.2.1 (幂指函数的导数)** @186
+
+求 $y=(2+\sin x)^{\cos x}$ 的导数。取对数得 $\ln y=\cos x\ln(2+\sin x)$，求导得
+
+$$\frac{y'}{y}=-\sin x\ln(2+\sin x)+\frac{\cos^2x}{2+\sin x},$$
+
+故 $y'=(2+\sin x)^{\cos x}\left(-\sin x\ln(2+\sin x)+\dfrac{\cos^2x}{2+\sin x}\right)$。
+
+**例 4.2.2 (多因子乘积的导数)** @187
+
+求 $y=\dfrac{(1+x)(4-x)}{(2+x)\sqrt[3]{1+x^2}}$ 的导数。因 $y$ 可能取负值，对 $\ln|y|$ 求导，得
+
+$$\frac{y'}{y}=\frac{1}{1+x}+\frac{1}{x-4}-\frac{1}{2+x}-\frac{2x}{3(1+x^2)}, \tag{4.2.22}$$
+
+由此解出 $y'$。$x=-1$ 或 $4$ 处取对数需先排除，结论对该两点仍成立，可用命题 4.2.4 补足。
+
+**命题 4.2.4 (端点处的单侧导数)** @187
+
+设一元实函数 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $L=\lim_{x\to a^+}f'(x)$ 存在，则 $f'_+(a)=L$。
+
+**例 4.2.3 (对数形式的链式求导)** @187
+
+求 $y(x)=\ln(x+\sqrt{1+x^2})$ 的导数。记 $u=x+\sqrt{1+x^2}$，$v=1+x^2$，则
+
+$$y'=\frac{u'}{u}=\frac{1}{x+\sqrt{1+x^2}}\left(1+\frac{x}{\sqrt{1+x^2}}\right)=\frac{1}{\sqrt{1+x^2}}.$$
+
+**例 4.2.4 (化为幂函数求导)** @188
+
+求 $y(x)=\dfrac{x}{\sqrt{1+x^2}}$ 的导数。写成 $x(1+x^2)^{-\frac12}$，由乘积公式得
+
+$$y'=(1+x^2)^{-\frac12}+x\cdot\left(-\frac12\right)(1+x^2)^{-\frac32}\cdot2x=(1+x^2)^{-\frac32}.$$
+
+**例 4.2.5 (参数方程确定的函数的导数)** @188
+
+设可微函数 $y=y(x)$ 由参数方程 $x=\mathrm{e}^t+2t,\ y=\sin t-t$ 确定，则
+
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=\frac{\cos t-1}{\mathrm{e}^t+2}.$$
+
+**例 4.2.6 (隐函数在一点求导)** @188
+
+设 $x=0$ 附近的可微函数 $y=y(x)$ 满足 $\mathrm{e}^y+y-x-\tan x-1=0$，求 $y'(0)$。$x=0$ 时 $\mathrm{e}^y+y-1=0$ 有唯一解 $y=0$，即 $y(0)=0$。两边对 $x$ 求导得 $\mathrm{e}^yy'+y'-1-\sec^2x=0$，故
+
+$$y'(0)=\left.\frac{1+\sec^2x}{\mathrm{e}^y+1}\right|_{x=0}=1.$$
+
+**例 4.2.7 (用导数证明不等式)** @188
+
+证明 $x\in\left(0,\dfrac{\pi}{2}\right)$ 时 $\tan x+\sin x>2x$。令 $f(x)=\tan x+\sin x-2x$，则 $f$ 在 $\left[0,\dfrac{\pi}{2}\right)$ 上连续可导，且
+
+$$f'(x)=\sec^2x+\cos x-2>\frac{1}{\cos x}+\cos x-2>0,\qquad \forall x\in\left(0,\frac{\pi}{2}\right),$$
+
+故 $f$ 严格单增，$f(x)>f(0)=0$。
+
+### 4.3 高阶导数（p191–198）
+
+**注 (不引入高阶微分)** @191
+
+$f$ 处处可微时 $\mathrm{d}f$ 是 $E$ 上取值于 $L(\mathbb{R}^n;\mathbb{R}^m)$ 的函数，本可再求微分而得高阶微分；但直接如此定义不便讨论，也无特别好处，故本书只引入高阶偏导数。
+
+**定义 (高阶偏导数及其记号)** @191
+
+偏导函数 $f_{x_k}$ 关于 $x_k$ 的偏导数记 $\frac{\partial^2 f}{\partial x_k^2}(x_0)$ 或 $f_{x_kx_k}(x_0)$；$j\neq k$ 时记 $\frac{\partial^2 f}{\partial x_k\partial x_j}(x_0)$ 或 $f_{x_kx_j}(x_0)$，称为先对 $x_k$、再对 $x_j$ 求导的二阶混合偏导。更高阶仿此，例如先对 $x_1$ 求一次、$x_2$ 求三次、$x_1$ 再求二次的六阶偏导记作
+
+$$ \frac{\partial^6 f}{\partial x_1\partial x_2^3\partial x_1^2},\qquad f_{x_1x_2x_2x_2x_1x_1}. $$
+
+**注 (一元函数高阶导数的记号)** @191
+
+对 $k\geqslant0$，一元函数 $f$ 的 $k$ 阶导函数记为 $f^{(k)}$，其中 $f^{(0)}$ 即 $f$。$f^{(k)}(x)$ 也写作 $\frac{\mathrm{d}^k f}{\mathrm{d}x^k}(x)$、$\frac{\mathrm{d}^k}{\mathrm{d}x^k}f(x)$ 等；$f^{(k)}(x_0)$ 可写为 $\frac{\mathrm{d}^k f}{\mathrm{d}x^k}(x_0)$，但不宜写成 $\frac{\mathrm{d}^k f(x_0)}{\mathrm{d}x^k}$ 或 $\frac{\mathrm{d}^k}{\mathrm{d}x^k}f(x_0)$。
+
+**例 4.3.1 (混合偏导的二次极限表示)** @191
+
+设二元实函数 $f$ 在 $(0,0)$ 附近有定义。在相关极限存在的前提下，$f_{xy}(0,0)$ 存在当且仅当 $f_x(0,y)$ 对充分小的 $y$ 存在，且二次极限存在并等于
+
+$$ f_{xy}(0,0)=\lim_{y\to0}\lim_{x\to0}\frac{f(x,y)-f(0,y)-f(x,0)+f(0,0)}{xy}; $$
+
+$f_{yx}(0,0)$ 有交换 $x,y$ 的相应结论。利用二次极限不可交换次序的例子（例 3.4.3），取
+
+$$ f(x,y)=\begin{cases}\dfrac{xy\left(x^2-y^2\right)}{x^2+y^2}, & (x,y)\neq(0,0),\\[2mm] 0, & (x,y)=(0,0),\end{cases} \tag{4.3.1} $$
+
+则 $f_{xy}(0,0)=-1$ 而 $f_{yx}(0,0)=1$，故混合偏导一般不能交换求导次序。
+
+**定理 4.3.1 (Peano)** @192
+
+设二元实函数 $f$ 在 $(x_0,y_0)$ 的一个邻域内有一阶偏导数；进一步，$f_{yx}$ 存在且在 $(x_0,y_0)$ 连续，则 $f_{xy}(x_0,y_0)$ 也存在，且
+
+$$ f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0). $$
+
+混合偏导可交换次序的其他结果见引理 6.5.4 与定理 8.4.10。
+
+#### Leibniz 公式 @193
+
+**定理 (Leibniz 公式)** @193
+
+若 $n\geqslant1$，区间 $I$ 上的实函数 $f,g$ 有 $n$ 阶导数，则
+
+$$ (f(x)g(x))^{(n)}=\sum_{k=0}^{n}\mathrm{C}_n^k f^{(k)}(x)g^{(n-k)}(x). \tag{4.3.2} $$
+
+#### 微分算子 D @193
+
+**定义 (微分算子与多项式算子)** @193
+
+对区间上的可微函数定义 $\mathrm{D}f(x)=\frac{\mathrm{d}}{\mathrm{d}x}f(x)$；若 $f$ 有 $n$ 阶导数，定义 $\mathrm{D}^n f(x)=\frac{\mathrm{d}^n}{\mathrm{d}x^n}f(x)$。对 $n$ 次多项式 $P(t)=a_0t^n+a_1t^{n-1}+\cdots+a_{n-1}t+a_n$，定义
+
+$$ P(\mathrm{D})f(x)=a_0\mathrm{D}^n f(x)+a_1\mathrm{D}^{n-1}f(x)+\cdots+a_{n-1}\mathrm{D}f(x)+a_nf(x). \tag{4.3.3} $$
+
+**命题 (算子与多项式乘积)** @193
+
+若 $P_1,P_2$ 分别是 $m,n$ 次多项式，$P(t)=P_1(t)P_2(t)$，则当 $f$ 具有 $m+n$ 阶导数时，
+
+$$ P(\mathrm{D})f(x)=P_1(\mathrm{D})\bigl(P_2(\mathrm{D})f(x)\bigr). \tag{4.3.4} $$
+
+**注 (用算子重证 Leibniz 公式)** @193
+
+以 $\mathrm{D}_x,\mathrm{D}_y$ 分别表示对 $x,y$ 求导，则 $(f(x)g(x))'=\left.(\mathrm{D}_x+\mathrm{D}_y)f(x)g(y)\right|_{y=x}$，从而
+
+$$ (f(x)g(x))^{(n)}=\left.(\mathrm{D}_x+\mathrm{D}_y)^n f(x)g(y)\right|_{y=x}=\sum_{k=0}^{n}\mathrm{C}_n^k f^{(k)}(x)g^{(n-k)}(x). $$
+
+#### $C^k$，$C^{k,\alpha}$ 函数类 @194
+
+**定义 ($C^k$ 类与光滑函数)** @194
+
+设 $k\geqslant0$，$\Omega\subseteq\mathbb{R}^n$ 为区域。若 $f:\Omega\to\mathbb{R}^m$ 有直到 $k$ 阶的连续偏导函数（$0$ 阶即 $f$ 本身），称 $f\in C^k(\Omega;\mathbb{R}^m)$。若 $\Omega\subseteq X\subseteq\overline{\Omega}$，$f|_{\Omega}\in C^k(\Omega;\mathbb{R}^m)$，且当 $x_0\in X\setminus\Omega$ 时 $f$ 的 $k$ 阶及以下各偏导在 $x_0$ 有极限，称 $f\in C^k(X;\mathbb{R}^m)$。若对任何 $k\geqslant1$ 都有 $f\in C^k(X;\mathbb{R}^m)$，称 $f\in C^\infty(X;\mathbb{R}^m)$，即光滑函数。
+
+**注 ($C^k(\overline{\Omega})$ 的延拓定义)** @194
+
+时常把 $C^k(\overline{\Omega};\mathbb{R}^m)$ 定义为：存在区域 $\widetilde{\Omega}\supset\overline{\Omega}$ 及 $\tilde{f}\in C^k(\widetilde{\Omega};\mathbb{R}^m)$，使 $f=\tilde{f}|_{\overline{\Omega}}$；当区域边界足够光滑时这与前述定义等价（参见 Fichtenholz《微积分学教程》第一卷附录）。此外常称 $f$ 光滑是指它“足够光滑”，即存在足够大的 $k$ 使 $f\in C^k$。
+
+**定义 (Hölder 条件与 Lipschitz 条件)** @194
+
+若存在 $\alpha\in(0,1)$ 及常数 $M$，使得
+
+$$ |f(x)-f(y)|\leqslant M|x-y|^{\alpha},\qquad \forall x,y\in X, \tag{4.3.5} $$
+
+则称 $f$ 在 $X$ 上满足 Hölder 条件或 Hölder 连续。当 $\alpha=1$ 时称 $f$ 满足 Lipschitz 条件或 Lipschitz 连续；对 $\alpha\in(0,1]$，(4.3.5) 也常称为 $\mathrm{Lip}$-$\alpha$ 条件。
+
+**定义 ($C^{k,\alpha}$ 类与常用简记)** @194
+
+若对某个 $\alpha\in(0,1)$，$f$ 的不高于 $k$ 阶的偏导数均满足 (4.3.5)，则称 $f\in C^{k,\alpha}(X;\mathbb{R}^m)$。简记 $C(X;\mathbb{R}^m)\equiv C^0(X;\mathbb{R}^m)$、$C^k(X)\equiv C^k(X;\mathbb{R})$、$C^k[a,b]\equiv C^k([a,b])$，并记 $C^{\alpha}(X;\mathbb{R}^m)\equiv C^{0,\alpha}(X;\mathbb{R}^m)$（$\alpha\in(0,1)$）。
+
+**定义 ($C^k$ 范数)** @194
+
+对于有界闭区域 $\overline{\Omega}$ 及 $f\in C^k(\overline{\Omega};\mathbb{R}^m)$，记
+
+$$ \|f\|_{C^k(\overline{\Omega};\mathbb{R}^m)}=\sum_{|\beta|\leqslant k}\max_{x\in\overline{\Omega}}\left|\frac{\partial^{|\beta|}}{\partial x^{\beta}}f(x)\right|, \tag{4.3.6} $$
+
+其中 $\beta=(\beta_1,\beta_2,\cdots,\beta_n)\in\mathbb{N}^n$ 称为多重指标。
+
+**定义 (多重指标记号)** @195
+
+$$ |\beta|=\sum_{k=1}^{n}\beta_k,\qquad \beta!=\prod_{k=1}^{n}\beta_k!,\qquad x^{\beta}=\prod_{k=1}^{n}x_k^{\beta_k}, $$
+
+$$ f^{(\beta)}\equiv\frac{\partial^{|\beta|}f}{\partial x^{\beta}}=\frac{\partial^{|\beta|}f}{\partial x_1^{\beta_1}\partial x_2^{\beta_2}\cdots\partial x_n^{\beta_n}}. $$
+
+#### 多重零点 @195
+
+**定义 ($k$ 重零点)** @195
+
+对 $n$ 阶实系数多项式 $P$ 及 $x_0\in\mathbb{R}$，写
+
+$$ P(x)=a_n(x-x_0)^n+a_{n-1}(x-x_0)^{n-1}+\cdots+a_1(x-x_0)+a_0, $$
+
+则 $x_0$ 是 $P$ 的 $k$ 重零点（$1\leqslant k\leqslant n$）当且仅当 $a_0=a_1=\cdots=a_{k-1}=0$ 且 $a_k\neq0$，等价于 $P(x_0)=P'(x_0)=\cdots=P^{(k-1)}(x_0)=0$ 而 $P^{(k)}(x_0)\neq0$。一般地，若实函数 $f$ 在 $x_0$ 附近有 $k$ 阶连续偏导数（$k\geqslant1$），其从 $0$ 阶到 $k-1$ 阶的偏导数在 $x_0$ 均为零，而 $k$ 阶偏导数在 $x_0$ 不全为零，则称 $x_0$ 为 $f$ 的 $k$ 重零点。
+
+#### 高阶导数的计算 @195
+
+**例 4.3.2 (有理函数的高阶导数)** @195
+
+设 $f(x)=\dfrac{x^3+3}{x^2+x-2}$，求 $f^{(n)}(x)$。方法：先化为最简分式
+
+$$ f(x)=x-1+\frac{4}{3(x-1)}+\frac{5}{3(x+2)}, $$
+
+再逐项求导，得
+
+$$ f^{(n)}(x)=\delta_n+(-1)^{n-1}\frac{4n!}{3(x-1)^{n+1}}+(-1)^{n-1}\frac{5n!}{3(x+2)^{n+1}},\qquad n\geqslant1, $$
+
+其中 $n=1$ 时 $\delta_n=1$，其余情形 $\delta_n=0$。
+
+**例 4.3.3 ($\frac{x}{x^2+1}$ 的高阶导数)** @195
+
+设 $f(x)=\dfrac{x}{x^2+1}$，求 $f^{(n)}(x)$。方法一：由 $(x^2+1)f(x)=x$ 两边求 $n$ 阶导，得递推公式
+
+$$ f^{(n)}(x)=-\frac{2nx}{x^2+1}f^{(n-1)}(x)-\frac{n(n-1)}{x^2+1}f^{(n-2)}(x),\qquad \forall n\geqslant2. $$
+
+方法二：拆成 $\dfrac{1}{2(x-\mathrm{i})}+\dfrac{1}{2(x+\mathrm{i})}$，得
+
+$$ f^{(n)}(x)=\frac{(-1)^{n-1}n!}{(x^2+1)^{n+1}}\sum_{k=0}^{\left[\frac{n+1}{2}\right]}\mathrm{C}_n^{2k}(-1)^k x^{n+1-2k},\qquad \forall n\geqslant1. $$
+
+**例 4.3.4 ($\tan x$ 的高阶导数)** @196
+
+设 $y=\tan x$，给出各阶导数的递推公式。由 $y'=\sec^2x=y^2+1$ 及 Leibniz 公式得
+
+$$ y^{(n+1)}=\sum_{k=0}^{n}\mathrm{C}_n^k y^{(k)}y^{(n-k)},\qquad \forall n\geqslant1, $$
+
+又可写成
+
+$$ \frac{y^{(n+1)}}{(n+1)!}=\frac{1}{n+1}\sum_{k=0}^{n}\frac{y^{(k)}}{k!}\cdot\frac{y^{(n-k)}}{(n-k)!},\qquad \forall n\geqslant1. \tag{4.3.7} $$
+
+### 4.4 复指数函数、正弦函数和余弦函数（p199–206）
+
+#### 复指数函数 @199
+
+**定义 (复指数函数)** @199
+
+基于等式 $\mathrm{e}^x=\sum\limits_{n=0}^{\infty}\dfrac{x^n}{n!}$，对 $z\in\mathbb{C}$ 定义
+
+$$ \mathrm{e}^z=\sum_{n=0}^{\infty}\frac{z^n}{n!}. \tag{4.4.1} $$
+
+级数 $\sum\limits_{n=0}^{\infty}\dfrac{z^n}{n!}$ 绝对收敛，故定义是适定的。
+
+**定义 ($\varphi$ 与 $\psi$)** @199
+
+对 $x\in\mathbb{R}$，记
+
+$$ \varphi(x)=\operatorname{Im}\mathrm{e}^{\mathrm{i}x}=\frac{\mathrm{e}^{\mathrm{i}x}-\mathrm{e}^{-\mathrm{i}x}}{2\mathrm{i}},\qquad \psi(x)=\operatorname{Re}\mathrm{e}^{\mathrm{i}x}=\frac{\mathrm{e}^{\mathrm{i}x}+\mathrm{e}^{-\mathrm{i}x}}{2}. \tag{4.4.2} $$
+
+则 $\varphi$ 为实的奇函数，$\psi$ 为实的偶函数。
+
+**命题 4.4.1 (复指数函数与 $\varphi,\psi$ 的性质)** @199
+
+设 $z_1,z_2,\lambda\in\mathbb{C}$，$x\in\mathbb{R}$，$n\in\mathbb{Z}$，则
+
+(i) $\mathrm{e}^{z_1+z_2}=\mathrm{e}^{z_1}\mathrm{e}^{z_2}$；(ii) $\left(\mathrm{e}^{z}\right)^n=\mathrm{e}^{nz}$；(iii) $\varphi^2(x)+\psi^2(x)=1$，即 $\left|\mathrm{e}^{\mathrm{i}x}\right|=1$；(iv) $\dfrac{\mathrm{d}}{\mathrm{d}x}\mathrm{e}^{\lambda x}=\lambda\mathrm{e}^{\lambda x}$；(v) $\varphi$ 和 $\psi$ 满足
+
+$$ \varphi'(x)=\psi(x),\qquad \varphi(0)=0, \tag{4.4.3} $$
+
+$$ \psi'(x)=-\varphi(x),\qquad \psi(0)=1; \tag{4.4.4} $$
+
+(vi) 若 $P$ 是 $n$ 次多项式，$f$ 是区间 $I$ 上有 $n$ 阶导数的函数，则
+
+$$ P(\mathrm{D})\left(\mathrm{e}^{\lambda x}f(x)\right)=\mathrm{e}^{\lambda x}P(\mathrm{D}+\lambda)f(x). \tag{4.4.5} $$
+
+#### 正弦函数和余弦函数 @200
+
+**注 (正弦、余弦的几种定义途径)** @200
+
+正弦、余弦最初的几何定义难以严格化。分析上的定义有微分方程法、级数法和积分法：级数法直接把 (4.4.2) 中的 $\varphi,\psi$ 定义为 $\sin,\cos$，严格但几何意义或物理意义不明显；本节基于物理意义用微分方程法定义，并借助与级数定义法的一致性建立基本性质。
+
+**定义 (正弦函数与余弦函数)** @201
+
+考察作简谐振动的质点，其位移 $x(t)$ 满足 $mx''(t)=-kx(t)$（$k$ 为正常量）。特别考虑
+
+$$ x''(t)+x(t)=0,\qquad x(0)=0,\quad x'(0)=1, \tag{4.4.6} $$
+
+$$ x''(t)+x(t)=0,\qquad x(0)=1,\quad x'(0)=0. \tag{4.4.7} $$
+
+称方程 (4.4.6) 的解为正弦函数，记作 $\sin$；称方程 (4.4.7) 的解为余弦函数，记作 $\cos$。
+
+**定理 4.4.2 (解的存在唯一性与级数表示)** @201
+
+方程 (4.4.6) 有唯一解 $x=\varphi(t)$，方程 (4.4.7) 有唯一解 $x=\psi(t)$，即
+
+$$ \sin t=\frac{\mathrm{e}^{\mathrm{i}t}-\mathrm{e}^{-\mathrm{i}t}}{2\mathrm{i}},\qquad \forall t\in\mathbb{R}, \tag{4.4.8} $$
+
+$$ \cos t=\frac{\mathrm{e}^{\mathrm{i}t}+\mathrm{e}^{-\mathrm{i}t}}{2},\qquad \forall t\in\mathbb{R}. \tag{4.4.9} $$
+
+**命题 (Euler 公式与基本恒等式)** @201
+
+由定理 4.4.2 立即得到
+
+$$ \mathrm{e}^{\mathrm{i}t}=\cos t+\mathrm{i}\sin t,\qquad \forall t\in\mathbb{R}, \tag{4.4.10} $$
+
+$$ \sin^2t+\cos^2t=1,\qquad \forall t\in\mathbb{R}, \tag{4.4.11} $$
+
+$$ (\sin t)'=\cos t,\qquad (\cos t)'=-\sin t,\qquad \forall t\in\mathbb{R}, \tag{4.4.12} $$
+
+$$ \sin(-t)=-\sin t,\qquad \cos(-t)=\cos t,\qquad \forall t\in\mathbb{R}. \tag{4.4.13} $$
+
+**命题 (幂级数表示与和角公式)** @202
+
+由 (4.4.8)、(4.4.9) 得幂级数表示
+
+$$ \sin t=\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)!}t^{2n+1},\qquad \cos t=\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}t^{2n},\qquad \forall t\in\mathbb{R}; \tag{4.4.14} $$
+
+又由
+
+$$ (\cos\alpha+\mathrm{i}\sin\alpha)(\cos\beta+\mathrm{i}\sin\beta)=\cos(\alpha+\beta)+\mathrm{i}\sin(\alpha+\beta),\qquad \forall\alpha,\beta\in\mathbb{R} \tag{4.4.15} $$
+
+即得和角公式
+
+$$ \sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta,\qquad \forall\alpha,\beta\in\mathbb{R}, \tag{4.4.16} $$
+
+$$ \cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\qquad \forall\alpha,\beta\in\mathbb{R}. \tag{4.4.17} $$
+
+由此同样可建立倍角公式、和差化积与积化和差公式。
+
+**命题 ($\pi$ 的定义)** @202
+
+用反证法可证 $\cos$ 在 $(0,2)$ 内有零点。结合 $\cos0=1$ 与 $\cos$ 的连续性，设 $\alpha$ 为 $\cos$ 的最小正零点，则 $\sin$ 在 $[0,\alpha]$ 上严格单增且 $\sin\alpha=1$。于是 $\Psi(t)=\sin(t+\alpha)$ 满足 (4.4.7)，由解的唯一性得 $\Psi\equiv\cos$，即
+
+$$ \sin(\alpha+t)=\cos t=\cos(-t)=\sin(\alpha-t). \tag{4.4.18} $$
+
+由此得 $\sin$ 在 $(0,2\alpha)$ 内恒正、$\sin2\alpha=0$，即 $2\alpha$ 是 $\sin$ 的最小正零点，记之为 $\pi$。于是 $\sin\dfrac{\pi}{2}=1$，$\sin\pi=0$，且
+
+$$ \sin(t+\pi)=-\sin t,\qquad \forall t\in\mathbb{R}. \tag{4.4.19} $$
+
+**命题 (最小正周期)** @203
+
+由 (4.4.19) 得
+
+$$ \sin(t+2\pi)=-\sin(t+\pi)=\sin t,\qquad \forall t\in\mathbb{R}, \tag{4.4.20} $$
+
+故 $\sin$ 以 $2\pi$ 为周期；$(0,2\pi)$ 内使 $\sin T=0$ 的 $T$ 只有 $\pi$，而 $\sin\dfrac{\pi}{2}=1$、$\sin\dfrac{3\pi}{2}=-1$，故 $2\pi$ 是 $\sin$ 的最小正周期。同理 $\cos$ 的最小正周期也是 $2\pi$，且
+
+$$ \cos(\pi\pm t)=-\cos t,\qquad \forall t\in\mathbb{R}, \tag{4.4.21} $$
+
+$$ \cos\left(\frac{\pi}{2}-t\right)=\sin t,\qquad \forall t\in\mathbb{R}. \tag{4.4.22} $$
+
+**命题 (重要极限与割圆不等式)** @203
+
+由 $(\sin t)'=\cos t$ 可得
+
+$$ \lim_{t\to0}\frac{\sin t}{t}=1, $$
+
+进一步可证
+
+$$ \sin t<t<4\sin\frac{t}{2}-\sin t,\qquad \forall t\in\left(0,\frac{\pi}{2}\right). \tag{4.4.23} $$
+
+对正整数 $n\geqslant1$，取 $t=\dfrac{\pi}{3\cdot2^n}$，即得刘徽在割圆术中所用的不等式
+
+$$ 3\cdot2^n\sin\frac{\pi}{3\cdot2^n}<\pi<3\cdot2^{n+2}\sin\frac{\pi}{3\cdot2^{n+1}}-3\cdot2^n\sin\frac{\pi}{3\cdot2^n}. \tag{4.4.24} $$
+
+**注 ($\pi$ 的数值计算)** @203
+
+由 $\sin\dfrac{\pi}{6}=\cos\dfrac{\pi}{3}=1-2\sin^2\dfrac{\pi}{6}$ 得 $\sin\dfrac{\pi}{6}=\dfrac{1}{2}$；反复利用
+
+$$ \sin^2\frac{t}{2}=\frac{1-\sqrt{1-\sin^2t}}{2},\qquad \forall t\in\left(0,\frac{\pi}{2}\right) $$
+
+可算出 $\sin\dfrac{\pi}{3\cdot2^n}$。刘徽取 $n=6$ 得 $\pi\approx192\sin\dfrac{\pi}{192}\approx3.14$，取 $n=10$ 得 $\pi\approx3072\sin\dfrac{\pi}{3072}\approx3.1416$；在 (4.4.24) 中取 $n=12$ 即得祖冲之、祖暅父子的
+
+$$ 3.1415926<\pi<3.1415927. $$
+
+**注 (复指数函数的作用与逻辑次序)** @204
+
+本节用级数定义 $\mathrm{e}^z$，主要作用在于说明方程 (4.4.6) 与 (4.4.7) 解的存在性。令 $y(t)=x'(t)$，两方程化为常系数线性方程组
+
+$$ \frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix}x(t)\\ y(t)\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}x(t)\\ y(t)\end{pmatrix},\qquad \begin{pmatrix}x(0)\\ y(0)\end{pmatrix}=\begin{pmatrix}x_0\\ y_0\end{pmatrix}, \tag{4.4.25} $$
+
+其解的存在性可由第 7 章第 3 节、第 9 章第 5 节的结果导出。等式 (4.4.12)、(4.4.13)、(4.4.15)—(4.4.17) 都可由 (4.4.25) 解的唯一性得到，(4.4.14) 可由 Taylor 展开得到；换言之，用微分方程定义 $\sin,\cos$ 时不必预先使用 (4.4.1) 与 (4.4.2)。
+
+**例 4.4.1 (求第 100 阶导数)** @204
+
+求 $\left(x^2\mathrm{e}^x\cos\sqrt{3}x\right)^{(100)}$。方法：写成 $\operatorname{Re}\left(x^2\mathrm{e}^{(1+\mathrm{i}\sqrt{3})x}\right)$，用 (4.4.5) 展开 $\left(\mathrm{D}+1+\mathrm{i}\sqrt{3}\right)^{100}x^2$（仅三项非零），再取实部，得
+
+$$ 2^{100}\mathrm{e}^x\left(-x^2\cos\left(\sqrt{3}x+\frac{\pi}{3}\right)-100x\cos\sqrt{3}x+2475\cos\left(\sqrt{3}x+\frac{2\pi}{3}\right)\right). $$
+
 ## 第5章 不定积分
 
 ### 5.1 不定积分（p209–213）
@@ -2457,5 +3063,1477 @@ $\alpha$ 为给定实数。
 若 $\beta\neq0,1$，则称 $y'=P(x)y+Q(x)y^{\beta}$ 为 Bernoulli（伯努利）方程。令 $z=y^{1-\beta}$，方程化为关于 $z$ 的一阶线性方程
 
 $$z'=(1-\beta)\big(P(x)z+Q(x)\big).$$
+
+## 第6章 微分中值定理和Taylor展开式
+
+### 6.1 微分中值定理（p239–248）
+
+**引理 6.1.1 (Fermat 引理)** @239
+
+设实函数 $f$ 在点 $x_0$ 取得极值且可导，则 $f'(x_0)=0$。
+
+**定理 6.1.2 (Rolle 中值定理)** @239
+
+设实函数 $f$ 在闭区间 $[a,b]$ 上连续，在开区间 $(a,b)$ 内可微，且 $f(a)=f(b)$，则存在 $\xi\in(a,b)$ 使
+
+$$f'(\xi)=0.$$
+
+几何意义：端点函数值相等时，曲线上必有斜率为零的切线。
+
+**定理 6.1.3 (Lagrange 中值定理)** @240
+
+设实函数 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可微，则存在 $\xi\in(a,b)$ 使
+
+$$f(b)-f(a)=f'(\xi)(b-a). \tag{6.1.1}$$
+
+**注 6.1.1 (辅助函数的另一种取法)** @240
+
+在定理 6.1.3 的证明中改取
+
+$$F(x)=(f(b)-f(a))(x-a)-(f(x)-f(a))(b-a),\qquad \forall x\in[a,b],$$
+
+则 $F(a)=F(b)=0$，条件比原取法 $F(x)=(f(b)-f(a))x-f(x)(b-a)$ 更易验证。
+
+**注 6.1.2 (回到单调性定理)** @241
+
+利用 Lagrange 中值定理，立即可得关于函数单调性的定理 4.1.2，导数与单调性的联系由此更直接。
+
+**注 6.1.3 (有限增量定理与等价表述)** @241
+
+(6.1.1) 可视为对 $f(b)-f(a)$ 的估值公式，故 Lagrange 中值定理又称**有限增量定理**。改写为
+
+$$\frac{f(b)-f(a)}{b-a}=f'(\xi) \tag{6.1.4}$$
+
+即曲线某点的切线斜率等于割线斜率。常用 $\xi=a+\theta(b-a)$ 或 $(1-\theta)a+\theta b$（$\theta\in(0,1)$）表示，在 $a,b$ 大小关系不明时更便利。
+
+**定理 6.1.4 (Cauchy 中值定理)** @241
+
+设实函数 $f,g$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可微，则存在 $\xi\in(a,b)$ 使
+
+$$(f(b)-f(a))g'(\xi)=(g(b)-g(a))f'(\xi). \tag{6.1.5}$$
+
+特别地，若 $g'(x)\neq0\ (\forall x\in(a,b))$，则
+
+$$\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}. \tag{6.1.6}$$
+
+**定理 6.1.5 (微分 Darboux 定理)** @241
+
+设 $f$ 在 $[a,b]$ 上可微，且 $f'(a)<f'(b)$，则对任何 $\lambda\in(f'(a),f'(b))$，存在 $\xi\in(a,b)$ 使 $f'(\xi)=\lambda$。即导函数具有介值性，尽管它未必连续。
+
+**注 6.1.4 (Cauchy 定理的参数方程证明)** @242
+
+当 $g'\neq0$ 时，令 $X=g(x),\ Y=f(x)$。由 Darboux 定理，$g'$ 在 $(a,b)$ 内恒正或恒负，故 $g$ 严格单调；于是 $Y$ 作为 $X$ 的函数在 $[g(a),g(b)]$ 上连续、内可微，对其用 Lagrange 中值定理即得 (6.1.6)。
+
+**定义 6.1.1 (凸集)** @242
+
+设 $E\subseteq\mathbb{R}^n$。若对任何 $x,y\in E$ 及 $\alpha\in(0,1)$ 成立
+
+$$(1-\alpha)x+\alpha y\in E,$$
+
+即连接 $E$ 中任两点的线段均在 $E$ 内，则称 $E$ 为**凸集**。等价地，对 $x_1,\cdots,x_m\in E$ 及非负实数 $\alpha_1,\cdots,\alpha_m$ 满足 $\sum_{k=1}^m\alpha_k=1$，有 $\sum_{k=1}^m\alpha_kx_k\in E$；此式称为 $x_1,\cdots,x_m$ 的一个**凸组合**。
+
+**定理 6.1.6 (多元函数的微分中值不等式)** @243
+
+设 $\Omega\subseteq\mathbb{R}^n$ 为凸区域，$f$ 在 $\overline{\Omega}$ 上连续，在 $\Omega$ 内可微。
+
+(i) 对任何 $x,y\in\overline{\Omega}$，若连接 $x,y$ 的线段与 $\Omega$ 的交非空，则存在 $\xi\in\Omega$ 使
+
+$$f(y)-f(x)=\nabla f(\xi)\cdot(y-x). \tag{6.1.7}$$
+
+(ii) $f$ 在 $\overline{\Omega}$ 上满足 Lipschitz 条件
+
+$$|f(y)-f(x)|\leqslant M|y-x|,\qquad \forall x,y\in\overline{\Omega} \tag{6.1.8}$$
+
+的充要条件是
+
+$$|\nabla f(x)|\leqslant M,\qquad \forall x\in\Omega. \tag{6.1.9}$$
+
+**命题 6.1.7 (向量值函数的 Lipschitz 条件)** @243
+
+设 $\Omega\subseteq\mathbb{R}^n$ 为凸区域，$f:\overline{\Omega}\to\mathbb{R}^m$ 连续且在 $\Omega$ 内可微，则
+
+$$|f(y)-f(x)|\leqslant M|y-x|,\qquad \forall x,y\in\overline{\Omega} \tag{6.1.10}$$
+
+成立的充要条件是
+
+$$\|f_x(x)\|\leqslant M,\qquad \forall x\in\Omega, \tag{6.1.11}$$
+
+其中对 $A\in\mathbb{R}^{m\times n}$，$\|A\|=\max_{e\in S^{n-1}}|Ae|$ 为矩阵范数。
+
+**例 6.1.1 ($f'+\lambda f$ 的零点)** @244
+
+设 $f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可微，$f(a)=f(b)=0$。证明：对任何实数 $\lambda$，存在 $\xi\in(a,b)$ 使 $f'(\xi)+\lambda f(\xi)=0$。
+
+方法：取 $F(x)=\mathrm{e}^{\lambda x}f(x)$，则 $F(a)=F(b)$，用 Rolle 定理；算子写法为 $(D+\lambda)f=\mathrm{e}^{-\lambda x}D(\mathrm{e}^{\lambda x}f)$。
+
+**例 6.1.2 (二阶算子多项式的零点)** @244
+
+设 $f$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内二阶可导。
+
+(1) 若 $f(0)=f(1)=f\left(\frac12\right)=0$，则存在 $\xi\in(0,1)$ 使 $f''(\xi)+3f'(\xi)-4f(\xi)=0$。
+
+(2) 若 $f(0)=2,\ f(1)=\mathrm{e}+1,\ f\left(\frac12\right)=\mathrm{e}^{\frac12}+1$，则存在 $\xi\in(0,1)$ 使 $f''(\xi)+3f'(\xi)-4f(\xi)+4=0$。
+
+方法：算子分解 $D^2+3D-4=(D+4)(D-1)$，逐层用上例；(2) 减去特解 $\varphi(x)=1+\mathrm{e}^x$ 后化为 (1)。
+
+#### 常微分方程初值问题解的唯一性 @245
+
+**定义 (常微分方程的初值问题)** @245
+
+设 $I$ 为区间，$D\subseteq\mathbb{R}^n$ 为区域，$x_0\in I$，$y_0\in D$，$f:I\times D\to\mathbb{R}^n$ 为向量值函数。称求可微向量值函数 $y$ 满足
+
+$$\begin{cases} y'(x)=f(x,y(x)), & x\in I,\\ y(x_0)=y_0 \end{cases} \tag{6.1.16}$$
+
+的问题为常微分方程的**初值问题**。
+
+**引理 6.1.8 (微分不等式推出恒为零)** @245
+
+设 $\varphi:[a,b]\to\mathbb{R}^n$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可微，$\varphi(a)=0$，且存在 $M>0$ 使
+
+$$|\varphi'(x)|\leqslant M|\varphi(x)|,\qquad \forall x\in(a,b),$$
+
+则在 $[a,b]$ 上 $\varphi(x)\equiv0$。证明取 $F(x)=|\varphi(x)|^2$，由 $(\mathrm{e}^{-2Mx}F)'\leqslant0$ 得 $F\equiv0$。
+
+**定理 6.1.9 (初值问题解的唯一性)** @246
+
+设 $I,D,x_0,y_0,f$ 如定义所述，且 $f(x,y)$ 关于 $y$ 满足 Lipschitz 条件
+
+$$|f(x,y_1)-f(x,y_2)|\leqslant M|y_1-y_2|,\qquad \forall y_1,y_2\in D,\ x\in I, \tag{6.1.17}$$
+
+则方程组 (6.1.16) 的解如果存在，必唯一。
+
+**注 6.1.5 (唯一性无需 $f$ 连续)** @246
+
+为使 (6.1.16) 的解有意义，通常假设 $f$ 关于 $(x,y)$ 连续（参见定理 9.5.1、9.5.4），但证明唯一性时并不直接用到这一条件。
+
+#### 不动点的稳定性 @246
+
+**定义 (稳定与不稳定不动点)** @246
+
+设 $E\subseteq\mathbb{R}^n$，$\xi\in E$ 是 $f:E\to E$ 的不动点，记 $f^k$ 为 $f$ 的 $k$ 次复合。若对任何 $\varepsilon>0$，存在 $\delta>0$，使得当 $x\in B_\delta(\xi)\cap E$ 时 $f^k(x)\in B_\varepsilon(\xi)\ (k\geqslant1)$ 且 $\lim_{k\to+\infty}f^k(x)=\xi$，则称 $\xi$ 是 $f$ 的**稳定不动点**，否则称为**不稳定不动点**。
+
+**注 (稳定性的导数判别)** @247
+
+若 $f$ 连续、$\xi$ 为 $E$ 的内点，且存在 $\delta_0>0,\ k\in(0,1)$ 使 $|f(x)-f(\xi)|\leqslant k|x-\xi|\ (\forall x\in B_{\delta_0}(\xi))$，则 $\xi$ 稳定；特别当 $f$ 在 $\xi$ 可微且 $\|f_x(\xi)\|<1$ 时稳定。一维情形 $|f'(\xi)|>1$ 必不稳定；高维情形 $(f_x(\xi))^{\mathrm{T}}f_x(\xi)$ 的特征值均大于 $1$ 时必不稳定。
+
+### 6.2 L'Hôpital法则（p249–257）
+
+**定理 6.2.1 ($\ast/\infty$ 型 L'Hôpital 法则)** @249
+
+设 $f,g$ 在 $(a,b)$ 内可微，满足
+
+(i) $g'(x)\neq0\ (\forall x\in(a,b))$；(ii) $\lim_{x\to a^+}g(x)=\infty$；(iii) $\lim_{x\to a^+}\dfrac{f'(x)}{g'(x)}=\ell$，其中 $\ell$ 为实数、$+\infty$、$-\infty$ 或 $\infty$，则
+
+$$\lim_{x\to a^+}\frac{f(x)}{g(x)}=\lim_{x\to a^+}\frac{f'(x)}{g'(x)}. \tag{6.2.1}$$
+
+条件中不需假设分子趋于无穷，故称 $\dfrac{\ast}{\infty}$ 型。
+
+**定理 6.2.2 ($0/0$ 型 L'Hôpital 法则)** @249
+
+设 $f,g$ 在 $(a,b)$ 内可微，满足 (i) $g'(x)\neq0$；(ii) $\lim_{x\to a^+}f(x)=\lim_{x\to a^+}g(x)=0$；(iii) $\lim_{x\to a^+}\dfrac{f'(x)}{g'(x)}=\ell$（$\ell$ 为实数或 $\pm\infty,\infty$），则
+
+$$\lim_{x\to a^+}\frac{f(x)}{g(x)}=\lim_{x\to a^+}\frac{f'(x)}{g'(x)}. \tag{6.2.2}$$
+
+**注 6.2.1 (形式的推广与条件 (i) 的作用)** @250
+
+两定理对单侧极限成立即对双侧极限成立，也可改述为 $x\to+\infty,-\infty,\infty$ 的情形。由微分 Darboux 定理，条件 (i) 保证 $g$ 严格单调。又 $\ell=\infty$ 时它实为 $+\infty$ 或 $-\infty$；此点对离散的 Stolz 公式不成立，那里条件中的 $\ell$ 只能是 $+\infty$ 或 $-\infty$。
+
+**注 6.2.2 (不定型的界定与常见类型)** @250
+
+若 $x\to a$ 时 $f(x)\to L,\ g(x)\to\ell$，而 $\lim_{x\to a}F(f(x),g(x))$ 的存在性与其值不能由 $a,L,\ell$ 确定，则称 $F(f(x),g(x))$ 为 $x\to a$ 时的**不定型**。典型者为 $f,g$ 同为无穷小或无穷大量的 $\dfrac{f}{g}$，即 $\dfrac00$ 型与 $\dfrac{\infty}{\infty}$ 型；此外常见 $(+\infty)-(+\infty)$、$0\cdot\infty$、$0^0$、$1^\infty$、$\infty^0$。而 $0^\infty,\infty^\infty$ 型的极限无非“不存在”、$0$ 和 $+\infty$，作者不把它们归为不定型。
+
+**定理 6.2.3 ($\infty/\infty$ 型的上下极限形式)** @250
+
+设 $f,g$ 在 $(a,b)$ 内可微，满足 (i) $g'(x)\neq0\ (\forall x\in(a,b))$；(ii) $\lim_{x\to a^+}g(x)=+\infty$，则
+
+$$\varliminf_{x\to a^+}\frac{f'(x)}{g'(x)}\leqslant\varliminf_{x\to a^+}\frac{f(x)}{g(x)}\leqslant\varlimsup_{x\to a^+}\frac{f(x)}{g(x)}\leqslant\varlimsup_{x\to a^+}\frac{f'(x)}{g'(x)}. \tag{6.2.3}$$
+
+**定理 6.2.4 ($0/0$ 型的上下极限形式)** @251
+
+设 $f,g$ 在 $(a,b)$ 内可微，满足 (i) $g'(x)\neq0$；(ii) $\lim_{x\to a^+}f(x)=\lim_{x\to a^+}g(x)=0$，则
+
+$$\varliminf_{x\to a^+}\frac{f'(x)}{g'(x)}\leqslant\varliminf_{x\to a^+}\frac{f(x)}{g(x)}\leqslant\varlimsup_{x\to a^+}\frac{f(x)}{g(x)}\leqslant\varlimsup_{x\to a^+}\frac{f'(x)}{g'(x)}. \tag{6.2.4}$$
+
+**注 6.2.3 (补充定义后的 Cauchy 形式)** @251
+
+若补充定义 $f(a)=g(a)=0$，则 $f,g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可微，于是定理 6.2.4 证明中的差商之比可直接写成：存在 $\eta\in(a,x)$ 使
+
+$$\frac{f(x)}{g(x)}=\frac{f'(\eta)}{g'(\eta)}.$$
+
+**注 6.2.4 (绝对值形式)** @251
+
+在定理 6.2.3 或 6.2.4 的条件下，均成立
+
+$$\varliminf_{x\to a^+}\left|\frac{f'(x)}{g'(x)}\right|\leqslant\varliminf_{x\to a^+}\left|\frac{f(x)}{g(x)}\right|\leqslant\varlimsup_{x\to a^+}\left|\frac{f(x)}{g(x)}\right|\leqslant\varlimsup_{x\to a^+}\left|\frac{f'(x)}{g'(x)}\right|, \tag{6.2.6}$$
+
+但类似结果对离散情形不成立。
+
+**例 6.2.1 (由导数有界推出函数有界)** @252
+
+设 $f$ 在 $[1,+\infty)$ 上连续，在 $(1,+\infty)$ 内可导，且 $\mathrm{e}^{-x^2}f'(x)$ 在 $(1,+\infty)$ 内有界，证明 $x\mathrm{e}^{-x^2}f(x)$ 在 $[1,+\infty)$ 上有界。
+
+方法：把 $x\mathrm{e}^{-x^2}f(x)$ 写成 $\dfrac{f(x)}{x^{-1}\mathrm{e}^{x^2}}$，用定理 6.2.3，得上极限不超过 $\dfrac12\varlimsup\left|\mathrm{e}^{-x^2}f'(x)\right|<+\infty$，再结合连续性。
+
+**例 6.2.2 (分母先用等价无穷小替换)** @252
+
+$$\lim_{x\to0}\frac{\tan x-x}{x\sin^2 x}=\lim_{x\to0}\frac{\tan x-x}{x^3}=\frac13.$$
+
+方法：先把分母换为等价无穷小 $x^3$，再逐次用 L'Hôpital 法则（得 $\dfrac{\sec^2x-1}{3x^2}=\dfrac{\tan^2x}{3x^2}$）。
+
+**例 6.2.3 (通分化为商式)** @252
+
+$$\lim_{x\to0}\left(\frac{1}{x^2}-\csc^2x\right)=-\frac13.$$
+
+方法：通分得 $\dfrac{\sin^2x-x^2}{x^2\sin^2x}$，把三角函数都化为正弦、余弦，用 $\sin x-x\sim-\dfrac{x^3}{6}$ 逐次化简。
+
+**例 6.2.4 (指数型先取对数)** @252
+
+$$\lim_{x\to0}\left(\frac{1+\tan x}{1+\sin x}\right)^{\frac{1}{\sin^3x}}=\mathrm{e}^{\frac12}.$$
+
+方法：先求对数的极限，并把 $\ln\dfrac{1+\tan x}{1+\sin x}$ 换为等价无穷小 $\dfrac{\tan x-\sin x}{1+\sin x}$，得对数极限 $\dfrac12$。
+
+**例 6.2.5 (迭代数列的渐近阶)** @253
+
+设 $x_0>0$，$x_{n+1}=\ln(1+x_n)\ (n\geqslant0)$，则
+
+$$\lim_{n\to+\infty}nx_n=2.$$
+
+方法：$\{x_n\}$ 恒正且单调下降，故收敛，极限 $\bar x$ 满足 $\bar x=\ln(1+\bar x)$，得 $\bar x=0$；再用 Stolz 公式把 $\lim\dfrac{x_n^{-1}}{n}$ 化为函数极限，配 L'Hôpital 法则算出 $\dfrac12$。
+
+**例 6.2.6 ($f'+f$ 的极限决定 $f$ 的极限)** @253
+
+设 $f$ 在 $(a,+\infty)$ 上可微，$\lim_{x\to+\infty}(f'(x)+f(x))=\ell$，其中 $\ell$ 为有限数、$+\infty$ 或 $-\infty$，则 $\lim_{x\to+\infty}f(x)=\ell$；特别当 $\ell$ 有限时还有 $\lim_{x\to+\infty}f'(x)=0$。
+
+方法：写 $f=\dfrac{\mathrm{e}^xf}{\mathrm{e}^x}$，对之施用定理 6.2.1；分母趋于 $+\infty$，无需讨论分子是否趋于 $\infty$。
+
+**例 6.2.7 (二阶常系数方程的渐近性质)** @253
+
+设 $f$ 在 $(a,+\infty)$ 上有二阶导数，满足 $f''(x)+2f'(x)+5f(x)=g(x)$，且 $\lim_{x\to+\infty}g(x)=\ell\in\mathbb{R}$，则
+
+$$\lim_{x\to+\infty}f(x)=\frac{\ell}{5},\qquad \lim_{x\to+\infty}f'(x)=0.$$
+
+方法：算子分解 $D^2+2D+5=(D+1+2\mathrm{i})(D+1-2\mathrm{i})$，令 $\varphi=f-\dfrac{\ell}{5}$，逐层用 L'Hôpital 法则；该法则可用于分子复值、分母实值的情形。
+
+#### “去核”与“去皮” @254
+
+**命题 6.2.5 (“去核”)** @254
+
+设实函数 $F,\varphi$ 在点 $0$ 的一个去心邻域内有定义，且存在 $\alpha\in\mathbb{R}$ 及 $c\neq0$ 使
+
+$$\lim_{x\to0}\frac{F(x)}{cx^\alpha}=1,\qquad \lim_{x\to0}\frac{\varphi(x)}{x}=1,$$
+
+则 $\lim_{x\to0}\dfrac{F(\varphi(x))}{F(x)}=1$。即当 $\varphi(x)$ 为 $x$ 的等价无穷小时，可把 $F(\varphi(x))$ 中的“核”$\varphi$ 去掉。
+
+**例 6.2.8 (去核的直接应用)** @255
+
+$$\lim_{x\to0}\frac{\tan(\sin x)-\sin(\sin x)}{\tan x-\sin x}=1.$$
+
+方法：取 $F(x)=\tan x-\sin x$，直接利用命题 6.2.5。
+
+**命题 6.2.6 (“去皮”)** @255
+
+设实函数 $F$ 的导函数在点 $0$ 连续，$F'(0)=A$，又 $\lim_{x\to0}\varphi(x)=\lim_{x\to0}\psi(x)=0$，且存在 $\delta>0$ 使 $0<|x|<\delta$ 时 $\varphi(x)-\psi(x)\neq0$，则
+
+$$\lim_{x\to0}\frac{F(\varphi(x))-F(\psi(x))}{\varphi(x)-\psi(x)}=A.$$
+
+**例 6.2.9 (去皮的直接应用)** @255
+
+$$\lim_{x\to0}\frac{\tan(\tan x)-\tan(\sin x)}{\tan x-\sin x}=1.$$
+
+方法：取 $F(x)=\tan x,\ \varphi(x)=\tan x,\ \psi(x)=\sin x$，利用命题 6.2.6。
+
+**例 6.2.10 (去皮失效时改用中值定理)** @255
+
+$$\lim_{x\to0}\frac{\tan(1+\cos(\tan x))-\tan(1+\cos x)}{x^4}=-\frac{1}{3\cos^22}.$$
+
+取 $F(x)=\tan(1+\cos x)$ 时 $F'(0)=0$，但由命题 6.2.6 写出的 $0\cdot\lim\dfrac{\tan x-x}{x^4}$ 无意义，因该极限不存在。正确做法是对 $F$ 用 Lagrange 中值定理，注意 $\theta_x$ 随 $x$ 变动，再用 $\lim_{x\to0}\dfrac{F'(x)}{x}=-\sec^22$ 与 $\lim_{x\to0}\dfrac{\tan x-x}{x^3}=\dfrac13$。
+
+**命题 6.2.7 (去核与去皮的定量形式)** @256
+
+设 $\alpha,\beta\in\mathbb{R}$，实函数 $F,\varphi,\psi$ 满足
+
+$$\lim_{x\to0}\frac{F'(x)}{x^\alpha}=A,\qquad \lim_{x\to0}\frac{\psi(x)}{x}=\lim_{x\to0}\frac{\varphi(x)}{x}=1,\qquad \lim_{x\to0}\frac{\varphi(x)-\psi(x)}{x^\beta}=B,$$
+
+则
+
+$$\lim_{x\to0}\frac{F(\varphi(x))-F(\psi(x))}{x^{\alpha+\beta}}=AB.$$
+
+**命题 6.2.8 (反函数差的比较)** @256
+
+设 $f,g$ 在点 $0$ 附近连续可导，$\lim_{x\to0}\dfrac{f(x)}{x}=\lim_{x\to0}\dfrac{g(x)}{x}=1$，且存在 $\alpha\in\mathbb{R}$ 及 $c\neq0$ 使 $\lim_{x\to0}\dfrac{f(x)-g(x)}{cx^\alpha}=1$，则
+
+$$\lim_{x\to0}\frac{f(x)-g(x)}{g^{-1}(x)-f^{-1}(x)}=1,$$
+
+其中 $f^{-1},g^{-1}$ 依次为 $f,g$ 的反函数。
+
+**例 6.2.11 (反函数差的比较)** @256
+
+$$\lim_{x\to0}\frac{\sin x-\arctan x}{\tan x-\arcsin x}=1.$$
+
+方法：取 $f(x)=\tan x,\ g(x)=\arcsin x$（则 $f^{-1}=\arctan,\ g^{-1}=\sin$），利用命题 6.2.8。
+
+### 6.3 凸函数（p258–275）
+
+**定义 6.3.1 (凸函数)** @258
+
+设 $E\subseteq\mathbb{R}^{n}$ 为凸集，称 $f:E\to\mathbb{R}$ 为 $E$ 上的凸函数，如果对任何 $\alpha\in(0,1)$ 以及 $x,y\in E$ 成立
+
+$$f(\alpha x+(1-\alpha)y)\leqslant\alpha f(x)+(1-\alpha)f(y). \tag{6.3.1}$$
+
+若当 $x\neq y$ 时 (6.3.1) 中严格不等式成立，则称 $f$ 为严格凸函数；若 $-f$ 是（严格）凸函数，则称 $f$ 为（严格）凹函数。一元情形下，凸函数图像上连接任意两点的割线（除端点外）位于曲线之上。
+
+**定义 6.3.1' (Jensen 不等式的等价定义)** @258
+
+设 $E\subseteq\mathbb{R}^{n}$ 为凸集。与定义 6.3.1 等价的刻画是：对任何 $m\geqslant2$、$x_1,x_2,\cdots,x_m\in E$ 及满足 $\alpha_1+\cdots+\alpha_m=1$ 的 $\alpha_k\geqslant0$，成立
+
+$$f\left(\sum_{k=1}^{m}\alpha_k x_k\right)\leqslant\sum_{k=1}^{m}\alpha_k f(x_k). \tag{6.3.2}$$
+
+(6.3.2) 称为 Jensen 不等式，它表明凸函数是使凸组合的函数值不超过函数值的凸组合的那一类函数。
+
+#### 割线斜率与凸性 @259
+
+**定理 6.3.1 (割线斜率的等价条件)** @259
+
+设 $f$ 为区间 $I$ 上的实函数，则 $f$ 为 $I$ 上的凸函数等价于以下任意一条，其中 $x_1<x_2<x_3$ 为 $I$ 中任意三点：
+
+$$\frac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant\frac{f(x_3)-f(x_2)}{x_3-x_2}, \tag{6.3.3}$$
+
+$$\frac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant\frac{f(x_3)-f(x_1)}{x_3-x_1}, \tag{6.3.4}$$
+
+$$\frac{f(x_3)-f(x_1)}{x_3-x_1}\leqslant\frac{f(x_3)-f(x_2)}{x_3-x_2}. \tag{6.3.5}$$
+
+记 $A,B,C$ 为图像上三点，则三式分别为 $k_{AB}\leqslant k_{BC}$、$k_{AB}\leqslant k_{AC}$、$k_{AC}\leqslant k_{BC}$，即 $B$ 在直线段 $AC$ 下方。
+
+#### 凸性与连续性 @260
+
+**定理 6.3.2 (一元凸函数的局部 Lipschitz 连续性)** @260
+
+设 $f$ 是区间 $(a,b)$ 内的凸函数，则 $f$ 在 $(a,b)$ 内局部 Lipschitz 连续。任取 $\delta\in\left(0,\dfrac{b-a}{4}\right)$，当 $a+2\delta\leqslant x<y\leqslant b-2\delta$ 时有
+
+$$\frac{f(a+2\delta)-f(a+\delta)}{\delta}\leqslant\frac{f(y)-f(x)}{y-x}\leqslant\frac{f(b-\delta)-f(b-2\delta)}{\delta},$$
+
+故 $f$ 在每个 $[a+2\delta,b-2\delta]$ 上 Lipschitz 连续。闭区间上的凸函数在端点可能不连续，在端点改变函数值不改变凸性。
+
+**定理 6.3.3 (多元凸函数的局部 Lipschitz 连续性)** @260
+
+设 $f$ 是区域 $\Omega\subseteq\mathbb{R}^{n}$ 内的凸函数，则 $f$ 在 $\Omega$ 内局部 Lipschitz 连续。证明以 $n=2$ 为代表：取闭方形邻域 $Q_{2\delta}(x_0)\subset\Omega$，沿过 $x,y$ 的直线取 $\partial Q_{2\delta}$ 与 $\partial Q_{\delta}$ 上的四点夹逼，其余 $n$ 用归纳法。
+
+**定义 6.3.2 (中点凸函数)** @261
+
+设 $E\subseteq\mathbb{R}^{n}$ 为凸集。若对任何 $x,y\in E$ 成立
+
+$$f\left(\frac{x+y}{2}\right)\leqslant\frac{1}{2}\bigl(f(x)+f(y)\bigr), \tag{6.3.6}$$
+
+则称 $f:E\to\mathbb{R}$ 为 $E$ 上的中点凸函数；若 $-f$ 为中点凸函数，则称 $f$ 为中点凹函数。
+
+**定理 6.3.4 (连续的中点凸函数是凸函数)** @261
+
+设 $E\subseteq\mathbb{R}^{n}$ 为凸集，$f:E\to\mathbb{R}$ 连续，则 $f$ 为 $E$ 上的凸函数当且仅当它是中点凸的。证明令 $A$ 为使 (6.3.1) 成立的 $\alpha\in[0,1]$ 之集；由连续性 $A$ 为闭集，又 $0,1\in A$ 且 $\alpha,\beta\in A$ 时 $\dfrac{\alpha+\beta}{2}\in A$，故 $A=[0,1]$。
+
+**定理 6.3.5 (局部有界时的改进)** @261
+
+设 $E\subseteq\mathbb{R}^{n}$ 为凸集，$x_0\in E$，$f:E\to\mathbb{R}$ 在 $x_0$ 附近有界，则 $f$ 为 $E$ 上的凸函数当且仅当它在 $E$ 上是中点凸的。存在中点凸而非凸的函数，故连续性或局部有界性不可省。
+
+#### 凸性与一阶导数 @262
+
+**定理 6.3.6 (凸函数的左右导数)** @262
+
+设 $f$ 是区间 $(a,b)$ 内的凸函数，则 $f$ 在 $(a,b)$ 内的左导数 $f'_-(x)$ 与右导数 $f'_+(x)$ 均存在，且
+
+$$\frac{f(x)-f(z)}{x-z}\leqslant f'_-(x)\leqslant f'_+(x)\leqslant\frac{f(y)-f(x)}{y-x},\quad \forall\,a<z<x<y<b, \tag{6.3.7}$$
+
+$$f'_-(x)\leqslant f'_+(x)\leqslant f'_-(y)\leqslant f'_+(y),\quad \forall\,a<x<y<b. \tag{6.3.8}$$
+
+进一步，
+
+$$f'_+(x^+)=f'_-(x^+)=f'_+(x),\qquad \forall\,a<x<b, \tag{6.3.9}$$
+
+$$f'_+(x^-)=f'_-(x^-)=f'_-(x),\qquad \forall\,a<x<b. \tag{6.3.10}$$
+
+特别地，$f$ 的左导数左连续，右导数右连续。
+
+**引理 6.3.7 (单调函数的不连续点至多可列)** @263
+
+设 $f$ 是区间 $(a,b)$ 内的单调函数，则 $f$ 的不连续点至多可列。对每个不连续点 $x$ 取有理数 $q_x\in\bigl(f(x^-),f(x^+)\bigr)$，则 $x\mapsto q_x$ 是到有理数集的单射。
+
+**定理 6.3.8 (凸函数的不可导点至多可列)** @263
+
+设 $f$ 是区间 $(a,b)$ 内的凸函数，则 $f$ 在 $(a,b)$ 内不可导的点至多可列。由 (6.3.8)，$f'_+$ 单调，其不连续点至多可列；在 $f'_+$ 的连续点处由 (6.3.9) 得 $f'_-(x)=f'_+(x)$，即 $f$ 在该点可导。
+
+**定理 6.3.9 (支撑线刻画凸性)** @264
+
+设 $f$ 为区间 $(a,b)$ 内的实函数，则 $f$ 为 $(a,b)$ 内的凸函数当且仅当对任何 $x_0\in(a,b)$，存在 $k\in\mathbb{R}$ 使得
+
+$$f(x)\geqslant f(x_0)+k(x-x_0),\qquad \forall\,x\in(a,b); \tag{6.3.12}$$
+
+而 $f$ 为严格凸当且仅当对 $x\neq x_0$，(6.3.12) 中严格不等式成立。
+
+**定理 6.3.10 (导数与凸性的等价条件)** @264
+
+设 $f$ 为区间 $(a,b)$ 内的实连续函数。
+
+(i) $f$（严格）凸当且仅当 $f'_+$ 在 $(a,b)$ 内存在且（严格）单调增；
+
+(ii) $f$ 凸当且仅当 $f'_+$ 存在，且对任何 $x_0\in(a,b)$，
+
+$$f(x)\geqslant f(x_0)+f'_+(x_0)(x-x_0),\qquad \forall\,x\in(a,b); \tag{6.3.13}$$
+
+严格凸当且仅当上式对 $x\neq x_0$ 严格成立；
+
+(iii) 把 (i) 中的 $f'_+$ 换为 $f'_-$，结论同样成立；
+
+(iv) $f$ 凸当且仅当 $f'_-$ 存在，且对任何 $x_0$，
+
+$$f(x)\geqslant f(x_0)+f'_-(x_0)(x-x_0),\qquad \forall\,x\in(a,b), \tag{6.3.14}$$
+
+严格凸当且仅当上式对 $x\neq x_0$ 严格成立；
+
+(v) 若 $f$ 可导，则 $f$（严格）凸当且仅当 $f'$（严格）单调增；
+
+(vi) 若 $f$ 可导，则 $f$ 凸当且仅当曲线在切线之上，即
+
+$$f(x)\geqslant f(x_0)+f'(x_0)(x-x_0),\qquad \forall\,x\in(a,b), \tag{6.3.15}$$
+
+严格凸当且仅当该式对 $x\neq x_0$ 严格成立。
+
+#### 凸性与二阶导数 @266
+
+**定理 6.3.11 (二阶导数判定)** @266
+
+设 $f$ 为区间 $(a,b)$ 内的二阶可导函数，则 $f$ 为凸函数当且仅当 $f''$ 非负；进一步，若 $f''$ 恒正，则 $f$ 严格凸。反之不然：两阶可导的凸函数不蕴涵 $f''$ 恒正。
+
+**定理 6.3.12 (Hesse 矩阵判定)** @266
+
+设 $f$ 在凸区域 $\Omega\subseteq\mathbb{R}^{n}$ 内二阶连续可导，则 $f$ 为凸函数当且仅当其 Hesse（黑塞）矩阵
+
+$$f_{xx}=\begin{pmatrix} \dfrac{\partial^{2}f}{\partial x_1^{2}} & \dfrac{\partial^{2}f}{\partial x_1\partial x_2} & \cdots & \dfrac{\partial^{2}f}{\partial x_1\partial x_n}\\[2mm] \dfrac{\partial^{2}f}{\partial x_2\partial x_1} & \dfrac{\partial^{2}f}{\partial x_2^{2}} & \cdots & \dfrac{\partial^{2}f}{\partial x_2\partial x_n}\\ \vdots & \vdots & & \vdots\\ \dfrac{\partial^{2}f}{\partial x_n\partial x_1} & \dfrac{\partial^{2}f}{\partial x_n\partial x_2} & \cdots & \dfrac{\partial^{2}f}{\partial x_n^{2}} \end{pmatrix}$$
+
+在 $\Omega$ 中半正定；若 $f_{xx}$ 在 $\Omega$ 中正定，则 $f$ 在 $\Omega$ 中严格凸。证明归结为二阶方向导数
+
+$$\frac{\partial^{2}f(x)}{\partial\mu^{2}}=\mu^{\mathrm{T}}f_{xx}(x)\mu,\qquad \mu\in S^{n-1}. \tag{6.3.17}$$
+
+**注 (分块 Hesse 矩阵)** @267
+
+若 $f$ 是关于 $z=(x,y)$ 的实值函数，其中 $x\in\mathbb{R}^{n}$，$y\in\mathbb{R}^{m}$，记 $f_{xy}=\left(\dfrac{\partial^{2}f}{\partial x_k\partial y_j}\right)_{n\times m}$、$f_{yx}=\left(\dfrac{\partial^{2}f}{\partial y_j\partial x_k}\right)_{m\times n}$，则
+
+$$f_{zz}=\begin{pmatrix}f_{xx} & f_{xy}\\ f_{yx} & f_{yy}\end{pmatrix}.$$
+
+#### Young 不等式, Hölder 不等式, Minkowski 不等式, 幂平均不等式 @267
+
+**定义 (对偶数)** @267
+
+若 $1\leqslant p,q\leqslant+\infty$ 满足 $\dfrac{1}{p}+\dfrac{1}{q}=1$，则称 $p,q$ 为对偶数。
+
+**定理 6.3.13 (Young 不等式)** @267
+
+设 $p,q\in(1,+\infty)$ 为对偶数，则对任何 $a,b>0$ 成立
+
+$$ab\leqslant\frac{1}{p}a^{p}+\frac{1}{q}b^{q}, \tag{6.3.18}$$
+
+且等号当且仅当 $a=b^{q-1}$ 时成立。证明利用 $\ln x$ 严格凹，等价于对 $a^p,b^q$ 用加权平均不等式。
+
+**定义 (平行的数列)** @268
+
+称（复）数列 $\{a_n\}$ 与 $\{b_n\}$ 平行，如果存在（复）常数 $c$ 使得 $a_n=cb_n$ 恒成立，或 $b_n\equiv0$。
+
+**定理 6.3.14 (Hölder 不等式)** @268
+
+设 $p,q\in(1,+\infty)$ 为对偶数，则对任何复数列 $\{a_n\},\{b_n\}$ 成立
+
+$$\left|\sum_{n=1}^{\infty}a_nb_n\right|\leqslant\left(\sum_{n=1}^{\infty}|a_n|^{p}\right)^{\frac{1}{p}}\left(\sum_{n=1}^{\infty}|b_n|^{q}\right)^{\frac{1}{q}}. \tag{6.3.19}$$
+
+当不等式右端为有限值时，(6.3.19) 中等号成立当且仅当 $\{|a_n|^{p}\}$ 与 $\{|b_n|^{q}\}$ 平行，且存在 $\theta\in[0,2\pi)$ 使 $a_nb_n=\mathrm{e}^{\mathrm{i}\theta}|a_nb_n|\ (n\geqslant1)$。
+
+**注 6.3.1 (Hölder 不等式的推论)** @268
+
+不等式 (6.3.19) 表明 $\sum\limits_{n=1}^{\infty}|a_n|^{p}$ 与 $\sum\limits_{n=1}^{\infty}|b_n|^{q}$ 收敛蕴涵 $\sum\limits_{n=1}^{\infty}a_nb_n$ 绝对收敛。
+
+**定理 6.3.15 (Minkowski 不等式)** @269
+
+设 $p\in(1,+\infty)$，则对任何 $\{c_{kj}\}$ 成立
+
+$$\left(\sum_{j=1}^{\infty}\left|\sum_{k=1}^{\infty}c_{kj}\right|^{p}\right)^{\frac{1}{p}}\leqslant\sum_{k=1}^{\infty}\left(\sum_{j=1}^{\infty}|c_{kj}|^{p}\right)^{\frac{1}{p}}, \tag{6.3.22}$$
+
+且当右端有限时，等号成立当且仅当点列 $\{c_{kj}\}_{j=1}^{\infty}$ 两两平行。
+
+**定义 (幂平均)** @269
+
+对实数 $\alpha\neq0$、整数 $n\geqslant2$ 及正数 $a_1,a_2,\cdots,a_n$，定义其幂平均
+
+$$M_\alpha(a_1,a_2,\cdots,a_n)=\left(\frac{1}{n}\sum_{k=1}^{n}a_k^{\alpha}\right)^{\frac{1}{\alpha}}. \tag{6.3.24}$$
+
+$M_1$ 为算术平均，$M_{-1}$ 为调和平均，而
+
+$$M_0(a_1,\cdots,a_n)=\lim_{\alpha\to0}M_\alpha(a_1,\cdots,a_n)=\sqrt[n]{a_1a_2\cdots a_n} \tag{6.3.25}$$
+
+为几何平均；取极限并把定义扩充到非负实数，得
+
+$$M_{-\infty}(a_1,\cdots,a_n)=\lim_{\alpha\to-\infty}M_\alpha=\min_{1\leqslant k\leqslant n}a_k, \tag{6.3.26}$$
+
+$$M_{+\infty}(a_1,\cdots,a_n)=\lim_{\alpha\to+\infty}M_\alpha=\max_{1\leqslant k\leqslant n}a_k. \tag{6.3.27}$$
+
+**定理 6.3.16 (幂平均不等式)** @270
+
+设 $-\infty\leqslant\alpha<\beta\leqslant+\infty$，则对任何正数 $a_1,a_2,\cdots,a_n$ 成立
+
+$$M_\alpha(a_1,a_2,\cdots,a_n)\leqslant M_\beta(a_1,a_2,\cdots,a_n), \tag{6.3.28}$$
+
+且等号当且仅当 $a_1=a_2=\cdots=a_n$ 时成立。证明化归为 $\alpha=1<\beta<+\infty$ 的情形，用 $x^{\beta}$ 在 $(0,+\infty)$ 上的凸性；也可直接用 Hölder 不等式。
+
+**例 6.3.1 (单侧凹、单侧凸函数的极值)** @270
+
+设 $n\geqslant1$，$\mathbb{R}$ 上的连续函数 $f$ 在 $(-\infty,A]$ 上是凹的、在 $[A,+\infty)$ 上是凸的，则
+
+$$\inf\left\{\sum_{k=0}^{n}f(x_k)\ \Big|\ \sum_{k=0}^{n}x_k=0\right\}=\inf_{x\geqslant0}\bigl(f(-nx)+nf(x)\bigr), \tag{6.3.29}$$
+
+$$\sup\left\{\sum_{k=0}^{n}f(x_k)\ \Big|\ \sum_{k=0}^{n}x_k=0\right\}=\sup_{x\geqslant0}\bigl(nf(-x)+f(nx)\bigr). \tag{6.3.30}$$
+
+方法：由 $f$ 的单侧凹凸性得 $f(x)+f(y)\geqslant f(A)+f(x+y-A)\ (x,y\leqslant A)$ 及反向不等式 $(x,y\geqslant A)$，再把 $x_0\leqslant\cdots\leqslant x_n$ 按与 $A$ 的位置分三种情形逐次合并。
+
+**例 6.3.2 (四正数乘积为 $1$ 的不等式)** @271
+
+设 $a_1,a_2,a_3,a_4>0$ 且 $a_1a_2a_3a_4=1$，证明
+
+$$1\leqslant\frac{1}{1+a_1}+\frac{1}{1+a_2}+\frac{1}{1+a_3}+\frac{1}{1+a_4}\leqslant3, \tag{6.3.34}$$
+
+$$1\leqslant\frac{1}{(1+a_1)^{2}}+\frac{1}{(1+a_2)^{2}}+\frac{1}{(1+a_3)^{2}}+\frac{1}{(1+a_4)^{2}}\leqslant3. \tag{6.3.35}$$
+
+方法：令 $x_k=\ln a_k$ 化为 $\sum x_k=0$，取 $f(x)=\dfrac{1}{1+\mathrm{e}^{x}}\leqslant1$，问题化为 $\sum f(x_k)\leqslant3$ 与 $\sum f^{2}(x_k)\geqslant1$：前者用例 6.3.1 归结为 $3f(-x)+f(3x)\leqslant3$；后者若仍用例 6.3.1 得 $F(x)=f^{2}(-3x)+3f^{2}(x)\geqslant1$，但 $F$ 的导数不保号，故改为直接验证 $\dfrac{3}{(1+a)^{2}}+\dfrac{1}{(1+a^{-3})^{2}}\geqslant1\ (a\geqslant1)$。
+
+### 6.4 微分Darboux定理与比较定理（p276–282）
+
+**例 6.4.1 (可导但导数不连续的函数)** @276
+
+设
+
+$$f(x)=\begin{cases}x^{2}\sin\dfrac{1}{x}, & x\neq0,\\[1mm] 0, & x=0,\end{cases}\qquad\text{则}\qquad f'(x)=\begin{cases}2x\sin\dfrac{1}{x}-\cos\dfrac{1}{x}, & x\neq0,\\[1mm] 0, & x=0.\end{cases}$$
+
+$f$ 处处可导，但 $f'$ 在点 $0$ 不连续。这说明导函数具有介值性（微分 Darboux 定理）却不必然连续。
+
+**注 6.4.1 (Darboux 定理的推论)** @276
+
+微分 Darboux 定理的直接推论是：若 $f$ 在某区间上处处可导且导数不为零，则 $f'$ 在该区间恒正或恒负。进一步，若 $f$ 在 $[a,b]$ 可导，则
+
+$$\varliminf_{x\to a^+}f'(x)\leqslant f'(a)\leqslant\varlimsup_{x\to a^+}f'(x).$$
+
+特别地，若 $f'$ 在 $(a,b)$ 内单调，则 $\lim\limits_{x\to a^+}f'(x)=f'(a)$。
+
+**定理 6.4.1 (比较定理)** @276
+
+设 $y,z\in C^{1}[a,b]$，$y(a)<z(a)$，且
+
+$$y'(x)=F(x,y(x)),\qquad z'(x)=G(x,z(x)),\qquad x\in[a,b]. \tag{6.4.1}$$
+
+进一步设
+
+$$F(x,u)<G(x,u),\qquad \forall\,x\in[a,b],\ u\in\mathbb{R}, \tag{6.4.2}$$
+
+则
+
+$$y(x)<z(x),\qquad \forall\,x\in[a,b]. \tag{6.4.3}$$
+
+证明用反证：取 $c=\min\{x\in[a,b]\mid y(x)\geqslant z(x)\}$，则 $y<z$ 在 $[a,c)$ 上成立；由 $y'(c)-z'(c)=F(c,y(c))-G(c,y(c))<0$ 知 $c$ 左侧有 $y-z>0$，矛盾。
+
+**注 6.4.2 (比较定理中等号的情形)** @277
+
+若把定理 6.4.1 的条件改为 $y(a)\leqslant z(a)$ 以及
+
+$$F(x,u)\leqslant G(x,u),\qquad \forall\,x\in[a,b],\ u\in\mathbb{R}, \tag{6.4.5}$$
+
+则不一定得到
+
+$$y(x)\leqslant z(x),\qquad \forall\,x\in[a,b], \tag{6.4.6}$$
+
+反例可由解不唯一的初值问题提供（见例 5.5.3）。但当 $F$ 连续且关于 $u$ 满足局部 Lipschitz 条件时，初值问题的解局部存在唯一且连续依赖初值与参数，此时由 $y(a)\leqslant z(a)$ 与 (6.4.5) 可得 (6.4.6)。
+
+**定理 6.4.2 (二阶微分不等式的比较)** @277
+
+设 $y$ 在 $[a,b]$ 上两阶可导，$g$ 为 $[a,b]$ 上的非负函数，$f$ 为 $\mathbb{R}$ 上的连续函数，满足 $y(a)\leqslant0$、$y(b)\leqslant0$，
+
+$$y''(x)=f(y(x))+g(x),\qquad \forall\,x\in[a,b], \tag{6.4.7}$$
+
+$$yf(y)\geqslant0,\qquad \forall\,y\in\mathbb{R}, \tag{6.4.8}$$
+
+则
+
+$$y(x)\leqslant0,\qquad \forall\,x\in[a,b]. \tag{6.4.9}$$
+
+证明取 $y>0$ 的极大正区间 $(\alpha,\beta)$，其上 $y''\geqslant0$，故 $y$ 凸且端点值为 $0$，得 $y\leqslant0$，矛盾。
+
+**定义 6.4.1 ($C^{k}$ 边界与光滑边界)** @278
+
+设 $k\geqslant1$，称区域 $\Omega\subseteq\mathbb{R}^{n}$ 的边界 $\partial\Omega$ 是 $C^{k}$（光滑）边界，如果对任意 $x_0\in\partial\Omega$，存在 $\delta>0$ 及 $1\leqslant j\leqslant n$，使得 $\partial\Omega\cap B_\delta(x_0)$ 内的部分由 $C^{k}$ 函数 $x_j=\varphi(x'_j)\ (x'_j\in D)$ 确定，其中 $x'_j$ 表示 $(x_1,\cdots,x_{j-1},x_{j+1},\cdots,x_n)$，$D$ 为 $n-1$ 维的一个区域，即
+
+$$\partial\Omega\cap B_\delta(x_0)=\{x\mid x_j=\varphi(x'_j),\ x'_j\in D\}. \tag{6.4.12}$$
+
+若对任何 $k\geqslant1$，$\partial\Omega$ 都是 $C^{k}$ 的，则称 $\partial\Omega$ 为光滑的。
+
+**注 (法向量、切平面与切向量)** @278
+
+当 $\partial\Omega$ 是 $C^{1}$ 边界时，$\partial\Omega$ 上过点 $x_0$ 的所有曲线在 $x_0$ 处的切线均垂直于同一个非零向量（记为 $\nu_0$），这些切线所在的超平面称为 $\partial\Omega$ 在 $x_0$ 的切平面，$\nu_0$ 称为法向量；$\nu_0$ 指向 $\Omega$ 内部时称内法向量，指向外部时称外法向量。与法向量垂直的非零向量均为 $\partial\Omega$ 在 $x_0$ 的切向量。
+
+**定理 6.4.3 (最大值原理)** @278
+
+设有界区域 $\Omega\subseteq\mathbb{R}^{n}$ 具有 $C^{2}$ 边界 $\partial\Omega$。又设 $f$ 在 $\overline{\Omega}$ 上二阶连续可微，$\boldsymbol{A}:\overline{\Omega}\to S^{n}$ 为 $n$ 阶正定矩阵值函数，$\boldsymbol{A}(x)$ 的各分量均二阶连续可微，且
+
+$$\operatorname{div}\bigl(\boldsymbol{A}(x)\nabla f(x)\bigr)>0,\qquad \forall\,x\in\overline{\Omega}, \tag{6.4.13}$$
+
+则 $f$ 不在 $\Omega$ 内取到最大值。进一步，若 $f$ 在 $\partial\Omega$ 上的点 $x_0$ 取到最大值，则 $\dfrac{\partial f}{\partial\nu}(x_0)>0$，这里 $\nu$ 是 $\Omega$ 在点 $x_0$ 处的外法向量。
+
+证明：内点最大值处 $-f_{xx}(y_0)$ 半正定且 $\nabla f(y_0)=0$，故
+
+$$\operatorname{div}\bigl(\boldsymbol{A}\nabla f\bigr)(y_0)=\operatorname{tr}\bigl(\boldsymbol{A}(y_0)f_{xx}(y_0)\bigr)=\operatorname{tr}\Bigl(\boldsymbol{A}^{\frac{1}{2}}(y_0)f_{xx}(y_0)\boldsymbol{A}^{\frac{1}{2}}(y_0)\Bigr)\leqslant0,$$
+
+与 (6.4.13) 矛盾。
+
+**注 6.4.3 (严格不等式可减弱)** @279
+
+今后可以证明存在 $y\in C^{2}(\overline{\Omega})$ 满足
+
+$$\begin{cases}\operatorname{div}\bigl(\boldsymbol{A}(x)\nabla y(x)\bigr)=1, & x\in\overline{\Omega},\\[1mm] y|_{\partial\Omega}=0.\end{cases} \tag{6.4.14}$$
+
+由此，定理 6.4.3 的条件 (6.4.13) 中的严格不等号可以减弱为不等号，即 $\operatorname{div}(\boldsymbol{A}\nabla f)\geqslant0$ 时结论仍成立。
+
+**例 6.4.2 (两端极限相等的函数的导数零点)** @279
+
+设 $f$ 是 $(a,+\infty)$ 中的实函数，$f(a^+)$ 与 $f(+\infty)$ 存在且相等。证明：(1) 若 $f$ 可导，则存在 $\xi\in(a,+\infty)$ 使 $f'(\xi)=0$；(2) 若 $f$ 有两阶导数，则存在 $\eta\in(a,+\infty)$ 使 $f''(\eta)=0$。
+
+方法：(1) 若 $f'$ 恒不为零，由 Darboux 定理 $f'$ 恒正或恒负，$f$ 严格单调，与 $f(a^+)=f(+\infty)$ 矛盾。(2) 若 $f''$ 恒不为零，不妨设 $f''>0$；由 (1) 取 $\xi$ 使 $f'(\xi)=0$，则 $x>A>\xi$ 时 $f'(x)>k=f'(A)>0$，故 $f(x)\geqslant f(A)+k(x-A)$，得 $f(+\infty)=+\infty$，矛盾。
+
+**例 6.4.3 (二阶导数的介值型等式)** @280
+
+设实函数 $f$ 在 $\left[0,\dfrac{\pi}{4}\right]$ 上两阶可导，$f(0)=0$，$f'(0)=1$，$f\left(\dfrac{\pi}{4}\right)=1$。证明：存在 $\xi\in\left(0,\dfrac{\pi}{4}\right)$ 使得
+
+$$f''(\xi)=2f(\xi)f'(\xi).$$
+
+方法：记 $F=f'-f^{2}$，结论即 $F'(\xi)=0$。反设 $F'$ 在 $\left(0,\dfrac{\pi}{4}\right)$ 内不为零，由 Darboux 定理 $F'$ 恒正或恒负；若 $F'>0$，则 $F(x)>F(0)=1$，即 $(\arctan f(x)-x)'>0$，得 $\arctan f(x)-x>0$，特别 $f\left(\dfrac{\pi}{4}\right)>1$，矛盾。
+
+**命题 6.4.4 (二阶导数的 Lagrange 型公式)** @280
+
+设实函数 $f$ 在 $[a,b]$ 上可微，在 $(a,b)$ 内两阶可导，则存在 $\xi\in(a,b)$ 使得
+
+$$f'(b)-f'(a)=f''(\xi)(b-a).$$
+
+由于 $f'$ 在 $a,b$ 两点不一定连续，不能直接套用 Lagrange 中值定理。证明反设 $f''-k$（$k=\dfrac{f'(b)-f'(a)}{b-a}$）在 $(a,b)$ 内恒不为零，由 Darboux 定理它恒正或恒负，不妨设恒正；此时 $f'(x)-kx$ 在 $(a,b)$ 内严格单调增，由注 6.4.1 它在 $[a,b]$ 上连续，故 $f'(b)-kb>f'(a)-ka$，矛盾。
+
+### 6.5 Taylor多项式与插值多项式（p283–302）
+
+#### Taylor 多项式 @283
+
+**定义 6.5.1 (Taylor 多项式)** @283
+
+设一元实函数 $f$ 在点 $x_0$ 有 $n$ 阶导数，则称
+
+$$ P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k} \tag{6.5.1} $$
+
+为 $f$ 在点 $x_0$ 的 $n$ 阶 Taylor 多项式，$f-P_n$ 称为 Taylor 展开式的余项。
+
+**定义 6.5.2 (多元 Taylor 多项式)** @283
+
+设 $n$ 元实函数 $f$ 在点 $\boldsymbol{x}_0$ 有直到 $m$ 阶的各阶偏导数，则称
+
+$$ T_m(\boldsymbol{x})\equiv T_m(\boldsymbol{x};f)=\sum_{k=0}^{m}\sum_{|\alpha|=k}\frac{1}{\alpha!}\frac{\partial^{k}f}{\partial\boldsymbol{x}^{\alpha}}(\boldsymbol{x}_0)(\boldsymbol{x}-\boldsymbol{x}_0)^{\alpha} \tag{6.5.2} $$
+
+为 $f$ 在点 $\boldsymbol{x}_0$ 的 $m$ 阶 Taylor 多项式。
+
+**定理 6.5.1 (带 Peano 型余项的 Taylor 公式)** @283
+
+设 $n\geqslant 1$，实函数 $f$ 在点 $x_0$ 有 $n$ 阶导数，则
+
+$$ f(x)=f(x_0)+f'(x_0)(x-x_0)+\cdots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^{n}+o\big((x-x_0)^{n}\big),\quad x\to x_0. \tag{6.5.3} $$
+
+**注 (Maclaurin 展开式)** @283
+
+对应于 $x_0=0$ 的 $n$ 阶 Taylor 展式称为函数 $f$ 的 $n$ 阶 Maclaurin（麦克劳林）展开式。
+
+**引理 6.5.2 (Taylor 系数的唯一性)** @284
+
+设常数 $a_k,b_k\ (0\leqslant k\leqslant n)$ 在点 $x_0$ 附近满足
+
+$$ \sum_{k=0}^{n}a_k(x-x_0)^{k}=\sum_{k=0}^{n}b_k(x-x_0)^{k}+o\big((x-x_0)^{n}\big),\quad x\to x_0, \tag{6.5.4} $$
+
+则 $a_k=b_k\ (0\leqslant k\leqslant n)$。由此可用间接方法获取 Taylor 多项式。
+
+**定理 6.5.3 (带 Lagrange 型余项的 Taylor 公式)** @284
+
+设 $n\geqslant 0$，$f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内有 $n+1$ 阶导数，$x_0\in(a,b)$，则对任何 $x\in[a,b]\ (x\neq x_0)$，存在介于 $x$ 与 $x_0$ 之间的 $\xi$，使
+
+$$ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^{k}+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}. \tag{6.5.6} $$
+
+**引理 6.5.4 (Young 定理)** @285
+
+设二元实函数 $f$ 在点 $(x_0,y_0)$ 的一个邻域内有偏导数，且 $f_x,f_y$ 均在 $(x_0,y_0)$ 可微，则
+
+$$ f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0). $$
+
+**引理 6.5.5 (方向导数与偏导数的关系)** @286
+
+设 $k\geqslant 1$，$n$ 元函数 $f$ 在点 $\boldsymbol{x}_0$ 的一个邻域内 $k-1$ 阶可微，且 $f$ 的 $k-1$ 阶偏导函数均在 $\boldsymbol{x}_0$ 可微，则对任何 $\boldsymbol{\mu}\in S^{n-1}$ 有
+
+$$ \frac{\partial^{k}f}{\partial\boldsymbol{\mu}^{k}}(\boldsymbol{x}_0)=\sum_{|\alpha|=k}\frac{k!}{\alpha!}\frac{\partial^{k}f}{\partial\boldsymbol{x}^{\alpha}}(\boldsymbol{x}_0)\boldsymbol{\mu}^{\alpha}. \tag{6.5.9} $$
+
+**定理 6.5.6 (多元 Taylor 公式，Lagrange 型余项)** @287
+
+设 $m\geqslant 0$，$f$ 在区域 $\Omega$ 内 $m+1$ 阶可微，$\boldsymbol{x}_0,\boldsymbol{x}$ 及连接两点的线段均在 $\Omega$ 内，则存在 $\theta\in(0,1)$ 使
+
+$$ f(\boldsymbol{x})=\sum_{k=0}^{m}\sum_{|\alpha|=k}\frac{1}{\alpha!}\frac{\partial^{k}f}{\partial\boldsymbol{x}^{\alpha}}(\boldsymbol{x}_0)(\boldsymbol{x}-\boldsymbol{x}_0)^{\alpha}+\sum_{|\alpha|=m+1}\frac{1}{\alpha!}\frac{\partial^{m+1}f}{\partial\boldsymbol{x}^{\alpha}}\big(\boldsymbol{x}_0+\theta(\boldsymbol{x}-\boldsymbol{x}_0)\big)(\boldsymbol{x}-\boldsymbol{x}_0)^{\alpha}. \tag{6.5.11} $$
+
+**定理 6.5.7 (多元 Taylor 公式，Peano 型余项)** @287
+
+设 $m\geqslant 1$，$f$ 在区域 $\Omega$ 内 $m-1$ 阶可微，且所有 $m-1$ 阶偏导函数均在点 $\boldsymbol{x}_0$ 可微，则
+
+$$ f(\boldsymbol{x})=\sum_{k=0}^{m}\sum_{|\alpha|=k}\frac{1}{\alpha!}\frac{\partial^{k}f}{\partial\boldsymbol{x}^{\alpha}}(\boldsymbol{x}_0)(\boldsymbol{x}-\boldsymbol{x}_0)^{\alpha}+o\big(|\boldsymbol{x}-\boldsymbol{x}_0|^{m}\big),\quad \boldsymbol{x}\to\boldsymbol{x}_0. \tag{6.5.12} $$
+
+**注 (多元展开的几点补充)** @288
+
+当 $m=2$ 时 (6.5.12) 可写为 $f(\boldsymbol{x}_0+\boldsymbol{x})=f(\boldsymbol{x}_0)+f_{\boldsymbol{x}}(\boldsymbol{x}_0)\boldsymbol{x}+\frac{1}{2}\boldsymbol{x}^{\mathrm{T}}f_{\boldsymbol{x}\boldsymbol{x}}(\boldsymbol{x}_0)\boldsymbol{x}+o(|\boldsymbol{x}|^{2})$，由此可讨论极值点处的微分性质。唯一性（引理 6.5.2）可推广到多元；向量值函数不成立 Lagrange 型公式，但 Peano 型结果仍成立。
+
+#### Lagrange 型插值多项式 @288
+
+**例 6.5.1 (带导数条件的插值)** @288
+
+设 $f$ 为 $[0,3]$ 上的实函数，在点 $1,2$ 处分别有两阶、一阶导数。证明满足
+
+$$ P(0)=f(0);\quad P(1)=f(1),\ P'(1)=f'(1),\ P''(1)=f''(1);\quad P(2)=f(2),\ P'(2)=f'(2) \tag{6.5.18} $$
+
+的不高于 $5$ 次的多项式 $P$ 存在唯一。方法：唯一性由 $P_1-P_2$ 被 $x(x-1)^{3}(x-2)^{2}$ 整除得出；存在性按重数逐次降低阶数、每次加修正项 $cQ_k(x)$ 归纳构造。
+
+**定义 (Lagrange 型插值问题)** @289
+
+寻找不高于 $n$ 次的多项式 $P$ 使
+
+$$ P^{(j)}(x_k)=f^{(j)}(x_k),\quad 0\leqslant j\leqslant n_k,\quad k=0,1,\cdots,m, \tag{6.5.19} $$
+
+其中 $m\geqslant 0$，$n_k\geqslant 0$，$n=\sum_{k=0}^{m}n_k-1\geqslant 1$。相应的 $P$ 称为 Lagrange 型插值多项式；用例 6.5.1 的思路可证其存在且唯一。
+
+#### Runge 现象 @289
+
+**注 (Runge 现象)** @290
+
+即使 $f$ 非常光滑，节点数（即 $n+1$）增多也不一定能改善插值多项式逼近的精度。以 $f(x)=\dfrac{1}{1+5x^{2}},\ x\in[-1,1]$ 作 $n$ 等分插值，$n=4,6,8,10$ 时（图 6.7）端点附近振荡随 $n$ 增大而加剧。
+
+#### 误差估计 @290
+
+**引理 6.5.8 (带重数零点的 Rolle 定理)** @290
+
+设 $m\geqslant 2$，$x_1<x_2<\cdots<x_m$ 是 $f$ 的零点，重数依次为 $n_1,\cdots,n_m$，$\sum_{k=1}^{m}n_k=n+1$。若 $f$ 在 $[x_1,x_m]$ 上连续、在 $(x_1,x_m)$ 内有 $n$ 阶导数，且在端点 $x_1,x_m$ 处分别有 $n_1-1$、$n_m-1$ 阶导数，则存在 $\xi\in(x_1,x_m)$ 使 $f^{(n)}(\xi)=0$。
+
+**定理 6.5.9 (插值多项式的余项)** @291
+
+设 $n\geqslant 1$，$\sum_{k=0}^{m}n_k=n+1$，$f$ 在 $[a,b]$ 上有 $n+1$ 阶导数，$a\leqslant x_0<x_1<\cdots<x_m\leqslant b$，$P$ 为满足 (6.5.19) 的 Lagrange 型插值多项式，则对任何 $x\in[a,b]$ 存在 $\xi\in[a,b]$ 使
+
+$$ f(x)-P(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{k=0}^{m}(x-x_k)^{n_k}. \tag{6.5.22} $$
+
+若 $\alpha=\min\{x,x_0\}<\beta=\max\{x,x_m\}$，则 $\xi$ 可在 $(\alpha,\beta)$ 内取到。
+
+#### 一般插值问题 @291
+
+**定义 (节点组、适应与插值函数)** @291
+
+设 $E\subseteq\mathbb{R}^{n}$，$f$ 定义在 $E$ 上。$E\times\mathbb{N}^{n}$ 的非空有限子集 $J\equiv\{(\boldsymbol{x}_i,\alpha_i)\in E\times\mathbb{N}^{n}\mid 1\leqslant i\leqslant m\}$ 称为 $E$ 上的节点组；若各 $\dfrac{\partial^{|\alpha_i|}f}{\partial\boldsymbol{x}^{\alpha_i}}(\boldsymbol{x}_i)$ 存在，称 $f$ 与 $J$ 适应。若 $g:E\to\mathbb{R}$ 在各节点处满足同样的偏导数等式，称 $g$ 为 $f$ 对应于 $J$ 的插值函数；$g$ 为多项式时称插值多项式。
+
+**构造 (插值问题 $P_{J,\Phi}$)** @292
+
+取与 $J$ 适应且线性无关的有限函数族 $\Phi=\{\varphi_j\mid 1\leqslant j\leqslant k\}$（与 $J$ 适应的插值基）。所谓插值问题 $P_{J,\Phi}$：对与 $J$ 适应的 $f$，寻找 $a_1,\cdots,a_k$ 使 $g=\sum_{j=1}^{k}a_j\varphi_j$ 为 $f$ 对应于 $J$ 的插值函数。
+
+**定理 6.5.10 (插值问题唯一解的充要条件)** @292
+
+$P_{J,\Phi}$ 对任何与 $J$ 适应的 $f$ 都有唯一解的充要条件是 $k=m$ 且矩阵 $\left(\dfrac{\partial^{|\alpha_i|}\varphi_j}{\partial\boldsymbol{x}^{\alpha_i}}(\boldsymbol{x}_i)\right)$ 可逆。此时解 $g$ 由 (6.5.23) 的行列式方程唯一确定：
+
+$$ \begin{vmatrix} f(\boldsymbol{x}) & \varphi_1(\boldsymbol{x}) & \cdots & \varphi_m(\boldsymbol{x})\\[2pt] \dfrac{\partial^{|\alpha_1|}f}{\partial\boldsymbol{x}^{\alpha_1}}(\boldsymbol{x}_1) & \dfrac{\partial^{|\alpha_1|}\varphi_1}{\partial\boldsymbol{x}^{\alpha_1}}(\boldsymbol{x}_1) & \cdots & \dfrac{\partial^{|\alpha_1|}\varphi_m}{\partial\boldsymbol{x}^{\alpha_1}}(\boldsymbol{x}_1)\\[2pt] \vdots & \vdots & & \vdots\\[2pt] \dfrac{\partial^{|\alpha_m|}f}{\partial\boldsymbol{x}^{\alpha_m}}(\boldsymbol{x}_m) & \dfrac{\partial^{|\alpha_m|}\varphi_1}{\partial\boldsymbol{x}^{\alpha_m}}(\boldsymbol{x}_m) & \cdots & \dfrac{\partial^{|\alpha_m|}\varphi_m}{\partial\boldsymbol{x}^{\alpha_m}}(\boldsymbol{x}_m) \end{vmatrix}=0. \tag{6.5.23} $$
+
+**注 (最小二乘拟合)** @292
+
+测量数据常有误差，强行要求插值函数在每个节点与 $f$ 的值相同易造成较大误差。取 $k<m$，使
+
+$$ \sum_{i=1}^{m}\left|\sum_{j=1}^{k}a_j\frac{\partial^{\alpha_i}\varphi_j}{\partial\boldsymbol{x}^{\alpha_i}}(\boldsymbol{x}_i)-\frac{\partial^{\alpha_i}f}{\partial\boldsymbol{x}^{\alpha_i}}(\boldsymbol{x}_i)\right|^{2} $$
+
+最小，是有效的改进方法。
+
+#### 广义中值定理 @292
+
+**注 (广义中值定理的范围)** @293
+
+对由函数及其（高阶）导函数复合而成的表达式，断言存在一点使其为零的结果，统称广义中值定理。带 Lagrange 型余项的 Taylor 公式 (6.5.6)、(6.5.11) 与插值余项估计 (6.5.22) 都属于此列。
+
+**注 (通用方法：微分不等式)** @293
+
+利用介值性：待证等式不成立时会产生严格的微分不等式，若它与假设导出矛盾即证得等式，否则可举反例说明等式不成立。此思想本质是广义比较定理，对函数及其导数为非线性的情形（如例 6.4.3）尤适用。
+
+**注 (线性情形 I)** @293
+
+待证等式中 $\xi$ 出现在 $f$ 及其各阶导数里，关于 $f$ 的部分可写成 $(P(\mathrm{D})f)(\xi)$，$P$ 为多项式。若 $P$ 的零点 $\lambda_1,\cdots,\lambda_n$ 全为实数，可写成 $\big((\mathrm{D}-\lambda_1)\cdots(\mathrm{D}-\lambda_n)f\big)(\xi)$，据此引进辅助函数化为低阶广义中值定理；$P$ 有虚零点时难度较大，结论依赖于数据的特殊性。
+
+**例 6.5.2 ($f''+f$ 的零点)** @293
+
+设 $f$ 在 $\mathbb{R}$ 上两阶可导，$|f(x)|\leqslant 1$，且 $a=f^{2}(0)+[f'(0)]^{2}>1$，证明存在 $\xi\in\mathbb{R}$ 使 $f''(\xi)+f(\xi)=0$。方法：取 $F=f^{2}+|f'|^{2}$，证 $F$ 有大于 $1$ 的极值点；精确结论为 $|\xi|<2\arcsin\dfrac{1}{\sqrt{a}}$，该界随 $a$ 增大而减小且不超过 $\pi$，并是最佳结果。
+
+**例 6.5.3 ($f''+f\geqslant 0$ 时区间长度下界)** @295
+
+设 $f$ 在 $[a,b]$ 上连续可导、在 $(a,b)$ 内两阶可导，$f''+f\geqslant 0$，$f(a)=f(b)=0$。若存在 $x_0\in(a,b)$ 使 $f(x_0)>0$，则 $b-a\geqslant\pi$。方法一取 $g=f'\sin x-f\cos x$ 证其单增；方法二用 $\arcsin f(x)+x$ 的单调性与最值点估计。
+
+**注 (线性情形 II)** @296
+
+另一类线性情形：等式是 $f$ 在某些点的函数值或各阶导数值的线性组合，$\xi$ 只出现在最高阶导数中。它对应某个节点组下的插值多项式，将 $f$ 减去该多项式后用 Rolle 定理或引理 6.5.8 即可。例 6.5.4、6.5.5 是标准情形，例 6.5.6 是其退化形式，例 6.5.7 属其他情形。
+
+**例 6.5.4 (两端点导数与三阶导数的等式)** @296
+
+设 $f$ 在 $[a,b]$ 上可微、在 $(a,b)$ 内有三阶导数，则存在 $\xi\in(a,b)$ 使
+
+$$ f(b)=f(a)+\frac{1}{2}(b-a)\big(f'(a)+f'(b)\big)-\frac{1}{12}(b-a)^{3}f'''(\xi). \tag{6.5.26} $$
+
+方法：取满足 $P(a)=f(a),P(b)=f(b),P'(a)=f'(a),P'(b)=f'(b)$ 的三次插值多项式，对 $F=f-P$ 用引理 6.5.8。
+
+**注 6.5.1 (插值多项式由行列式方程确定)** @297
+
+对例 6.5.4 中由 (6.5.28) 确定的 $P$ 作说明：系数行列式
+
+$$ \begin{vmatrix} 1 & a & a^{2} & a^{3}\\ 1 & b & b^{2} & b^{3}\\ 0 & 1 & 2a & 3a^{2}\\ 0 & 1 & 2b & 3b^{2} \end{vmatrix}=-(b-a)^{4}\neq 0, \tag{6.5.29} $$
+
+故满足 (6.5.27) 的不高于三次的多项式唯一；将 (6.5.28) 左边按第一列展开得 $(P(a)-f(a))\cdot$ 该行列式 $=0$，即 $P(a)=f(a)$，其余条件同理。
+
+**注 6.5.2 (插值多项式的简便算法)** @298
+
+计算 $P$ 时可把 (6.5.28) 中的 $x^{k}$ 换成 $(x-a)^{k}$，或不失一般性地设 $a=0,b=1$；并可由 $f(x)$ 与 $P$ 的同一行列式表示直接写出 $f(x)-P(x)$。
+
+**例 6.5.5 (中点值与端点二阶导数的等式)** @299
+
+设 $f$ 在 $a,b$ 处有两阶导数、在 $(a,b)$ 内有四阶导数，则存在 $\xi\in(a,b)$ 使
+
+$$ f\left(\frac{a+b}{2}\right)=\frac{f(a)+f(b)}{2}-\frac{f''(a)+f''(b)}{16}(b-a)^{2}+\frac{5f^{(4)}(\xi)}{384}(b-a)^{4}. \tag{6.5.30} $$
+
+方法：取满足 $P(a)=f(a),P(b)=f(b),P\left(\frac{a+b}{2}\right)=f\left(\frac{a+b}{2}\right),P''(a)=f''(a),P''(b)=f''(b)$ 的四次多项式，对 $F=f-P$ 两次用 Rolle 定理与命题 6.4.4。
+
+**例 6.5.6 (Simpson 型等式)** @299
+
+设 $f$ 在 $[a,b]$ 上连续可导、在 $(a,b)$ 内有五阶导数，则存在 $\xi\in(a,b)$ 使
+
+$$ f(b)=f(a)+\frac{b-a}{6}\left(f'(a)+f'(b)+4f'\left(\frac{a+b}{2}\right)\right)-\frac{(b-a)^{5}}{2880}f^{(5)}(\xi). \tag{6.5.33} $$
+
+方法：原节点组对应的插值多项式不总唯一，改用含中点函数值与导数的六节点组，取五次插值多项式 $P$，再对 $F=f-P$ 用引理 6.5.8。
+
+**例 6.5.7 ($\xi$ 只出现在三阶导数中的等式)** @300
+
+设 $f$ 在 $[-2,2]$ 上连续、在 $(-2,2)$ 内三阶可导，则存在 $\xi\in(-2,2)$ 使
+
+$$ f'''(\xi)=3\big(f(2)-f(-2)-2f'(-1)-2f'(1)\big). \tag{6.5.34} $$
+
+方法：取满足 $P(-2)=f(-2),P'(-1)=f'(-1),P'(1)=f'(1),P(2)=f(2)$ 的三次多项式，$F=f-P$ 满足 (6.5.36)。此时 $F'$ 只有 $-1,1$ 两个零点，引理 6.5.8 不适用，改由 Darboux 定理反证（图 6.8），并用 $F'$ 的凸性与单调性导出矛盾。
+
+### 6.6 Taylor展开式的计算及应用（p303–316）
+
+**注 (直接法与间接法)** @303
+
+若能方便地得到函数在某点各阶导数的表达式，可直接写出该点的 Taylor 公式，称为直接方法。若只考虑 Peano 型 Taylor 展开式，则由引理 6.5.2（系数唯一性）及其多元版本可用间接方法：代入、求导、求积分、比较系数。
+
+**构造 (基本初等函数的 Maclaurin 展开式)** @303
+
+$$ \mathrm{e}^{x}=\sum_{k=0}^{n}\frac{x^{k}}{k!}+o(x^{n}),\quad x\to 0, \tag{6.6.1} $$
+
+$$ \sin x=\sum_{k=0}^{n}\frac{(-1)^{k}x^{2k+1}}{(2k+1)!}+o(x^{2n+2}),\quad x\to 0, \tag{6.6.2} $$
+
+$$ \cos x=\sum_{k=0}^{n}\frac{(-1)^{k}x^{2k}}{(2k)!}+o(x^{2n+1}),\quad x\to 0, \tag{6.6.3} $$
+
+$$ (1+x)^{\alpha}=\sum_{k=0}^{n}\binom{\alpha}{k}x^{k}+o(x^{n}),\quad x\to 0, \tag{6.6.4} $$
+
+其中
+
+$$ \binom{\alpha}{k}= \begin{cases} 1, & k=0,\\[4pt] \dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}, & k\geqslant 1. \end{cases} \tag{6.6.5} $$
+
+**构造 ($\alpha=-\frac{1}{2}$ 的系数与 $1/\sqrt{1+x}$)** @303
+
+当 $\alpha=-\frac{1}{2}$ 时 $\binom{-1/2}{k}=\dfrac{-\frac{1}{2}\left(-\frac{1}{2}-1\right)\cdots\left(-\frac{1}{2}-k+1\right)}{k!}=(-1)^{k}\dfrac{(2k-1)!!}{2^{k}k!}=(-1)^{k}\dfrac{(2k-1)!!}{(2k)!!}=(-1)^{k}\dfrac{\mathrm{C}_{2k}^{k}}{4^{k}}$，故
+
+$$ \frac{1}{\sqrt{1+x}}=\sum_{k=0}^{n}(-1)^{k}\frac{\mathrm{C}_{2k}^{k}}{4^{k}}x^{k}+o(x^{n}),\quad x\to 0. \tag{6.6.6} $$
+
+**构造 (由代入得到 $1/\sqrt{1-x^{2}}$ 的展开)** @303
+
+在 (6.6.6) 中以 $-x^{2}$ 代替 $x$：
+
+$$ \frac{1}{\sqrt{1-x^{2}}}=\sum_{k=0}^{n}\frac{\mathrm{C}_{2k}^{k}}{4^{k}}x^{2k}+o(x^{2n}),\quad x\to 0. \tag{6.6.7} $$
+
+进一步算出下一项后可得 $O(x^{2n+2})$ 与更精细的余项形式
+
+$$ \frac{1}{\sqrt{1-x^{2}}}=\sum_{k=0}^{n}\frac{\mathrm{C}_{2k}^{k}}{4^{k}}x^{2k}+o(x^{2n+1}),\quad x\to 0. \tag{6.6.8} $$
+
+**引理 6.6.1 (Taylor 多项式与求导、积分)** @304
+
+设 $f$ 在点 $x_0$ 有 $n+1$ 阶导数，且
+
+$$ f(x)=\sum_{k=0}^{n+1}a_k(x-x_0)^{k}+o\big((x-x_0)^{n+1}\big),\quad x\to x_0, \tag{6.6.9} $$
+
+$$ f'(x)=\sum_{k=0}^{n}b_k(x-x_0)^{k}+o\big((x-x_0)^{n}\big),\quad x\to x_0, \tag{6.6.10} $$
+
+则 $b_k=(k+1)a_{k+1}\ (0\leqslant k\leqslant n)$。即 $f'$ 的 $n$ 阶 Taylor 多项式可由 $f$ 的 $n+1$ 阶 Taylor 多项式求导得到，反之由 $f'$ 的展开求积分得到 $f$ 的展开。
+
+**构造 (由积分得到 $\arcsin x$ 与 $\ln(1+x)$ 的展开)** @304
+
+注意到 $\arcsin x$ 在 $x=0$ 为零，由 (6.6.8) 积分得
+
+$$ \arcsin x=\sum_{k=0}^{n}\frac{\mathrm{C}_{2k}^{k}}{4^{k}(2k+1)}x^{2k+1}+o(x^{2n+2}),\quad x\to 0. \tag{6.6.11} $$
+
+由 $\dfrac{1}{1+x}=\sum\limits_{k=0}^{n}(-1)^{k}x^{k}+o(x^{n})$ 积分得
+
+$$ \ln(1+x)=\sum_{k=0}^{n}\frac{(-1)^{k}}{k+1}x^{k+1}+o(x^{n+1}),\quad x\to 0. \tag{6.6.13} $$
+
+**构造 ($\arctan x$ 的展开)** @305
+
+由
+
+$$ \frac{1}{1+x^{2}}=\sum_{k=0}^{n}(-1)^{k}x^{2k}+o(x^{2n+1}),\quad x\to 0 \tag{6.6.14} $$
+
+积分得
+
+$$ \arctan x=\sum_{k=0}^{n}\frac{(-1)^{k}}{2k+1}x^{2k+1}+o(x^{2n+2}),\quad x\to 0. \tag{6.6.15} $$
+
+**例 6.6.1 ($\tan x$ 的 $n$ 阶 Taylor 展开式)** @305
+
+计算 $\tan x$ 在点 $x_0\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ 的 $n$ 阶 Taylor 展开式。方法：设 $\tan x=\sum_{k=0}^{n+1}a_k(x-x_0)^{k}+o((x-x_0)^{n+1})$，由 $y'=\sec^{2}x=1+y^{2}$ 及 $y^{2}$ 的展开比较系数，得 $a_{k+1}=\dfrac{1}{k+1}\sum\limits_{j=0}^{k}a_ja_{k-j}$。取 $x_0=0$ 时 $a_0=0,a_1=1$，归纳得 $a_{2k}=0$，
+
+$$ a_{2k+1}=\frac{1}{2k+1}\sum_{j=0}^{k-1}a_{2j+1}a_{2k-2j-1},\quad k\geqslant 1, \tag{6.6.20} $$
+
+$$ \tan x=x+\frac{1}{3}x^{3}+\frac{2}{15}x^{5}+\frac{17}{315}x^{7}+\frac{62}{2835}x^{9}+o(x^{10}),\quad x\to 0. \tag{6.6.22} $$
+
+**例 6.6.2 ($\dfrac{\cos x}{(1+\sin x)^{2}}$ 的 $n$ 阶 Maclaurin 展开式)** @306
+
+方法：由 $\left(\dfrac{1}{1+\sin x}\right)'=-\dfrac{\cos x}{(1+\sin x)^{2}}$ 及 $\displaystyle\int\frac{\mathrm{d}x}{1+\sin x}=\tan\left(\frac{x}{2}-\frac{\pi}{4}\right)+C$ 两次积分，借助 $\tan$ 的系数递推得 $c_{k+2}=-\dfrac{1}{2(k+2)}\sum\limits_{j=0}^{k+1}c_jc_{k+1-j}$（$c_0=1,c_1=-1$），原函数展开式的系数为 $(k+1)(k+2)c_{k+2}$。
+
+**例 6.6.3 (由极限条件反求各阶导数)** @306
+
+设 $f$ 在原点有三阶导数，且 $\lim\limits_{x\to 0}\left(\dfrac{\tan 2x}{x^{4}}+\dfrac{f(x)}{x^{3}}\right)=0$。求 $f(0),f'(0),f''(0),f'''(0)$ 及 $\lim\limits_{x\to 0}\dfrac{f(x)+2}{x^{2}}$。方法：把 $f(x)$ 写成 Taylor 展开、$\tan 2x$ 用 (6.6.22) 展开，按唯一性比较系数。结果 $f(0)=-2,\ f'(0)=0,\ f'''(0)=0$，而 $f''(0)$ 原书印作 $-16$，由所得展开 $f(x)=-2-\frac{8}{3}x^{2}+o(x^{3})$ 应为 $-\frac{16}{3}$；极限为 $-\dfrac{8}{3}$。
+
+**例 6.6.4 (Leibniz 公式)** @307
+
+设一元实函数 $f,g$ 在点 $x_0$ 有 $n$ 阶导数，用 Taylor 展开式计算 $(fg)^{(n)}(x_0)$。方法：写出 $f,g$ 的 $n$ 阶展开式相乘，比较 $x-x_0$ 的各次幂系数，得
+
+$$ (fg)^{(n)}(x_0)=\sum_{j=0}^{n}\mathrm{C}_{n}^{j}f^{(j)}(x_0)g^{(n-j)}(x_0). $$
+
+**例 6.6.5 (反函数的高阶导数)** @307
+
+设 $y=y(x)$ 在 $x_0$ 有四阶导数，在 $x_0$ 附近满足 $x=f(y(x))$，$f$ 在 $y_0=y(x_0)$ 有四阶导数且 $f'(y_0)\neq 0$，计算 $y^{(k)}(x_0)\ (1\leqslant k\leqslant 4)$。方法：记 $A_k=\dfrac{y^{(k)}(x_0)}{k!}$，$a_k=\dfrac{f^{(k)}(y_0)}{k!}$，将 $x-x_0=\sum\limits_{k=1}^{4}a_k(y-y_0)^{k}+o((y-y_0)^{4})$ 按 $A_k$ 逐阶展开、比较 $(x-x_0)^{k}$ 的系数。结果
+
+$$ y'(x_0)=\frac{1}{f'(y_0)},\qquad y''(x_0)=-\frac{f''(y_0)}{(f'(y_0))^{3}},\qquad y'''(x_0)=\frac{3(f''(y_0))^{2}-f'(y_0)f'''(y_0)}{(f'(y_0))^{5}}, $$
+
+四阶导数同法可得。
+
+**例 6.6.6 (无高阶导数假设下的反函数多项式逼近)** @308
+
+设 $y=y(x)$ 定义在 $(-\delta,\delta)$ 上有反函数 $x=x(y)$，$y$ 在 $0$ 连续且 $y(0)=0$，又 $x=y+3y^{2}+4y^{3}+y^{4}+o(y^{4})\ (y\to 0)$。证明存在常数 $a_1,\cdots,a_4$ 使 $y=a_1x+a_2x^{2}+a_3x^{3}+a_4x^{4}+o(x^{4})$，并求出它们。方法：把反函数关系写成 $y=\dfrac{x}{1+3y+4y^{2}+y^{3}+o(y^{3})}$，逐次把低精度展开代入右端提升精度。结果 $a_1=1,\ a_2=-3,\ a_3=14,\ a_4=-76$。
+
+**例 6.6.7 (隐函数的高阶导数)** @309
+
+设 $y=y(x)$ 在 $x_0$ 有三阶导数，$y(x_0)=y_0$，$F(x,y(x))=0$，$F$ 在 $(x_0,y_0)$ 附近有三阶连续偏导数，$F_y(x_0,y_0)\neq 0$，计算 $y'(x_0),y''(x_0),y'''(x_0)$。方法：把 $F$ 在 $(x_0,y_0)$ 作二元 Taylor 展开，代入 $y$ 的展开后按 $x-x_0$ 的幂比较系数。结果（各偏导数均在 $(x_0,y_0)$ 取值）
+
+$$ y'(x_0)=-\frac{F_x}{F_y},\qquad y''(x_0)=-\frac{F_{xx}F_y^{2}-2F_{xy}F_xF_y+F_{yy}F_x^{2}}{F_y^{3}}, $$
+
+$y'''$ 由三次项系数同法得出。
+
+**例 6.6.8 (导数的上确界估计)** @310
+
+设 $f$ 为 $\mathbb{R}$ 上二阶可导的实函数，记 $M_0=\sup\limits_{x\in\mathbb{R}}|f(x)|$，$M_1=\sup\limits_{x\in\mathbb{R}}|f'(x)|$，$M_2=\sup\limits_{x\in\mathbb{R}}|f''(x)|$。若 $M_0,M_2<+\infty$，则 $M_1^{2}\leqslant 2M_0M_2$。方法：对 $x\pm y\ (y>0)$ 写带 Lagrange 余项的二阶 Taylor 公式，两式相减得 $|f'(x)|\leqslant\dfrac{M_0}{y}+\dfrac{M_2y}{2}$，再对 $y>0$ 取最小值。
+
+**注 6.6.1 (Landau 不等式)** @311
+
+若只用 (6.6.37) 或 (6.6.38) 之一，得 $|f'(x)|\leqslant\dfrac{2M_0}{y}+\dfrac{M_2y}{2}$，从而只有较弱的 $M_1^{2}\leqslant 4M_0M_2$，此即 Landau（兰道）不等式。一般地，中间阶导数的上确界可被低阶与高阶导数的上确界控制（习题 6.6.A 第 10 题）。
+
+**例 6.6.9 (用 Taylor 展开计算极限)** @311
+
+计算 $\lim\limits_{x\to 0}\dfrac{\sin(\arctan x)-\arctan(\sin x)}{x^{7}}$。方法：先展开内层 $\arctan x$、$\sin x$ 至所需阶，再代入外层 $\sin$、$\arctan$ 的展开式逐层复合，均展到 $x^{7}$：
+
+$$ \sin(\arctan x)=x-\frac{x^{3}}{2}+\frac{3}{8}x^{5}-\frac{5}{16}x^{7}+o(x^{7}),\qquad \arctan(\sin x)=x-\frac{x^{3}}{2}+\frac{3}{8}x^{5}-\frac{83}{240}x^{7}+o(x^{7}), $$
+
+故极限为 $\dfrac{83}{240}-\dfrac{5}{16}=\dfrac{1}{30}$。
+
+**例 6.6.10 (组合恒等式)** @312
+
+设 $n\geqslant 0$，证明
+
+$$ \sum_{k=0}^{n}\mathrm{C}_{2k}^{k}\mathrm{C}_{2n-2k}^{n-k}=4^{n}. \tag{6.6.39} $$
+
+方法：把 $\dfrac{1}{\sqrt{1-x}}=\sum\limits_{k=0}^{n}\dfrac{\mathrm{C}_{2k}^{k}}{4^{k}}x^{k}+o(x^{n})$ 两边平方，与 $\dfrac{1}{1-x}=\sum\limits_{k=0}^{n}x^{k}+o(x^{n})$ 比较 $x^{n}$ 的系数。
+
+**例 6.6.11 (用展开式解组合计数问题)** @312
+
+(1) 从 $1,2,\cdots,10$ 中有重复地取 $4$ 个数、不计顺序，不同取法有几种？(2) 各位数字之和为 $48$ 的十进制八位数有多少个？(3) 满足 $X_1+\cdots+X_9=100$ 且 $X_1,X_2,X_3$ 除以 $3$ 的余数依次为 $0,1,2$ 的非负整数解组有多少个？方法：把每种取法对应为某个多项式展开式中指定次幂的系数，再用 $(1-x)^{-m}$ 的展开与合并同类项计算。结果依次为 $715$、$1657545$、$12971173842$。
+
+## 第7章 微分问题
+
+### 7.1 隐函数存在定理（p319–325）
+
+**定理 7.1.1 (实值隐函数存在定理)** @319
+
+设 $\Omega\subseteq\mathbb{R}^n$ 为区域，$F:\Omega\times(a,b)\to\mathbb{R}$ 连续可微，$F(x_0,y_0)=0$，$F_y(x_0,y_0)\neq 0$。则存在 $\delta>0$、$\eta>0$，使对任何 $x\in B_\delta(x_0)$ 存在唯一的 $y=\varphi(x)\in(y_0-\eta,y_0+\eta)$ 满足 $F(x,\varphi(x))=0$；$\varphi$ 在 $B_\delta(x_0)$ 内连续可微，且
+
+$$ \varphi_x(x)=-\frac{F_x(x,\varphi(x))}{F_y(x,\varphi(x))},\qquad \forall x\in B_\delta(x_0). \tag{7.1.1} $$
+
+**注 7.1.1 (唯一性的范围)** @320
+
+唯一性基于把 $\varphi$ 的取值限制在 $y_0$ 的一个邻域内；范围放大后唯一性可失效，故不能说 $F(x,y)=0$ 在 $x_0$ 附近唯一确定隐函数。例如 $x^2+y^2-4=0$ 在 $(\sqrt{2},\sqrt{2})$ 附近有 $y=\pm\sqrt{4-x^2}$ 两支。又若 $F$ 有更高阶连续偏导数，由 (7.1.1) 与链式法则知 $\varphi$ 也有相应高阶偏导数。
+
+**定理 7.1.2 (向量值隐函数存在定理)** @320
+
+设 $\Omega\subseteq\mathbb{R}^n$、$D\subseteq\mathbb{R}^m$ 为区域，$F:\Omega\times D\to\mathbb{R}^m$ 连续可微，$F(x_0,y_0)=0$，$\det F_y(x_0,y_0)\neq 0$。则存在 $\delta>0$、$\eta>0$，使对任何 $x\in B_\delta(x_0)$ 存在唯一的 $y=\varphi(x)\in B_\eta(y_0)$ 满足 $F(x,\varphi(x))=0$；$\varphi$ 在 $B_\delta(x_0)$ 内连续可微，且
+
+$$ \varphi_x(x)=-\left(F_y(x,\varphi(x))\right)^{-1}F_x(x,\varphi(x)),\qquad \forall x\in B_\delta(x_0). \tag{7.1.8} $$
+
+#### 曲面的切平面 @323
+
+**命题 (n-1 维曲面的切向量)** @323
+
+设 $n\geqslant 2$，$\Omega$ 是 $\mathbb{R}^n$ 中的区域，$F:\Omega\to\mathbb{R}$ 连续可微，$F_x(x)\neq 0\ (\forall x\in\Omega)$，$F(x_0)=0$。曲面 $F=0$ 上过 $x_0$ 的 $C^1$ 曲线 $\tau$ 满足 $F_x(x_0)\tau'(0)=0$，即切向量与 $\nabla F(x_0)$ 垂直；反之，任一与 $\nabla F(x_0)$ 垂直的非零向量 $e$ 都是某条这样的曲线在 $x_0$ 处的切向量。
+
+**定义 (切平面与法向量)** @324
+
+过点 $x_0$ 且与 $\nabla F(x_0)$ 垂直的超平面称为曲面 $F=0$ 在点 $x_0$ 的切平面；$\nabla F(x_0)$ 称为曲面在该点的法向量。
+
+**注 7.1.2 (曲面上点的连通性)** @324
+
+上述讨论还表明：在 $x_0$ 附近，曲面上的任一点 $x_1$ 均可用曲面上的连续可微曲线与 $x_0$ 相连。这一事实对后面讨论有约束情形的极值问题有帮助。
+
+**命题 (低维曲面的切向量)** @324
+
+设 $n>m\geqslant 1$，$\Omega$ 是 $\mathbb{R}^n$ 中的区域，$F=(F_1,F_2,\cdots,F_m):\Omega\to\mathbb{R}^m$ 连续可微且 $F_x$ 满秩，$F(x_0)=0$。则 $n-m$ 维曲面 $F=0$ 上过 $x_0$ 的曲线的切线均与 $m$ 个线性无关的法向量 $\nabla F_j(x_0)\ (j=1,\cdots,m)$ 垂直；反之，与这些法向量垂直的单位向量都是某条曲面曲线的切向量。
+
+#### 压缩映射原理 @324
+
+**定理 7.1.3 (压缩映射原理)** @324
+
+设 $(X,\rho)$ 为完备度量空间，$T:X\to X$ 满足
+
+$$ \rho(T(x),T(y))\leqslant k\rho(x,y),\qquad \forall x,y\in X, \tag{7.1.15} $$
+
+其中 $k\in(0,1)$ 为常数，则 $T$ 有唯一的不动点。
+
+### 7.2 极值问题（p326–335）
+
+**注 (最值存在性与强制条件)** @326
+
+紧集上连续的实函数必有最大值与最小值；最大值问题可化归为最小值问题。非紧集上需补充条件，例如 $f\in C(\mathbb{R}^n)$ 满足强制条件
+
+$$ \lim_{x\to\infty}f(x)=+\infty, \tag{7.2.1} $$
+
+则 $f$ 在 $\mathbb{R}^n$ 上有最小值。
+
+#### 无条件极值 @326
+
+**定理 7.2.1 (一阶必要条件)** @326
+
+设实值函数 $f$ 在点 $x_0$ 取到极值，且 $f$ 在点 $x_0$ 可微，则 $\nabla f(x_0)=0$。满足 $\nabla f(x_0)=0$ 的点称为 $f$ 的驻点。
+
+**定理 7.2.2 (二阶必要条件)** @326
+
+设 $n$ 元实函数 $f$ 在点 $x_0$ 取到极小值，$f$ 在 $x_0$ 的一个邻域内可微，其一阶偏导函数均在点 $x_0$ 可微，则 $f_{xx}(x_0)$ 半正定。
+
+**定理 7.2.3 (严格极小值的充分条件)** @326
+
+设 $n$ 元实函数 $f$ 在点 $x_0$ 的一个邻域内可微，其一阶偏导函数均在点 $x_0$ 可微。若 $f_x(x_0)=0$ 且 $f_{xx}(x_0)$ 正定，则 $f$ 在点 $x_0$ 取得严格极小值。
+
+**定理 7.2.4 (极小值的充分条件)** @327
+
+设 $n$ 元实函数 $f$ 在点 $x_0$ 的一个邻域内二阶可微。若 $f_x(x_0)=0$ 且 $f_{xx}(x)$ 在点 $x_0$ 的一个邻域内半正定，则 $f$ 在点 $x_0$ 取得极小值。
+
+**例 7.2.1 (三角形域上的值域)** @327
+
+讨论 $f(x,y)=4x^3-8x^2y+16xy^2-33x-48y$ 在 $D=\{(x,y)\mid 0\leqslant y\leqslant x\leqslant 3\}$ 上的值域。方法：三条边界上分别化为一元函数，求驻点与端点；内部解 $f_x=f_y=0$ 得驻点 $(2,5/4)$；比较全部候选值。结论：值域为 $[-84,81]$。
+
+**例 7.2.2 (含参一元极值证不等式)** @328
+
+证明 $yx^y(1-x)<\mathrm{e}^{-1}\ (\forall x\in(0,1),\ y>0)$。错误证明把 $y\to+\infty$ 处的“边界值”当作零；实际上应计算 $\limsup_{y\to+\infty}\sup_{0<x<1}f(x,y)=\mathrm{e}^{-1}$，且 $f$ 在 $(0,0)$ 无定义。正确做法：固定 $y>0$，$f$ 作为 $x$ 的函数在 $\bar x=y/(y+1)$ 取最大值
+
+$$ f(\bar x,y)=\left(1-\frac{1}{y+1}\right)^{y+1}<\mathrm{e}^{-1}, $$
+
+再由 $f(0,y)=f(1,y)=0$ 得结论。
+
+#### 最小二乘法与线性拟合 @329
+
+**构造 (线性拟合问题)** @329
+
+设 $E\subseteq\mathbb{R}^n$，$f:E\to\mathbb{R}^m$，已知数据 $\{(x_j,f(x_j))\mid 1\leqslant j\leqslant N\}$ 与函数族 $\{\varphi_j:E\to\mathbb{R}^m\mid 1\leqslant j\leqslant k\}$，希望用其线性组合拟合 $f$，即求 $\alpha=(\alpha_1,\cdots,\alpha_k)$ 使
+
+$$ f(x_j)\approx\sum_{i=1}^{k}\alpha_i\varphi_i(x_j)=\Phi(x_j)\alpha,\qquad j=1,2,\cdots,N, \tag{7.2.7} $$
+
+其中 $\Phi=(\varphi_1,\varphi_2,\cdots,\varphi_k)$。通常 $N\gg k$，逐点严格相等一般做不到，故需刻画两端接近的程度。
+
+**命题 (最小二乘解的惟一性)** @330
+
+取性能指标
+
+$$ F(\alpha)=\sum_{j=1}^{N}\left|f(x_j)-\Phi(x_j)\alpha\right|^2,\qquad \forall\alpha\in\mathbb{R}^k. \tag{7.2.8} $$
+
+若 $\Phi(x_j)\alpha\neq 0\ (\forall\alpha\neq 0,\ 1\leqslant j\leqslant N)$，则 $F$ 具有强制性，$F_{\alpha\alpha}=2\sum_{j=1}^{N}\Phi(x_j)^{\mathrm{T}}\Phi(x_j)$ 正定，故 $F$ 严格凸、最小值点惟一，由正规方程
+
+$$ F_\alpha(\bar\alpha)\equiv 2\sum_{j=1}^{N}\left(\Phi(x_j)\bar\alpha-f(x_j)\right)^{\mathrm{T}}\Phi(x_j)=0 \tag{7.2.11} $$
+
+确定，即
+
+$$ \bar\alpha=\left(\sum_{j=1}^{N}\Phi(x_j)^{\mathrm{T}}\Phi(x_j)\right)^{-1}\sum_{j=1}^{N}\Phi(x_j)^{\mathrm{T}}f(x_j). \tag{7.2.12} $$
+
+**注 (性能指标的选取)** @330
+
+把 $F$ 取为关于 $\alpha$ 的二次函数，是因为它同时保证：可微性（可用导数研究）、强制性（最小值存在）、严格凸性（驻点与最小值点唯一）；且 $F_\alpha(\bar\alpha)=0$ 是线性方程组，$\bar\alpha$ 易于求解。
+
+**注 (最小二乘法的适用范围)** @330
+
+要点是拟合函数关于待定系数线性，而各项 $\varphi_j$ 不必线性，例如可用 $\alpha\mathrm{e}^{x}+\beta x^2+\gamma\sin x$ 拟合 $f(x)$。某些关于系数非线性的情形可经变换化为线性，如用 $\alpha\mathrm{e}^{\beta x}$ 拟合 $f$ 可转化为用 $\ln\alpha+\beta x$ 拟合 $\ln f$。
+
+#### 条件极值，Lagrange 乘子法 @331
+
+**定义 (约束极小值点)** @331
+
+设 $\Omega\subseteq\mathbb{R}^n$ 为区域，$f:\Omega\to\mathbb{R}$，$G:\Omega\to\mathbb{R}^m\ (m<n)$。若 $G(x_0)=0$ 且存在 $\delta>0$ 使
+
+$$ f(x)\geqslant f(x_0),\qquad \forall x\in\{y\in\Omega\mid G(y)=0\}\cap B_\delta(x_0), $$
+
+则称 $x_0$ 为 $f$ 在约束条件 $G=0$ 下的极小值点。
+
+**定理 7.2.5 (Lagrange 乘子，一阶必要条件)** @331
+
+设 $n$ 元实函数 $f$ 在 $B_\delta(x_0)$ 内可微，向量值函数 $G:B_\delta(x_0)\to\mathbb{R}^m$ 连续可微。若 $x_0$ 是 $f$ 在约束 $G=0$ 下的极小值点且 $G_x(x_0)$ 满秩，则存在 $\lambda\in\mathbb{R}^m$ 使
+
+$$ f_x(x_0)+\lambda^{\mathrm{T}}G_x(x_0)=\left.\left(\frac{\partial}{\partial x}\left(f(x)+\lambda^{\mathrm{T}}G(x)\right)\right)\right|_{x=x_0}=0. \tag{7.2.13} $$
+
+**构造 (Lagrange 乘子法)** @331
+
+引入 $F(x)=f(x)+\lambda^{\mathrm{T}}G(x)$，则 $f$ 在约束 $G=0$ 下的极值点满足关于 $x_0$ 与 $\lambda$ 的方程组
+
+$$ \begin{cases} F_x(x_0)=0,\\[2pt] G(x_0)=0. \end{cases} \tag{7.2.14} $$
+
+其中 $\lambda$ 称为乘子，用 (7.2.14) 寻找极值点的方法称为 Lagrange 乘子法。
+
+**定理 7.2.6 (约束极值的二阶必要条件)** @331
+
+设在 $B_\delta(x_0)$ 内 $n$ 元实函数 $f$ 可微且一阶偏导函数均在 $x_0$ 可微，$G=(G_1,\cdots,G_m):B_\delta(x_0)\to\mathbb{R}^m$ 有连续的二阶偏导函数。若 $x_0$ 是 $f$ 在约束 $G=0$ 下的极小值点且 $G_x(x_0)$ 满秩，则存在 $\lambda=(\lambda_1,\cdots,\lambda_m)\in\mathbb{R}^m$ 使 (7.2.13) 成立，且对任何 $e\perp G_x(x_0)$ 有
+
+$$ e^{\mathrm{T}}\left(f_{xx}(x_0)+\sum_{k=1}^{m}\lambda_k\frac{\partial^2G_k}{\partial x^2}(x_0)\right)e\geqslant 0. \tag{7.2.15} $$
+
+**定理 7.2.7 (严格极小值的充分条件)** @332
+
+设在 $B_\delta(x_0)$ 内 $n$ 元实函数 $f$ 与 $G=(G_1,\cdots,G_m):B_\delta(x_0)\to\mathbb{R}^m$ 有连续的二阶偏导函数。若 $G(x_0)=0$，$G_x(x_0)$ 满秩，且存在 $\lambda$ 使 (7.2.13) 成立、对任何 $e\perp G_x(x_0)$ 有
+
+$$ e^{\mathrm{T}}\left(f_{xx}(x_0)+\sum_{k=1}^{m}\lambda_k\frac{\partial^2G_k}{\partial x^2}(x_0)\right)e>0, \tag{7.2.16} $$
+
+则 $x_0$ 是 $f$ 在约束 $G=0$ 下的严格极小值点。
+
+**定理 7.2.8 (极小值的充分条件)** @332
+
+设在 $B_\delta(x_0)$ 内 $f$ 与 $G=(G_1,\cdots,G_m)$ 有连续的二阶偏导函数。若 $G(x_0)=0$，$G_x(x_0)$ 满秩，存在 $\lambda$ 使 (7.2.13) 成立，且在 $B_\delta(x_0)$ 内 $f_{xx}(x)+\sum_{k=1}^{m}\lambda_k\dfrac{\partial^2G_k}{\partial x^2}(x)$ 半正定，则 $x_0$ 是 $f$ 在约束 $G=0$ 下的极小值点。
+
+#### 矩阵的诱导范数 @332
+
+**例 7.2.3 (对称矩阵的 Rayleigh 商)** @333
+
+设 $A$ 为 $n$ 阶实对称矩阵。证明存在常数 $\lambda,\Lambda$ 使
+
+$$ \lambda|x|^2\leqslant x^{\mathrm{T}}Ax\leqslant\Lambda|x|^2,\qquad \forall x\in\mathbb{R}^n, \tag{7.2.17} $$
+
+且存在非零的 $x_1,x_2$ 使
+
+$$ x_1^{\mathrm{T}}Ax_1=\lambda|x_1|^2,\qquad x_2^{\mathrm{T}}Ax_2=\Lambda|x_2|^2, \tag{7.2.18} $$
+
+进一步 $Ax_1=\lambda x_1$，$Ax_2=\Lambda x_2$。方法：$F(x)=x^{\mathrm{T}}Ax$ 在单位球面 $S^{n-1}$ 上取到最大值 $\Lambda$ 与最小值 $\lambda$，再用定理 7.2.5。结论：$\lambda,\Lambda$ 分别是 $A$ 的最小、最大特征值。
+
+**定义 (矩阵的诱导范数)** @333
+
+对 $A\in\mathbb{R}^{m\times n}$，定义
+
+$$ \|A\|=\max_{x\in S^{n-1}}|Ax|, $$
+
+它定义了 $\mathbb{R}^{m\times n}$ 中的一个范数，且
+
+$$ \begin{aligned} |Ax|&\leqslant\|A\|\,|x|,&& \forall x\in\mathbb{R}^n, \tag{7.2.21}\\ \|AB\|&\leqslant\|A\|\cdot\|B\|.&& \tag{7.2.22} \end{aligned} $$
+
+**命题 (诱导范数的性质)** @334
+
+成立
+
+$$ \|A\|=\|A^{\mathrm{T}}\|=\sqrt{\|A^{\mathrm{T}}A\|}=\sqrt{\Lambda_{A^{\mathrm{T}}A}}, \tag{7.2.24} $$
+
+其中 $\Lambda_{A^{\mathrm{T}}A}$ 为半正定阵 $A^{\mathrm{T}}A$ 的最大特征值。对 $n$ 阶半正定对称阵 $C$ 有 $\|C\|=\Lambda_C$。$\|A\|$ 与 $A$ 的分量绝对值最大值可互相控制；它虽与其他范数等价，但满足乘积不等式 (7.2.22)，这是其优点。
+
+### 7.3 常系数线性微分方程（p336–346）
+
+#### 一阶常系数线性微分方程组 @336
+
+**构造 (一阶常系数线性方程组的常数变易公式)** @336
+
+设 $A$ 为 $n$ 阶常系数方阵，$I$ 为 $\mathbb{R}$ 中的区间，$f:I\to\mathbb{R}^n$ 有原函数，考虑一阶常系数线性微分方程组
+
+$$y'(x)=Ay(x)+f(x). \tag{7.3.1}$$
+
+形式上左乘 $\mathrm{e}^{-xA}$ 得 $\left(\mathrm{e}^{-xA}y(x)\right)'=\mathrm{e}^{-xA}f(x)$，积分即得常数变易公式
+
+$$y(x)=\mathrm{e}^{xA}\int \mathrm{e}^{-xA}f(x)\,\mathrm{d}x+\mathrm{e}^{xA}C. \tag{7.3.3}$$
+
+**定义 (矩阵指数函数)** @336
+
+$$\mathrm{e}^{A}=\sum_{k=0}^{\infty}\frac{A^{k}}{k!}. \tag{7.3.4}$$
+
+由 $\|A^{k}\|\leqslant\|A\|^{k}\ (k\geqslant0)$，级数绝对收敛，故 $\mathrm{e}^{A}$ 对任意方阵有定义。
+
+**命题 (矩阵指数的代数性质)** @336
+
+$$A\mathrm{e}^{A}=\mathrm{e}^{A}A, \tag{7.3.5}$$
+
+$$\mathrm{e}^{(s+t)A}=\mathrm{e}^{sA}\mathrm{e}^{tA},\quad s,t\in\mathbb{R}. \tag{7.3.6}$$
+
+（后者由 Cauchy 乘积的性质得到。）
+
+**命题 (矩阵指数函数的导数)** @337
+
+$$(\mathrm{e}^{xA})'=A\mathrm{e}^{xA}. \tag{7.3.7}$$
+
+由此立得 (7.3.2) 与 (7.3.3) 式。
+
+#### 高阶常系数线性微分方程 @337
+
+**定义 (n 阶常系数线性微分方程)** @337
+
+设 $n\geqslant1$，$J$ 为区间，$f:J\to\mathbb{C}$ 连续，$a_0,a_1,\cdots,a_n$ 为复常数且 $a_0\neq0$。方程
+
+$$a_0y^{(n)}(x)+a_1y^{(n-1)}(x)+\cdots+a_ny(x)=f(x),\quad x\in J \tag{7.3.8}$$
+
+称为 $n$ 阶常系数线性微分方程。若 $f\equiv0$，则方程变为
+
+$$a_0y^{(n)}(x)+a_1y^{(n-1)}(x)+\cdots+a_ny(x)=0,\quad x\in J, \tag{7.3.9}$$
+
+称为 $n$ 阶常系数齐次线性微分方程；若 $f\not\equiv0$，则 (7.3.8) 称为 $n$ 阶常系数非齐次线性微分方程。
+
+**引理 7.3.1 (非齐次方程两特解之差)** @337
+
+若 $y_1$ 是方程 (7.3.8) 的一个特解，则 $y_2$ 也是 (7.3.8) 的特解的充要条件是 $y=y_1-y_2$ 是齐次方程 (7.3.9) 的解。
+
+**构造 (特征多项式与算子分解)** @337
+
+记 $P(\lambda)=a_0\lambda^n+a_1\lambda^{n-1}+\cdots+a_n$，则 (7.3.8) 即 $P(\mathrm{D})y=f$。若
+
+$$P(\lambda)=a_0\prod_{k=1}^{m}(\lambda-\lambda_k)^{n_k}\equiv a_0\prod_{k=1}^{n}(\lambda-\mu_k), \tag{7.3.10}$$
+
+其中 $\lambda_1,\cdots,\lambda_m$ 为 $P$ 的两两不同零点，$n_1+\cdots+n_m=n$，则求解 (7.3.8) 可转化为解 $n$ 个一阶线性方程。
+
+**定理 7.3.2 (初值问题的存在唯一性)** @337
+
+设 $f:I\to\mathbb{C}$ 连续，$x_0\in I$，则方程 (7.3.8) 满足初值条件
+
+$$y^{(k)}(x_0)=y_k,\quad k=0,1,\cdots,n-1 \tag{7.3.11}$$
+
+的解存在唯一。
+
+**引理 7.3.3 (一阶方程的特解公式)** @338
+
+设 $k\geqslant0$ 为整数，$\mu_2\neq\mu_1$，则方程
+
+$$y'(x)-\mu_2y(x)=x^{k}\mathrm{e}^{\mu_1x} \tag{7.3.15}$$
+
+的通解为
+
+$$y(x)=C\mathrm{e}^{\mu_2x}-\mathrm{e}^{\mu_1x}\sum_{j=0}^{k}\frac{k!}{(k-j)!(\mu_2-\mu_1)^{j+1}}x^{k-j}. \tag{7.3.16}$$
+
+若 $\mu_1=\mu_2=\mu$，则通解为
+
+$$y(x)=C\mathrm{e}^{\mu x}+\frac{1}{k+1}x^{k+1}\mathrm{e}^{\mu x}. \tag{7.3.17}$$
+
+**定理 7.3.4 (齐次方程的通解)** @339
+
+齐次方程 (7.3.9) 的通解为
+
+$$y(x)=\sum_{k=1}^{m}\left(C_{k,1}+C_{k,2}x+\cdots+C_{k,n_k}x^{n_k-1}\right)\mathrm{e}^{\lambda_kx}, \tag{7.3.18}$$
+
+其中 $C_{k,j}\ (1\leqslant j\leqslant n_k;\ 1\leqslant k\leqslant m)$ 为任意常数。
+
+**注 (算子 $\frac{1}{P(\mathrm{D})}$ 的含义)** @340
+
+对非零多项式 $P$，$\frac{1}{P(\mathrm{D})}f$ 表示 $P(\mathrm{D})y=f$ 的一个特解。不同算法所得之差必是 $P(\mathrm{D})y=0$ 的解，故它本质上表示一个函数集：集合中任两元之差为齐次方程的解。
+
+**定理 7.3.5 (算子法的基本性质)** @340
+
+设所涉复值函数有足够阶导数，$P$ 为非零复系数多项式，则在相差齐次方程 $P(\mathrm{D})y=0$ 一解的意义下：
+
+(i) 对任意常数 $\alpha,\beta$，
+
+$$\frac{1}{P(\mathrm{D})}(\alpha f+\beta g)=\alpha\frac{1}{P(\mathrm{D})}f+\beta\frac{1}{P(\mathrm{D})}g; \tag{7.3.19}$$
+
+(ii) 若 $P_1,P_2$ 为多项式，$P=P_1P_2$，则
+
+$$\frac{1}{P(\mathrm{D})}f=\frac{1}{P_1(\mathrm{D})}\left(\frac{1}{P_2(\mathrm{D})}f\right)=\frac{1}{P_2(\mathrm{D})}\left(\frac{1}{P_1(\mathrm{D})}f\right); \tag{7.3.20}$$
+
+(iii) 若 $Q$ 为多项式，则
+
+$$\frac{1}{P(\mathrm{D})}Q(\mathrm{D})f=Q(\mathrm{D})\frac{1}{P(\mathrm{D})}f; \tag{7.3.21}$$
+
+(iv) 若 $P_1,P_2,P_3,Q_1,Q_2,Q_3$ 为多项式（分式不必既约）
+
+$$\frac{Q_1(\lambda)}{P_1(\lambda)}=\frac{Q_2(\lambda)}{P_2(\lambda)}+\frac{Q_3(\lambda)}{P_3(\lambda)},$$
+
+而 $P$ 是 $P_1,P_2,P_3$ 的公倍式，则
+
+$$\frac{1}{P_1(\mathrm{D})}Q_1(\mathrm{D})f=\frac{1}{P_2(\mathrm{D})}Q_2(\mathrm{D})f+\frac{1}{P_3(\mathrm{D})}Q_3(\mathrm{D})f; \tag{7.3.22}$$
+
+(v) 对任何复常数 $\lambda$，
+
+$$\frac{1}{P(\mathrm{D})}\left(\mathrm{e}^{\lambda x}f(x)\right)=\mathrm{e}^{\lambda x}\frac{1}{P(\mathrm{D}+\lambda)}f(x). \tag{7.3.23}$$
+
+**定理 7.3.5 (vi) (逆运算化为求导运算)** @341
+
+在相差齐次方程 $P(\mathrm{D})y=0$ 的一个解的意义下，设 $R$ 是次数不超过 $m$ 的多项式，$P(0)\neq0$，且 $\frac{1}{P}$ 的 $m$ 阶 Maclaurin 展开式为
+
+$$\frac{1}{P(t)}=\sum_{k=0}^{m}\alpha_kt^{k}+o(t^{m}),\quad t\to0, \tag{7.3.24}$$
+
+则
+
+$$\frac{1}{P(\mathrm{D})}R(x)=\sum_{k=0}^{m}\alpha_k\mathrm{D}^{k}R(x). \tag{7.3.25}$$
+
+这一性质把求导的逆运算化为求导运算。
+
+**定义 (特征方程与特征根)** @341
+
+$P(\lambda)=0$ 称为方程 (7.3.8) 或 (7.3.9) 的特征方程，其解称为特征根。求解齐次方程的关键在于求特征方程的全部根。
+
+**例 7.3.1 (单重实特征根)** @341
+
+求 $y''(x)-2y'(x)-3y(x)=x^{2}\mathrm{e}^{2x}$ 的通解。特征根为 $-1,3$，齐次通解 $C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{3x}$；用 (7.3.23) 与 (7.3.25) 取 $P(\mathrm{D}+2)=(\mathrm{D}-1)(\mathrm{D}+3)$，得特解
+
+$$y^{*}(x)=-\mathrm{e}^{2x}\left(\frac{x^{2}}{3}+\frac{4x}{9}+\frac{14}{27}\right),$$
+
+通解为两者之和。
+
+**例 7.3.2 (重根与复根)** @342
+
+求 $y^{(5)}-y^{(4)}-y'+y=(x^{4}+3x+1)\mathrm{e}^{x}$ 的通解。特征方程 $(\lambda-1)^{2}(\lambda+1)(\lambda^{2}+1)=0$，特征根 $1$（二重）、$-1$、$\pm\mathrm{i}$，齐次通解为
+
+$$y(x)=(C_1x+C_2)\mathrm{e}^{x}+C_3\mathrm{e}^{-x}+C_5\sin x+C_6\cos x.$$
+
+对 $\mathrm{e}^{x}$ 平移算子后用 (7.3.25)，得特解 $\mathrm{e}^{x}\left(\dfrac{x^{6}}{120}-\dfrac{3x^{5}}{40}+\dfrac{5x^{4}}{16}-\dfrac{x^{3}}{2}-\dfrac{x^{2}}{4}\right)$，通解为两者之和。
+
+**例 7.3.3 (指数乘三角函数)** @342
+
+求 $y''(x)-y(x)=x^{2}\mathrm{e}^{2x}\cos3x$ 的通解。特征根 $-1,1$，齐次通解 $C_1\mathrm{e}^{-x}+C_2\mathrm{e}^{x}$。将右端视为 $x^{2}\mathrm{e}^{(2+3\mathrm{i})x}$ 的实部，用 (7.3.23) 平移、再用 (7.3.25) 展开，特解为
+
+$$\mathrm{e}^{2x}\left(-\frac{x^{2}}{30}+\frac{2x}{25}-\frac{113}{6750}\right)\cos3x+\mathrm{e}^{2x}\left(\frac{x^{2}}{15}-\frac{x}{225}-\frac{92}{3375}\right)\sin3x.$$
+
+**构造 (高阶方程化为一阶方程组)** @343
+
+记 $z_k(x)=y^{(k)}(x)\ (k=0,1,\cdots,n-1)$，则 (7.3.8) 化为
+
+$$z'(x)=Az(x)+f(x), \tag{7.3.29}$$
+
+其中 $z=(y,y',\cdots,y^{(n-1)})^{\mathrm{T}}$，$f=(0,\cdots,0,f)^{\mathrm{T}}$，而
+
+$$A=\begin{pmatrix}0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\0&0&0&\cdots&1\\-\frac{a_n}{a_0}&-\frac{a_{n-1}}{a_0}&-\frac{a_{n-2}}{a_0}&\cdots&-\frac{a_1}{a_0}\end{pmatrix}. \tag{7.3.31}$$
+
+**命题 (初值问题解的矩阵表示)** @344
+
+设 $y^{*}$ 是 (7.3.8) 的特解，记 $y_k^{*}=(y^{*})^{(k)}(x_0)\ (0\leqslant k\leqslant n-1)$，$z_0=(y_0-y_0^{*},\cdots,y_{n-1}-y_{n-1}^{*})^{\mathrm{T}}$，则 (7.3.8) 满足 (7.3.11) 的解为
+
+$$y(x)=y^{*}(x)+\left\langle \mathrm{e}^{(x-x_0)A}z_0,e_1\right\rangle. \tag{7.3.32}$$
+
+**构造 (方程组化为高阶方程)** @344
+
+对 (7.3.29) 中一般的常系数矩阵 $A$ 及足够光滑的 $f$，设 $P(\lambda)=\det(\lambda I-A)$ 为 $A$ 的特征多项式，由 Cayley–Hamilton 定理 $P(A)=0$，于是
+
+$$P(\mathrm{D})z=P(A)z+g=g, \tag{7.3.33}$$
+
+其中 $g$ 是由 $f$ 的各阶导数与 $A$ 确定的已知函数；$f\equiv0$ 时它成为齐次方程 $P(\mathrm{D})z=0$。关于 $z$ 的每个分量都得到一个 $n$ 阶常系数线性方程。
+
+**注 ($\mathrm{e}^{xA}$ 的分量与特征根)** @344
+
+$\mathrm{e}^{xA}$ 的各分量是形如 $x^{k}\mathrm{e}^{\lambda_jx}$ 的函数的线性组合，其中 $\lambda_j$ 是 $A$ 的 $n_j$ 重特征值，$k$ 取 $0,1,\cdots,n_j-1$。但 $x^{n_j-1}\mathrm{e}^{\lambda_jx}$ 未必出现在 $\mathrm{e}^{xA}$ 的表达式中；求显式解等价于求出特征方程的所有根。
+
+### 7.4 导数的其他应用（p347–352）
+
+#### Newton 切线法 @347
+
+**构造 (二分法)** @347
+
+若实函数 $f$ 在 $[a,b]$ 上连续且 $f(a)f(b)\leqslant0$，则 $f$ 在 $[a,b]$ 内有零点。反复把区间二分并保留使 $f$ 变号的一半，得一列单调下降的区间 $\{[a_n,b_n]\}$，满足 $f(a_n)f(b_n)\leqslant0$ 且
+
+$$b_n-a_n=\frac{b-a}{2^{n}},$$
+
+故零点 $\xi$ 与 $a_n$（或 $b_n$）的误差不超过 $\dfrac{b-a}{2^{n}}$。当 $b-a=1$ 时，要使误差小于 $10^{-7}$ 需 $n>23$，精度较低。
+
+**构造 (Newton 迭代格式)** @347
+
+设 $f$ 在区间 $I$ 内连续可微，$x^{*}$ 是 $f$ 在 $I$ 中的零点。由 $0=f(x^{*})\approx f(x_0)+f'(x_0)(x^{*}-x_0)$ 得 $x^{*}\approx x_0-\dfrac{f(x_0)}{f'(x_0)}$；一般地令
+
+$$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)},\quad n=0,1,2,\cdots \tag{7.4.1}$$
+
+（迭代中若能保持 $x_n\in I$）。$x_{n+1}$ 是 $y=f(x)$ 过 $(x_n,f(x_n))$ 的切线与 $x$ 轴的交点，故称切线法或 Newton 迭代法。
+
+**注 (切线法收敛则收敛到零点)** @347
+
+若 $\{x_n\}$ 收敛到 $\xi\in I$，且 $|f'(x)|$ 在 $I$ 上有正下界，则 $f(\xi)=0$。这给出了计算 $f$ 零点近似值的一个方法。
+
+**定理 7.4.1 (Newton 法的收敛性与误差估计)** @348
+
+设实函数 $f$ 在 $[a,b]$ 上有连续的二阶导数，$f(a)<0<f(b)$，$f',f''$ 均在 $[a,b]$ 上恒正。令 $x_0=b$，$x_{n+1}$ 由 (7.4.1) 定义（$n\geqslant0$），则
+
+(i) $\{x_n\}$ 单调下降收敛到 $f$ 在 $(a,b)$ 内唯一的零点 $x^{*}$；
+
+(ii) 记 $m=\min\limits_{x\in[a,b]}f'(x)$，$M=\max\limits_{x\in[a,b]}f''(x)$，则
+
+$$|x_{n+1}-x^{*}|\leqslant\frac{M}{2m}|x_n-x^{*}|^{2},\quad n\geqslant0. \tag{7.4.2}$$
+
+**注 (平方收敛)** @348
+
+满足 (7.4.2) 的收敛数列 $\{x_n\}$ 称为平方收敛的，它趋于极限的速度非常快。对 $f',f''$ 在区间上保持恒正或恒负的其他情形，有完全类似的结果。
+
+**例 7.4.1 (用切线法计算倒数)** @349
+
+设 $c>0$，取 $f(x)=\dfrac{1}{x}-c$。$f'$ 在 $(0,+\infty)$ 上为负、$f''$ 为正，取 $x_0>0$ 使 $cx_0\leqslant1$，则求 $c$ 的倒数的迭代为
+
+$$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}=x_n(2-cx_n),\quad n\geqslant0, \tag{7.4.3}$$
+
+其中没有除法。又
+
+$$0\leqslant\frac{1}{c}-x_{n+1}=c\left(\frac{1}{c}-x_n\right)^{2},\quad n\geqslant0. \tag{7.4.4}$$
+
+记 $\delta=\dfrac{1}{c}-x_0$，$\alpha=c\delta\in[0,1)$，则 $\left|x_n-\dfrac{1}{c}\right|=\alpha^{2^{n}-1}\delta$；取 $c\in[1,10]$、$x_0=0.1$ 时 $\left|x_n-\dfrac{1}{c}\right|\leqslant0.9^{2^{n}}$，$n=9$ 时已小于 $3.74\times10^{-24}$。
+
+#### 平面曲线的曲率 @349
+
+**定义 (曲率半径与曲率)** @349
+
+设 $y=f(x)$ 在 $x_0$ 附近有连续的二阶导数。若圆周 $(x-x_c)^{2}+(y-y_c)^{2}=R^{2}$ 过点 $(x_0,f(x_0))$，且 $y=f(x)$ 在 $x_0$ 处的二阶 Taylor 多项式等于该圆周所确定隐函数 $y=g(x)$ 在 $x_0$ 处的二阶 Taylor 多项式，则称曲线在 $(x_0,f(x_0))$ 处的曲率半径为 $R$、曲率为 $\dfrac{1}{R}$。若 $f$ 在 $x_0$ 处的二阶 Taylor 多项式是线性函数，则称该处曲率为 $0$。
+
+**命题 (曲率的计算公式)** @350
+
+记 $y_0=f(x_0)$，则前述曲率半径 $R>0$ 存在当且仅当方程组
+
+$$\begin{cases}(x_0-x_c)^{2}+(y_0-y_c)^{2}=R^{2},\\ f'(x_0)=g'(x_0)\equiv-\dfrac{x_0-x_c}{y_0-y_c},\\ f''(x_0)=g''(x_0)\equiv-\dfrac{R^{2}}{(y_0-y_c)^{3}}\end{cases} \tag{7.4.5}$$
+
+有解。当 $f''(x_0)\neq0$ 时有解，且
+
+$$R=\frac{\left(1+|f'(x_0)|^{2}\right)^{\frac{3}{2}}}{|f''(x_0)|}, \tag{7.4.6}$$
+
+$$K=\frac{|f''(x_0)|}{\left(1+|f'(x_0)|^{2}\right)^{\frac{3}{2}}}. \tag{7.4.7}$$
+
+上式也适用于曲率为零的情形；曲线表为 $x=\varphi(y)$ 或参数形式时可有类似公式。
+
+#### 一元实函数的草图 @350
+
+**定义 (拐点)** @350
+
+设 $f$ 在点 $x_0$ 附近连续。若存在 $\delta_0>0$，使 $f$ 在 $[x_0-\delta_0,x_0]$ 上为凸（凹）函数、在 $[x_0,x_0+\delta_0]$ 上为凹（凸）函数，则称 $(x_0,f(x_0))$ 为 $f$ 的拐点。$f$ 有一阶导数时，$(x_0,f(x_0))$ 为拐点当且仅当 $f'$ 在 $x_0$ 两侧的单调性相反；有两阶导数时当且仅当 $f''$ 在两侧符号相反，特别地 $f''(x_0)=0$。
+
+**注 (拐点的两种说法)** @350
+
+一般教材所指的拐点是函数图像上的点 $(x_0,f(x_0))$，而不是其横坐标 $x_0$；但也有教材所指拐点为横坐标。
+
+**定义 (渐近线)** @350
+
+若存在常数 $a,b$ 使 $\lim\limits_{x\to+\infty}(f(x)-ax-b)=0$（或 $x\to-\infty$），则称 $y=ax+b$ 为 $f$ 当 $x\to+\infty$（或 $x\to-\infty$）时的渐近线。$y=ax+b$ 为渐近线当且仅当
+
+$$a=\lim_{x\to+\infty}\frac{f(x)}{x},\qquad b=\lim_{x\to+\infty}(f(x)-ax). \tag{7.4.8}$$
+
+若 $\lim\limits_{x\to x_0^{+}}f(x)=\infty$（或 $x\to x_0^{-}$），则称 $x=x_0$ 为 $f$ 的铅直渐近线。
+
+**例 7.4.2 (函数作图)** @350
+
+作 $f(x)=\sqrt[3]{\dfrac{x^{5}}{(x-1)(x+2)}}$ 的示意图。$x=-2,1$ 处无定义，二者均为铅直渐近线；由
+
+$$f'(x)=\frac{x^{\frac{2}{3}}\left(3x^{2}+4x-10\right)}{3(x-1)^{\frac{4}{3}}(x+2)^{\frac{4}{3}}},\quad x\neq-2,1, \tag{7.4.9}$$
+
+$$f''(x)=\frac{4\left(4x^{2}-5x+10\right)}{9x^{\frac{1}{3}}(x-1)^{\frac{7}{3}}(x+2)^{\frac{7}{3}}},\quad x\neq-2,0,1 \tag{7.4.10}$$
+
+得驻点 $-\dfrac{2+\sqrt{34}}{3},0,\dfrac{\sqrt{34}-2}{3}$，其中首、末二者分别为极大值点与极小值点；结合 $f''$ 的符号表可知 $(0,0)$ 为拐点；又 $\lim\limits_{x\to\infty}\dfrac{f(x)}{x}=1$，$\lim\limits_{x\to\infty}(f(x)-x)=-\dfrac{1}{3}$，故有斜渐近线 $y=x-\dfrac{1}{3}$。
 
 > 本书尚未录入习题。
