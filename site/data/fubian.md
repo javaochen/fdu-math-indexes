@@ -86,6 +86,74 @@
 
 平面上以 $(x_0,y_0)$ 为圆心，以 $r>0$ 为半径的圆周的方程为$$(x-x_0)^2+(y-y_0)^2=r^2.$$记 $z=x+\mathrm{i}y$，$z_0=x_0+\mathrm{i}y_0$，则 $|z-z_0|^2=(x-x_0)^2+(y-y_0)^2$，故圆周方程的复形式为$$|z-z_0|=r.\tag{1.11}$$因 $|z-z_0|^2=(z-z_0)(\overline{z}-\overline{z_0})=|z|^2-\overline{z_0}z-z_0\overline{z}+|z_0|^2$，圆周方程也可表示为$$|z|^2-\overline{z_0}z-z_0\overline{z}+|z_0|^2-r^2=0.\tag{1.12}$$结合 (1.10) 可看出，直线和圆周的方程可统一表示为$$\alpha|z|^2+\overline{\beta}z+\beta\overline{z}+\gamma=0,\tag{1.13}$$其中 $\alpha,\gamma\in\mathbb{R}$，$\beta\in\mathbb{C}$。当 $\alpha\neq0$ 时，比较 (1.12) 和 (1.13) 可知，(1.13) 表示圆心为 $z_0=-\beta/\alpha$，半径为 $r=\sqrt{(|\beta|^2-\alpha\gamma)}/|\alpha|$ 的圆周（要求 $|\beta|^2-\alpha\gamma>0$）；当 $\alpha=0$ 时，(1.13) 表示法向量为 $\beta$ 的直线（要求 $\beta\neq0$）。
 
+#### 习题（p6–7）
+
+**习题 1** @6
+
+设复数 $z=x+\mathrm{i}y$，求下列复数的实部和虚部.
+
+(1) $\frac{1}{z}$，(2) $\frac{z-\mathrm{i}}{z+\mathrm{i}}$，(3) $z^2-\bar{z}^2$，(4) $\frac{z}{\bar{z}}$.
+
+**习题 2** @6
+
+在二维向量空间 $\mathbb{R}^2=\{(x,y):x,y\in\mathbb{R}\}$ 上定义一种乘法运算 $*$，服从交换律、结合律、以及关于向量加法的分配律. 且对 $(x,y),(u,v)\in\mathbb{R}^2$，满足
+
+(1) $(x,y)*(1,0)=(1,0)*(x,y)=(x,y)$；
+
+(2) $|(x,y)*(u,v)|=|(x,y)|\cdot|(u,v)|$，其中 $|(x,y)|=\sqrt{x^2+y^2}$ 表示向量 $(x,y)$ 的长度.
+
+证明：$(x,y)*(u,v)=(xu-yv,xv+yu)$.
+
+**习题 3** @6
+
+(用矩阵定义复数) 令矩阵集合
+
+$$\mathcal{C}=\left\{Z(x,y)=\begin{pmatrix}x&-y\\ y&x\end{pmatrix}:x,y\in\mathbb{R}\right\}.$$
+
+(1) 证明：$\mathcal{C}$ 在通常的矩阵加法和乘法下是封闭的. 即若 $Z(x,y),Z(u,v)\in\mathcal{C}$，则 $Z(x,y)+Z(u,v)\in\mathcal{C}$，$Z(x,y)Z(u,v)\in\mathcal{C}$.
+
+(2) 证明：对应 $Z(x,y)\to z=x+\mathrm{i}y$ 建立了 $\mathcal{C}$ 和 $\mathbb{C}$ 之间的同构：即若 $Z(x,y),Z(u,v)\in\mathcal{C}$ 分别对应于 $z=x+\mathrm{i}y,\ w=u+\mathrm{i}v\in\mathbb{C}$，则 $Z(x,y)+Z(u,v)$ 对应于 $z+w$；$Z(x,y)Z(u,v)$ 对应于 $zw$.
+
+(3) 求复数 $0,1,\mathrm{i}$ 在 $\mathcal{C}$ 中对应的元素；对复数 $z=x+\mathrm{i}y$，求 $\operatorname{Re}z,\operatorname{Im}z$ 在 $\mathcal{C}$ 中对应的元素.
+
+**习题 4** @6
+
+描述复平面上满足下列条件的点 $z$ 给出的集合，试画出其图形：
+
+(1) $|z-1-\mathrm{i}|=1$，(2) $0<\operatorname{Im}z<\pi$，(3) $1<|2z-6|<2$，
+
+(4) $\operatorname{Re}(\mathrm{i}z+2)>0$，(5) $\operatorname{Im}z^2\ge2$，(6) $|z-1|<|z|$.
+
+**习题 5** @6
+
+给定复数 $z_1,z_2$，证明恒等式
+
+$$|z_1+z_2|^2+|z_1-z_2|^2=2(|z_1|^2+|z_2|^2),$$
+
+并说明其几何意义.
+
+**习题 6** @7
+
+设复数 $z,w$ 满足 $|z|<1,|w|<1$，证明不等式
+
+$$\frac{|w|-|z|}{1-|z||w|}\le\left|\frac{w-z}{1-\bar{z}w}\right|\le\frac{|w|+|z|}{1+|z||w|}.$$
+
+**习题 7** @7
+
+设 $z_1,z_2,\ldots,z_n,w_1,w_2,\ldots,w_n$ 是 $2n$ 个复数，证明复 Lagrange 恒等式
+
+$$\left|\sum_{j=1}^{n}z_j\overline{w_j}\right|^2=\left(\sum_{j=1}^{n}|z_j|^2\right)\left(\sum_{j=1}^{n}|w_j|^2\right)-\sum_{1\le j<k\le n}|z_jw_k-z_kw_j|^2.$$
+
+由此证明复 Cauchy 不等式
+
+$$\left|\sum_{j=1}^{n}z_j\overline{w_j}\right|^2\le\left(\sum_{j=1}^{n}|z_j|^2\right)\left(\sum_{j=1}^{n}|w_j|^2\right),$$
+
+并给出不等式成为等式的充要条件.
+
+**习题 8** @7
+
+给定 $0<\rho<1$ 和两个不同的点 $p,q\in\mathbb{C}$. 证明 $|z-p|=\rho|z-q|$ 表示复平面中的一个圆周，求出这个圆周的圆心和半径.
+
 ### 1.2 复数的极坐标表示（p7–12）
 
 **定义 (辐角与三角表示)** @7
@@ -173,6 +241,80 @@
 (1.28) 中 $m_j$ 称为根 $z_j$ 的重数，当 $m_j>1$ 时，$z_j$ 为重根。代数基本定理表明，复数域中任何非常值一元代数方程一定有根，$n$ 次代数方程恰有 $n$ 个根（计重数）。
 
 代数基本定理有很多种不同的证明，尽管定理本身属于代数范畴，但其证明却大多用到复变函数论的知识，本教材将在后面给出若干个不同的证明。
+
+#### 习题（p12–13）
+
+**习题 1** @12
+
+用极坐标表示下列各值：
+
+(a) $\mathrm{i}(1+\mathrm{i})$，(b) $(1+\mathrm{i})^8$，(c) $\sqrt{\mathrm{i}-1}$，(d) $(-8)^{1/3}$.
+
+**习题 2** @12
+
+在复平面上画出下列图形：
+
+(a) $|\arg z|<\pi/4$，(b) $0<\arg(z-1-\mathrm{i})<\pi/3$，(c) $\arg z=|z|$.
+
+**习题 3** @12
+
+设 $z,w$ 是复平面上两个非零复数，验证下列等价：
+
+(1) 向量 $z,w$ 平行；
+
+(2) $\arg z/w=0,\pi$（或 $\arg z\overline{w}=0,\pi$）；
+
+(3) $z/w$（或 $z\overline{w}$）为实数；
+
+(4) $\operatorname{Im}z/w=0$（或 $\operatorname{Im}z\overline{w}=0$）.
+
+**习题 4** @12
+
+利用复数证明：$\arctan\frac{1}{2}+\arctan\frac{1}{3}=\frac{\pi}{4}$.
+
+**习题 5** @12
+
+设 $n\ge1$ 是正整数，利用复数的极坐标表示证明：
+
+$$\frac{1}{2}+\cos\theta+\cos2\theta+\cdots+\cos n\theta=\frac{\sin(n+1/2)\theta}{2\sin\theta/2}.$$
+
+**习题 6** @12
+
+给定单位圆周 $C:|z|=1$. 证明：
+
+(1) 单位圆周上三个不同点 $z_1,z_2,z_3$ 构成正三角形的顶点的充要条件是 $z_1+z_2+z_3=0$.
+
+(2) 单位圆周上四个不同点 $z_1,z_2,z_3,z_4$ 构成矩形的顶点的充要条件是 $z_1+z_2+z_3+z_4=0$.
+
+**习题 7** @13
+
+证明：复平面中不同三点 $z_1,z_2,z_3$ 共线的充要条件是
+
+$$\begin{vmatrix}z_1&\overline{z_1}&1\\ z_2&\overline{z_2}&1\\ z_3&\overline{z_3}&1\end{vmatrix}=0.$$
+
+**习题 8** @13
+
+证明：平行四边形的对角线相互平分，菱形的对角线相互垂直.
+
+**习题 9** @13
+
+给定任意三角形 $\triangle z_1z_2z_3$，沿该三角形三条边分别向外作三个正三角形 $\triangle z_1z_2w_1$，$\triangle z_2z_3w_2$ 和 $\triangle z_3z_1w_3$. 又设这三个三角形的中点分别为 $p_1,p_2,p_3$，证明 $\triangle p_1p_2p_3$ 是正三角形.
+
+**习题 10** @13
+
+给定任意凸四边形 $z_1z_2z_3z_4$，沿该四边形四条边分别向外作四个正方形 $\square z_1z_2a_1b_1$，$\square z_2z_3a_2b_2$，$\square z_3z_4a_3b_3$ 和 $\square z_4z_1a_4b_4$. 又设这四个正方形的中点分别为 $p_1,p_2,p_3,p_4$. 证明：(1) $|p_1-p_3|=|p_2-p_4|$，(2) 向量 $p_1-p_3$ 和 $p_2-p_4$ 垂直.
+
+**习题 11** @13
+
+设复数 $a$ 满足 $0<|a|<1$，$r>0$. 证明：满足 $|z+a\bar{z}|=r$ 的点 $z$ 的轨迹是椭圆，并求出其长短轴以及长轴和正实轴的夹角.
+
+**习题 12** @13
+
+设 $n\ge2$ 是正整数，$\omega_k=\mathrm{e}^{\mathrm{i}2k\pi/n}$，$k=0,1,\ldots,n-1$ 是单位根. 证明：
+
+(a) $(z-\omega_0)(z-\omega_1)(z-\omega_2)\cdots(z-\omega_{n-1})=z^n-1$；
+
+(b) 对 $1\le k\le n-1$，均有 $\omega_0^k+\omega_1^k+\omega_2^k+\cdots+\omega_{n-1}^k=0$.
 
 ### 1.3 邻域、极限和区域（p13–20）
 
@@ -302,6 +444,82 @@ $E$ 是 $\mathbb{C}$ 中闭集的充要条件是 $E$ 的极限点集包含在 $E
 
 直观上，区域是连成一片的非空开集。复平面 $\mathbb{C}$，圆 $D(c,r)$，上半平面 $\mathbb{H}$，割缝平面 $\mathbb{C}\setminus[0,\infty e^{\mathrm{i}\theta})$ 等都是区域；闭圆 $\overline{D(c,r)}$，圆周 $C(c,r)$，直线和线段等尽管也是连通集，但因不是 $\mathbb{C}$ 中开集，故而不是区域，而 $\overline{D(c,r)}$ 是闭区域；例 1.7 中的集合不连通，尽管它是开集，但不是区域。区域是复变函数论中的重要概念，复变函数论主要关心的函数——全纯函数——一般都定义在区域上。
 
+#### 习题（p20–21）
+
+**习题 1** @20
+
+判断下列集合是否为开集.
+
+(1) $\{z:\operatorname{Im}z\le0\}$，(2) $\{z:\operatorname{Re}z<0\}\cup[0,1)$，
+
+(3) $\{z:|z+1|<1\}\cup\{z:|z-1|<1\}$，
+
+(4) $\{z:|\operatorname{Re}z|<1\}\cup\{z:|\operatorname{Im}z|<1\}$.
+
+**习题 2** @20
+
+设 $E\subset\mathbb{C}$ 是非空集合，证明：(1) $\partial\overline{E}\subset\partial E$，(2) $\operatorname{Int}E\subset\operatorname{Int}\overline{E}$. 举例说明包含不能改为相等.
+
+**习题 3** @20
+
+设 $T(z)=\frac{z+\mathrm{i}}{z+1}$. 令 $z_1=1$，$z_n=T(z_{n-1})$，$n\ge2$. 证明 $\lim\limits_{n\to+\infty}z_n$ 存在，且等于 $\frac{1+\mathrm{i}}{\sqrt{2}}$.
+
+**习题 4** @20
+
+设 $z=x+\mathrm{i}y$，证明：
+
+$$\lim_{n\to+\infty}\left(1+\frac{z}{n}\right)^n=\mathrm{e}^x(\cos y+\mathrm{i}\sin y).$$
+
+**习题 5** @20
+
+证明集合 $E\subset\mathbb{C}$ 的孤立点组成的集合是可数集.
+
+**习题 6** @20
+
+对定义 $\mathbb{C}$ 两个非空集合的距离
+
+$$\operatorname{dist}(E,F)=\inf\{|z-w|:z\in E,w\in F\},$$
+
+若 $E,F$ 是两个互不相交的非空闭集，且其中至少有一个是紧集，证明：$\operatorname{dist}(E,F)>0$.
+
+**习题 7** @20
+
+设 $\Omega$ 是有界区域，$(z_n)$ 是 $\Omega$ 中点列，如果 $(z_n)$ 在 $\Omega$ 内没有极限点，证明：
+
+$$\lim_{n\to+\infty}\operatorname{dist}(z_n,\partial\Omega)=0,$$
+
+其中 $\operatorname{dist}(z_n,\partial\Omega)=\inf\{|z_n-\zeta|:\zeta\in\partial\Omega\}$.
+
+**习题 8** @20
+
+判断下列集合 $X$ 的子集 $E$ 是否是 $X$ 的相对开集或相对闭集.
+
+(1) $X=\{z:\operatorname{Im}z\ge0\}$，$E=\{z:\operatorname{Im}z\ge0,|z|<1\}$；
+
+(2) $X$ 为单位圆周，$E=\{z:|z|=1,\operatorname{Im}z>0\}$；
+
+(3) $X=\{1/n:n=\pm1,\pm2,\cdots\}\cup\{0\}$，$E=\{1/(2n):n=\pm1,\pm2,\cdots\}$.
+
+**习题 9** @20
+
+证明：集合 $X\subset\mathbb{C}$ 的子集 $E$ 是 $X$ 的相对闭集的充要条件是存在 $\mathbb{C}$ 中闭集 $\tilde{E}$ 使得 $E=X\cap\tilde{E}$.
+
+**习题 10** @20
+
+证明复平面以及复平面中线段和圆都是连通集.
+
+**习题 11** @20
+
+证明：一个集合 $E\subset\mathbb{C}$ 不连通的充要条件是存在互不相交的非空开集 $U,V$ 使得 $E\cap U\ne\varnothing$，$E\cap V\ne\varnothing$，且 $E\subset U\cup V$.
+
+**习题 12** @21
+
+设 $K_1,K_2,\cdots,K_n,\cdots$ 是 $\mathbb{C}$ 中一列连通非空紧集，且满足 $K_{n+1}\subset K_n$，$n=1,2,\ldots$. 记 $K=\bigcap_{n=1}^{\infty}K_n$，证明：
+
+(1) 若有开集 $U\supset K$，则当 $n$ 充分大时，$U\supset K_n$.
+
+(2) $K$ 是连通紧集.
+
 ### 1.4 球极射影和扩充复平面（p21–24）
 
 **定义 (球极射影)** @21
@@ -373,6 +591,56 @@ $$\lim_{n\to+\infty}z_n=\infty\quad\text{或}\quad z_n\to\infty\ (n\to+\infty).$
 **注 (广义圆周)** @24
 
 由上述定理，在扩充复平面上的直线和圆周都对应于复球面中的圆周。且从证明中可以看出，直线对应于复球面上过北极 $N$ 的圆周（$C=D$ 蕴含着 $N(0,0,1)$ 在平面上）。因此，直线可以看作过 $\infty$ 的圆周（或半径为无穷大的圆周）。以后，直线和圆周通称为**广义圆周**。
+
+#### 习题（p24–25）
+
+**习题 1** @24
+
+验证 (1.29)，并用 $(X,Y,Z)$ 表示 $z$.
+
+**习题 2** @24
+
+设在球极射影下复球面上的点 $P$ 对应的复数是 $z$. 证明
+
+(1) $P$ 的对径点 $-P$ 对应的复数为 $-1/\bar{z}$.
+
+(2) $P$ 关于 $OXY$ 平面的对称点对应的复数为 $1/\bar{z}$.
+
+(3) 若将复球面绕 $X$-轴旋转 $180^\circ$，将 $P$ 旋转到 $P_1$，则 $P_1$ 对应的复数为 $1/z$.
+
+(4) 若将复球面绕 $Y$-轴旋转 $180^\circ$，将 $P$ 旋转到 $P_2$，则 $P_2$ 对应的复数为 $-1/z$.
+
+**习题 3** @24
+
+设 $E$ 是扩充复平面中的闭集. 证明 $E\cap\mathbb{C}$ 是复平面中的闭集.
+
+**习题 4** @24
+
+在球极射影下，设复数 $z=x+\mathrm{i}y$ 在复球面上对应点为 $P(X,Y,Z)$. 证明：北极 $N(0,0,1)$ 到 $P$ 的距离和 $N$ 到 $Q(x,y,0)$ 的距离之积等于 $2$.
+
+**习题 5** @24
+
+在球极射影下，设复数 $z_1=x_1+\mathrm{i}y_1$，$z_2=x_2+\mathrm{i}y_2$ 在复球面上对应点分别为 $P_1(X_1,Y_1,Z_1),P_2(X_2,Y_2,Z_2)$，记 $Q_1(x_1,y_1,0),Q_2(x_2,y_2,0)$，证明：$\triangle NP_1P_2$ 和 $\triangle NQ_2Q_1$ 是相似三角形，其中 $N(0,0,1)$ 是北极.
+
+**习题 6** @24
+
+在球极射影下，设复数 $z_1,z_2\in\mathbb{C}$ 在复球面上对应点分别为 $P_1(X_1,Y_1,Z_1),P_2(X_2,Y_2,Z_2)$，定义 $z_1,z_2$ 的弦距离 $d_C(z_1,z_2)$ 为三维欧氏空间中 $P_1,P_2$ 之间的距离，证明：
+
+$$d_C(z_1,z_2)=\frac{2|z_1-z_2|}{\sqrt{1+|z_1|^2}\sqrt{1+|z_2|^2}}.$$
+
+又问，$d_C(z_1,\infty)$ 应该是什么？并求其表达式.
+
+**习题 7** @24
+
+在 $\mathbb{R}^3$ 中取一点 $M=(X_0,Y_0,Z_0)$，考虑球面 $S^2_M:(X-X_0)^2+(Y-Y_0)^2+(Z-Z_0)^2=1$. 从 $S^2_M$ 的北极 $N(X_0,Y_0,Z_0+1)$ 到 $(x,y,0)$ 引直线交 $S^2_M$ 于异于 $N$ 的一点 $P(X,Y,Z)$，得到复数 $z=x+\mathrm{i}y$ 和 $P(X,Y,Z)$ 之间的一一对应，称为广义球极射影. 求广义球极射影对应点 $z=x+\mathrm{i}y$ 和 $X,Y,Z$ 之间满足的关系式.
+
+**习题 8** @24
+
+设 $P_0(X_0,Y_0,Z_0)$ 是复球面 $S^2$ 中异于北极 $N(0,0,1)$ 的一点，$0<r<2$，$C$ 是球面 $(x-X_0)^2+(y-Y_0)^2+(z-Z_0)^2=r^2$ 与 $S^2$ 相交所得圆周.
+
+(1) 若 $r$ 等于点 $P_0$ 到 $N$ 的欧氏距离，求在球极射影下 $C$ 在扩充复平面上的投影所满足的方程.
+
+(2) 若 $r$ 小于点 $P_0$ 到 $N$ 的欧氏距离，求在球极射影下 $C$ 在扩充复平面上的投影所满足的方程.
 
 ### 1.5 复变函数（p25–31）
 
@@ -500,6 +768,58 @@ $$\lim_{n\to+\infty}z_n=\infty\quad\text{或}\quad z_n\to\infty\ (n\to+\infty).$
 
 集合上一致收敛（或区域上内闭一致收敛）的连续函数序列的极限函数是连续函数。
 
+#### 习题（p31–32）
+
+**习题 1** @31
+
+证明：(1) 连续函数将闭集映成闭集，举例说明开集的像未必是开集.
+
+(2) 函数连续的充要条件是闭集的原像是闭集.
+
+**习题 2** @31
+
+举例说明：区域关于连续函数的像不一定是区域；区域关于连续函数的逆像也不一定是区域.
+
+**习题 3** @31
+
+证明：复平面上任一函数 $f$ 可以分解为 $f=f_1+f_2+f_3$，其中 $f_1,f_2,f_3$ 满足
+
+$$f_1(\omega z)=f_1(z),\quad f_2(\omega z)=\omega f_2(z),\quad f_3(\omega z)=\omega^2f_3(z),$$
+
+其中 $\omega=\mathrm{e}^{\mathrm{i}2\pi/3}$ 为三次单位根. 将结论推广到 $\omega$ 为 $n$ 次单位根情形.
+
+**习题 4** @31
+
+证明：$\mathbb{C}$ 中紧集 $K$ 上连续函数 $f$ 必定一致连续，且其模 $|f|$ 在 $K$ 上可以取到最大值和最小值.
+
+**习题 5** @31
+
+设函数 $f$ 在区域 $\Omega$ 上一致连续，证明：对任意 $z_0\in\partial\Omega$，极限 $\lim\limits_{z\to z_0}f(z)$ 存在.
+
+**习题 6** @31
+
+设函数 $f$ 在区域 $\Omega$ 上连续，若对任意 $z_0\in\partial\Omega$，极限 $\lim\limits_{z\to z_0}f(z)$ 存在. 定义
+
+$$\tilde{f}(z)=\begin{cases}f(z),&z\in\Omega,\\[4pt] \lim\limits_{\zeta\to z}f(\zeta),&z\in\partial\Omega,\ (\zeta\in\Omega).\end{cases}$$
+
+则 $\tilde{f}$ 是 $\overline{\Omega}$ 上连续函数.
+
+**习题 7** @32
+
+证明：区域 $\Omega$ 中点列 $(z_n)$ 趋向于边界的充要条件是对任意紧集 $K\subset\Omega$，存在 $N>0$，当 $n>N$ 时，$z_n\notin K$.
+
+**习题 8** @32
+
+设映射 $f:E\to E'$ 连续，如果存在连续映射 $g:E'\to E$ 使得复合函数 $f\circ g$ 和 $g\circ f$ 都是恒等映射，证明：$f:E\to E'$ 是同胚，且 $g=f^{-1}$.
+
+**习题 9** @32
+
+设 $E\subset\mathbb{C}$ 是紧集，$f:E\to f(E)$ 是连续单射，证明 $f:E\to f(E)$ 是同胚.
+
+**习题 10** @32
+
+证明：函数序列 $(z^n)$ 在单位圆 $\mathbb{D}$ 上收敛，内闭一致收敛，但不一致收敛.
+
 ### 1.6 曲线和同伦（p32–36）
 
 **定义 (曲线的基本概念)** @32
@@ -591,6 +911,46 @@ $\Omega\subset\mathbb{C}$ 是单连通区域的充要条件是 $\mathbb{C}_\inft
 复平面中一条 Jordan 曲线将平面划分成两个区域，一个有界区域，一个无界区域，它们以该 Jordan 曲线为公共边界。
 
 有界区域称为 Jordan 曲线的**内部区域**，无界区域称为 Jordan 曲线的**外部区域**。内部区域是一个单连通区域，外部区域并上 $\infty$ 点是扩充复平面中单连通区域。
+
+#### 习题（p36）
+
+**习题 1** @36
+
+对给定的下列曲线，画出曲线的图形，判断哪条曲线是闭曲线.
+
+(1) $\gamma(t)=\mathrm{e}^{\mathrm{i}t}+2\mathrm{e}^{-\mathrm{i}t}$，$0\le t\le2\pi$；
+
+(2) $\gamma(t)=t+\mathrm{i}/t$，$-\infty<t<0$；
+
+(3) $\gamma(t)=t+\mathrm{i}\sqrt{1+t^2}$，$-1\le t\le1$.
+
+**习题 2** @36
+
+设 $\gamma:[a,b]\to\mathbb{C}$ 是曲线，证明对任意给定的 $\varepsilon>0$，存在折线 $L:[a,b]\to\mathbb{C}$，使得 $|\gamma(t)-L(t)|<\varepsilon$ 对 $t\in[a,b]$ 一致成立.
+
+**习题 3** @36
+
+证明：
+
+(1) 非空开集的每个连通分支是区域；
+
+(2) 非空开集的任何两个连通分支互不相交；
+
+(3) 非空开集的每个连通分支都是该开集的既开又闭的子集；
+
+(4) 非空开集有有限或可数无限多个连通分支.
+
+**习题 4** @36
+
+设 $E\subset\mathbb{C}$ 是一个连通紧集，$D$ 是开集 $\mathbb{C}\setminus E$ 的一个有界连通分支（若存在），证明：(1) $\partial D\subset E$，(2) $\operatorname{diam}D\le\operatorname{diam}E$.
+
+**习题 5** @36
+
+验证同伦是等价关系.
+
+**习题 6** @36
+
+证明：区域 $\Omega$ 是单连通区域的充要条件是对 $\Omega$ 内任意两条有相同起点和相同终点的曲线都在 $\Omega$ 内定端同伦.
 
 ## 第2章 全纯函数
 
@@ -718,6 +1078,58 @@ $\Omega\subset\mathbb{C}$ 是单连通区域的充要条件是 $\mathbb{C}_\inft
 
 (2.15) 形式上与坐标变换相同，但为何 $x,y$ 是两个独立变量，而 $z,\bar z$ 不再独立了呢？这可按如下观点理解：如果 $x,y$ 都是复变量，则变换$$\begin{cases} \xi=x+\mathrm{i}y,\\ \eta=x-\mathrm{i}y\end{cases}$$是复变量之间的变量代换，此时，$\xi,\eta$ 是两个真实独立的复变量。当上述坐标变换中的 $x,y$ 限制在实数轴上时便得到 (2.15)，此时，$\xi=z$，$\eta=\bar z$ 就不再独立。事实上，此时变量 $x,y$ 都只有一个自由度（位于直线上），而变量 $z$ 已经有两个自由度（位于平面上），故而 $\bar z$ 不可能再有任何自由度了，失去了独立性。
 
+#### 习题（p44–45）
+
+**习题 1** @44
+
+证明函数 $f(z)=\operatorname{Re}z$，$g(z)=\operatorname{Im}z$ 点点不可导.
+
+**习题 2** @45
+
+设 $f(z)=\sqrt{xy}$，证明：$f(z)$ 在 $0$ 点满足 Cauchy-Riemann 方程，但 $f$ 在 $0$ 点关于实变量不可微.
+
+**习题 3** @45
+
+设 $f(z)=az^2+bz\bar z+c\bar z^2$，其中 $a,b,c$ 为复数. 证明 $f$ 在 $z$ 点可导当且仅当 $bz+2c\bar z=0$.
+
+**习题 4** @45
+
+设 $u(x,y)=\sin x\sinh y$，$v(x,y)=\cos x\cosh y$，证明 $f(z)=u(x,y)+\mathrm{i}v(x,y)$ 是全纯函数.
+
+**习题 5** @45
+
+设 $f(z)=\mathrm{e}^x(a\cos y+\mathrm{i}b\sin y)$，其中 $a,b$ 为实常数. 给出 $f$ 全纯的充要条件.
+
+**习题 6** @45
+
+记 $z=r(\cos\theta+\mathrm{i}\sin\theta)$，则函数 $f$ 有极坐标表示 $f(z)=u(r,\theta)+\mathrm{i}v(r,\theta)$. 在可微假设下，证明 Cauchy-Riemann 方程的极坐标形式为
+
+$$\frac{\partial u}{\partial r}=\frac{1}{r}\frac{\partial v}{\partial\theta},\qquad \frac{\partial v}{\partial r}=-\frac{1}{r}\frac{\partial u}{\partial\theta}.$$
+
+**习题 7** @45
+
+如果 $f(z)$ 是区域 $\Omega$ 上全纯函数，证明 $g(z)=f(\bar z)$ 是区域 $\mathcal{U}=\{z:\bar z\in\Omega\}$ 上全纯函数，且 $g'(z)=\overline{f'(\bar z)}$.
+
+**习题 8** @45
+
+如果 $f(z)$ 和 $\overline{f(z)}$ 都是区域 $\Omega$ 上全纯函数，证明 $f(z)$ 是常数.
+
+**习题 9** @45
+
+如果 $f$ 是区域 $\Omega$ 上全纯函数，且 $|f(z)|$ 在 $\Omega$ 上恒为常数，证明 $f$ 是 $\Omega$ 上常值函数.
+
+**习题 10** @45
+
+对下列函数 $f$，计算形式偏导数 $\partial f/\partial z$，$\partial f/\partial\bar z$.
+
+(1) $f(z)=z^2+\mathrm{i}|z|^2$，(2) $f(z)=\log(1+|z|^2)$，
+
+(3) $f(z)=\mathrm{e}^x+\mathrm{i}\mathrm{e}^y$，(4) $f(z)=\arctan(y/x)$，$(x>0)$.
+
+**习题 11** @45
+
+验证 (2.19) 和 (2.20).
+
 ### 2.2 全纯函数的共形性（p45–50）
 
 本节中所有函数都规定为 $C^1$ 函数，即关于实变量 $(x,y)$ 连续可微；对全纯函数也暂时要求其为 $C^1$。由于区域 $\Omega$ 上复变函数 $f=u+\mathrm{i}v$ 也是 $\Omega$ 到平面 $\mathbb{R}^2$ 的实二元映射 $f:\Omega\to\mathbb{R}^2$，$(x,y)\mapsto(u,v)$，故先回顾实二元 $C^1$ 映射的相关性质。设 $f:\Omega\to\mathbb{R}^2$，$(x,y)\mapsto(u,v)$ 是 $C^1$ 映射，其中 $u=u(x,y)$，$v=v(x,y)$，则其 Jacobi 矩阵和 Jacobi 行列式分别为$$J_f=\begin{pmatrix}u_x & u_y\\ v_x & v_y\end{pmatrix},\qquad \det J_f=\begin{vmatrix}u_x & u_y\\ v_x & v_y\end{vmatrix}=\frac{\partial u}{\partial x}\frac{\partial v}{\partial y}-\frac{\partial u}{\partial y}\frac{\partial v}{\partial x}.$$如果 $\det J_f>0$，则称 $f$ 是**保向映射**（参见习题 9）。
@@ -785,6 +1197,50 @@ $\Omega\subset\mathbb{C}$ 是单连通区域的充要条件是 $\mathbb{C}_\inft
 **例 (原点处失去共形性)** @50
 
 考虑 $f(z)=z^2$，则 $f'(0)=0$。对任一过 $0$ 点的射线 $\gamma_\theta(t)=t\mathrm{e}^{\mathrm{i}\theta}$，其在 $f$ 下的像是射线 $\lambda_\theta(t)=t^2\mathrm{e}^{\mathrm{i}2\theta}$。$\gamma_0$ 和 $\gamma_\theta$ 在 $0$ 点的夹角为 $\theta$，而 $\lambda_0$ 和 $\lambda_\theta$ 之间的夹角为 $2\theta$。故 $f$ 在 $0$ 点不共形。这说明全纯函数导数为 $0$ 将破坏共形性。
+
+#### 习题（p50–51）
+
+**习题 1** @50
+
+设函数 $f$ 关于实变量可微，用形式偏导数 $\partial f/\partial z$，$\partial f/\partial\bar z$ 表示其 Jacobi 行列式.
+
+**习题 2** @50
+
+设 $f$ 是包含闭单位圆 $\mathbb{D}$ 的某个区域上的 $C^1$ 全纯函数，且 $f'(z)\ne0$. 记 $\Gamma$ 是单位圆周 $\gamma:|z|=1$ 在 $f$ 下的像，求在 $\Gamma$ 在 $w=f(z)$，$z\in\gamma$，处的一个切向量.
+
+**习题 3** @50
+
+设 $\varphi(z)$ 在 $0$ 点 $C^1$ 全纯，且 $\varphi'(0)\ne0$，$f(z)=z^2\varphi(z)$. 又设 $\gamma_1(t)$，$\gamma_2(t)$，$t\in[-1,1]$ 两条光滑曲线，满足 $\gamma_1(0)=\gamma_2(0)=0$，在 $0$ 点的夹角为 $\theta$（$0\le\theta<\pi$）. 求像曲线 $\lambda_1=f(\gamma_1)$，$\lambda_2=f(\gamma_2)$ 交点 $f(0)=0$ 处的夹角.
+
+**习题 4** @50
+
+设 $f$ 是实连续可微函数，且其 Jacobi 矩阵非退化. 证明：其切映射将曲线的切线映成像曲线的切线.
+
+**习题 5** @51
+
+设函数 $f$ 在 $z_0$ 点实可微时，试通过 $f$ 在 $z_0$ 点的切映射解释形式偏导数
+
+$$\frac{\partial f}{\partial z}(z_0)\quad\text{和}\quad\frac{\partial f}{\partial\bar z}(z_0)$$
+
+的几何意义.
+
+**习题 6** @51
+
+设 $f$ 是定义在有界区域 $\Omega$ 上的有界全纯函数，如果 $f:\Omega\to f(\Omega)$ 双全纯，证明：值域 $f(\Omega)$ 的面积
+
+$$\operatorname{Aera}(f(\Omega))=\iint_{\Omega}|f'(z)|^2\mathrm{d}x\mathrm{d}y,\qquad\text{这里 } z=x+\mathrm{i}y.$$
+
+**习题 7** @51
+
+通过考虑单位圆 $\mathbb{D}$ 上映射 $f(z)=z^2$，解释区域上二重积分
+
+$$\iint_{\mathbb{D}}|f'(z)|^2\mathrm{d}x\mathrm{d}y$$
+
+的几何意义.
+
+**习题 8** @51
+
+设平面区域 $\Omega$ 的边界为光滑的 Jordan 曲线 $\gamma:[a,b]\to\partial\Omega$（$\gamma(a)=\gamma(b)$），其在 $\gamma(t)$ 处的法向量 $\mathrm{i}\gamma'(t)$ 指向区域内部（称 $\gamma$ 关于区域 $\Omega$ 是正定向的）. 若 $f$ 是定义在包含 $\bar\Omega$ 的某个区域上的 $C^1$ 同胚，具有非退化 Jacobi 矩阵 $J_f$，则其像 $\Omega'=f(\Omega)$ 也是区域，$\lambda=f(\gamma)$ 也是光滑 Jordan 曲线. 证明：若 $\det J_f>0$，则 $\lambda$ 在 $\lambda(t)$ 处的法向量 $\mathrm{i}\lambda'(t)$ 也指向 $\Omega'$ 内部；若 $\det J_f<0$，则 $\mathrm{i}\lambda'(t)$ 指向 $\Omega'$ 外部.（$C^1$ 映射的保向性.）
 
 ### 2.3 初等全纯函数（p51–59）
 
@@ -946,6 +1402,68 @@ $\mathbb{C}\setminus[0,\infty\mathrm{e}^{\mathrm{i}\alpha})$ 上满足 $\alpha+2
 
 类似于对数函数，当 $\mu\in\mathbb{R}\setminus\mathbb{Z}$ 时，可以定义幂函数 $z^\mu$ 的 Riemann 面；$0$ 和 $\infty$ 也是 $z^\mu$ 的支点。当 $\mu=m/n$ 为有理数时，$z^{m/n}$ 的 Riemann 面只有有限层。
 
+#### 习题（p59–60）
+
+**习题 1** @59
+
+设区域 $\Omega$ 满足对任意 $z_1,z_2\in\Omega$，若 $\operatorname{Re}z_1=\operatorname{Re}z_2$，必有 $|\operatorname{Im}z_2-\operatorname{Im}z_1|<2\pi$. 证明：指数函数是 $\Omega$ 上单叶函数.
+
+**习题 2** @60
+
+设函数 $f$ 满足 (1) 在 $\mathbb{C}$ 上全纯；(2) 对任意 $z_1,z_2\in\mathbb{C}$，$f(z_1+z_2)=f(z_1)f(z_2)$；(3) $f(0)=f'(0)=1$. 证明：$f(z)=\mathrm{e}^z$.
+
+**习题 3** @60
+
+设函数 $f$ 在 $\mathbb{C}$ 上全纯，满足 $f'(z)=f(z)$，且 $f(0)=1$. 证明：$f(z)=\mathrm{e}^z$.
+
+**习题 4** @60
+
+简述下列集合在指数函数 $w=\mathrm{e}^z$（$z=x+\mathrm{i}y$）下的像（画出大致图形）：
+
+(a) 水平带域 $\{z:5\pi/3<\operatorname{Im}z<8\pi/3\}$，(b) 左半平面 $\{z:\operatorname{Re}z<0\}$，
+
+(c) 半水平带域 $\{z:0<\operatorname{Im}z<2\pi,\ \operatorname{Re}z<0\}$，(d) 直线 $y=x$，$-\infty<x<+\infty$.
+
+**习题 5** @60
+
+如果 $a\ne0,1$ 是复数，定义 $a^z=\mathrm{e}^{z(\ln|a|+\mathrm{i}\alpha)}$，其中 $\alpha$ 是 $a$ 的某个确定的辐角，试描述水平直线和垂直直线在函数 $w=a^z$ 下的像是什么曲线？
+
+**习题 6** @60
+
+求割缝平面 $\mathbb{C}\setminus[0,+\infty)$ 上对数函数单值支 $w=\log z$，$(\log(-1)=\mathrm{i}\pi)$ 在下列各点的值：
+
+(a) $\mathrm{i}$，(b) $1+\mathrm{i}$，(c) $(1+\mathrm{i}\sqrt{3})/2$.
+
+**习题 7** @60
+
+简述下列集合在对数函数主值 $\log z$ 下的像（画出大致图形）：
+
+(a) 右半平面 $\{\operatorname{Re}z>0\}$，(b) 角域 $\{-\pi/3<\arg z<\pi\}$，
+
+(c) 半圆 $\{|z|<1,\ \operatorname{Re}z>0\}$，(d) 裂缝圆环 $\{1<|z|<2,\ -\pi<\arg z<\pi\}$.
+
+**习题 8** @60
+
+求下列复幂的所有值，并确定其主值：
+
+(a) $(1+\mathrm{i})^{\mathrm{i}}$，(b) $2^{-1/2}$，(c) $(-\mathrm{i})^{1+\mathrm{i}}$.
+
+**习题 9** @60
+
+通过验算 $\log\mathrm{i}^{1/2}$ 和 $(1/2)\log\mathrm{i}$、$\log\mathrm{i}^{\mathrm{i}}$ 和 $\mathrm{i}\log\mathrm{i}$，说明 $\alpha\log z$ 和 $\log z^\alpha$ 的区别.
+
+**习题 10** @60
+
+举例说明 $z^{\alpha+\beta}=z^\alpha z^\beta$ 和 $(z^\alpha)^\beta=z^{(\alpha\beta)}$ 不一定成立，说明等式两端的关系.
+
+**习题 11** @60
+
+设 $\alpha$ 为无理数，证明 $z^\alpha$ 有无穷多个值.
+
+**习题 12** @60
+
+求 $z^{1/3}$ 在 $\mathbb{C}\setminus[0,+\infty)$ 上的所有单值支，并给出每个单值支的像区域. 试描述其 Riemann 面.
+
 ### 2.4 分式线性变换（p60–67）
 
 **定义 (分式线性变换)** @60
@@ -1060,6 +1578,50 @@ f) 由于单位圆周上的点 $-\mathrm{i}$ 的像为 $\infty$，故其像为�
 
 以后将证明，例 2.7 和例 2.8 给出的分式线性变换分别是 $\mathbb{H}$ 到 $\mathbb{D}$ 和 $\mathbb{D}$ 到 $\mathbb{D}$ 的所有共形映射。
 
+#### 习题（p67）
+
+**习题 1** @67
+
+验证保持 $0,1,\infty$ 不变的分式线性变换是恒等映射.
+
+**习题 2** @67
+
+若 $z$ 满足广义圆周对称式方程 $\left|\dfrac{z-z_1}{z-z_2}\right|=\lambda>0$，求 $w=\dfrac{az+b}{cz+d}$，$ad-bc=1$，满足的广义圆周对称式方程.
+
+**习题 3** @67
+
+证明：$f(z)=1/z$ 将 $\mathbb{C}_\infty$ 中水平直线 $\{z=x+\mathrm{i}y_0:x\in\mathbb{R}\cup\{\infty\}\}$（$y_0\ne0$）映成与实轴相切于 $0$ 点的圆周.（这说明平行线在 $\infty$ 处相切.）
+
+**习题 4** @67
+
+求下列将三个给定点到三个给定点的分式线性变换，并简述单位圆 $\mathbb{D}$、实轴、虚轴在这些映射下的像.
+
+(a) $(1+\mathrm{i},2,0)\mapsto(0,2,\infty)$，
+
+(b) $(1,0,-1)\mapsto(\mathrm{i},1+\mathrm{i},1)$，
+
+(c) $(-1,1,\mathrm{i})\mapsto(-\mathrm{i},2\mathrm{i},0)$.
+
+**习题 5** @67
+
+证明：将上半平面 $\mathbb{H}=\{\operatorname{Im}z>0\}$ 映成上半平面 $\mathbb{H}$ 的分式线性变换为
+
+$$f(z)=\frac{az+b}{cz+d},\qquad\text{其中 } a,b,c,d\in\mathbb{R},\quad ad-bc=1.$$
+
+**习题 6** @67
+
+求单位圆盘到单位圆盘的分式线性变换，满足将实轴上区间 $[0,1/2]$ 映成实轴上关于原点对称的区间，并求该区间的长度.
+
+**习题 7** @67
+
+(分式线性变换的分类) 设 $f$ 和 $g$ 是两个全纯映射，如果存在共形映射 $h$ 使得 $g\circ h=h\circ f$，称 $f$ 和 $g$ 共形共轭. 证明：一个非恒等分式线性变换 $f$ 共形共轭于下列情形之一：(1) $g(z)=\lambda z$（$0<|\lambda|<1$）；(2) $g(z)=z+1$；(3) $g(z)=\mathrm{e}^{\mathrm{i}\theta}z$（$\theta\in\mathbb{R}$）.
+
+**习题 8** @67
+
+证明：(1) 复球面关于原点的刚体旋转在球极射影下对应于扩充复平面上的分式线性变换为 $f(z)=\dfrac{az+b}{cz+d}$ 使得系数矩阵 $A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ 是一个酉矩阵（即 $A^*A=I$，其中 $A^*$ 表示矩阵 $A$ 的共轭转置矩阵）.
+
+(2)$^*$ $\mathbb{C}_\infty$ 上分式线性变换等价于广义球极射影中球面在 $\mathbb{R}^3$ 中的刚体运动.
+
 ### 2.5 初等共形映射（p68–72）
 
 **注 (已讨论的映射性质)** @68
@@ -1146,6 +1708,48 @@ f) 由于单位圆周上的点 $-\mathrm{i}$ 的像为 $\infty$，故其像为�
 
 注意到 $\mathrm{e}^{\mathrm{i}z}/\mathrm{i}=\mathrm{e}^{\mathrm{i}(z-\pi/2)}$，立即可以得到 $\sin z$ 的映射性质。
 
+#### 习题（p72）
+
+**习题 1** @72
+
+求从水平带域 $\{z:|\operatorname{Im}z|<A\}$ 到右半平面 $\{w:\operatorname{Re}w>0\}$，且将 $0$ 映成 $1$ 的一个共形映射.
+
+**习题 2** @72
+
+求从角域 $\{z:|\arg z|<B\}$（$B<\pi$）到右半平面 $\{w:\operatorname{Re}w>0\}$，且将 $1$ 映成 $1$ 的一个共形映射.
+
+**习题 3** @72
+
+求将在第一象限部分的 $1/4$ 单位圆映成单位圆的所有共形映射.
+
+**习题 4** @72
+
+求将 $\{z:|\operatorname{Im}z|<\pi\}\setminus(-\infty,0]$ 映成单位圆的一个共形映射.
+
+**习题 5** @72
+
+求将半带域 $\{z:\operatorname{Im}z>0,\ |\operatorname{Re}z|<\pi/2\}$ 映成单位圆的共形映射.
+
+**习题 6** @72
+
+求将 $\{|z-3\mathrm{i}|>2,\ |z-4|>2\}$ 映成同心圆环 $\{r<|z|<1\}$ 的分式线性变换，并求 $r$ 的值.
+
+**习题 7** @72
+
+试求将 $\{z:0<\operatorname{Re}z<\pi\}\setminus[0,h]$（$0<h<\pi$）映成单位圆 $\mathbb{D}$ 的共形映射.
+
+**习题 8** @72
+
+是否能将 $\mathbb{C}\setminus([-1,1]\cup[-\mathrm{i},\mathrm{i}])$ 共形映射成 $\mathbb{C}\setminus\mathbb{D}$？
+
+**习题 9** @72
+
+证明 $\cos z$ 和 $\sin z$ 都是复平面 $\mathbb{C}$ 上无界函数.
+
+**习题 10** @72
+
+验证 $\sin z$ 的所有零点为 $k\pi$，$k\in\mathbb{Z}$.
+
 ## 第3章 全纯函数积分理论
 
 ### 3.1 曲线积分和 Green 公式（p73–75）
@@ -1213,6 +1817,24 @@ f) 由于单位圆周上的点 $-\mathrm{i}$ 的像为 $\infty$，故其像为�
 **定理 3.5** @75
 
 设 $\Omega$ 是单连通区域，$\omega=P\mathrm{d}x+Q\mathrm{d}y$ 是 $\Omega$ 上 $C^1$ 微分形式，则 $\omega$ 为正合形式的充要条件是 $\omega$ 为闭形式。
+
+#### 习题（p76）
+
+**习题 1** @76
+
+验证：若微分形式 $\omega=P\mathrm{d}x+Q\mathrm{d}y$ 在区域 $\Omega$ 的曲线积分只和曲线的起点和终点有关，和积分路径无关，则由 (3.7) 定义的函数 $h(x,y)$ 是 $C^1$ 函数，且满足 $\mathrm{d}h=P\mathrm{d}x+Q\mathrm{d}y$.
+
+**习题 2** @76
+
+证明：微分形式
+
+$$ \omega=\frac{-y\,\mathrm{d}x+x\,\mathrm{d}y}{x^2+y^2} $$
+
+是 $\mathbb{R}^2\setminus\{(0,0)\}$ 上闭形式，但不是正合形式.
+
+**习题 3** @76
+
+证明：区域 $\Omega$ 上微分形式 $\omega=P\mathrm{d}x+Q\mathrm{d}y$ 是正合形式的充要条件是对 $\Omega$ 上的任意分段光滑闭曲线 $\gamma$，积分 $\int_\gamma\omega=0$.
 
 ### 3.2 复积分（p76–82）
 
@@ -1304,6 +1926,62 @@ f) 由于单位圆周上的点 $-\mathrm{i}$ 的像为 $\infty$，故其像为�
 
 设 $f$ 是单连通区域 $\Omega$ 上的 $C^1$ 全纯函数，则对 $\Omega$ 中任一分段光滑闭曲线 $\gamma$，积分$$\int_\gamma f(z)\,\mathrm{d}z=0.$$
 
+#### 习题（p82–83）
+
+**习题 1** @82
+
+验证 (3.10).
+
+**习题 2** @82
+
+设 $\gamma$ 是三角形 $\{z=x+\mathrm{i}y:0\le x\le1,\ 0\le y\le1-x\}$ 的边界曲线，逆时针方向. 计算下列积分：
+
+(a) $\displaystyle\int_\gamma\operatorname{Re}z\,\mathrm{d}z$，$\qquad$ (b) $\displaystyle\int_\gamma\operatorname{Im}z\,\mathrm{d}z$，$\qquad$ (c) $\displaystyle\int_\gamma z\,\mathrm{d}z$.
+
+**习题 3** @82
+
+设 $n\in\mathbb{Z}$，计算下列积分：
+
+(a) $\displaystyle\int_{|z|=1}z^n|\mathrm{d}z|$，$\qquad$ (b) $\displaystyle\int_{|z|=1}\bar z^n\,\mathrm{d}z$，$\qquad$ (c) $\displaystyle\int_{|z|=1}\mathrm{e}^z|\mathrm{d}z|$.
+
+**习题 4** @82
+
+（复积分换元公式）设 $\varphi$ 是区域 $\Omega$ 上 $C^1$ 全纯函数，$\gamma(t)$，$t\in[a,b]$ 是 $\Omega$ 内分段光滑曲线，$\Gamma(t)=\varphi(\gamma(t))$，$t\in[a,b]$. 证明：如果函数 $f$ 在 $\Gamma$ 上连续，则
+
+$$ \int_\Gamma f(w)\,\mathrm{d}w=\int_\gamma f(\varphi(z))\varphi'(z)\,\mathrm{d}z. $$
+
+**习题 5** @82
+
+证明：对 $R>\mathrm{e}^\pi$，
+
+$$ \left|\int_{|z|=R}\frac{\log z}{z^2}\,\mathrm{d}z\right|\le2\sqrt{2\pi}\,\frac{\log R}{R}, $$
+
+这里 $\log z=\ln|z|+\mathrm{i}\arg z$（$-\pi<\arg z\le\pi$）.
+
+**习题 6** @82
+
+设 $f$ 是单位圆周上连续函数，满足 $|f(\mathrm{e}^{\mathrm{i}\theta})|\le M$ 以及 $\left|\int_{|z|=1}f(z)\,\mathrm{d}z\right|=2\pi M$. 证明：$f(z)=c\bar z$，其中常数 $c$ 满足 $|c|=M$.
+
+**习题 7** @82
+
+设 $\gamma$ 是分段光滑曲线，$g=p+\mathrm{i}q$ 是定义在 $\gamma$ 上的连续函数（其中 $p,q$ 是实连续函数），定义
+
+$$ \int_\gamma g(z)\,\mathrm{d}\bar z=\int_\gamma p\,\mathrm{d}x+q\,\mathrm{d}y+\mathrm{i}\int_\gamma q\,\mathrm{d}x-p\,\mathrm{d}y. $$
+
+**习题 8** @83
+
+设 $\Omega$ 是由一条分段光滑 Jordan 曲线 $\gamma$ 所围的区域，证明：$\Omega$ 面积
+
+$$ \operatorname{Area}(\Omega)=\frac{1}{2\mathrm{i}}\int_\gamma\bar z\,\mathrm{d}z=\frac{1}{\mathrm{i}}\int_\gamma(\operatorname{Re}z)\,\mathrm{d}z. $$
+
+**习题 9** @83
+
+计算二重积分
+
+$$ \iint_{\mathbb{D}}z^m\bar z^n\,\mathrm{d}x\,\mathrm{d}y, $$
+
+其中 $m,n\in\mathbb{Z}$.
+
 ### 3.3 Cauchy 定理（p83–89）
 
 **定理 3.16 (Goursat 定理)** @83
@@ -1369,6 +2047,56 @@ f) 由于单位圆周上的点 $-\mathrm{i}$ 的像为 $\infty$，故其像为�
 取 $R>0$ 充分大，作矩形 $\Gamma_R=[-R,R]+[R,R+\mathrm{i}b]+[R+\mathrm{i}b,-R+\mathrm{i}b]+[-R+\mathrm{i}b,-R]$。由于 $f(z)=\mathrm{e}^{-z^2}$ 在 $\mathbb{C}$ 全纯，由 Cauchy 定理 3.23 得$$\int_{\Gamma_R}\mathrm{e}^{-z^2}\,\mathrm{d}z=\left(\int_{[-R,R]}+\int_{[R,R+\mathrm{i}b]}+\int_{[R+\mathrm{i}b,-R+\mathrm{i}b]}+\int_{[-R+\mathrm{i}b,-R]}\right)\mathrm{e}^{-z^2}\,\mathrm{d}z=0. \tag{3.19}$$
 
 当 $R\to+\infty$ 时，$$\left|\int_{[R,R+\mathrm{i}b]}\mathrm{e}^{-z^2}\,\mathrm{d}z\right|=\left|\int_0^b\mathrm{e}^{-R^2+t^2}\mathrm{e}^{-2\mathrm{i}Rt}\,\mathrm{d}t\right|\le\mathrm{e}^{-R^2}\int_0^b\mathrm{e}^{t^2}\,\mathrm{d}t\to 0.$$同理，$$\left|\int_{[-R+\mathrm{i}b,-R]}\mathrm{e}^{-z^2}\,\mathrm{d}z\right|\le\mathrm{e}^{-R^2}\int_0^b\mathrm{e}^{t^2}\,\mathrm{d}t\to 0.$$而$$\int_{[R+\mathrm{i}b,-R+\mathrm{i}b]}\mathrm{e}^{-z^2}\,\mathrm{d}z\to-\int_{-\infty+\mathrm{i}b}^{+\infty+\mathrm{i}b}\mathrm{e}^{-z^2}\,\mathrm{d}z,\qquad \int_{[-R,R]}\mathrm{e}^{-z^2}\,\mathrm{d}z\to\int_{-\infty}^{+\infty}\mathrm{e}^{-x^2}\,\mathrm{d}x,$$故在 (3.19) 中令 $R\to+\infty$ 得$$\int_{-\infty+\mathrm{i}b}^{+\infty+\mathrm{i}b}\mathrm{e}^{-z^2}\,\mathrm{d}z=\int_{-\infty}^{+\infty}\mathrm{e}^{-x^2}\,\mathrm{d}x=\sqrt{\pi}.$$由此可知，反常定积分$$\int_{-\infty}^{+\infty}\mathrm{e}^{-t^2}\cos 2bt\,\mathrm{d}t=\sqrt{\pi}\,\mathrm{e}^{-b^2}.$$
+
+#### 习题（p89）
+
+**习题 1** @89
+
+设 $\gamma$ 是 $\mathbb{C}$ 内连接 $\pi$ 到 $\pi\mathrm{i}$ 的分段光滑曲线，计算：
+
+(a) $\displaystyle\int_\gamma z^4\,\mathrm{d}z$，$\qquad$ (b) $\displaystyle\int_\gamma\mathrm{e}^z\,\mathrm{d}z$，$\qquad$ (c) $\displaystyle\int_\gamma\cos z\,\mathrm{d}z$.
+
+**习题 2** @89
+
+设区域 $\Omega=D(z_0,r)$. 证明：若函数 $f$ 在 $\bar\Omega$ 上连续，在 $\Omega$ 上全纯，则
+
+$$ \int_{\partial\Omega}f(z)\,\mathrm{d}z=0. $$
+
+将此结论推广到 $\Omega$ 为分段光滑 Jordan 曲线所围的凸区域或者星形区域（见习题 1.6,6）（推广部分有问题，不好做）.
+
+**习题 3** @89
+
+设 $f(z)=a_nz^n+\cdots+a_0$ 是 $n$ 次多项式. 证明
+
+$$ \int_{-1}^1|f(x)|^2\,\mathrm{d}x\le\frac{1}{2}\int_0^{2\pi}|f(\mathrm{e}^{\mathrm{i}\theta})|^2\,\mathrm{d}\theta=\pi\sum_{j=0}^{n}|a_j|^2. $$
+
+由此证明 Hilbert 不等式
+
+$$ \left|\sum_{j,k=0}^{n}\frac{a_j\bar a_k}{j+k+1}\right|\le\pi\sum_{j=0}^{n}|a_j|^2. $$
+
+**习题 4** @89
+
+通过函数 $\mathrm{e}^{-z^2/2}$ 在以 $\pm R,\ \pm R+\mathrm{i}t$ 为顶点的矩形上的积分，并令 $R\to+\infty$，证明：
+
+$$ \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\mathrm{e}^{-x^2/2}\mathrm{e}^{-\mathrm{i}tx}\,\mathrm{d}x=\mathrm{e}^{-t^2/2},\qquad t\in\mathbb{R}. $$
+
+**习题 5** @89
+
+设 $\gamma(t)=t+\mathrm{i}/(1+t^2)$，$t\in(-\infty,+\infty)$. $f$ 是 $\overline{\mathbb{H}}=\{z:\operatorname{Im}z\ge0\}$ 上有界全纯函数. 证明：如果 $\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x$ 存在，则 $\int_\gamma f(z)\,\mathrm{d}z$ 存在，且
+
+$$ \int_\gamma f(z)\,\mathrm{d}z=\int_{-\infty}^{+\infty}f(x)\,\mathrm{d}x. $$
+
+**习题 6** @89
+
+试利用 Cauchy 积分定理证明代数基本定理.（提示：非常值多项式 $P(z)$ 可表示为 $P(z)=P(0)+zQ(z)$，两边除以 $zP(z)$，考虑在 $|z|=R$ 上的积分，并令 $R\to+\infty$.）
+
+**习题 7** @89
+
+设 $\Omega$ 是分段光滑 Jordan 曲线所围的有界区域，$f$ 是 $\bar\Omega$ 上全纯函数，证明
+
+$$ \sup_{\zeta\in\partial\Omega}|\bar\zeta-f(\zeta)|\ge2\frac{A(\Omega)}{\ell(\partial\Omega)}, $$
+
+其中 $A(\Omega)$ 表示 $\Omega$ 的面积，$\ell(\partial\Omega)$ 表示 $\partial\Omega$ 的长度.
 
 ### 3.4 Cauchy 积分公式（p90–97）
 
@@ -1464,6 +2192,58 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 
 设 $\Omega$ 是区域，$\ell$ 是直线，$\ell\cap\Omega\neq\varnothing$。如果 $f$ 在 $\Omega$ 上连续，在 $\Omega\setminus\ell$ 上全纯，那么 $f$ 在整个 $\Omega$ 上全纯。
 
+#### 习题（p97）
+
+**习题 1** @97
+
+利用 Cauchy 积分公式计算下列积分：
+
+(1) $\displaystyle\int_{|z|=1}\frac{\sin z}{z^2}\,\mathrm{d}z$，$\qquad$ (2) $\displaystyle\int_{|z|=2}\frac{\mathrm{e}^z}{z^2+1}\,\mathrm{d}z$，
+
+(3) $\displaystyle\int_{|z-\mathrm{i}-1|=5/4}\frac{\log z}{(z-1)^2}\,\mathrm{d}z$，$\qquad$ (4) $\displaystyle\int_{|z|=1}\frac{1}{z^2(z^2-4)}\mathrm{e}^z\,\mathrm{d}z$.
+
+**习题 2** @97
+
+通过计算积分 $\displaystyle\int_{|z|=1}\left(z+\frac{1}{z}\right)^{2n}\frac{\mathrm{d}z}{z}$，证明：
+
+$$ \int_0^{2\pi}\cos^{2n}\theta\,\mathrm{d}\theta=2\pi\frac{(2n-1)!!}{(2n)!!},\qquad n=1,2,\dots. $$
+
+**习题 3** @97
+
+设 $\Omega$ 是由分段光滑 Jordan 曲线 $\Gamma$ 所围的区域，$\Omega^*=\mathbb{C}\setminus\bar\Omega$. 设 $f$ 在 $\bar\Omega^*$ 上连续可微，在 $\Omega^*$ 上全纯，且当 $z\to\infty$ 时，$f(z)\to A$. 证明
+
+$$ \frac{1}{2\pi\mathrm{i}}\int_\Gamma\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}z= \begin{cases} A, & z\in\Omega;\\ -f(z)+A, & z\in\Omega^*. \end{cases} $$
+
+**习题 4** @97
+
+（反函数定理）
+
+**习题 5** @97
+
+证明：(1) 实部大于 $0$ 的整函数是常值函数；
+
+(2) 不取非负实数的整函数是常值函数.
+
+**习题 6** @97
+
+设 $f$ 是整函数，存在常数 $C>0$ 使得当 $|z|$ 充分大时，$|f(z)|\le C|z|^k$. 证明：$f$ 是一个次数不超过 $k$ 的多项式.
+
+**习题 7** @97
+
+求所有满足 $|f'(z)|<|f(z)|$ 的整函数.
+
+**习题 8** @97
+
+设 $A$ 是一个 $n\times n$ 矩阵，$f(z)=\det|zI-A|$ 是矩阵 $A$ 的特征多项式，利用 Cauchy 积分公式证明 $f(A)=0$（Cayley-Hamilton 定理）.
+
+**习题 9** @97
+
+设 $\Omega$ 是区域，$f(t,z)$ 是 $[a,b]\times\Omega$ 上二元连续函数，且对给定的 $t\in[a,b]$，$f(t,z)$ 是关于 $z$ 的全纯函数. 证明：
+
+$$ F(z)=\int_a^b f(t,z)\,\mathrm{d}t,\qquad z\in\Omega $$
+
+是 $\Omega$ 上全纯函数.
+
 ### 3.5 Cauchy 定理的一般形式（p98–105）
 
 本节首先考虑辐角在曲线上的连续变化。
@@ -1547,6 +2327,52 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 **定理 3.45 (同调闭链的积分)** @105
 
 若区域 $\Omega$ 中闭链 $\Gamma_1,\Gamma_2$ 同调，则对 $\Omega$ 上任意全纯函数 $f$，$$\int_{\Gamma_1}f(z)\mathrm{d}z=\int_{\Gamma_2}f(z)\mathrm{d}z.$$
+
+#### 习题（p105–106）
+
+**习题 1** @105
+
+求下列闭曲线 $\gamma$ 关于 $z_0\notin\gamma$ 的绕数 $n(\gamma,z_0)$.
+
+(1) $\gamma(t)=\mathrm{e}^{\mathrm{i}t}\sin(2t)$，$0\le t\le2\pi$；$\qquad$ (2) $\gamma(t)=\mathrm{e}^{-2\mathrm{i}t}\cos t$，$0\le t\le2\pi$.
+
+**习题 2** @105
+
+设 $\Gamma$ 是一条闭链，$n\in\mathbb{Z}$. 证明：对任意 $z_0\notin\gamma$，
+
+$$ \frac{1}{2\pi\mathrm{i}}\int_\Gamma\frac{1}{(z-z_0)^n}\,\mathrm{d}z= \begin{cases} 0, & n\ne1,\\ n(\Gamma,z_0), & n=1. \end{cases} $$
+
+**习题 3** @105
+
+设 $\Omega$ 是由有限条分段光滑简单曲线所围的区域，证明：对任意 $c\in\Omega$，$n(\partial\Omega,c)=1$；对任意 $c\notin\bar\Omega$，$n(\partial\Omega,c)=0$.
+
+**习题 4** @106
+
+设 $\gamma:[a,b]\to\mathbb{C}$ 是一条分段光滑闭曲线，对 $t_0\in(a,b)$，取 $0<\delta<\min\{|t_0-a|,|b-t_0|\}$ 使得 $(t_0-\delta,t_0+\delta)\subset(a,b)$. 又设 $\gamma_0$ 是 $\gamma$ 在 $(t_0-\delta,t_0+\delta)$ 上的限制，且 $\gamma_0$ 是单射. 如果圆 $D(\gamma(t_0),r)$ 满足 $D(\gamma(t_0),r)\cap(\gamma\setminus\gamma_0)=\varnothing$ 且 $\gamma_0$ 将 $D(\gamma(t_0),r)$ 划分成二个连通分支 $D_1,D_2$. 证明，对 $c_1\in D_1$，$c_2\in D_2$，$|n(\gamma,c_1)-n(\gamma,c_2)|=1$.
+
+**习题 5** @106
+
+证明分段光滑简单闭曲线的 Jordan 曲线定理.
+
+**习题 6** @106
+
+证明：
+
+(1) 如果区域 $\Omega$ 中闭曲线 $\gamma_0,\gamma_1$ 在 $\Omega$ 中同伦，则 $\gamma_0,\gamma_1$ 在 $\Omega$ 中同调.
+
+(2) 如果区域 $\Omega$ 中闭曲线 $\gamma$ 在 $\Omega$ 中零伦，则 $\gamma$ 在 $\Omega$ 中零调.
+
+举例说明上述两者反过来不成立.
+
+**习题 7** @106
+
+设 $z_1,z_2,\dots,z_n$ 是单连通区域 $\Omega$ 中 $n$ 个互不相同的点，函数 $f$ 在 $\Omega\setminus\{z_1,z_2,\dots,z_n\}$ 上全纯. 证明：对 $\Omega\setminus\{z_1,z_2,\dots,z_n\}$ 中任一闭链 $\Gamma$ 均有 $\int_\Gamma f(z)\,\mathrm{d}z=0$ 的充要条件是当 $\varepsilon>0$ 充分小时，
+
+$$ \int_{|z-z_j|=\varepsilon}f(z)\,\mathrm{d}z=0,\qquad j=1,2,\dots,n. $$
+
+**习题 8** @106
+
+（积分周期）
 
 ### 3.6 复积分和多值函数（p106–114）
 
@@ -1646,6 +2472,60 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 
 对于像幂函数那样不能简单用积分表示的多值函数，可以定义支点如下：对围绕 $c$ 的充分小的简单闭曲线 $\gamma:[a,b]\to D^*(c,r)$，$\gamma(b)=\gamma(a)$。如果取定 $F(\gamma(a))$ 并在 $\gamma$ 上取确定的值使得 $F(\gamma(t))$ 在 $[a,b]$ 上连续，如果 $F(\gamma(b))\neq F(\gamma(a))$，则 $c$ 为 $F$ 的支点。例如，$\sqrt{z^2-1}$ 的支点是 $\pm1$，和 $\log(z^2-1)$ 不同，$\infty$ 不再是其支点，$\sqrt{z^2-1}$ 在 $\mathbb{C}\setminus[-1,1]$ 也可取到单值支。
 
+#### 习题（p113）
+
+**习题 1** @113
+
+证明 $f(z)=z^n$，$n\in\mathbb{Z}$，在 $\mathbb{C}\setminus\{0\}$ 内有原函数的充要条件是 $n\ne-1$.
+
+**习题 2** @113
+
+设 $a=0$，$b=1$，$c=\mathrm{i}$，$d=1+\mathrm{i}$，考虑多值函数
+
+$$ f(z)=\log\frac{(z-a)(a-b)}{(z-c)(z-d)},\qquad g(z)=\sqrt{\frac{(z-a)(z-b)}{(z-c)(z-d)}}. $$
+
+(1) 证明 $\mathbb{C}\setminus([a,c]\cup[b,d])$ 是 $f(z)$ 和 $g(z)$ 的单值域；
+
+(2) 证明 $\mathbb{C}\setminus([a,b]\cup[c,d])$ 不是 $f(z)$ 的单值域，但是 $g(z)$ 的单值域.
+
+**习题 3** @113
+
+设 $P(z)$ 是 $n\ge2$ 次多项式，证明：当 $R>0$ 充分大时，存在 $\{|z|>R\}$ 上全纯函数 $f(z)$ 满足 $f(z)^n=P(z)$，$|z|>R$.
+
+**习题 4** @113
+
+设 $f$ 是多值函数 $\sqrt{z^2-1}$ 在 $\mathbb{C}\setminus[-1,1]$ 上满足 $f(\sqrt{2})=1$（其中 $\sqrt{2}$ 是算术根）的单值支.
+
+(1) 求 $f(-\sqrt{2})$，$f(\mathrm{i})$.
+
+(2) 对 $x\in(-1,1)$，求 $\lim\limits_{y\to0+}f(x+\mathrm{i}y)$（称为 $f$ 在割缝 $[-1,1]$ 上沿）和 $\lim\limits_{y\to0-}f(x+\mathrm{i}y)$（称为 $f$ 在割缝 $[-1,1]$ 下沿）的值.
+
+**习题 5** @113
+
+证明：$\sqrt{z^2-1}$ 在 $\mathbb{C}\setminus[-1,1]$ 上的每个单值支是 $\mathbb{C}\setminus[-1,1]$ 到 $\mathbb{C}\setminus[-\mathrm{i},\mathrm{i}]$ 的共形映射.
+
+**习题 6** @113
+
+设 $f(z)$ 是多值函数 $\sqrt{z^2-1}$ 在 $\mathbb{C}\setminus[-1,1]$ 上满足 $f(\sqrt{2})=1$ 的单值支，求 $f'(z)$（确定相应的单值支）.
+
+**习题 7** @113
+
+证明 $\Omega=\mathbb{C}\setminus\left([0,1]\cup[0,\mathrm{e}^{\mathrm{i}2\pi/3}]\cup[0,\mathrm{e}^{-\mathrm{i}2\pi/3}]\right)$ 是多值函数 $\sqrt[3]{z^3-1}$ 的单值域. 若 $f$ 是 $\sqrt[3]{z^3-1}$ 在 $\Omega$ 上满足 $f(\sqrt[3]{2})=1$ 的单值支，求 $f(-1)$，以及 $f$ 在 $x\in(0,1)$ 的上、下沿的值.
+
+**习题 8** @113
+
+设 $f$ 是单位圆 $\mathbb{D}$ 上全纯函数，$f(z)\ne0$，$z\in\mathbb{C}$. 证明：存在 $\mathbb{D}$ 上全纯函数 $g$，使得
+
+$$ g(x)=|f(x)|,\qquad x\in(-1,1). $$
+
+**习题 9** @113
+
+写出 Joukowski 函数的反函数的表达式，试确定其支点、单值域、单值支，并描述每个单值支的映射性质.
+
+**习题 10** @113
+
+求 $\cos z$ 的反函数的表达式，试确定其支点、单值域、单值支，并描述其中一个单值支的映射性质.
+
 ## 第4章 全纯函数级数理论
 
 ### 4.1 级数和幂级数（p115–119）
@@ -1724,6 +2604,62 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 
 同理可得三角函数有如下幂级数定义：$$\cos z=\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n)!}z^{2n},\qquad\sin z=\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n+1)!}z^{2n+1}.\tag{4.7}$$
 
+#### 习题（p119–120）
+
+**习题 1** @119
+
+(1) 若级数 $\sum_{n=1}^{+\infty}c_n$ 收敛，$|\arg c_n|\le\alpha<\pi/2$，则 $\sum_{n=1}^{+\infty}c_n$ 绝对收敛.
+
+(2) 若级数 $\sum_{n=1}^{+\infty}c_n$ 和级数 $\sum_{n=1}^{+\infty}c_n^2$ 都收敛，且 $\operatorname{Re}c_n\ge0$，则 $\sum_{n=1}^{+\infty}|c_n|^2$ 收敛.
+
+**习题 2** @119
+
+求下列函数项级数的收敛范围：
+
+(1) $\sum_{n=1}^{+\infty}\frac{(-1)^n}{z+n}$，(2) $\sum_{n=1}^{+\infty}\frac{\cos nz}{n^2}$，(3) $\sum_{n=1}^{+\infty}\frac{z^n}{1+z^{2n}}$.
+
+**习题 3** @119
+
+(1) 证明幂级数 $\sum_{n=0}^{+\infty}\frac{z^n}{n^2}$ 在 $\overline{\mathbb{D}}$ 上一致收敛.
+
+(2) 证明幂级数 $\sum_{n=0}^{+\infty}\frac{z^n}{n}$ 在 $\mathbb{D}$ 内闭一致收敛，但不一致收敛.
+
+**习题 4** @120
+
+设幂级数 $f(z)=\sum_{k=0}^{+\infty}a_kz^k$ 的收敛半径为 $R$，证明：幂级数
+
+$$F(z)=\sum_{k=0}^{+\infty}\frac{a_k}{k+1}z^{k+1}$$
+
+的收敛半径也是 $R$. 若 $R>0$，则 $F$ 是 $f$ 在收敛圆 $D(0,R)$ 上的原函数.
+
+**习题 5** @120
+
+设幂级数 $\sum_{n=0}^{+\infty}a_nz^n$，$\sum_{n=0}^{+\infty}b_nz^n$ 的收敛半径分别为 $R_1,R_2$.
+
+(1) 证明：若 $R_1\ne R_2$，则幂级数 $\sum_{n=0}^{+\infty}(a_n+b_n)z^n$ 的收敛半径为 $R=\min\{R_1,R_2\}$；若 $R_1=R_2$，则 $\sum_{n=0}^{+\infty}(a_n+b_n)z^n$ 的收敛半径 $R\ge R_1$，并举例说明存在 $R>R_1$ 的情况.
+
+(2) 设 $c_n=\sum_{k=0}^{n}a_kb_{n-k}$，证明：$\sum_{n=0}^{+\infty}c_nz^n$ 的收敛半径 $R\ge\min\{R_1,R_2\}$，并举例说明存在 $R>\min\{R_1,R_2\}$ 的情况.
+
+**习题 6** @120
+
+设幂级数 $\sum_{n=0}^{+\infty}a_nz^n$ 的系数 $a_n$ 满足 $\sum_{n=0}^{+\infty}|a_n|<+\infty$，$\sum_{n=0}^{+\infty}n|a_n|=+\infty$. 证明其收敛半径 $R=1$.
+
+**习题 7** @120
+
+设幂级数 $\sum_{n=0}^{+\infty}a_nz^n$ 在其收敛圆 $D(0,R)$ 内的和函数为 $f$，证明：
+
+(1) 对任意 $r\in(0,R)$，$\frac{1}{2\pi}\int_0^{2\pi}|f(r\mathrm{e}^{\mathrm{i}\theta})|^2\,\mathrm{d}\theta=\sum_{n=0}^{+\infty}|a_n|^2r^{2n}$.
+
+(2) 若 $|f(z)|\le M$，$z\in D(0,R)$. 则 $\sum_{n=0}^{+\infty}|a_n|^2R^{2n}\le M^2$.
+
+**习题 8** @120
+
+设 $a_n$ 是实数，满足 $a_0\ge a_1\ge\cdots\ge a_n\ge\cdots$ 及 $\lim_{n\to\infty}a_n=0$. 证明：当 $z$ 满足 $|z|=1$ 且 $z\ne1$ 时，级数 $\sum_{n=0}^{+\infty}a_nz^n$ 收敛. (提示：考虑 $S_n(z)-zS_n(z)$.)
+
+**习题 9** @120
+
+证明：$f(z)=\sum_{n=1}^{+\infty}z^{n!}$ 定义了单位圆 $\mathbb{D}$ 上全纯函数，且对任意单位根 $\omega$，$\lim_{r\to1^-}|f(r\omega)|=\infty$. (称上述幂级数为不可延拓幂级数，单位圆周 $\partial\mathbb{D}$ 为其收敛圆的自然边界.)
+
 ### 4.2 全纯函数的幂级数展开（p120–124）
 
 上一节表明，幂级数的和函数是其收敛圆上的全纯函数。本节首先说明，圆上的全纯函数一定是某个幂级数的和函数。
@@ -1777,6 +2713,64 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 对数函数 $\log(1+z)$ 在 $\mathbb{C}\setminus(-\infty,-1]$ 的单值支 $\log(1+z)$（$\log 1=2k\pi\mathrm{i}$，$k\in\mathbb{Z}$）在 $0$ 点的幂级数展开式为$$\log(1+z)=2k\pi\mathrm{i}+z-\frac{z^2}{2}+\frac{z^3}{3}-\cdots+(-1)^{n-1}\frac{z^n}{n}+\cdots.$$而 $\log(1+z)$（$\log 1=2k\pi\mathrm{i}$）的支点 $z=-1$ 是一个奇点，其到原点的距离为 $1$，故其幂级数展开式的收敛半径为 $R=1$。也即上式对 $z\in\mathbb{D}$ 成立。
 
 考虑 $\mathbb{C}\setminus[0,+\infty)$ 上对数函数单值支 $\log z$（$\log(-1)=\pi\mathrm{i}$）在 $1+\mathrm{i}$ 点的幂级数展开$$\log z=\frac{1}{2}\log 2+\mathrm{i}\frac{\pi}{4}+\sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{(1+\mathrm{i})^nn}\bigl(z-(1+\mathrm{i})\bigr)^n\tag{4.12}$$的收敛半径为 $\sqrt{2}$，而不是 $1$。事实上，如果考虑 $\mathbb{C}\setminus(-\infty,0]$ 上对数函数单值支 $\log z$（$\log 1=0$），则这个单值支和前一个单值支在上半平面是相等的，故 $1+\mathrm{i}$ 点的幂级数展开式也是 (4.12)，而这个单值支到 $1+\mathrm{i}$ 的最近奇点是支点 $0$，故其收敛半径为 $\sqrt{2}$。其原因是，对单值支 $\log z$（$\log(-1)=\pi\mathrm{i}$）而言，割缝 $[0,+\infty)$ 是人为添加的，其真正的奇点是支点 $0$。
+
+#### 习题（p124）
+
+**习题 1** @124
+
+求下列函数在相应点处的幂级数展开式的收敛半径：
+
+(1) $\frac{1}{\cos z}$ 在 $z=0$ 处，
+
+(2) $\log(1-z)$ 的某个单值支在 $z=\mathrm{i}$ 处，
+
+(3) $\frac{z^2-1}{z^3-1}$ 在 $z=2$ 处.
+
+**习题 2** @124
+
+由如下幂级数展开式所定义的数 $B_n$ 称为 Bernoulli 数：
+
+$$\frac{z}{2}\cot\frac{z}{2}=1+\sum_{n=1}^{+\infty}(-1)^{n-1}\frac{B_n}{n!}z^n.$$
+
+(1) 证明：$B_{2k+1}=0$，$k=0,1,\ldots$；(2) 求右端幂级数的收敛半径；(3) 求 $B_2,B_4,B_6$.
+
+**习题 3** @124
+
+由如下幂级数展开式所定义的数 $E_n$ 称为 Euler 数：
+
+$$\frac{2}{\mathrm{e}^z+\mathrm{e}^{-z}}=\sum_{n=0}^{+\infty}\frac{E_n}{n!}z^n.$$
+
+(1) 证明：$E_{2k+1}=0$，$k=0,1,\ldots$；(2) 求右端幂级数的收敛半径；(3) 求 $E_2,E_4,E_6$.
+
+**习题 4** @124
+
+设 $a_0=a_1=1$，$a_n=a_{n-1}+a_{n-2}$（$n\ge2$），称数列 $(a_n)$ 为 Fibonacci 数列. 求幂级数 $\sum_{n=0}^{+\infty}a_nz^n$ 的收敛半径.
+
+**习题 5** @124
+
+设函数 $f$ 在 $0$ 点全纯，满足 $f(z)=z+f(z)^2$. 求 $f$ 在 $0$ 的幂级数展开式的收敛半径.
+
+**习题 6** @124
+
+设函数 $f$ 在单位圆 $\mathbb{D}$ 上全纯，$0<r<1$. 若 $f$ 的幂级数展开式为 $\sum_{n=0}^{+\infty}a_nz^n$，证明：
+
+$$a_n=\frac{1}{\pi\mathrm{i}}\int_{|z|=r}\frac{\operatorname{Re}f(z)}{z^{n+1}}\,\mathrm{d}z.$$
+
+**习题 7** @124
+
+设函数 $f$ 在圆 $D(0,R)$ 上全纯，其幂级数展开式为 $f(z)=z+\sum_{n=2}^{+\infty}a_nz^n$. 又设 $|f(z)|<M$，$z\in D(0,R)$. 证明：当 $0<|z|<R^2/(M+R)$ 时，$f(z)\ne0$.
+
+**习题 8** @124
+
+设 $f:\mathbb{D}\to\mathbb{D}$ 全纯，且可展开成幂级数 $f(z)=\sum_{n=0}^{+\infty}a_nz^n$. 若存在正整数 $n$，使得 $|a_n|=1$，证明 $f(z)=a_nz^n$.
+
+**习题 9** @124
+
+设 $f$ 是定义在 $D(0,r)$（$r>0$）上的全纯函数，有幂级数展开式 $f(z)=\sum_{n=0}^{+\infty}a_nz^n$. 如果满足
+
+$$\sum_{n=2}^{+\infty}n|a_n|r^{n-1}\le|a_1|,$$
+
+证明：$f$ 是 $D(0,r)$ 上的单叶函数.
 
 ### 4.3 全纯函数的零点（p125–129）
 
@@ -1834,6 +2828,66 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 
 设 $0$ 是 $g$ 的 $n$ 阶零点，则 $g$ 在 $0$ 点可以有幂级数展开式$$g(z)=a_nz^n+a_{n+1}z^{n+1}+\cdots,\qquad a_n\ne0,$$或由零点分解定理得 $g(z)=z^n\psi(z)$，$z\in D(0,1/R)$，其中 $\psi$ 在 $D(0,1/R)$ 上全纯，且 $\psi(0)=a_n\ne0$。因此 $f(z)=g(1/z)$ 在 $\infty$ 点有展开式$$f(z)=\frac{a_n}{z^n}+\frac{a_{n+1}}{z^{n+1}}+\cdots,\qquad z\in D^*(\infty,R), \tag{4.16}$$或有分解式$$f(z)=z^{-n}\varphi(z),\qquad z\in D^*(\infty,R), \tag{4.17}$$其中 $\varphi(z)=\psi(1/z)$ 是 $D(\infty,R)$ 上全纯函数，且 $\varphi(\infty)=\psi(0)=a_n\ne0$。此时称 $\infty$ 是 $f$ 的一个 $n$ 阶零点，是一个孤立零点。
 
+#### 习题（p129–130）
+
+**习题 1** @129
+
+求下列函数的零点，并确定其阶.
+
+(1) $\mathrm{e}^z-1$，(2) $z^2\sin z$，(3) $\frac{\cos z-1}{z}$，(4) $\frac{\log z}{z}$，其中 $\log z$ 取主值.
+
+**习题 2** @129
+
+设函数 $f,g$ 都在 $z_0$ 点全纯，且 $z_0$ 为 $f$ 和 $g$ 的 $n$ 阶零点，证明：
+
+$$\lim_{z\to z_0}\frac{f(z)}{g(z)}=\frac{f^{(n)}(z_0)}{g^{(n)}(z_0)}.$$
+
+**习题 3** @129
+
+设函数 $f,g$ 都在 $z_0$ 点全纯，且 $z_0$ 为 $f$ 的 $n$ 阶零点，为 $g$ 的 $m$ 阶零点. 问 (1) $z_0$ 是否是 $fg$ 孤立零点？若是，是几阶零点？(2) $z_0$ 是否是 $f+g$ 的孤立零点？若是，其阶满足什么条件？请证明之.
+
+**习题 4** @129
+
+设函数 $f$ 在 $D(z_0,r)\setminus\{z_0\}$ 全纯，满足 $\lim_{z\to z_0}(z-z_0)f(z)=0$. 证明：$\lim_{z\to z_0}f(z)=A$ 存在.
+
+**习题 5** @129
+
+设函数 $f$ 在 $\mathbb{C}^*=\mathbb{C}\setminus\{0\}$ 上全纯，且 $\operatorname{Re}f(z)\ge0$，$z\in\mathbb{C}^*$. 证明：$f$ 是常值函数.
+
+**习题 6** @130
+
+是否存在满足如下条件且在 $0$ 点全纯的函数 $f$？
+
+(1) $f(1/n)=1/n^2$，$n$ 为充分大的自然数；
+
+(2) $f(1/n)=1/n$，$f(-1/n)=1/n$，$n$ 为充分大的自然数；
+
+(3) $f(1/n)=1/2^n$，$n$ 为充分大的自然数.
+
+**习题 7** @130
+
+设 $f$ 在 $0$ 的某个邻域全纯，满足 $f''(1/2^n)=f(1/2^n)$（$n$ 为充分大的自然数），证明：$f(z)=a\mathrm{e}^z+b\mathrm{e}^{-z}$，其中 $a,b\in\mathbb{C}$ 为常数.
+
+**习题 8** @130
+
+设 $f$ 在区域 $\Omega$ 上全纯，如果对任意 $z_0\in\Omega$，存在自然数 $n$ 使得 $f^{(n)}(z_0)=0$，证明：$f$ 是一个多项式.
+
+**习题 9** @130
+
+如果全纯函数 $f$ 在某个区域上满足 $f(f(z))=f(z)$，证明：$f$ 是恒等映射或 $f$ 是常值函数.
+
+**习题 10** @130
+
+设函数 $f$ 在 $\mathbb{D}\setminus\{0\}$ 上全纯，满足
+
+$$|f(z)|\le\ln\frac{1}{|z|},\qquad z\in\mathbb{D}\setminus\{0\}.$$
+
+证明 $f(z)\equiv0$.
+
+**习题 11** @130
+
+设 $f$ 在 $D(z_0,r)$ 上全纯，$z_0$ 是 $f$ 的 $n$ 阶零点，且是唯一零点. 证明：存在 $D(z_0,r)$ 上全纯函数 $g$ 使得 $z_0$ 是 $g$ 的唯一单零点，且满足 $g^n(z)=f(z)$，$z\in D(z_0,r)$.
+
 ### 4.4 Laurent 级数（p130–134）
 
 **定义 (Laurent 级数)** @130
@@ -1871,6 +2925,60 @@ Morera 定理中的任意闭三角形 $\Delta$ 可以修改为任意边平行于
 **注 (收敛圆环边界上的奇点)** @134
 
 和幂级数类似，Laurent 级数的和函数在其收敛圆环的两条边界上必有奇点。例如，函数 $f(z)=(z^2-\pi^2)/\sin z$ 在以 $0$ 为心，且在单位圆周 $\{|z|=1\}$ 上收敛的 Laurent 级数的收敛圆环为 $\{0<|z|<2\pi\}$。
+
+#### 习题（p134–135）
+
+**习题 1** @134
+
+求下列函数以 $0$ 为心的所有可能的圆环上的 Laurent 展开式（如果是圆，求幂级数展开式）：
+
+(1) $\frac{z-1}{z+1}$，(2) $\frac{1}{z^2(z^2-4)}$，(3) $\frac{\cos z-1}{z^2}$.
+
+**习题 2** @134
+
+求函数 $f(z)=\frac{z^2-2z+5}{(z-2)(z^2+1)}$ 在圆环 (1) $\{1<|z|<2\}$，(2) $\{2<|z|<+\infty\}$ 上的 Laurent 展开式.
+
+**习题 3** @134
+
+设函数 $f$ 在圆环 $A(z_0,R_1,R_2)$ 上全纯，有分解
+
+$$f(z)=\tilde{f}_1(z)+\tilde{f}_2(z),\qquad z\in A(z_0,R_1,R_2),$$
+
+使得 $\tilde{f}_1$ 在 $\{|z-z_0|<R_2\}$ 上全纯，$\tilde{f}_2$ 在 $\{|z-z_0|>R_1\}$ 上全纯. 证明上述分解有如下意义下的唯一性：如果要求当 $z\to\infty$ 时，$\tilde{f}_2(z)\to0$，则 $\tilde{f}_1=f_1$，$\tilde{f}_2=f_2$，其中 $f_1,f_2$ 由 (4.22) 给出.
+
+**习题 4** @134
+
+设函数 $f$ 在圆环 $A(z_0;r,\rho)$ 上全纯，在 $\overline{A(z_0;r,\rho)}$ 上连续，其中 $0<r<\rho<+\infty$. 若 $f(z_0+\rho\mathrm{e}^{\mathrm{i}\theta})=0$，$\theta\in[0,2\pi]$，证明：$f(z)\equiv0$，$z\in A(z_0;r,\rho)$.
+
+**习题 5** @134
+
+设 $f$ 在穿孔复平面 $\mathbb{C}\setminus\{0\}$ 上全纯. 证明：存在常数 $c$ 使得函数 $f(z)-c/z$ 在 $\mathbb{C}\setminus\{0\}$ 上有原函数，并确定 $c$ 的一个表达式（用 $f(z)$ 表示）.
+
+**习题 6** @134
+
+令 $f(\zeta)=\mathrm{e}^{\frac{z}{2}(\zeta-\frac{1}{\zeta})}$ 是变量 $\zeta\in\mathbb{C}\setminus\{0\}$ 的全纯函数，$z\in\mathbb{C}$ 为参数. 设 $f(\zeta)$ 在 $\mathbb{C}\setminus\{0\}$ 上的 Laurent 展开式为
+
+$$\sum_{n=-\infty}^{+\infty}J_n(z)\zeta^n,$$
+
+当 $n\ge0$ 时，称 $J_n(z)$ 为 Bessel 函数. 证明：
+
+$$J_n(z)=\frac{1}{2\pi}\int_0^{2\pi}\mathrm{e}^{\mathrm{i}(z\sin\theta-n\theta)}\,\mathrm{d}\theta=\sum_{k=0}^{+\infty}\frac{(-1)^k}{k!(n+1)!}\left(\frac{z}{2}\right)^{n+2k},\qquad n\ge0.$$
+
+**习题 7** @134
+
+设 $f(z)=\sum_{n=-\infty}^{+\infty}a_nz^n$ 是闭圆环 $\overline{A(0,R_1,R_2)}$ 的某个邻域上单叶函数，其中 $0<R_1<R_2<+\infty$.
+
+(1) 证明：对任意 $R_1\le r\le R_2$，$|z|=r$ 在 $f$ 下的像曲线所围面积
+
+$$S_r=\pi\sum_{n=-\infty}^{+\infty}n|a_n|^2\rho^{2n}.$$
+
+(2) 若 $f$ 将圆环 $A(0;R_1,R_2)$ 映成圆环 $A(0;T_1,T_2)$，证明：$R_2/R_1=T_2/T_1$.
+
+**习题 8** @135
+
+设 $f(z)=z+\sum_{n=0}^{+\infty}b_nz^{-n}$ 是 $\mathbb{C}\setminus\overline{\mathbb{D}}$ 上单叶函数，证明：
+
+$$\sum_{n=1}^{+\infty}n|b_n|^2\le1.$$
 
 ### 4.5 全纯函数的孤立奇点（p135–140）
 
@@ -1980,6 +3088,68 @@ $\infty$ 是 $\mathrm{e}^z$ 的孤立奇点。取 $z=x\in\mathbb{R}$，当 $x\to
 
 一般地，对整函数 $f$，$\infty$ 是其孤立奇点。如果 $\infty$ 不是 $f$ 的本性奇点，则 $f$ 必定是多项式。非多项式的整函数称为**超越整函数**。如 $\mathrm{e}^z$，$\cos z$ 等都是超越整函数。
 
+#### 习题（p140–141）
+
+**习题 1** @140
+
+下列函数在 $\mathbb{C}$ 内是否有孤立奇点？若有给出其类型. 如果是极点，求出其阶及其 Laurent 展开式的主要部分.
+
+(1) $z/(z^2-1)^2$，(2) $\tan z$，(3) $\log(1/z)$，这里 $\log$ 取定某个单值支，
+
+(4) $(\mathrm{e}^z-1)/z$，(5) $z^2\sin(1/z)$，(6) $\frac{\log z}{(z-1)^2}$，这里 $\log$ 为对数的主值.
+
+**习题 2** @140
+
+设 $f(z)=\tan z$，设 $f(z)=f_1(z)+f_2(z)$ 是 $f(z)$ 在圆环 $\{3<|z|<4\}$ 上的 Laurent 分解，使得 $f_1(z)$ 在 $D(0,4)$ 上全纯，$f_2(z)$ 在 $\{3<|z|<+\infty\}$ 上全纯. 求 $f_2(z)$ 及其 Laurent 展开式的具体表达式.
+
+**习题 3** @140
+
+设 $z_0$ 是 $f(z)$ 的孤立奇点，但不是可去奇点，证明：$z_0$ 是 $\mathrm{e}^{f(z)}$ 的本性奇点.
+
+**习题 4** @140
+
+设 $f$ 在穿孔圆 $D^*(z_0,r)$ 上全纯，且存在 $D^*(z_0,r)$ 中点列 $(z_n)$ 使得 $\lim_{n\to+\infty}z_n\to z_0$ 且满足 $f(z_n)=0$，$n=1,2,\ldots$. 证明：若 $z_0$ 不是 $f$ 的本性奇点，那么 $f(z)\equiv0$. 举例说明如果 $z_0$ 是 $f$ 的本性奇点，则上述结论不真.
+
+**习题 5** @140
+
+设幂级数 $\sum_{n=0}^{+\infty}a_nz^n$ 的收敛半径为 $1$，其和函数为 $f$.
+
+(1) 如果存在 $\theta_0\in[0,2\pi]$ 使得该幂级数在 $z_0=\mathrm{e}^{\mathrm{i}\theta_0}$ 处收敛，证明：对任意 $\theta\in[0,2\pi]$，$\lim_{r\to1^-}(1-r)f(r\mathrm{e}^{\mathrm{i}\theta})=0$，这里 $r\in(0,1)$.
+
+(2) 如果和函数 $f$ 可以延拓为包含 $\overline{\mathbb{D}}$ 的某个区域上的半纯函数，且在单位圆周 $\mathbb{T}$ 上有一极点，证明：上述幂级数在 $\mathbb{T}$ 上每一点都发散.
+
+**习题 6** @141
+
+设函数 $f$ 在 $D(0,R)$ 上全纯，在 $D(0,R+\varepsilon)$ 上半纯，这里 $R,\varepsilon>0$. 如果 $f$ 在圆周 $C(0,R)$ 上有唯一极点 $z_0$，且在 $D(0,R)$ 上有幂级数展开式
+
+$$f(z)=\sum_{k=0}^{+\infty}a_kz^k,\qquad z\in D(0,R),$$
+
+证明：当 $k\to\infty$ 时，$a_k/a_{k+1}\to z_0$. (提示：首先考虑 $f(z)=1/(z-z_0)^n$.)
+
+**习题 7** @141
+
+设 $\mathbb{C}\setminus\{z_0\}$ 中点列 $(z_n)$ 收敛于 $z_0\in\mathbb{C}$，函数 $f$ 在 $z_0$ 的某个邻域内除了可能在点 $z_n$（$n=0,1,2,\ldots$）不全纯外全纯，证明：或者 $f$ 在 $z_0$ 的某个邻域内半纯，或者对任意 $c\in\mathbb{C}_\infty$，存在收敛于 $z_0$ 的点列 $(w_k)$，使得 $f(w_k)\to c$（$k\to\infty$）.
+
+**习题 8** @141
+
+设 $f=p/q$ 是有理函数，其中 $p,q$ 是没有非常数公因式的多项式，问 $\infty$ 是否是 $f$ 的孤立奇点，若是，是何种类型的孤立奇点？
+
+**习题 9** @141
+
+判断 $\infty$ 是否是下列函数的孤立奇点，若是，是何种类型的孤立奇点？若是极点，求出其 Laurent 展开式的主要部分.
+
+(1) $(\mathrm{e}^z-1)/z$，(2) $z/\mathrm{e}^z$，(3) $z/(\mathrm{e}^z-1)$，(4) $z/\mathrm{e}^{1/z}$.
+
+**习题 10** @141
+
+如果 $f$ 是整函数，证明 $\infty$ 是 $f$ 的本性奇点的充要条件为 $f$ 是超越整函数.
+
+**习题 11** @141
+
+设 $z_1,z_2,\ldots,z_n\in\mathbb{C}$ 是 $n$ 个互不相同的点（$n\ge1$），$f$ 是 $\mathbb{C}\setminus\{z_1,z_2,\ldots,z_n\}$ 上的全纯函数. 证明：存在 $n+1$ 个整函数 $f_0,f_1,\ldots,f_n$ 满足 $f_1(0)=\cdots=f_n(0)=0$，且
+
+$$f(z)=f_0(z)+\sum_{j=1}^{n}f_j\left(\frac{1}{z-z_j}\right).$$
+
 ### 4.6 Mittag-Leffler 定理（p141–147）
 
 **定义 (半纯函数)** @141
@@ -2013,6 +3183,64 @@ $\infty$ 是 $\mathrm{e}^z$ 的孤立奇点。取 $z=x\in\mathbb{R}$，当 $x\to
 **定理 4.21 (一般区域的情形)** @145
 
 设 $(z_n)$ 是区域 $\Omega$ 中互不相同的点构成的点列，且在 $\Omega$ 内没有极限点。又设 $P_n$ 是非常值多项式满足 $P_n(0)=0$，$n=1,2,\dots$。则存在 $\Omega$ 上半纯函数 $h$，使得 $h$ 恰好以 $z_n$ 为极点，$n=1,2,\dots$，且在 $z_n$ 处其 Laurent 展开式的主要部分是 $P_n\Bigl(\dfrac{1}{z-z_n}\Bigr)$。
+
+#### 习题（p147–148）
+
+**习题 1** @147
+
+证明 Euler 恒等式：
+
+$$\sum_{n=1}^{+\infty}\frac{1}{n^2}=\frac{\pi^2}{6}.$$
+
+**习题 2** @147
+
+证明下列半纯函数的部分分式分解式：
+
+(1) $\frac{\pi}{\sin\pi z}=\frac{1}{z}+\sum_{n=1}^{+\infty}(-1)^n\frac{2z}{z^2-n^2}$，(2) $\frac{z}{\mathrm{e}^z-1}=1-\frac{z}{2}+\sum_{n=1}^{+\infty}\frac{2z^2}{z^2+4\pi^2n^2}$.
+
+**习题 3** @147
+
+设 $f$ 是 $\mathbb{C}$ 上半纯函数，其所有的极点为 $z_1,z_2,\ldots,z_n,\ldots$，满足 $0\le|z_1|\le|z_2|\le\cdots\le|z_n|\le\cdots$，且每个极点都是单极点. 又存在正数序列 $\{r_m\}$ 使得 $z_m\to+\infty$（$m\to\infty$），且在 $\{|z|=r_m\}$ 上 $|f(z)|$ 有上界 $M$（与 $m$ 无关）. 证明：$f(z)$ 有部分分式展开式
+
+$$f(z)=f(0)+\sum_{n=1}^{+\infty}a_n\left(\frac{1}{z-z_n}+\frac{1}{z_n}\right),$$
+
+其中 $a_n$ 为 $f$ 在 $z_n$ 处的留数.
+
+**习题 4** @147
+
+设 $(z_n)$ 为 $\mathbb{C}$ 中互不相同的非零点组成的序列，满足 $\sum_{n=1}^{+\infty}|z_n|^{d+1}<+\infty$，这里 $d>1$ 是整数. 证明
+
+$$f(z)=\sum_{n=1}^{+\infty}\left(\frac{1}{(z_n-z)^d}-\frac{1}{z_n^d}\right)$$
+
+定义了 $\mathbb{C}$ 上的半纯函数，以 $z_n$ 为极点，且为 $d$ 阶极点，$n=1,2,\ldots$.
+
+**习题 5** @147
+
+(Weierstrass $\wp$ 函数) 设 $m,n\in\mathbb{Z}$，称形如 $m+\mathrm{i}n$ 的复数为 Gauss 整数，Gauss 整数全体 $\Lambda=\{\omega=m+\mathrm{i}n:m,n\in\mathbb{Z}\}$ 形成 $\mathbb{C}$ 中格点集. 证明
+
+$$\wp(z)=\frac{1}{z^2}+\sum_{\omega\in\Lambda\setminus\{0\}}\left(\frac{1}{(z-\omega)^2}-\frac{1}{\omega^2}\right)$$
+
+定义了 $\mathbb{C}$ 上的半纯函数，以 Gauss 整数为极点，且每个极点都是 $2$ 阶极点. 且是一个双周期函数：即 $\wp(z+1)=\wp(z)$，$\wp(z+\mathrm{i})=\wp(z)$（等价于对任意 $\omega\in\Lambda$，$\wp(z+\omega)=\wp(z)$）.
+
+**习题 6** @147
+
+构造单位圆 $\mathbb{D}$ 上半纯函数 $f$，使得其极点为 $(1-2^{-n})\mathrm{e}^{2k\pi\mathrm{i}/n}$，$1\le k\le n$，$n\ge1$，且极点都是单极点，极点处的留数等于 $1$.
+
+**习题 7** @147
+
+设 $(z_n)$ 是区域 $\Omega$ 中互不相同的点构成的点列，且在 $\Omega$ 内没有极限点. 又设 $\psi_n$ 在 $\Omega$ 内除 $z_n$ 点外全纯，且在 $z_n$ 处的 Laurent 展开式为
+
+$$\psi_n(z)=\sum_{k=1}^{+\infty}\frac{a_{n,k}}{(z-z_n)^k},\qquad n=1,2,\ldots$$
+
+证明：存在 $\Omega\setminus\{z_1,z_2,\ldots\}$ 上的全纯函数 $f$，使得 $f$ 在 $z_n$ 处的 Laurent 展开式的主要部分恰为 $\psi_n(z)$.
+
+**习题 8** @148
+
+设 $z_1,z_2$ 是区域 $\Omega$ 中两个不同点，函数 $\varphi_j$ 在 $\Omega$ 上除了 $z_j$ 点外全纯，在 $z_j$ 处有 Laurent 展开式
+
+$$\varphi_j(z)=\sum_{n=-\infty}^{+\infty}a_{j,n}(z-z_j)^n,\qquad j=1,2.$$
+
+证明：除非 $\varphi_1,\varphi_2$ 满足特定条件，一般情形下不存在 $\Omega$ 上除了 $z_1,z_2$ 外全纯，且在 $z_1,z_2$ 处的 Laurent 展开式分别是 $\varphi_1,\varphi_2$.
 
 ### 4.7 Weierstrass 因子分解定理（p148–156）
 
@@ -2098,6 +3326,12 @@ $\infty$ 是 $\mathrm{e}^z$ 的孤立奇点。取 $z=x\in\mathbb{R}$，当 $x\to
 
 设 $(z_n)$ 是区域 $\Omega$ 中点列（同一个复数可重复出现），在 $\Omega$ 内没有极限点。则存在 $\Omega$ 上全纯函数 $f$，使得 $f$ 恰好以 $(z_n)$ 中点为零点，且若某个点在序列 $(z_n)$ 中出现 $m$ 次，则该点是 $f$ 的 $m$ 阶零点。
 
+#### 习题（p155–156）
+
+**习题 1** @155
+
+证明：区域上任何半纯函数可以表示成两个全纯函数的商.
+
 ## 第5章 留数定理和辐角原理
 
 ### 5.1 留数和留数定理（p157–161）
@@ -2173,6 +3407,80 @@ $$\operatorname{Res}\left(\tan z,\frac{\pi}{2}\right)=\operatorname{Res}\left(\f
 **注 (两类留数的区别)** @160
 
 注意：函数 $f$ 在孤立奇点 $z_0\in\mathbb{C}$ 处的留数是 $f$ 在 $z_0$ 点的 Laurent 展开式的主要部分的第一项系数 $a_{-1}$，而 $f$ 在孤立奇点 $\infty$ 处的留数不是其在 $\infty$ 点的 Laurent 展开的主要部分的第一项系数 $a_1$，仍然是 $1/z$ 的系数，但是取负号，即 $-a_{-1}$。
+
+#### 习题（p160–161）
+
+**习题 1** @160
+
+计算下列函数在孤立奇点处的留数
+
+(1) $\frac{1}{z^2+4}$，(2) $\frac{\sin z}{z^2}$，(3) $\frac{z}{\log z}$（$\log z$ 取主值），(4) $\frac{\cos z}{z^2}$，
+
+(5) $\tan z$，(6) $\mathrm{e}^{1/z}$，(7) $\frac{\sqrt{z}}{1-\sqrt{z}}$（$\sqrt{z}$ 取主值），(8) $\sin^2\frac{1}{z}$.
+
+**习题 2** @160
+
+证明 (5.4).
+
+**习题 3** @161
+
+设 $P(z)$ 和 $Q(z)$ 是没有公共零点的多项式，且 $Q(z)$ 的零点 $z_1,z_2,\ldots,z_m$ 都是单零点，如果 $\deg P(z)<\deg Q(z)$（$\deg$ 表示多项式的次数），证明：有理函数 $P(z)/Q(z)$ 有部分分式分解
+
+$$\frac{P(z)}{Q(z)}=\sum_{j=1}^{m}\frac{P(z_j)}{Q'(z_j)}\frac{1}{z-z_j}.$$
+
+**习题 4** @161
+
+利用留数定理计算积分:
+
+(1) $\int_{|z|=2}\frac{z}{\cos z}\mathrm{d}z$，(2) $\int_{|z|=2}\frac{\mathrm{d}z}{(z-3)(z^5-1)}$，(3) $\int_{|z|=n\pi}\tan z\,\mathrm{d}z$（$n\in\mathbb{Z}$，$n>0$）.
+
+**习题 5** @161
+
+证明如下推广形式的留数定理：设 $f$ 在区域 $\Omega$ 上除有限个孤立奇点 $z_1,z_2,\ldots,z_k$ 外全纯，则对 $\Omega\setminus\{z_1,z_2,\ldots,z_k\}$ 中任一闭链 $\Gamma$，若 $\Gamma$ 在 $\Omega$ 中零调，则
+
+$$\frac{1}{2\pi\mathrm{i}}\int_{\Gamma}f(z)\mathrm{d}z=\sum_{j=1}^{k}n(\Gamma,z_j)\operatorname{Res}(f,z_j).$$
+
+**习题 6** @161
+
+计算下列函数在 $\infty$ 处的留数（取合适的单值支）：
+
+(1) $z^n\log\frac{z-1}{z+1}$，$z\in\mathbb{C}\setminus[-1,1]$，$n\in\mathbb{Z}$，(2) $\frac{z}{\sqrt{z^2-1}}$，$z\in\mathbb{C}\setminus[-1,1]$.
+
+**习题 7** @161
+
+设 $f$ 在扩充复平面 $\mathbb{C}_\infty$ 上除有限个孤立奇点外全纯，证明：$f$ 的所有留数之和等于 $0$.
+
+**习题 8** @161
+
+计算下列三角函数有理式的积分:
+
+(1) $\int_0^{2\pi}\frac{\sin^2\theta}{a+\cos\theta}\mathrm{d}\theta$，$(a>1)$.
+
+(2) $\int_0^{2\pi}\frac{\mathrm{d}\theta}{(a+b\cos\theta)^2}$，$(a>b>0)$.
+
+(3) $\int_0^{2\pi}\frac{1-r^2}{1-2r\cos\theta+r^2}\mathrm{d}\theta$，$(0<r<1)$.
+
+**习题 9** @161
+
+证明:
+
+$$\frac{1}{2\pi}\int_0^{2\pi}\cos^{2n}\theta\,\mathrm{d}\theta=\frac{(2n)!}{2^{2n}(n!)^2},\qquad n>0.$$
+
+**习题 10** @161
+
+利用 $\infty$ 处留数计算积分:
+
+(1) $\frac{1}{2\pi\mathrm{i}}\int_{|z|=2}\log\frac{z-1}{z+1}\mathrm{d}z$，被积函数在 $\mathbb{C}\setminus[-1,1]$ 全纯，取适当的单值支.
+
+(2) $\frac{1}{2\pi\mathrm{i}}\int_{|z|=2}\frac{1}{(z^2+1)\sqrt{z^2+1}}\mathrm{d}z$，$\sqrt{z^2+1}$ 在 $\mathbb{C}\setminus[-\mathrm{i},\mathrm{i}]$ 上全纯，取适当单值支.
+
+**习题 11** @161
+
+通过在合适的围道上对 $\frac{\cot(\pi z)}{z^2+1}$ 积分，求 $\sum_{n=0}^{+\infty}\frac{1}{n^2+1}$. 又如何求 $\sum_{n=0}^{+\infty}(-1)^n\frac{1}{n^2+1}$？
+
+**习题 12** @161
+
+证明：$\mathbb{D}^*=\mathbb{C}\setminus\{0\}$ 上全纯函数 $f$ 有原函数的充要条件是 $\operatorname{Res}(f,0)=0$.
 
 ### 5.2 利用留数计算积分（p162–171）
 
@@ -2272,6 +3580,66 @@ $$\operatorname{Res}\left(\tan z,\frac{\pi}{2}\right)=\operatorname{Res}\left(\f
 
 作围道 $C_{R,\varepsilon}$ 如图，$C_{R,\varepsilon}=[\varepsilon,1-\varepsilon]+\gamma_{1,\varepsilon}+[\varepsilon,1-\varepsilon]^-+\gamma_{0,\varepsilon}+\Gamma_R$，其中 $\gamma_{1,\varepsilon}=1+\varepsilon\mathrm{e}^{-\mathrm{i}\theta}$ $(-\pi\le\theta\le\pi)$，$\gamma_{0,\varepsilon}=\varepsilon\mathrm{e}^{\mathrm{i}(2\pi-\theta)}$ $(0\le\theta\le2\pi)$，$\Gamma_R=R\mathrm{e}^{\mathrm{i}\theta}$ $(0\le\theta\le2\pi)$。那么，$$\begin{aligned}\int_{C_{R,\varepsilon}}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z&=\int_{\varepsilon}^{1-\varepsilon}\frac{1}{\mathrm{i}\sqrt{x(1-x)}}\,\mathrm{d}x+\int_{\gamma_{1,\varepsilon}}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z\\&\quad+\int_{1-\varepsilon}^{\varepsilon}\frac{1}{-\mathrm{i}\sqrt{x(1-x)}}\,\mathrm{d}x+\int_{\gamma_{0,\varepsilon}}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z\\&\quad+\int_{\Gamma_R}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z=0.\end{aligned}\tag{5.20}$$容易得，当 $\varepsilon\to0$ 时，$$\left|\int_{\gamma_{1,\varepsilon}}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z\right|,\ \left|\int_{\gamma_{0,\varepsilon}}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z\right|\le\frac{2\pi\varepsilon^{1/2}}{\sqrt{1-\varepsilon}}\to0.$$由于 $1/\sqrt{z(z-1)}$ 在 $\infty$ 点有 Laurent 展开式$$\frac{1}{\sqrt{z(z-1)}}=\frac{1}{z\sqrt{1-1/z}}=\frac{1}{z}+\frac{1}{2z^2}+\cdots,$$得$$\int_{C_{R,\varepsilon}}\frac{1}{\sqrt{z(z-1)}}\,\mathrm{d}z=-2\pi\mathrm{i}\operatorname{Res}\left(\frac{1}{\sqrt{z(z-1)}},\infty\right)=2\pi\mathrm{i}.$$在 (5.20) 中令 $R\to+\infty$，$\varepsilon\to0$ 得$$\int_0^1\frac{1}{\sqrt{x(1-x)}}\,\mathrm{d}x=\frac{1}{2\mathrm{i}}2\pi\mathrm{i}=\pi.$$
 
+#### 习题（p170–172）
+
+**习题 1** @170
+
+利用留数计算下列积分:
+
+(1) $\int_0^{+\infty}\frac{\mathrm{d}x}{(x^2+a^2)^2}$，$(a>0)$，(2) $\int_0^{+\infty}\frac{\mathrm{d}x}{(x^2+1)^n}$，($n\ge2$ 自然数)，
+
+(3) $\int_0^{+\infty}\frac{\mathrm{d}x}{x^n+1}$，($n\ge2$ 自然数)，(4) $\int_0^{+\infty}\frac{\cos x}{(x^2+1)^2}\mathrm{d}x$，
+
+(5) $\int_0^{+\infty}\frac{\sin x}{x(x^2+1)}\mathrm{d}x$，(6) $\int_0^{+\infty}\frac{\cos 2ax-\cos 2bx}{x^2}\mathrm{d}x$ $(a,b>0)$
+
+(7) $\int_0^{+\infty}\frac{\sin^2 x}{x^2+1}\mathrm{d}x$.
+
+**习题 2** @171
+
+利用留数计算下列积分:
+
+(1) $\int_0^{+\infty}\frac{x^{-\alpha}}{1+x}\mathrm{d}x$ $(0<\alpha<1)$，(2) $\int_0^{+\infty}\frac{1}{1+x^b}\mathrm{d}x$ $(b>1)$，
+
+(3) $\int_{-\infty}^{\infty}\frac{\mathrm{e}^{px}}{(1+\mathrm{e}^{2x})^2}\mathrm{d}x$，$(0<p<2)$，(4) $\int_0^{+\infty}\frac{x\,\mathrm{d}x}{(x^2+1)(x+1)}$，
+
+(5) $\int_0^{+\infty}\frac{\ln x}{x^n+1}\mathrm{d}x$，($n\ge2$ 自然数)，(6) $\int_{-1}^{1}\frac{\sqrt{1-x^2}}{1+x^2}\mathrm{d}x$，
+
+(7) $\int_0^{+\infty}\frac{\ln x}{x^\alpha(1+x)}\mathrm{d}x$，$(0<\alpha<1)$，(8) $\int_0^1\frac{1}{\sqrt[3]{1-x^3}}\mathrm{d}x$.
+
+**习题 3** @171
+
+选取适当的围道（第一象限 $1/4$ 圆环边界），利用留数定理证明：对 $0<a<1$，
+
+$$\int_0^{+\infty}x^{a-1}\cos x\,\mathrm{d}x=\Gamma(a)\cos(\pi a/2),\qquad \int_0^{+\infty}x^{a-1}\sin x\,\mathrm{d}x=\Gamma(a)\sin(\pi a/2),$$
+
+其中 $\Gamma(a)=\int_0^{+\infty}t^{a-1}\mathrm{e}^{-t}\mathrm{d}t$ 为 $\Gamma$-函数.
+
+**习题 4** @171
+
+选取适当的围道（顶角为 $\pi/4$ 的扇形边界），利用留数定理证明：
+
+$$\int_0^{+\infty}\cos(x^2)\mathrm{d}x=\int_0^{+\infty}\sin(x^2)\mathrm{d}x=\frac{\sqrt{\pi}}{2\sqrt{2}}.$$
+
+**习题 5** @171
+
+选取合适的围道计算定积分
+
+$$\int_0^{+\infty}\frac{\sin x}{\sinh x}\mathrm{d}x.$$
+
+**习题 6** @171
+
+选取合适的围道和被积函数，利用留数计算下列积分：
+
+$$\int_0^{+\infty}\frac{\mathrm{d}x}{(x+a)(\ln^2 x+\pi^2)},\qquad (a>0).$$
+
+**习题 7** @172
+
+设 $f=P/Q$ 是有理函数，$Q$ 在 $\mathbb{C}$ 内的零点为 $z_1,\ldots,z_n$，且在区间 $[a,b]$ 上没有零点（$-\infty<a<b<+\infty$），证明
+
+$$\int_a^b f(x)\mathrm{d}x=\sum_{j=1}^{n}\operatorname{Res}\left(f(z)\log\frac{z-b}{z-a},z_j\right)+\operatorname{Res}\left(f(z)\log\frac{z-b}{z-a},\infty\right),$$
+
+其中 $\log\frac{z-b}{z-a}$ 在 $\mathbb{C}\setminus[a,b]$ 上取单值支，使得当 $x\in(b,+\infty)$ 时，$\log\frac{x-b}{x-a}>0$.
+
 ### 5.3 辐角原理（p172–178）
 
 **定义 (绕数的辐角表示)** @172
@@ -2346,6 +3714,68 @@ Rouché 定理也可以用来证明代数基本定理，留作习题。
 
 设 $\{f_k\}$ 是区域 $\Omega$ 上的单叶函数序列，内闭一致收敛于 $f$。则 $f$ 是单叶函数或是常值函数。
 
+#### 习题（p178–179）
+
+**习题 1** @178
+
+证明：多项式 $z^4+2z^2-z+1$ 在每个象限内恰好各有一个零点.
+
+**习题 2** @178
+
+给定复数 $\lambda$，证明：如果 $m$ 和 $n$ 是充分大的正整数，那么方程 $\mathrm{e}^z=z+\lambda$ 在带域 $\{-2\pi\mathrm{i}m<\operatorname{Im}z<2\pi\mathrm{i}n\}$ 内恰有 $m+n$ 个根.
+
+**习题 3** @178
+
+设 $\Omega,\Omega'$ 都是由分段光滑简单闭曲线所围的区域，$f$ 是 $\overline{\Omega}$ 上全纯函数，且 $\Omega'=f(\Omega)$，证明：$f$ 是 $\Omega$ 到 $\Omega'$ 的共形映射的充要条件是 $f$ 是 $\partial\Omega$ 到 $\partial\Omega'$ 的保向同胚.
+
+**习题 4** @178
+
+设 $\Omega$ 是以分段光滑简单闭曲线 $C$ 所围的区域，$f$ 除了在 $\Omega$ 内有极点外，在 $\overline{\Omega}$ 的其余点上都全纯. $a\in\mathbb{C}$. 试证明:
+
+(1) 若 $|a|>\max_{z\in C}|f(z)|$，则 $f(z)=a$ 在 $\Omega$ 内根的个数等于 $f$ 在 $\Omega$ 内极点个数；
+
+(2) 若 $|a|<\min_{z\in C}|f(z)|$，则 $f(z)=a$ 在 $\Omega$ 内根的个数等于 $f$ 在 $\Omega$ 内零点个数.
+
+**习题 5** @178
+
+记 $B(z)=z^2\frac{z-a}{1-az}$.
+
+(1) 证明：如果 $a>3$，则 $B$ 在单位圆周 $\mathbb{T}$ 上的限制是 $\mathbb{T}$ 到 $\mathbb{T}$ 的保向同胚.
+
+(2) 当 $a=3$ 以及 $1<a<3$ 时，$B$ 在 $\mathbb{T}$ 上又是怎样的映射？
+
+**习题 6** @178
+
+求多项式 $2z^5+6z-1$ 在单位圆 $\mathbb{D}$ 以及圆环 $A=\{1<|z|<2\}$ 内的零点个数. 并证明单位圆内的零点在正实轴上.
+
+**习题 7** @178
+
+给定 $\lambda\in\mathbb{D}$，正整数 $n\ge1$. 证明：$(z-1)^n\mathrm{e}^z-\lambda$ 在 $\{|z-1|<1\}$ 内恰好有 $n$ 个零点，并且在右半平面没有其它零点.
+
+**习题 8** @178
+
+利用 Rouché 定理证明代数基本定理.
+
+**习题 9** @178
+
+设 $f$ 是闭单位圆 $\overline{\mathbb{D}}$ 上全纯函数，且 $|f(z)|<1$，$(z\in\overline{\mathbb{D}})$. 证明：$f$ 在 $\mathbb{D}$ 内恰有一个不动点，即存在唯一的 $z_0\in\mathbb{D}$ 使得 $f(z_0)=z_0$.
+
+**习题 10** @178
+
+设 $f,g$ 在 $\overline{\mathbb{D}}$ 上除了有限个极点外全纯，且满足
+
+$$|f(z)+g(z)|<|f(z)|+|g(z)|,\qquad |z|=1.$$
+
+证明：$f$ 和 $g$ 在 $\mathbb{D}$ 内的零点个数之差等于极点个数之差.
+
+**习题 11** @178
+
+设 $f$ 是单位圆 $\mathbb{D}$ 上全纯函数，有幂级数展开式 $f(z)=z+\sum_{n=2}^{+\infty}a_nz^n$. 证明：如果 $\sum_{n=2}^{+\infty}n|a_n|\le1$，则 $f$ 是 $\mathbb{D}$ 上单叶函数.
+
+**习题 12** @179
+
+证明如下形式的 Hurwitz 定理：设 $\{f_k\}$ 是区域 $\Omega$ 上的全纯函数序列，内闭一致收敛于 $f$，且 $f$ 不恒等于 $0$. 如果具有分段光滑边界的 Jordan 区域 $\Omega'$ 满足 $\overline{\Omega'}\subset\Omega$，$f$ 在 $\partial\Omega'$ 上没有零点，则当 $k$ 充分大时，$f_k$ 和 $f$ 在 $\Omega'$ 内有相同的零点个数.
+
 ### 5.4 全纯函数局部和全局性质（p179–182）
 
 利用辐角原理或 Rouché 定理，可以得到全纯映射的局部映射性质。
@@ -2394,6 +3824,68 @@ Rouché 定理也可以用来证明代数基本定理，留作习题。
 
 设 $f$ 是区域 $\Omega$ 上全纯函数。如果存在 $M>0$，使得对任意 $\zeta\in\partial_\infty\Omega$，$$\varlimsup_{z\to\zeta}|f(z)|\le M,$$则对任意 $z\in\Omega$，$|f(z)|\le M$。若存在 $z_0\in\Omega$ 使得 $|f(z_0)|=M$，则 $f$ 是常值函数。
 
+#### 习题（p182–183）
+
+**习题 1** @182
+
+证明全纯函数的如下反函数定理：设 $f$ 在 $z_0$ 的某个邻域内全纯，$f(z_0)=w_0$，且 $f'(z_0)\ne0$. 那么，存在 $r>0$，使得 $\delta=\inf_{|z-z_0|=r}|f(z)|>0$，则在 $D(w_0,\delta)$ 上存在 $f$ 的反函数 $f^{-1}$，且成立
+
+$$f^{-1}(w)=\frac{1}{2\pi\mathrm{i}}\int_{|\zeta-z_0|=r}\frac{\zeta f'(\zeta)}{f(\zeta)-w}\mathrm{d}\zeta,\qquad w\in D(w_0,\delta).$$
+
+**习题 2** @182
+
+利用辐角原理证明关于全纯函数局部映射性质的定理 5.15.
+
+**习题 3** @182
+
+设 $\Omega$ 是有界区域，函数 $f$ 在 $\overline{\Omega}$ 上连续，在 $\Omega$ 上全纯. 证明:
+
+(1) 如果对 $z\in\partial\Omega$，$|f(z)|$ 是常数，证明 $f$ 是常值函数或在 $\Omega$ 内有零点.
+
+(2) 如果对 $z\in\partial\Omega$，$\operatorname{Re}f(z)$ 为常数，证明 $f$ 为 $\Omega$ 上常值函数.
+
+**习题 4** @182
+
+(1) 设 $f$ 在区域 $\Omega$ 上全纯，$D(z_0,\rho)\subset\Omega$，证明：对 $p\ge1$，
+
+$$|f(z_0)|^p\le\frac{1}{2\pi}\int_0^{2\pi}|f(z_0+r\mathrm{e}^{\mathrm{i}\theta})|^p\mathrm{d}\theta,\qquad r\in(0,\rho).$$
+
+等号成立的充要条件为 $|f(z_0)|=|f(z_0+r\mathrm{e}^{\mathrm{i}\theta})|$，$\theta\in[0,2\pi]$.
+
+(2) 设 $f_1,\ldots,f_n$ 都是区域 $\Omega$ 上全纯函数，若对某个 $p\ge1$ 满足
+
+$$|f_1(z)|^p+\cdots+|f_n(z)|^p=1,$$
+
+证明：$f_1,\ldots,f_n$ 都是常值函数.
+
+**习题 5** @183
+
+设 $\Omega$ 是有界区域，函数 $f$ 在 $\overline{\Omega}$ 上连续，在 $\Omega$ 上全纯. 证明：$\partial f(\Omega)\subset f(\partial\Omega)$.
+
+**习题 6** @183
+
+设 $\zeta_1,\ldots,\zeta_n$ 是单位圆周 $\mathbb{T}$ 上 $n$ 点，证明：存在 $z\in\mathbb{D}$ 使得 $z$ 到 $\zeta_1,\ldots,\zeta_n$ 的距离的乘积大于 $1$.
+
+**习题 7** @183
+
+利用最大模原理证明 Liouville 定理.
+
+**习题 8** @183
+
+证明广义 Liouville 定理：设 $f$ 是整函数，且对任意 $z\in\mathbb{C}$，有 $|f(z)|<1/|\operatorname{Im}z|$，则 $f(z)\equiv0$，$z\in\mathbb{C}$.（提示：考虑 $g(z)=(z^2-R^2)f(z)$ 在圆周 $|z|=R$ 上的最大模.）
+
+**习题 9** @183
+
+设 $f$ 是在闭上半平面 $\overline{\mathbb{H}}$ 上连续，在 $\mathbb{H}$ 上全纯的有界函数. 如果对任意实数 $x\in\mathbb{R}$，$|f(x)|\le M$，证明：对任意 $z\in\mathbb{H}$，$|f(z)|\le M$. 试举例说明 $f$ 的有界性条件不能去掉.（提示：考虑 $g_n(z)=f(z)^n/(z+\mathrm{i})$，在 $\mathbb{H}\cap D(0,R)$ 上用最大模原理.）
+
+**习题 10** @183
+
+设 $f$ 是 $\mathbb{C}$ 上半纯函数，如果存在自然数 $m$，使得对任意 $w\in\mathbb{C}$，$f^{-1}(w)$ 至多包含 $m$ 个点（计重数），证明：$f$ 是有理函数.
+
+**习题 11** @183
+
+设 $f(z)$ 是单位圆周 $\mathbb{T}=\{|z|=1\}$ 上连续函数. 证明：$f(z)$ 可以被复变量多项式在 $\mathbb{T}$ 上一致逼近（即：存在多项式序列 $\{P_n(z)\}$ 使得 $P_n(z)$ 在 $\mathbb{T}$ 上一致收敛于 $f(z)$）的充要条件是存在闭单位圆 $\overline{\mathbb{D}}$ 上连续，且在 $\mathbb{D}$ 上全纯的函数 $F(z)$ 使得 $F(z)=f(z)$，$z\in\mathbb{T}$.
+
 ### 5.5 Schwarz 引理（p183–187）
 
 利用最大模原理，我们可以证明如下能很好地揭示全纯函数映射性质的 Schwarz 引理。
@@ -2431,6 +3923,78 @@ Rouché 定理也可以用来证明代数基本定理，留作习题。
 **注 (Schwarz 引理的意义)** @186
 
 Schwarz 引理（Schwarz-Pick 定理）是一个很深刻的定理，是单位圆上双曲几何的基础，且其证明思想（最大模原理的应用）也是十分有用的。例如，如果两个区域 $\Omega_1$，$\Omega_2$ 都可以被共形映射映成单位圆，则可以建立全纯映射 $f:\Omega_1\to\Omega_2$ 的 Schwarz-Pick 型不等式。
+
+#### 习题（p186–188）
+
+**习题 1** @186
+
+设 $f$ 在单位圆 $\mathbb{D}$ 上全纯，满足 $|f(z)|\le1$，$z\in\mathbb{D}$，且 $0$ 是 $f$ 的 $n$ 阶零点（$n\ge1$）. 证明：
+
+$$|f(z)|\le|z|^n,\qquad z\in\mathbb{D},$$
+
+以及
+
+$$|f^{(n)}(0)|\le n!.$$
+
+等号成立的充要条件是 $f(z)=\mathrm{e}^{\mathrm{i}\theta}z^n$.
+
+**习题 2** @187
+
+设 $f$ 在单位圆 $\mathbb{D}$ 上全纯，满足 $|f(z)|\le1$，$z\in\mathbb{D}$. 如果 $z_0\in\mathbb{D}$ 是 $f$ 的一个 $n$ 阶零点，证明：$|z_0|^n\ge|f(0)|$.
+
+**习题 3** @187
+
+设 $f$ 是单位圆 $\mathbb{D}$ 上全纯函数，满足 $\operatorname{Re}f(z)>0$. 证明：对 $z,z_0\in\mathbb{D}$
+
+(1) $\left|\frac{f(z)-f(z_0)}{f(z)+\overline{f(z_0)}}\right|\le\left|\frac{z-z_0}{1-\overline{z_0}z}\right|$，(2) $|f'(z)|\le\frac{2\operatorname{Re}f(z)}{1-|z|^2}$.
+
+**习题 4** @187
+
+设 $f$ 是单位圆 $\mathbb{D}$ 上全纯函数，满足 $\operatorname{Re}f(z)>0$，$f(0)=1$. 证明:
+
+(a) $\frac{1-|z|}{1+|z|}\le\operatorname{Re}f(z)\le\frac{1+|z|}{1-|z|}$，
+
+(b) $|\operatorname{Im}f(z)|\le\frac{2|z|}{1-|z|^2}$，
+
+(c) $\frac{1-|z|}{1+|z|}\le|f(z)|\le\frac{1+|z|}{1-|z|}$.
+
+**习题 5** @187
+
+设 $f(z)$ 是 $\mathbb{D}$ 到区域 $\Omega$ 的共形映射，证明 $f(0)$ 到 $\partial\Omega$ 距离 $\operatorname{dist}(f(0),\partial\Omega)$ 满足
+
+$$\operatorname{dist}(f(0),\partial\Omega)\le|f'(0)|.$$
+
+**习题 6** @187
+
+设 $f(z)$ 在单位圆 $\mathbb{D}$ 上全纯，满足 $|f(z)|<1$，$z\in\mathbb{D}$. 证明：对任意 $z_1,z_2\in D(0,r)$（$0<r<1$），
+
+$$\left|\frac{f(z_2)-f(z_1)}{z_2-z_1}\right|\le\frac{1}{1-r^2}.$$
+
+**习题 7** @187
+
+设 $f$ 在 $\mathbb{D}$ 上全纯，且满足 $|f(z)|<1$. 如果 $f$ 在 $\mathbb{D}$ 内的零点为 $z_1,\ldots,z_n$（$k$ 重零点重复列出 $k$ 次），证明：
+
+$$|f(z)|\le\prod_{j=1}^{n}\left|\frac{z-z_j}{1-\overline{z_j}z}\right|,\qquad z\in\mathbb{D}.$$
+
+**习题 8** @187
+
+形如 $B(z)=\mathrm{e}^{\mathrm{i}\theta}\prod_{j=1}^{n}\frac{z-a_j}{1-\overline{a_j}z}$ 的有理函数称为有限 Blaschke 乘积，其中 $\theta\in\mathbb{R}$. 设 $f$ 是单位圆 $\mathbb{D}$ 上非常值半纯函数，满足当 $|z|\to1$ 时，$|f(z)|\to1$. 证明：$f$ 是一个有限 Blaschke 乘积.
+
+**习题 9** @187
+
+设 $f(z)=a_1z+a_2z^2+\cdots$ 在 $\mathbb{D}$ 中全纯，$|f(z)|<1$，证明：$|a_2|\le1-|a_1|^2$.
+
+**习题 10** @187
+
+证明 Jensen 不等式：设 $f(z)$ 在闭圆 $\overline{D(0,R)}$ 上全纯，$f(0)\ne0$. 记 $f(z)$ 在 $D(0,R)$ 内的零点为 $z_1,z_2,\ldots,z_n$（$k$ 重零点重复记 $k$ 次），$M_R=\max_{|z|=R}|f(z)|$，则：
+
+$$\ln\frac{R^n}{|z_1z_2\cdots z_n|}\le\ln M_R-\ln|f(0)|.$$
+
+**习题 11** @188
+
+设 $f(z)$ 在 $\overline{D(0,R)}$ 全纯，$f(0)\ne0$，$|f(z)|\le M$，证明：$f(z)$ 在 $D(0,R/3)$ 中零点个数不超过
+
+$$\frac{1}{\ln3}\ln\frac{M}{|f(0)|}.$$
 
 ### 5.6 单位圆上的双曲几何（p188–190）
 
@@ -2477,6 +4041,26 @@ Schwarz 引理（Schwarz-Pick 定理）是一个很深刻的定理，是单位�
 **注 (Poincaré 模型)** @190
 
 单位圆 $\mathbb{D}$ 上赋予双曲度量（距离）后所得到的几何，称为双曲几何，它是 Lobachevsky 的非欧几何的一个具体模型——Poincaré 模型。
+
+#### 习题（p190）
+
+**习题 1** @190
+
+证明：对任意 $z,w\in\mathbb{D}$，如果 $|z|,|w|\le r$（$0<r<1$），则
+
+$$d_{\mathbb{D}}(z^2,w^2)\le\frac{2r}{1+r^2}d_{\mathbb{D}}(z,w).$$
+
+**习题 2** @190
+
+区域 $\Omega$ 上的一个共形 Riemann 度量 $\rho(z)|\mathrm{d}z|$ 称为共形不变的，如果对任意共形映射 $\varphi:\Omega\to\Omega$，$w=\varphi(z)$，都有 $\rho(w)|\mathrm{d}w|=\rho(z)|\mathrm{d}z|$. 证明 $\mathbb{D}$ 上共形不变度量必为双曲度量，至多差一个常数因子.
+
+**习题 3** @190
+
+对 $z_0\in\mathbb{D}$，$\rho>0$，称 $\{z\in\mathbb{D}:d_{\mathbb{D}}(z_0,z)<\rho\}$ 为单位圆 $\mathbb{D}$ 中以 $z_0$ 为圆心，$\rho$ 为半径的双曲圆. (a) 证明：任何双曲圆都是欧氏度量下的圆；(b) 求出以 $z_0$ 为圆心，$\rho$ 为半径的双曲圆在欧氏度量下的圆心和半径.
+
+**习题 4** @190
+
+设 $f:\mathbb{D}\to\mathbb{D}$ 全纯，记 $f^{\circ n}=f\circ f\circ\cdots\circ f$（复合 $n$ 次），讨论函数序列 $\{f^{\circ n}\}$ 的收敛性（Wolff-Denjoy 定理）.
 
 ## 第6章 共形映射
 
@@ -2564,6 +4148,30 @@ Schwarz 引理（Schwarz-Pick 定理）是一个很深刻的定理，是单位�
 
 扩充复平面也称为椭圆型区域。
 
+#### 习题（p194）
+
+**习题 1** @194
+
+证明 $\mathbb{H}$ 上共形自同构为 $\varphi(z)=\dfrac{az+b}{cz+d}$，其中 $a,b,c,d\in\mathbb{R}$，$ad-bc=1$. $\mathbb{H}$ 上的共形自同构群 $\operatorname{Aut}(\mathbb{H})$ 同构于实射影特殊线性群 $\operatorname{PSL}(2,\mathbb{R})$.
+
+**习题 2** @194
+
+证明 $\mathbb{D}$，$\mathbb{C}$ 和 $\mathbb{C}_\infty$ 两两互不共形等价.
+
+**习题 3** @194
+
+(a) 求带域 $S=\{z:0<\operatorname{Re}z<r\}$ 上的双曲度量.
+
+(b) 已知 $\varphi(z)=\mathrm{e}^z$ 是 $S=\{z:0<\operatorname{Re}z<r\}$ 到圆环 $A=\{w:1<|w|<\mathrm{e}^r\}$ 的局部共形的覆盖映射，是否可以通过 $\varphi$ 来定义 $A$ 上的双曲度量？
+
+**习题 4** @194
+
+验证球面度量下的测地线在球极射影下是 Riemann 球面上的大圆，过原点的测地线是直线，不过原点的测地线是圆周. 是否能够给出球面距离的表达式？
+
+**习题 5** @194
+
+球面度量在怎样的共形自同构变换下是不变的？其几何解释是什么？
+
 ### 6.2 全纯函数的紧性（p194–197）
 
 **定义 (等度连续)** @194
@@ -2622,6 +4230,44 @@ Schwarz 引理（Schwarz-Pick 定理）是一个很深刻的定理，是单位�
 
 设 $\mathcal{F}$ 是区域 $\Omega$ 上半纯函数族，则 $\mathcal{F}$ 是 $\Omega$ 上正规族的充要条件是球面导数 $\{f^{\#}(z):f\in\mathcal{F}\}$ 在 $\Omega$ 上内闭一致有界。
 
+#### 习题（p197）
+
+**习题 1** @197
+
+设 $\mathcal{F}$ 是区域 $\Omega\subset\mathbb{C}$ 上全纯函数族，如果满足 $\operatorname{Re}f(z)\ge0$，$\forall\,f(z)\in\mathcal{F}$. 则对 $\mathcal{F}$ 中任何序列 $\{f_n(z)\}$，存在子序列 $\{f_{n_k}(z)\}$ 使得 $\{f_{n_k}(z)\}$ 在 $\Omega$ 上内闭一致收敛于一个全纯函数或内闭一致趋向于 $\infty$.
+
+**习题 2** @197
+
+设 $\{f_n(z)\}$ 是区域 $\Omega$ 上一致有界全纯函数序列，$z_0\in\Omega$. 如果对任意 $m\ge0$，当 $n\to\infty$ 时，$f_n^{(m)}(z_0)\to0$，则 $f_n(z)$ 在 $\Omega$ 上内闭一致收敛于 $0$.
+
+**习题 3** @197
+
+设 $f(z)$ 是带域 $\{-1<\operatorname{Im}z<1\}$ 上有界全纯函数，使得当 $x=\operatorname{Re}z\to+\infty$ 时，$f(x)\to0$. 证明对任意充分小的 $\varepsilon>0$，$f(z)$ 在带域 $\{-1+\varepsilon<\operatorname{Im}z<1-\varepsilon\}$ 上，当 $x\to+\infty$ 时一致收敛于 $0$.
+
+**习题 4** @197
+
+设 $\mathcal{F}$ 是单位圆 $\mathbb{D}$ 上全纯函数族，对任意 $f(z)\in\mathcal{F}$，其幂级数展开式
+
+$$f(z)=\sum_{n=0}^{\infty}a_nz^n\quad\text{满足}\quad|a_n|\le n.$$
+
+证明 $\mathcal{F}$ 是正规族.
+
+**习题 5** @197
+
+设 $\mathcal{F}$ 是区域 $\Omega$ 上全纯函数族，满足对任意 $f(z)\in\mathcal{F}$，
+
+$$\iint_D|f(z)|\,\mathrm{d}x\mathrm{d}y\le1.$$
+
+证明，$\mathcal{F}$ 是 $\Omega$ 上正规族.
+
+**习题 6** @197
+
+证明定理 6.8 和定理 6.9.
+
+**习题 7** @197
+
+证明 Vitali 定理：设 $\{f_n(z)\}$ 是区域 $\Omega$ 上全纯函数序列，且在 $\Omega$ 上内闭一致有界，集合 $A\subset\Omega$ 在 $\Omega$ 内有极限点. 如果 $\{f_n\}$ 在 $A$ 上点点收敛，则 $\{f_n\}$ 在 $\Omega$ 上内闭一致收敛.
+
 ### 6.3 Riemann 映射定理（p198–199）
 
 **引理 6.10 (单连通区域的共形映照)** @198
@@ -2631,6 +4277,54 @@ Schwarz 引理（Schwarz-Pick 定理）是一个很深刻的定理，是单位�
 **定理 6.1 (Riemann 映射定理)** @198
 
 设 $\Omega\subset\mathbb{C}$ 是单连通区域，且 $\Omega\neq\mathbb{C}$，那么，对任意 $z_0\in\Omega$，存在唯一的共形映射 $\varphi:\Omega\to\mathbb{D}$ 使得$$\varphi(z_0)=0,\qquad \varphi'(z_0)>0.$$
+
+#### 习题（p199–200）
+
+**习题 1** @199
+
+设 $f(z)$ 是整函数，如果存在简单曲线 $\gamma:[0,+\infty)\to\mathbb{C}$，$\gamma(t)\to\infty\ (t\to+\infty)$，使得 $f(z)\in\mathbb{C}\setminus\gamma$，$\forall\,z\in\mathbb{C}$. 证明 $f(z)$ 是常值函数.
+
+**习题 2** @199
+
+设 $\Omega$ 是关于原点 $0$ 对称的单连通区域，$f(z)$ 是 $\Omega$ 到 $\mathbb{D}$ 的共形映射，满足 $f(0)=0$. 证明 $\Omega$ 中关于原点对称的两点的像也关于原点对称.
+
+**习题 3** @199
+
+设 $\Omega\subset\mathbb{C}$ 是单连通区域，$\Omega\ne\mathbb{C}$，$z_0\in\Omega$. $\varphi(z)$ 是 $\Omega$ 上 Riemann 映射，满足 $\varphi(z_0)=0$，$\varphi'(z_0)>0$. 如果 $f(z)$ 是 $\Omega$ 上全纯函数，满足 $f(z_0)=0$ 且 $|f(z)|<1$，$z\in\Omega$. 证明 $|f'(z_0)|\le\varphi'(z_0)$，且等号成立的充要条件是 $f(z)=\mathrm{e}^{\mathrm{i}\theta}\varphi(z)$.
+
+**习题 4** @200
+
+设 $\Omega\subset\mathbb{C}$ 是单连通区域，$\Omega\ne\mathbb{C}$，$z_0\in\Omega$. 记 $\mathcal{A}$ 是 $\Omega$ 上满足规范化条件 $f(z_0)=0$，$f'(z_0)=1$ 的全纯函数全体. 对 $f(z)\in\mathcal{A}$，令
+
+$$R(f)=\sup\{|w|:w\in\partial f(\Omega)\},\qquad r(f)=\inf\{|w|:w\in\partial f(\Omega)\}.$$
+
+证明：$R(f)\ge1/\varphi'(z_0)$，其中 $\varphi(z)$ 是 $\Omega$ 上满足 $\varphi(z_0)=0$，$\varphi'(z_0)>0$ 的 Riemann 映射. 又若 $f(z)$ 单叶，则 $r(f)\le1/\varphi'(z_0)$. 上面两个不等式等号成立的充要条件是 $f(z)=\varphi(z)/\varphi'(z_0)$.
+
+**习题 5** @200
+
+在 Riemann 映射定理证明的最后一步，我们证明了如果 $\varphi(z)\ne a\in\mathbb{D}$，那么，我们可以构造一个函数 $\psi(z)$ 使得 $\psi'(z_0)>\varphi'(z_0)$. 如果我们构造 $\psi(z)$ 使得 $\psi'(z_0)$ 尽可能大，最大可以多大？是否可以取到使得 $\psi'(z_0)$ 达到最大的函数？
+
+**习题 6** @200
+
+设 $f:\mathbb{D}\to\mathbb{D}$ 全纯，$f(0)=0$ 且 $f(z)\ne a$，$z\in\mathbb{D}$，这里 $0<a<1$. 证明：
+
+$$|f'(0)|\le\frac{2a\log1/a}{1-a^2}.$$
+
+等号成立的充要条件是
+
+$$f(z)=\frac{a-h(z)}{1-ah(z)},\qquad\text{其中}\quad h(z)=\mathrm{e}^{\frac{1-\mathrm{e}^{\mathrm{i}\theta}z}{1+\mathrm{e}^{\mathrm{i}\theta}z}\log a},\quad\theta\in\mathbb{R}.$$
+
+**习题 7** @200
+
+设 $\Omega\subset\mathbb{C}$ 是有界单连通区域，$z_0\in\Omega$. $f_0:\Omega\to D_0\subset\mathbb{D}$ 是共形映射，满足 $f_0(z_0)=0$. 构造共形映射序列 $\{f_n\}$ 和区域序列 $D_n\subset\mathbb{D}$ 如下：假设 $f_n,D_n$ 已定义好，如果 $D_n=\mathbb{D}$，则 $f_{n+1}\equiv f_n$；否则取 $w_n\in\mathbb{D}\setminus D_n$ 使得 $|w_n|=\inf\limits_{w\in\mathbb{D}\setminus D_n}|w|$，令
+
+$$\varphi_n(z)=\frac{f_n(z)-w_n}{1-\overline{w_n}f_n(z)},\qquad z\in\Omega,$$
+
+$\psi_n(z)$ 是 $\sqrt{\varphi_n(z)}$ 在 $\Omega$ 上的一个单值支，则
+
+$$f_{n+1}(z)=\frac{\psi_n(z)-\psi(z_0)}{1-\psi_n(z_0)\psi_n(z)},\qquad z\in\Omega.$$
+
+证明：$\{f_n(z)\}$ 有子列在 $\Omega$ 上内闭一致收敛于共形映射 $f:\Omega\to\mathbb{D}$.
 
 ### 6.4 边界对应（p200–205）
 
@@ -2667,6 +4361,12 @@ Schwarz 引理（Schwarz-Pick 定理）是一个很深刻的定理，是单位�
 **注 6.16 (沿 Jordan 弧的延拓)** @205
 
 设 $f:\Omega\to\Omega'$ 共形，设 $\gamma\subset\partial\Omega$ 是 Jordan 弧，$\Gamma\subset\partial\Omega'$ 也是 Jordan 弧。如果当 $z\to\gamma$ 时，$f(z)\to\Gamma$，则 $f(z)$ 可以延拓成 $\Omega\cup\gamma$ 上的连续函数，使得 $f(\gamma)\subset\Gamma$。
+
+#### 习题（p205）
+
+**习题 1** @205
+
+设 $\Omega$ 是 Jordan 区域，给定 $\partial\mathbb{D}$ 上按正向排列的不同三点 $\zeta_1,\zeta_2,\zeta_3$ 以及 $\partial\Omega$ 上按正向排列的不同三点 $\omega_1,\omega_2,\omega_3$. 证明：存在唯一的 $\mathbb{D}$ 到 $\Omega$ 的 Riemann 映射 $\varphi(z)$ 使得其到 $\overline{\mathbb{D}}$ 的连续延拓满足 $\varphi(z_1)=\omega_1$，$\varphi(z_2)=\omega_2$，$\varphi(z_3)=\omega_3$.
 
 ### 6.5 偏差定理（p206–212）
 
@@ -2742,6 +4442,42 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 
 设 $f(z)$ 在 $D(z_0,R)$ 上单叶，则 $g(z)=\dfrac{f(z_0+Rz)-f(z_0)}{Rf'(z_0)}\in\mathcal{S}$。因而，对 $f(z)$，偏差定理有如下形式：对任意 $z\in\overline{D(z_0,r)}$（$0<r<R$），$$\frac{1-\rho}{(1+\rho)^3}|f'(z_0)|\le|f'(z)|\le\frac{1+\rho}{(1-\rho)^3}|f'(z_0)|; \tag{6.9}$$$$\frac{\rho}{(1+\rho)^2}|Rf'(z_0)|\le|f(z)-f(z_0)|\le\frac{\rho}{(1-\rho)^2}|Rf'(z_0)|, \tag{6.10}$$这里 $\rho=r/R$。
 
+#### 习题（p211）
+
+**习题 1** @211
+
+证明 $\mathcal{S}$ 类函数族是正规族，但 $\Sigma$ 类函数族不是正规族.
+
+**习题 2** @211
+
+设 $f(z)\in\mathcal{S}$，证明
+
+$$\frac{1-|z|}{1+|z|}\le\left|\frac{zf'(z)}{f(z)}\right|\le\frac{1+|z|}{1-|z|}.$$
+
+**习题 3** @211
+
+设 $f(z)$ 在 $\mathbb{D}$ 上单叶，$\Omega=f(\mathbb{D})$，则对任意 $z\in\mathbb{D}$，
+
+$$\frac14\left(1-|z|^2\right)|f'(z)|\le\operatorname{dist}(f(z),\partial\Omega)\le\left(1-|z|^2\right)|f'(z)|.$$
+
+**习题 4** @211
+
+设 $\Omega\subset\mathbb{C}$ 是单连通双曲区域，$\rho_\Omega(z)|\mathrm{d}z|$ 是 $\Omega$ 上的双曲度量，$\delta(z)=\operatorname{dist}(z,\partial\Omega)$ 是 $z\in\Omega$ 到 $\partial\Omega$ 的欧氏距离. 证明：
+
+$$\frac{1}{2\delta(z)}\le\rho_\Omega(z)\le\frac{2}{\delta(z)}.$$
+
+**习题 5** @211
+
+设 $f(z)\in\Sigma$，$g(z)$ 是 $\mathbb{D}$ 上单叶函数，且有幂级数展开式 $g(z)=a_1z+a_2z^2+\cdots$. 如果 $f(\mathbb{C}\setminus\overline{\mathbb{D}})\cap g(\mathbb{D})=\varnothing$，证明：$|a_1|\le1$，等号成立的充要条件是 $f(z)=z$，$g(z)=\mathrm{e}^{\mathrm{i}\theta}z$，$\theta\in\mathbb{R}$.
+
+**习题 6** @211
+
+设 $a\in\mathbb{D}\setminus\{0\}$. 记 $\mathcal{F}_a=\{f(z):f(z)\ \text{是}\ \mathbb{D}\ \text{上单叶函数},\ f(z)\in\mathbb{D}\setminus\{a\},\ f(0)=0\}$. 求 $A=\sup\limits_{f\in\mathcal{F}_a}|f'(0)|$，并说明此上界是可达到的（即存在 $f(z)\in\mathcal{F}_a$ 使得 $|f'(0)|=A$）.
+
+**习题 7** @211
+
+设 $f(z)\in\mathcal{S}$，且满足 $\sup\limits_{z\in\mathbb{D}}|f(z)|=M\ge1$，$\forall\,z\in\mathbb{D}$. 如果 $f(\mathbb{D})\supset D(0,r)$，那么，$r$ 的最大值是多少？
+
 ## 第7章 调和函数
 
 ### 7.1 调和函数和共轭调和函数（p213–214）
@@ -2790,6 +4526,18 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 
 如果区域 $\Omega$ 上调和函数 $u$ 的共轭调和函数 $v$ 存在，则由 Cauchy-Riemann 方程可得 $dv=d^*u$。此时，$u$ 的共轭微分就是其共轭调和函数的微分。因此，取定 $z_0=x_0+iy_0\in\Omega$，对任意 $z=x+iy\in\Omega$，以及 $\Omega$ 内任意连接 $z_0,z$ 的曲线 $\gamma$，曲线积分$$\int_\gamma d^*u=\int_\gamma\left(-\frac{\partial u}{\partial y}dx+\frac{\partial u}{\partial x}dy\right)$$与积分路径 $\gamma$ 无关，则$$v(x,y)=\int_\gamma d^*u+c$$就定义了 $u$ 的一个共轭调和函数，这里 $c\in\mathbb{R}$ 为常数。如果区域 $\Omega$ 是圆（盘）或矩形，则可由$$v(x,y)=\int_{x_0}^{x}-\frac{\partial u}{\partial y}(s,y_0)\,ds+\int_{y_0}^{y}\frac{\partial u}{\partial x}(x,t)\,dt+c \tag{7.4}$$具体计算出 $u$ 在 $\Omega$ 上的一个共轭调和函数。特别地，在一点的一个某个邻域内，调和函数总可以按 (7.4) 确定其共轭调和函数。
 
+#### 习题（p215）
+
+**习题 1** @215
+
+证明下列函数是复平面 $\mathbb{C}$ 上调和函数，并求它们的共轭调和函数：
+
+(a) $x^2-y^2$，(b) $\sinh x\sin y$，(c) $xy+3x^2y-y^3$，(d) $\mathrm{e}^{x^2-y^2}\cos(2xy)$.
+
+**习题 2** @215
+
+设 $h(z)$ 是某区域上的复值调和函数. 证明：如果 $zh(z)$ 也是调和的，则 $h(z)$ 是全纯函数.
+
 ### 7.2 调和函数的孤立奇点（p215–217）
 
 **定义 (孤立奇点与积分周期)** @215
@@ -2830,6 +4578,28 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 
 (3) 如果 $\lim_{z\to z_0}u(z)$ 不存在，则 $z_0$ 是 $u(z)$ 的本性奇点。
 
+#### 习题（p218）
+
+**习题 1** @218
+
+设 $u(z)$ 在 $\{|z|>R\}$ 上调和，称 $\infty$ 是 $u(z)$ 的孤立奇点，给出 $\infty$ 作为调和函数 $u(z)$ 的孤立奇点的分类，并给出其特征描述.
+
+**习题 2** @218
+
+设 $z_0$ 是全纯函数 $f(z)$ 的孤立奇点，则 $z_0$ 是调和函数 $u(z)=\operatorname{Re}f(z)$ 的怎样的奇点？
+
+**习题 3** @218
+
+设 $u(z)$ 在穿孔圆 $\{0<|z|<\rho\}$ 上调和，且当 $z\to0$ 时
+
+$$\frac{u(z)}{\log(1/|z|)}\to0.$$
+
+证明 $0$ 是 $u(z)$ 的可去奇点.
+
+**习题 4** @218
+
+设 $u(z)$ 在 $\mathbb{C}\setminus\{0,1\}$ 上调和，证明 $u(z)$ 在 $\mathbb{C}\setminus\{0,1\}$ 上有共轭调和函数的充要条件是 $u(z)$ 在其孤立奇点 $0,1$ 的积分周期都为 $0$.
+
 ### 7.3 均值性质和极值原理（p218–219）
 
 **定理 7.5 (均值公式)** @218
@@ -2856,6 +4626,24 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 
 对调和函数，在区域 $\Omega$ 内一列在内部有极限点的点列上取零值不能保证该调和函数恒为 $0$。反例：$u(z)=\operatorname{Re}z$ 在虚轴上恒为 $0$。
 
+#### 习题（p220）
+
+**习题 1** @220
+
+设 $u(z)$ 在区域 $\Omega$ 上调和，$z_0\in\Omega$，$\overline{D(z_0,r)}\subset\Omega$. 证明：
+
+$$\int_0^{2\pi}\frac{\partial}{\partial r}u(z_0+r\mathrm{e}^{\mathrm{i}\theta})\,\mathrm{d}\theta=0.$$
+
+**习题 2** @220
+
+设 $u(z)$ 是区域 $\Omega$ 上调和函数，证明：对任意 $z_0\in\Omega$，圆 $D(z_0,r)\subset\Omega$，成立
+
+$$u(z_0)=\frac{1}{\pi r^2}\iint_{D(z_0,r)}u(z)\,\mathrm{d}x\mathrm{d}y.$$
+
+**习题 3** @220
+
+证明调和函数唯一性定理 7.7.
+
 ### 7.4 Poisson 公式（p220–221）
 
 对调和函数是否也有像全纯函数那样圆上的 Cauchy 积分公式，圆内任一点的值可由圆周上的值所确定？对 Cauchy 公式直接取其实部不可取。但是，我们可以通过分式线性变换将圆内一点映成圆心。为此，我们需要调和函数的共形不变性。
@@ -2881,6 +4669,32 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 (1) $$\frac{1}{2\pi}\int_0^{2\pi}P(z_0+\rho\mathrm{e}^{\mathrm{i}\theta},z)\,\mathrm{d}\theta=1.$$
 
 (2) $$\frac{\rho-|z-z_0|}{\rho+|z-z_0|}\le P(z_0+\rho\mathrm{e}^{\mathrm{i}\theta},z)\le\frac{\rho+|z-z_0|}{\rho-|z-z_0|}.$$
+
+#### 习题（p222）
+
+**习题 1** @222
+
+验证 (7.12) 以及 Poisson 核的性质 (1)，(2).
+
+**习题 2** @222
+
+证明 Schwarz 公式 (7.15).
+
+**习题 3** @222
+
+设 $f(z)$ 是整函数，满足
+
+$$\lim_{z\to\infty}\frac{1}{z}\operatorname{Re}f(z)=0.$$
+
+证明：$f(z)$ 为常数.
+
+**习题 4** @222
+
+设 $u(z)$ 在复平面 $\mathbb{C}$ 上调和，$|u(z)|\le K|y|$，这里 $z=x+\mathrm{i}y$. 证明：$u(z)=ky$，其中 $k$ 为实常数，满足 $|k|\le K$.
+
+**习题 5** @222
+
+证明 $\mathbb{C}^*=\mathbb{C}\setminus\{0\}$ 上正调和函数是常数.
 
 ### 7.5 Poisson 积分（p222–226）
 
@@ -2917,6 +4731,46 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 设 $\{u_n(z)\}$ 是区域 $\Omega$ 上单调增加调和函数序列，如果存在 $z_0\in\Omega$ 使得 $\{u_n(z_0)\}$ 收敛，则 $\{u_n(z)\}$ 在 $\Omega$ 上内闭一致收敛。
 
 下面这个不等式称为 Harnack 不等式：如果函数 $u(z)$ 在 $D(z_0,\rho)$ 上调和，且 $u(z)\ge 0$，则对任意 $0<r<\rho$ 以及 $z\in D(z_0,r)$，$$\frac{\rho-r}{\rho+r}u(z_0)\le u(z)\le\frac{\rho+r}{\rho-r}u(z_0). \tag{7.22}$$
+
+#### 习题（p225–226）
+
+**习题 1** @225
+
+求单位圆 $\mathbb{D}$ 上如下 Dirichlet 问题的解：在上半单位圆周取值为 $1$，下半单位圆周取值为 $-1$.
+
+**习题 2** @225
+
+设 $\varphi(\zeta)$ 是单位圆周上连续函数，$|\varphi(\zeta)|\le M$. 设 $u_\varphi(z)$ 是单位圆上 $\varphi(\zeta)$ 的 Poisson 积分. 证明：
+
+$$\left|\frac{\partial u_\varphi}{\partial z}(0)\right|,\ \left|\frac{\partial u_\varphi}{\partial\bar{z}}(0)\right|\le M.$$
+
+**习题 3** @226
+
+设 $h(x)$ 是实轴上有界连续函数. 证明：上半平面以 $h(x)$ 为边值的 Dirichlet 问题的解为
+
+$$u_h(z)=\frac{1}{\pi}\int_{-\infty}^{+\infty}\frac{y}{(x-t)^2+y^2}h(t)\,\mathrm{d}t,\qquad z=x+\mathrm{i}y.$$
+
+即 $u_h(z)$ 在上半平面调和，且当 $y\to+0$ 时，$u_h(x+\mathrm{i}y)\to h(x)$.
+
+**习题 4** @226
+
+求上半平面调和函数 $u(z)$，使得在实轴上满足：当 $a<x<b$ 时，$u(x)=1$；当 $-\infty<x<a$ 和 $b<x<+\infty$ 时，$u(x)=0$. 这里 $-\infty<a<b<+\infty$.
+
+**习题 5** @226
+
+设 $a,b\in\mathbb{R}$，$\Omega$ 为区域，$g(t,z)$ 是定义在 $[a,b]\times\Omega$ 上的连续函数，且对固定 $t$，$g(t,z)$ 是关于变量 $z$ 的调和函数，证明
+
+$$u(z)=\int_a^b g(t,z)\,\mathrm{d}t,\qquad z\in\Omega$$
+
+是 $\Omega$ 上调和函数.
+
+**习题 6** @226
+
+设 $\varphi(\zeta)$ 是 $C(z_0,\rho)$ 上有界分段连续函数. 证明：在 $\varphi(\zeta)$ 的连续点 $\zeta$ 处满足 $\lim\limits_{z\to\zeta}u(z)=\varphi(\zeta)$ 的 $D(z_0,\rho)$ 上有界调和函数 $u(z)$ 是唯一的. 并举例说明，如果 $u(z)$ 没有有界条件，结论不真.
+
+**习题 7** @226
+
+求上半单位圆上调和函数 $u(z)$，使得满足边值条件：当 $z$ 在上半单位圆周上时，$u(z)=0$；当 $z\in[-1,1]$ 时，$u(z)=1$.
 
 ## 第8章 Dirichlet 问题
 
@@ -2964,6 +4818,38 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 
 (3) 设 $u(z)$ 是区域 $\Omega$ 上次调和函数，$\overline{D(z_0,\rho)}\subset\Omega$。$u^*(z)$ 是 $D(z_0,\rho)$ 上以 $u(\zeta)$，$\zeta\in C(z_0,\rho)$ 为边值的 Poisson 积分，令$$\tilde u(z)=\begin{cases}u(z),&z\in\Omega\setminus D(z_0,\rho),\\ u^*(z),&z\in D(z_0,\rho).\end{cases}$$则 $\tilde u$ 是 $\Omega$ 上次调和函数。
 
+#### 习题（p229–230）
+
+**习题 1** @229
+
+证明定理 8.3 中的 (1) 和 (2).
+
+**习题 2** @229
+
+证明：如果 $u$ 在区域 $\Omega$ 上调和，则 $|u|^\alpha$ ($\alpha>1$) 在 $\Omega$ 上次调和；如果 $f$ 在 $\Omega$ 上全纯，则 $|f|^\alpha$ ($\alpha>0$) 在 $\Omega$ 上次调和.
+
+**习题 3** @230
+
+设 $u(z)$ 是区域 $\Omega$ 上次调和函数，证明：对任意圆 $D(z_0,\rho)$ 满足 $\overline{D(z_0,\rho)}\subset\Omega$，就有
+
+$$u(z_0)\le\frac{1}{2\pi}\int_0^{2\pi}u(z_0+\rho e^{\mathrm{i}\theta})\,\mathrm{d}\theta.$$
+
+**习题 4** @230
+
+设 $\{u_n\}$ 是区域 $\Omega$ 上单调递增（或递减）的次调和函数序列，且 $u_n(z)$ 收敛于连续函数 $u(z)$，证明 $u(z)$ 是 $\Omega$ 上次调和函数.
+
+**习题 5** @230
+
+设 $u(z)$ 是区域 $\Omega$ 上次调和函数，$g:\mathbb{R}\to\mathbb{R}$ 是连续的单调递增（下）凸函数. 证明：$g\circ u$ 是 $\Omega$ 上次调和函数.
+
+**习题 6** @230
+
+设 $u(z)$ 是区域 $\Omega$ 上二次连续可微函数，则 $u(z)$ 在 $\Omega$ 上次调和的充要条件是 $\Delta u\ge0$.
+
+**习题 7** @230
+
+如果 $u$ 是复平面 $\mathbb{C}$ 上有上界的次调和函数，证明 $u$ 是常值函数.
+
 ### 8.2 Perron 方法（p230–231）
 
 一般有界区域上的 Dirichlet 问题解的存在性可用 Perron 方法。
@@ -2977,6 +4863,20 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 **定理 8.4 (Perron 函数存在性)** @230
 
 设 $\mathcal{P}(\varphi,\Omega)$ 是 $\Omega$ 上 Perron 族，则$$u(z)=\sup\{v(z):v(z)\in\mathcal{P}(\varphi,\Omega)\}$$是 $\Omega$ 上的调和函数。称 $u(z)$ 为 $\Omega$ 上关于 $\varphi(\zeta)$ 的 Perron 函数。
+
+#### 习题（p232）
+
+**习题 1** @232
+
+设 $\Omega=\{z:r<|z|<R\}$，其中 $0<r<R<+\infty$. 当 $|\zeta|=r$ 时，$\varphi(\zeta)=1$；当 $|\zeta|=R$ 时，$\varphi(\zeta)=0$. 求 $\Omega$ 上关于 $\varphi$ 的 Perron 函数 $u$.
+
+**习题 2** @232
+
+设 $\Omega=\mathbb{D}\setminus\{0\}$，$\varphi(\zeta)=0$，$|\zeta|=1$；$\varphi(0)=1$. 求 $\Omega$ 上关于 $\varphi$ 的 Perron 函数 $u$.
+
+**习题 3** @232
+
+设 $\Omega$ 是有界区域，$\varphi(\zeta)$ 是 $\partial\Omega$ 上连续函数，$z_0\in\Omega$，对任意 $\varepsilon>0$ 充分小，定义 $\Omega_\varepsilon=\Omega\setminus\overline{D(z_0,\varepsilon)}$. 记 $\varphi_\varepsilon(\zeta)=\varphi(\zeta)$，$\zeta\in\partial\Omega$；$\varphi_\varepsilon(\zeta)=0$，$\zeta\in\partial D(z_0,\varepsilon)$，若设 $u_\varepsilon$ 是 $\Omega_\varepsilon$ 上关于 $\varphi_\varepsilon$ 的 Perron 函数，证明：$u_\varepsilon$ 在 $\Omega\setminus\{z_0\}$ 上内闭一致收敛于 $\Omega$ 上关于 $\varphi$ 的 Perron 函数 $u$.
 
 ### 8.3 Dirichlet 问题的解（p232–234）
 
@@ -3017,6 +4917,12 @@ Koebe 偏差定理的几何解释：$f(z)\in\mathcal{S}$，则 $f(z)$ 将 $D(0,r
 **定理 8.6** @234
 
 设 $\zeta_0$ 是区域 $\Omega\subset\mathbb{C}$ 的一个边界点，如果 $\mathbb{C}_\infty\setminus\Omega$ 的包含 $\zeta_0$ 的连通分支不是单点（即为联络），则 $\Omega$ 在 $\zeta_0$ 处有闸函数。
+
+#### 习题（p235）
+
+**习题 1** @235
+
+证明：一个有界区域对任意 Dirichlet 问题有解的充要条件是其边界上的每一点处都有闸函数.
 
 ### 8.4 Green 函数（p235–239）
 
@@ -3083,6 +4989,36 @@ Green 函数 $g(z,w)$ 关于变量 $w\in\Omega$ 调和，且有对称性 $g(z,w)
 **定理 8.15** @239
 
 设 $u(z)$ 是 $\Omega$ 上调和函数，且在 $\overline{\Omega}$ 上有连续二阶导数，设 $g(z,z_0)$ 是 $\Omega$ 上以 $z_0\in\Omega$ 为奇点的 Green 函数，则有如下 Green-Poisson 公式：$$u(z_0)=-\frac{1}{2\pi}\int_{\partial\Omega}u(\zeta)d^*g(\zeta,z_0). \tag{8.13}$$
+
+#### 习题（p243）
+
+**习题 1** @243
+
+验证 (8.9) 并求上半平面的 Green 函数.
+
+**习题 2** @243
+
+(1) 设 $\Omega=\mathbb{D}\cap\mathbb{H}$ 为上半单位圆，$E=[-1,1]$，求调和测度 $\omega_\Omega(z,E)$，$(z\in\Omega)$；
+
+(2) 设 $\Omega=\{z:r_1<|z|<r_2\}$，$E=\{z:|z|=r_1\}$ 为圆环域，求调和测度 $\omega_\Omega(z,E)$，$(z\in\Omega)$.
+
+**习题 3** @243
+
+设 $A(r,R)=\{z\in\mathbb{C}:r<|z|<R\}$，这里 $0<r,R<+\infty$. 证明：不存在 $A(r,R)$ 上的全纯函数 $f(z)$ 使得 $\operatorname{Re}f(z)=0$，$|z|=r$；$\operatorname{Re}f(z)=1$，$|z|=R$.
+
+**习题 4** @243
+
+给出用 Green 函数证明 Riemann 映射定理的严格证明.
+
+**习题 5** @243
+
+证明注 8.11，注 8.13.
+
+**习题 6** @243
+
+设 $\Omega$ 是有分段光滑边界的有限连通有界区域，$E_1,E_2,\ldots,E_{n-1}$ 是 $\Omega$ 的有界余分支的边界. 记 $\omega_k(z)=\omega_\Omega(z;E_k)$，$k=1,2,\ldots,n-1$. 证明：调和函数 $\sum_{k=1}^{n-1}\lambda_k\omega_k$ 有共轭调和函数的充要条件是
+
+$$\lambda_k=0,\quad \forall\,k=1,2,\ldots,n-1.$$
 
 ### 8.5 调和测度（p240–244）
 
@@ -3212,6 +5148,12 @@ Schwarz 对称原理有助于我们求一些对称区域间的共形映射。
 
 设区域 $\Omega$ 有一段边界为全纯 Jordan 弧 $\gamma$，$f(z)$ 在 $\Omega$ 上全纯，当 $z\to\gamma$ 时，$f(z)\to\zeta_0$（常数），则 $f(z)\equiv\zeta_0$。
 
+#### 习题（p248）
+
+**习题 1** @248
+
+利用对称原理，求将区域 $\mathbb{C}\setminus([-1,1]\cup[-\mathrm{i},\mathrm{i}])$ 映成 $\mathbb{C}\setminus\overline{\mathbb{D}}$ 的共形映射.
+
 ### 9.3 Schwarz-Christoffel 公式（p248–250）
 
 设 $\Omega$ 是一个由有限条线段所围的多边形区域，我们要找共形映射 $f(z)$ 将上半平面 $\mathbb{H}$ 映成 $\Omega$。设 $\Omega$ 有顶点 $w_1,w_2,\dots,w_n$（依次按逆时针方向排列），对应的内角分别为 $\pi\alpha_1,\pi\alpha_2,\dots,\pi\alpha_n$（$0<\alpha_j<2$，$\alpha_1+\alpha_2+\dots+\alpha_n=n-2$）。按边界对应定理，$f(z)$ 可以连续延拓到实轴上，因此，存在 $a_1,a_2,\dots,a_n$ 使得 $f(a_j)=w_j$，$j=1,2,\dots,n$。不妨假定 $-\infty<a_1<a_2<\dots<a_n<+\infty$（也可以让 $a_n=\infty$）。那么，$f(z)$ 将 $[a_j,a_{j+1}]$ 一一到上地映成 $\Omega$ 的边 $[w_j,w_{j+1}]$（将 $[a_n,+\infty)\cup\{\infty\}\cup(-\infty,a_1]$ 映成 $\Omega$ 的边 $[w_n,w_1]$）。
@@ -3241,6 +5183,12 @@ $$f(z)=A\int_{z_0}^{z}(t-a_1)^{\alpha_1-1}(t-a_2)^{\alpha_2-1}\cdots(t-a_n)^{\al
 设 $R$ 是以 $\pm K/2$，$\pm K/2+\mathrm{i}K'$ 为顶点的矩形，我们来构造将上半平面映成 $R$ 的共形映射。
 
 由对称性，我们可以让共形映射 $f(z)$ 将第一象限映成右半矩形，并可取定 $f(0)=0$，$f(K/2)=1$，$f(\mathrm{i}K')=\infty$。按 Riemann 映射定理，这个映射是存在唯一的。
+
+#### 习题（p251）
+
+**习题 1** @251
+
+设 $\Delta$ 为等边三角形、等腰直角三角形、以及一个角为 $30^\circ$ 的直角三角形，确定上半平面到 $\Delta$ 的 Christoffel 公式的未知系数.
 
 ### 9.4 单值性定理（p251–254）
 
@@ -3340,6 +5288,56 @@ $$\Gamma(2s)=\frac{2^{2s-1}}{\sqrt{\pi}}\Gamma(s)\Gamma(s+1/2).\tag{10.7}$$
 
 $\Gamma$ 函数有如下 Stirling 渐近公式$$\Gamma(s)=\sqrt{2\pi}s^{s-1/2}\mathrm{e}^{-s}\left(1+\frac{1}{12s}+O\!\left(\frac{1}{\sigma^2}\right)\right),\qquad \sigma=\operatorname{Re}s\to+\infty.$$
 
+#### 习题（p260–261）
+
+**习题 1** @260
+
+设 $s\in\mathbb{C}$，
+
+$$f(z)=\frac{1}{(1-z)^s}=\sum_{n=0}^{\infty}a_n(s)z^n,\qquad |z|<1$$
+
+（这里幂函数取主值单值支）. 证明
+
+$$a_n(s)\sim\frac{1}{\Gamma(s)}n^{s-1},\qquad n\to\infty.$$
+
+**习题 2** @260
+
+证明
+
+$$|\Gamma(1/2+\mathrm{i}t)|=\sqrt{\frac{\pi}{\cosh\pi t}},\qquad t\in\mathbb{R}.$$
+
+**习题 3** @260
+
+证明 Legendre 倍乘公式. （提示：利用 Weierstrass 乘积公式.）
+
+**习题 4** @261
+
+(1) 证明
+
+$$\int_0^{\infty}t^{s-1}\cos t\,\mathrm{d}t=\Gamma(s)\cos(\pi s/2),\qquad 0<\operatorname{Re}s<1,$$
+
+$$\int_0^{\infty}t^{s-1}\sin t\,\mathrm{d}t=\Gamma(s)\sin(\pi s/2),\qquad -1<\operatorname{Re}s<1.$$
+
+(2) 由此证明
+
+$$\int_0^{\infty}\frac{\sin x}{x}\,\mathrm{d}x=\frac{\pi}{2},\qquad \int_0^{\infty}\frac{\sin x}{x^{3/2}}\,\mathrm{d}x=\sqrt{2\pi}.$$
+
+（提示：对 $f(z)=\mathrm{e}^{-z}z^{s-1}$ 作围道积分，围道取为圆环 $\{\varepsilon<|z|<R\}$ 在第一象限部分区域的边界.）
+
+**习题 5** @261
+
+设
+
+$$F(x)=\int_x^{\infty}\frac{\mathrm{e}^{x-t}}{t}\,\mathrm{d}t,\qquad x>0.$$
+
+(1) 证明：$F(x)$ 可以延拓成右半平面全纯函数 $F(s)$（$\operatorname{Re}s>0$）.
+
+(2) 求 $F(s)$ 当 $\operatorname{Re}s\to+\infty$ 时的渐近展开式，并说明该渐近展开式中级数是发散级数.
+
+**习题 6** @261
+
+在 Watson 引理中，如果 $h(t)$ 在 $t=0$ 全纯，其 Taylor 级数具有有限收敛半径，证明 $f(s)$ 的渐近展开式中级数一定是发散级数.
+
 ### 10.2 Riemann ζ 函数（p261–266）
 
 **定义 (Riemann ζ 函数)** @261
@@ -3400,6 +5398,72 @@ $\zeta(s)$ 在直线 $\operatorname{Re}s=1$ 上没有零点。
 
 由对称性，$\zeta(s)$ 在 $\operatorname{Re}s=0$ 上也没有零点。因此，$\zeta(s)$ 的非平凡零点在开的带域 $\{s:0<\operatorname{Re}s<1\}$ 内。
 
+#### 习题（p266–267）
+
+**习题 1** @266
+
+证明：如果 $a$ 是 $\zeta(s)$ 的一个非平凡零点，则 $\bar{a}$，$1-a$，$1-\bar{a}$ 都是 $\zeta(s)$ 的非平凡零点.
+
+**习题 2** @266
+
+(1) 给定数列 $\{a_n\}$，其部分和 $A_n=a_1+\cdots+a_n$ 构成的数列有界. 证明：Dirichlet 级数
+
+$$\sum_{n=1}^{\infty}\frac{a_n}{n^s}$$
+
+是 $\operatorname{Re}s>0$ 上的全纯函数.
+
+（提示：用 Abel 分部求和公式证明级数在 $\operatorname{Re}s>0$ 上内闭一致收敛.）
+
+(2) 验证 $(1-2^{1-s})\zeta(s)$ 是整函数，且
+
+$$(1-2^{1-s})\zeta(s)=1-\frac{1}{2^s}+\frac{1}{3^s}-\frac{1}{4^s}+\cdots,\qquad \operatorname{Re}s>0.$$
+
+**习题 3** @266
+
+(1) 证明
+
+$$\frac{z}{2}\cot\frac{z}{2}=1+\sum_{k=1}^{\infty}(-1)^k\frac{B_{2k}}{(2k)!}z^{2k},\qquad |z|<2\pi.$$
+
+(2) 利用
+
+$$\pi\cot(\pi z)=\frac{1}{z}+\sum_{n\neq0}\left(\frac{1}{z-n}+\frac{1}{n}\right)$$
+
+验证
+
+$$\sum_{n\neq0}\frac{1}{(z-n)^2}=\sum_{k=1}^{\infty}(-1)^{k-1}\frac{(2k-1)(2\pi)^{2k}B_{2k}}{(2k)!}z^{2(k-1)},\qquad |z|<1.$$
+
+(3) 证明
+
+$$\zeta(2n)=(-1)^{n-1}\frac{(2\pi)^{2n}B_{2n}}{2(2n)!},\qquad n\ge1.$$
+
+**习题 4** @267
+
+定义 Möbius $\mu$-函数如下：$\mu(1)=1$，
+
+$$\mu(n)=\begin{cases}(-1)^k, & n\text{ 是 }k\text{ 个互不相同的素数的积},\\ 0, & \text{其他},\end{cases}\qquad n\ge2.$$
+
+证明：当 $m,n$ 互素时，$\mu(mn)=\mu(m)\mu(n)$，且
+
+$$\frac{1}{\zeta(s)}=\sum_{n=1}^{\infty}\frac{\mu(n)}{n^s},\qquad \operatorname{Re}s>1.$$
+
+**习题 5** @267
+
+(1) 证明
+
+$$\log\zeta(s)=\sum_{p,m}\frac{p^{-ms}}{m}=\sum_{n=1}^{\infty}\frac{c_n}{n^s},\qquad \operatorname{Re}s>1.$$
+
+这里，二重级数 $\sum_{p,m}(p^{-ms})/m$ 对 $p$ 素数、$m$ 正整数求和，关于 $\operatorname{Re}s>1$ 绝对收敛，内闭一致收敛.
+
+$$c_n=\begin{cases}1/m, & n=p^m,\\ 0, & \text{其他}.\end{cases}$$
+
+(2) 定义
+
+$$\Lambda(n)=\begin{cases}\log p, & n=p^m,\\ 0, & \text{其他}.\end{cases}$$
+
+证明
+
+$$-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n=2}^{\infty}\frac{\Lambda(n)}{n^s},\qquad \operatorname{Re}s>1.$$
+
 ### 10.3 素数定理（p267–271）
 
 **定义 (素数计数函数)** @267
@@ -3434,4 +5498,36 @@ $\zeta(s)$ 在直线 $\operatorname{Re}s=1$ 上没有零点。
 
 $$\pi(x)\sim\frac{x}{\log x},\qquad x\to\infty.$$
 
-> 本书尚未录入习题。
+#### 习题（p272）
+
+**习题 1** @272
+
+令
+
+$$\operatorname{Li}(x)=\int_2^x\frac{\mathrm{d}t}{\log t}.$$
+
+(1) 证明
+
+$$\operatorname{Li}(x)=\frac{x}{\log x}+O\!\left(\frac{x}{(\log x)^2}\right),\qquad x\to+\infty.$$
+
+由此得到 $\pi(x)\sim\operatorname{Li}(x)$.
+
+(2) 进一步证明
+
+$$\operatorname{Li}(x)=\frac{x}{\log x}+\frac{x}{(\log x)^2}+\frac{2x}{(\log x)^3}+\cdots+\frac{(n-1)!x}{(\log x)^n}+O\!\left(\frac{x}{(\log x)^{n+1}}\right).$$
+
+（提示：分部积分. 然后对余项分成从 $2$ 到 $\sqrt{x}$ 以及从 $\sqrt{x}$ 到 $x$ 的积分.）
+
+**习题 2** @272
+
+(1) 证明：$\log\pi(x)\sim\log x$（$x\to+\infty$）.
+
+(2) 设 $p_n$ 是第 $n$ 个素数，证明 $p_n\sim n\log n$（$n\to\infty$）.
+
+**习题 3** @272
+
+设 $\Lambda(n)$ 是习题 10.2 中第 5 题给出的函数，定义 Chebyshev 函数
+
+$$\psi(x)=\sum_{n\le x}\Lambda(n).$$
+
+证明：$\pi(x)\sim x/\log x$ 等价于 $\psi(x)\sim x$（$x\to+\infty$）.
