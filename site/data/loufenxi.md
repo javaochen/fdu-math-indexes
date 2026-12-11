@@ -9048,7 +9048,7 @@ $$ \lim_{j\to+\infty}\sup_{x\in E}|f_j(x)-f(x)|=0, \tag{8.7.4} $$
 
 **构造 (积分平均磨光)** @93
 
-设 $\delta_0>0$ 使 $\Omega+B_{\delta_0}(0)\subseteq D$，$Q_\delta(x)$ 为以 $x$ 为中心、边长 $2\delta$ 的方体。令
+设 $\delta_0>0$ 使 $\Omega+B_{\delta_0}(0)\subseteq D$，$Q_\delta(x)$ 为以 $x$ 为中心、边长 $2\delta$ 的方体。（原书未定义此记号，此处按体积 $(2\delta)^n$ 补出）令
 
 $$ f_\delta(x)=\frac{1}{(2\delta)^n}\int_{Q_\delta(x)}f(y)\,\mathrm{d}y,\qquad \forall x\in\Omega, $$
 
@@ -9665,6 +9665,8 @@ $$ \int_F Tf(x)g(x)\,\mathrm{d}x=\int_E f(x)Sg(x)\,\mathrm{d}x, \tag{8.9.20} $$
 (8.9.20) 是否对所有 $f\in L^p(E)$、$g\in L^{q'}(F)$ 有意义本身是个问题；可先用光滑逼近把讨论限制在较好的函数类中，例如在 $\mathbb{R}^n$ 中有
 
 $$ \|f\|_{L^p(\mathbb{R}^n)}=\sup_{\substack{g\in C_c^{\infty}(\mathbb{R}^n)\\ \|g\|=1}}\int_{\mathbb{R}^n} f(x)g(x)\,\mathrm{d}x. \tag{8.9.24} $$
+
+（原书此式的下标与积分域混用 $E$ 与 $\mathbb{R}^n$，此处统一为 $\mathbb{R}^n$）
 
 这样引入 $S$ 时只要求 (8.9.20) 对光滑性和可积性较好的 $f,g$ 成立即可。
 
@@ -11266,7 +11268,7 @@ $$ \lim_{A\to+\infty}\sup_{t,s\geqslant A}\left|\int_s^t f(x)\,\mathrm{d}x\right
 
 **推论 10.1.6 (绝对收敛蕴涵收敛)** @205
 
-设 $f\in\mathcal{R}_{loc}[a,+\infty)$，若无穷积分 $\int_a^{+\infty}|f(x)|\,\mathrm{d}x$ 收敛，则无穷积分 $\int_a^{+\infty}f(x)\,\mathrm{d}x$ 收敛。
+设 $f\in\mathcal{R}_{loc}[a,+\infty)$，若无穷积分 $\int_a^{+\infty}|f(x)|\,\mathrm{d}x$ 收敛，则无穷积分 $\int_a^{+\infty}f(x)\,\mathrm{d}x$ 收敛。（原书后文此处称"命题 10.1.6"，书中编号为推论）
 
 **定义 10.1.5 (绝对收敛与条件收敛)** @205
 
@@ -11370,6 +11372,168 @@ $$ A=\lim_{\delta\to0^+}\int_{E\setminus B_\delta(x_0)}f(x)\,\mathrm{d}x $$
 
 设 $f$ 在 $[1,+\infty)$ 上单调，则数项级数 $\sum_{n=1}^{\infty}f(n)$ 收敛当且仅当反常积分 $\int_1^{+\infty}f(x)\,\mathrm{d}x$ 收敛。
 
+#### 习题（p214–215）
+
+**习题 A-1** @214
+
+设 $f$ 在 $(0,1]$ 上非负单调，证明：
+
+$$\lim_{n\to+\infty}\frac{1}{n}\sum_{k=1}^{n}f\left(\frac{k}{n}\right)=\int_{0}^{1}f(x)\,\mathrm{d}x,$$
+
+这里右端积分可能是 $+\infty$。
+
+**习题 A-2** @214
+
+讨论以下积分的敛散性：
+
+(1) $\displaystyle\int_{0}^{+\infty}\frac{\ln x}{x^{a}(x-1)^{2b}}\,\mathrm{d}x$；
+
+(2) $\displaystyle\int_{0}^{+\infty}\sin\left(x^{p}+\frac{1}{x^{q}}\right)\mathrm{d}x$，$p,q>0$；
+
+(3) $\displaystyle\int_{0}^{+\infty}\frac{\sin \pi x}{x^{\alpha}|x-1|^{\beta}}\,\mathrm{d}x$；
+
+(4) $\displaystyle\int_{0}^{+\infty}\frac{\mathrm{d}x}{x^{p}\sqrt[3]{\sin^{2}x}}$；
+
+(5) $\displaystyle\int_{0}^{+\infty}(\ln x)\sin(x^{p})\,\mathrm{d}x$。
+
+**习题 A-3** @214
+
+说明以下积分收敛并求其值：
+
+(1) $\displaystyle\int_{0}^{+\infty}\frac{\mathrm{d}x}{(1+x^{2})(1+x^{\alpha})}$；
+
+(2) $\displaystyle\int_{0}^{\pi}x\ln\sin x\,\mathrm{d}x$；
+
+(3) $\displaystyle\int_{0}^{\pi}\ln(1-2r\cos x+r^{2})\,\mathrm{d}x$；
+
+(4) $\displaystyle\int_{0}^{+\infty}\mathrm{e}^{-\left(x^{2}+\frac{1}{x^{2}}\right)}\,\mathrm{d}x$。
+
+**习题 A-4** @214
+
+利用 (9.4.10) 式说明
+
+$$\int_{0}^{\pi}\ln\sin x\,\mathrm{d}x=-\pi\ln 2.$$
+
+**习题 A-5** @214
+
+设 $f$ 在 $[0,+\infty)$ 上非负，严格单调下降，证明：
+
+$$\int_{0}^{x}f(t)\sin t\,\mathrm{d}t>0.$$
+
+特别地，对于任何 $x>0$ 成立
+
+$$\int_{0}^{x}\mathrm{e}^{-t}\sin t\,\mathrm{d}t>0.$$
+
+**习题 A-6** @214
+
+若 $f(0^{+})$ 存在，$\forall A>0$，$\displaystyle\int_{A}^{+\infty}\frac{f(x)}{x}\,\mathrm{d}x$ 收敛，试计算 Frullani 积分
+
+$$\int_{0}^{+\infty}\frac{f(ax)-f(bx)}{x}\,\mathrm{d}x,$$
+
+其中 $a,b>0$。
+
+**习题 A-7** @214
+
+若 $f(+\infty)$ 存在，$\forall \varepsilon>0$，$\displaystyle\int_{0}^{\varepsilon}\frac{f(x)}{x}\,\mathrm{d}x$ 收敛，试计算 Frullani 积分
+
+$$\int_{0}^{+\infty}\frac{f(ax)-f(bx)}{x}\,\mathrm{d}x,$$
+
+其中 $a,b>0$。
+
+**习题 A-8** @214
+
+设 $f\in C[0,+\infty)$，$f>0$。若 $\displaystyle\int_{0}^{+\infty}\frac{1}{f(x)}\,\mathrm{d}x$ 收敛。证明：
+
+$$\lim_{A\to+\infty}\frac{1}{A^{2}}\int_{0}^{A}f(x)\,\mathrm{d}x=+\infty.$$
+
+**习题 A-9** @214
+
+证明：
+
+$$\lim_{n\to+\infty}\int_{0}^{+\infty}\frac{\cos\left(nx+\frac{1}{x}\right)}{1+x^{2}}\,\mathrm{d}x=0.$$
+
+**习题 A-10** @214
+
+推广习题 8.3.A 第 6 题如下：设 $f\in C[a,b]$ 非负，且在 $c\in[a,b]$ 取得唯一的最大值 $f(c)>0$，$\varphi$ 在 $[a,b]$ 上绝对可积，并在点 $c$ 连续。证明：
+
+$$\lim_{n\to+\infty}\frac{\displaystyle\int_{a}^{b}f^{n}(x)\varphi(x)\,\mathrm{d}x}{\displaystyle\int_{a}^{b}f^{n}(x)\,\mathrm{d}x}=\varphi(c).$$
+
+**习题 B-1** @215
+
+尝试给出比习题 A 第 1 题的题设更弱的条件，使得结论仍然成立。
+
+**习题 B-2** @215
+
+试讨论更一般的反常重积分的定义。特别地，考虑在定义反常重积分时，瑕点集可以一般到什么程度。
+
+**习题 B-3** @215
+
+求 $\displaystyle\sum_{n=1}^{\infty}x^{n^{2}}$ 当 $x\to 1^{-}$ 时的阶。
+
+**习题 B-4** @215
+
+(1) 举例说明，存在恒正的 $f$ 使得 $\displaystyle\int_{0}^{+\infty}f(x)\,\mathrm{d}x$ 收敛，但 $\displaystyle\lim_{x\to+\infty}f(x)=0$ 不存在。
+
+(2) 举例说明存在恒正的无穷次可导函数 $f$ 使得 $\displaystyle\int_{0}^{+\infty}f(x)\,\mathrm{d}x$ 收敛，但 $\displaystyle\varlimsup_{x\to+\infty}f(x)=+\infty$。
+
+(3) 若 $f$ 一致连续，且 $\displaystyle\int_{0}^{+\infty}f(x)\,\mathrm{d}x$ 收敛，证明：$\displaystyle\lim_{x\to+\infty}f(x)=0$。
+
+**习题 B-5** @215
+
+证明：
+
+$$\lim_{n\to+\infty}\int_{0}^{\frac{\pi}{2}}\sin x^{n}\,\mathrm{d}x=0.$$
+
+**习题 B-6** @215
+
+证明：
+
+$$\lim_{n\to+\infty}\int_{0}^{\frac{\pi}{2}}\cos x^{n}\,\mathrm{d}x=1.$$
+
+**习题 B-7** @215
+
+设函数 $f\colon(0,+\infty)\to(0,+\infty)$ 连续且严格单调，证明：“$g$ 在 $[0,1]$ 上非负可积蕴涵 $f\circ g$ 在 $[0,1]$ 上非负可积”等价于
+
+$$\varlimsup_{x\to+\infty}\frac{f(x)}{x}<+\infty.$$
+
+**习题 B-8** @215
+
+证明：$\displaystyle f(x)=\int_{0}^{+\infty}\mathrm{e}^{-xt^{2}}\sin t\,\mathrm{d}t$ 在 $(0,+\infty)$ 上有界。
+
+**习题 B-9** @215
+
+设 $\displaystyle\int_{0}^{+\infty}f(x)\,\mathrm{d}x$ 收敛。求
+
+$$\lim_{x\to+\infty}\frac{\displaystyle\int_{0}^{x}tf(t)\,\mathrm{d}t}{x}.$$
+
+**习题 B-10** @215
+
+设 $f$ 是 $[0,+\infty)$ 上非负可导函数，$f(0)=0$，$f'(x)\leqslant\dfrac{1}{2}$，$\displaystyle\int_{0}^{+\infty}f(x)\,\mathrm{d}x$ 收敛。求证：对任何 $p>1$，$\displaystyle\int_{0}^{+\infty}f^{p}(x)\,\mathrm{d}x$ 也收敛，且
+
+$$\int_{0}^{+\infty}f^{p}(x)\,\mathrm{d}x\leqslant\left(\int_{0}^{+\infty}f(x)\,\mathrm{d}x\right)^{\frac{p+1}{2}}.$$
+
+**习题 B-11** @215
+
+设 $\alpha\in(0,1)$，$\beta\in(0,1]$，$\displaystyle\sum_{n=1}^{\infty}\frac{\sin n^{\alpha}}{n^{\beta}}$ 的收敛性如何？
+
+**习题 B-12** @215
+
+设 $\alpha>1$，$\beta\in(0,1)$，对于 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin n^{\alpha}}{n^{\beta}}$ 的收敛性，你能够说些什么？
+
+**习题 B-13** @215
+
+设 $\alpha>0$，$\beta>0$，对于 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^{\beta}\sin n^{\alpha}}$ 的收敛性，你能够说些什么？
+
+**习题 B-14** @215
+
+设 $f\in C^{1}[0,1]$，$f(0)=f(1)=0$。证明：
+
+$$\left(\int_{0}^{1}f(x)\,\mathrm{d}x\right)^{2}\leqslant\frac{1}{12}\int_{0}^{1}|f'(x)|^{2}\,\mathrm{d}x.$$
+
+进一步，如何把条件放宽到 $f\in C_{0}^{1}(0,1)$？其中
+
+$$C_{0}^{1}(0,1)=\left\{f\in C[0,1]\cap C^{1}(0,1)\mid f(0)=f(1)=0\right\}.$$
+
 ### 10.2 含参变量反常积分的一致收敛性及判别法（p216–220）
 
 **注 (引入一致收敛性的动机)** @216
@@ -11469,6 +11633,52 @@ $$ \sup_{\alpha>0}\int_A^{+\infty}\frac{\alpha}{x^2+\alpha^2}\,\mathrm{d}x=\sup_
 $$ \lim_{A\to+\infty}\sup_{0<\alpha\leqslant X}\int_A^{+\infty}\frac{\alpha}{x^2+\alpha^2}\,\mathrm{d}x=\lim_{A\to+\infty}\int_{\frac{A}{X}}^{+\infty}\frac{1}{x^2+1}\,\mathrm{d}x=0, $$
 
 故关于 $\alpha\in(0,X]$ 一致收敛。同理 $\int_0^1\frac{\alpha}{x^2+\alpha^2}\,\mathrm{d}x$ 关于 $\alpha\geqslant\alpha_0>0$ 一致收敛，关于 $\alpha>0$ 非一致收敛。总之，原积分关于 $\alpha\in(0,+\infty)$ 内闭一致收敛，但非一致收敛。
+
+#### 习题（p220）
+
+**习题 A-1** @220
+
+证明以下含参变量积分关于所考虑的参量内闭一致收敛，但非一致收敛：
+
+(1) $\displaystyle\int_{0}^{+\infty}x^{\alpha-1}\mathrm{e}^{-x}\,\mathrm{d}x$，$\alpha>0$；
+
+(2) $\displaystyle\int_{0}^{+\infty}x^{\alpha-1}\mathrm{e}^{-x}\ln^{3}x\,\mathrm{d}x$，$\alpha>0$；
+
+(3) $\displaystyle\int_{0}^{1}x^{p-1}(1-x)^{q-1}\,\mathrm{d}x$，$p,q>0$；
+
+(4) $\displaystyle\int_{0}^{1}x^{p-1}(1-x)^{q-1}(\ln x)\ln^{2}(1-x)\,\mathrm{d}x$，$p,q>0$；
+
+(5) $\displaystyle\int_{0}^{+\infty}\alpha\mathrm{e}^{-\alpha x}\,\mathrm{d}x$，$\alpha>0$；
+
+(6) $\displaystyle\int_{0}^{+\infty}\alpha\mathrm{e}^{-\alpha^{2}x^{2}}\,\mathrm{d}x$，$\alpha>0$。
+
+**习题 A-2** @220
+
+考察以下含参变量积分关于所考虑的参量的一致收敛性：
+
+(1) $\displaystyle\int_{0}^{\pi}\ln(1-2\alpha\cos x+\alpha^{2})\,\mathrm{d}x$，$\alpha\in\mathbb{R}$；
+
+(2) $\displaystyle\int_{0}^{1}x^{\alpha}\sin\frac{1}{x^{\beta}}\,\mathrm{d}x$，$\alpha>-2$，$\beta>0$；
+
+(3) $\displaystyle\int_{1}^{+\infty}\frac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}\,\mathrm{d}x$，$y\in\mathbb{R}$；
+
+(4) $\displaystyle\int_{0}^{1}\frac{y^{2}-x^{2}}{(x^{2}+y^{2})^{2}}\,\mathrm{d}x$，$y>0$。
+
+**习题 A-3** @220
+
+设 $f\in C(0,+\infty)$，$\displaystyle\int_{0}^{+\infty}t^{\lambda}f(t)\,\mathrm{d}t$ 当 $\lambda=a$，$\lambda=b$ 时都收敛。证明：$\displaystyle\int_{0}^{+\infty}t^{\lambda}f(t)\,\mathrm{d}t$ 关于 $\lambda\in[a,b]$ 一致收敛。
+
+**习题 B-1** @220
+
+考察使得以下积分收敛的参数 $\alpha,p,q$ 以及积分一致收敛的范围：
+
+(1) $\displaystyle\int_{0}^{1}x^{\alpha}\sin\left(x^{p}+\frac{1}{x^{q}}\right)\mathrm{d}x$；
+
+(2) $\displaystyle\int_{1}^{+\infty}x^{\alpha}\sin\left(x^{p}+\frac{1}{x^{q}}\right)\mathrm{d}x$。
+
+**习题 B-2** @220
+
+试讨论变量代换对于反常积分收敛性与一致收敛性的影响。
 
 ### 10.3 含参变量积分的性质（p221–235）
 
@@ -11758,6 +11968,194 @@ $$ F(\alpha)=\int_0^{\pi}\ln(1-2\alpha\cos x+\alpha^2)\,\mathrm{d}x . $$
 
 $$ F(\alpha)=\begin{cases}2\pi\ln|\alpha|, & |\alpha|>1,\\ 0, & |\alpha|\leqslant1.\end{cases} $$
 
+#### 习题（p234–235）
+
+**习题 A-1** @234
+
+求极限：
+
+$$\lim_{n\to+\infty}\int_{0}^{\frac{\pi}{2}}\frac{\sin^{n}x+\cos^{n}x}{\sin^{n+1}x+\cos^{n+1}x}\,\mathrm{d}x.$$
+
+**习题 A-2** @234
+
+通过引入参数并利用积分号下求导计算
+
+$$\int_{0}^{1}\frac{\ln(1+x)}{1+x^{2}}\,\mathrm{d}x.$$
+
+**习题 A-3** @234
+
+对应于定理 10.3.9，给出并证明含参变量无穷积分被积函数关于参数仅在单点可微时的结果。
+
+**习题 A-4** @234
+
+对应于定理 10.3.9，给出可能含有瑕点的含参变量积分可微性的结果并证明。
+
+**习题 A-5** @234
+
+证明
+
+$$\int_{0}^{\pi}\frac{\sin x}{x^{\alpha}(\pi-x)^{2-\alpha}}\,\mathrm{d}x$$
+
+是区间 $(0,2)$ 内关于 $\alpha$ 的无界、连续函数。
+
+**习题 A-6** @234
+
+计算
+
+$$\lim_{n\to+\infty}\int_{0}^{2}\frac{x^{n}\ln x}{1+x^{n}}\,\mathrm{d}x$$
+
+并说明计算过程合理。
+
+**习题 A-7** @234
+
+设 $a,b>0$，利用 Frullani 积分计算
+
+$$\int_{0}^{1}\frac{x^{b}-x^{a}}{\ln x}\,\mathrm{d}x.$$
+
+**习题 A-8** @234
+
+考察以下积分与例 10.3.5 的联系，并尝试以各种方法计算这些积分：
+
+(1) $\displaystyle\int_{0}^{\frac{\pi}{2}}\ln(a^{2}-\sin^{2}x)\,\mathrm{d}x$，$a\geqslant 1$。
+
+(2) $\displaystyle\int_{0}^{\pi}\ln(1+a\cos x)\,\mathrm{d}x$，$|a|\leqslant 1$。
+
+(3) $\displaystyle\int_{0}^{\pi}\ln(a^{2}\cos^{2}x+b^{2}\sin^{2}x)\,\mathrm{d}x$，$a^{2}+b^{2}>0$。
+
+**习题 A-9** @234
+
+证明：
+
+$$\lim_{\alpha\to+\infty}\int_{0}^{+\infty}\frac{\sin x}{x\sqrt{x}}\mathrm{e}^{-\alpha x}\,\mathrm{d}x=0.$$
+
+**习题 A-10** @234
+
+计算
+
+$$\lim_{n\to+\infty}\int_{0}^{1}\frac{\cos(\pi x)-\mathrm{e}^{-n^{2}x^{2}}}{n\arcsin x}\cdot\frac{\mathrm{d}x}{\ln(1+x)}$$
+
+并说明计算过程成立的理由。
+
+**习题 A-11** @234
+
+计算
+
+$$\lim_{n\to+\infty}\sqrt{n}\int_{0}^{+\infty}\frac{\cos x}{(1+x^{2})^{n}}\,\mathrm{d}x$$
+
+并说明计算过程的正确性。
+
+**习题 A-12** @234
+
+证明或证伪：当 $n\to+\infty$ 时，
+
+$$\int_{0}^{\pi}\mathrm{e}^{xt}\left(\frac{\cos\left(n+\frac{1}{2}\right)t}{\ln(1+t)}-\frac{\cos nt}{t}\right)\mathrm{d}t$$
+
+关于 $x\in[0,1]$ 一致收敛于零。
+
+**习题 A-13** @234
+
+设 $f$ 是 $[0,1]$ 上的连续可微函数，$f(0)=0$，$f'\in L^{2}(0,1)$。证明：
+
+$$\int_{0}^{1}\frac{|f(x)|^{2}}{x^{2}}\,\mathrm{d}x\leqslant 4\int_{0}^{1}|f'(x)|^{2}\,\mathrm{d}x.$$
+
+**习题 A-14** @234
+
+设 $f$ 为以 $\pi$ 为周期且在 $[0,\pi]$ 上可积的偶函数。证明：
+
+(1) $\displaystyle\int_{0}^{+\infty}f(x)\frac{\sin x}{x}\,\mathrm{d}x=\int_{0}^{\frac{\pi}{2}}f(x)\,\mathrm{d}x$。
+
+(2) $\displaystyle\int_{0}^{+\infty}f(x)\left(\frac{\sin x}{x}\right)^{2}\mathrm{d}x=\int_{0}^{\frac{\pi}{2}}f(x)\,\mathrm{d}x$。
+
+**习题 A-15** @234
+
+设 $f$ 为以 $2\pi$ 为周期在 $[0,2\pi]$ 上可积的偶函数。证明：
+
+$$\int_{0}^{+\infty}f(x)\frac{\sin x}{x}\,\mathrm{d}x=\frac{1}{2}\int_{0}^{\pi}f(x)(1+\cos x)\,\mathrm{d}x.$$
+
+**习题 A-16** @235
+
+证明：
+
+$$\int_{0}^{1}\frac{1}{x^{x}}\,\mathrm{d}x=\sum_{n=1}^{\infty}\frac{1}{n^{n}}.$$
+
+**习题 A-17** @235
+
+对于 $E\subseteq\mathbb{R}^{n}$，用 $L\ln L(E)$ 表示满足
+
+$$\int_{E}|f(x)|\ln(1+|f(x)|)\,\mathrm{d}x<+\infty$$
+
+的函数 $f$ 的全体。现设 $a>0$，$f\colon[0,1]\to[a,+\infty)$，$f\in L\ln L[0,1]$。证明：
+
+$$\int_{0}^{1}f(x)\ln f(x)\,\mathrm{d}x\geqslant\int_{0}^{1}f(x)\,\mathrm{d}x\int_{0}^{1}\ln f(x)\,\mathrm{d}x.$$
+
+**习题 A-18** @235
+
+试利用
+
+$$\frac{1}{2}+\sum_{k=1}^{n}\cos kx=\frac{\sin\left(n+\frac{1}{2}\right)x}{2\sin\frac{x}{2}}$$
+
+证明：
+
+$$\frac{\pi}{2}=\lim_{n\to+\infty}\int_{0}^{\pi}\frac{\sin\left(n+\frac{1}{2}\right)x}{2\sin\frac{x}{2}}\,\mathrm{d}x=\lim_{n\to+\infty}\int_{0}^{\pi}\frac{\sin\left(n+\frac{1}{2}\right)x}{x}\,\mathrm{d}x=\int_{0}^{+\infty}\frac{\sin x}{x}\,\mathrm{d}x.$$
+
+**习题 B-1** @235
+
+设 $\alpha>0$，求 $n\to+\infty$ 时
+
+$$\int_{n\pi}^{(n+1)\pi}\frac{x}{1+x^{a}\sin^{2}x}\,\mathrm{d}x$$
+
+的阶。（原书题设作 $\alpha>0$，积分中作 $x^{a}$，疑为 $x^{\alpha}$）
+
+**习题 B-2** @235
+
+计算
+
+$$\int_{0}^{+\infty}\frac{(1-x^{2})\arctan x^{2}}{x^{4}+4x^{2}+1}\,\mathrm{d}x.$$
+
+**习题 B-3** @235
+
+设 $a\in[0,1]$，计算
+
+$$\int_{0}^{\frac{\pi}{2}}\ln|a^{2}-\sin^{2}x|\,\mathrm{d}x.$$
+
+**习题 B-4** @235
+
+试寻找一些线性算子的积分不等式，给出与之对偶的不等式。
+
+**习题 B-5** @235
+
+构造 $[0,1]$ 上的函数 $f$，使得
+
+$$\{(x,f(x))\mid x\in[0,1]\}=[0,1]\times[0,1].$$
+
+**习题 B-6** @235
+
+设 $p>1$，$f\in L^{p}(0,+\infty)$ 且 $f$ 非负。证明 Hardy 不等式：
+
+$$\int_{0}^{+\infty}\left(\frac{1}{x}\int_{0}^{x}f(t)\,\mathrm{d}t\right)^{p}\mathrm{d}x\leqslant\left(\frac{p}{p-1}\right)^{p}\int_{0}^{+\infty}f^{p}(x)\,\mathrm{d}x,$$
+
+其中 $\left(\dfrac{p}{p-1}\right)^{p}$ 为最佳常数，等号成立当且仅当 $\displaystyle\int_{0}^{+\infty}f(x)\,\mathrm{d}x=0$。
+
+**习题 B-7** @235
+
+设 $p>1$，$f\in L^{p}(0,+\infty)$ 且 $f$ 非负。又设 $r>0$，$r\neq 1$。证明 Hardy 不等式的推广：若 $r>1$，则
+
+$$\int_{0}^{+\infty}x^{-r}\left(\int_{0}^{x}f(t)\,\mathrm{d}t\right)^{p}\mathrm{d}x\leqslant\left(\frac{p}{r-1}\right)^{p}\int_{0}^{+\infty}x^{p-r}f^{p}(x)\,\mathrm{d}x;$$
+
+若 $0<r<1$，则
+
+$$\int_{0}^{+\infty}x^{-r}\left(\int_{x}^{+\infty}f(t)\,\mathrm{d}t\right)^{p}\mathrm{d}x\leqslant\left(\frac{p}{1-r}\right)^{p}\int_{0}^{+\infty}x^{p-r}f^{p}(x)\,\mathrm{d}x.$$
+
+**习题 B-8** @235
+
+设 $p,q>1$ 为对偶数，$f\in L^{q}(0,+\infty)$ 且 $f$ 非负。令
+
+$$F(f)(x)=\int_{x}^{+\infty}\frac{f(t)}{t}\,\mathrm{d}t.$$
+
+利用 Hardy 不等式以及对偶关系证明：
+
+$$\|F(f)\|_{L^{q}(0,+\infty)}\leqslant\frac{p}{p-1}\|f\|_{L^{q}(0,+\infty)}.$$
+
 ### 10.4 Euler 积分（p236–249）
 
 **注 (本节内容)** @236
@@ -11794,9 +12192,7 @@ $$ \Gamma(n+1)=n!,\quad \forall n=0,1,\cdots. \tag{10.4.3} $$
 
 由 Hölder 不等式可得 $\Gamma$ 是严格 log 凸的，即 $\ln\Gamma$ 是严格凸函数：
 
-$$ \Gamma(\alpha x+(1-\alpha)y)=\int_0^{+\infty}t^{\alpha x+(1-\alpha)y-1}\mathrm{e}^{-t}\,\mathrm{d}t <\left(\int_0^{+\infty}t^{x-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{\alpha}\left(\int_0^{+\infty}t^{y-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{1-\alpha} =\Gamma(x)^{\alpha}\Gamma(y)^{1-\alpha}, $$
-
-$$ \forall\alpha\in(0,1),\ x>y>0. \tag{10.4.4} $$
+$$ \begin{aligned} \Gamma(\alpha x+(1-\alpha)y)&=\int_0^{+\infty}t^{\alpha x+(1-\alpha)y-1}\mathrm{e}^{-t}\,\mathrm{d}t\\ &<\left(\int_0^{+\infty}t^{x-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{\alpha}\left(\int_0^{+\infty}t^{y-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{1-\alpha}\\ &=\Gamma(x)^{\alpha}\Gamma(y)^{1-\alpha},\quad \forall\alpha\in(0,1),\ x>y>0. \end{aligned} \tag{10.4.4} $$
 
 **命题 ($\Gamma$ 函数的比值估计)** @236
 
@@ -11808,7 +12204,7 @@ $$ \begin{cases} \Gamma(x+s)\leqslant\Gamma(x)^{1-s}\Gamma(x+1)^{s},\\ \Gamma(x+
 
 $$ \left(\frac{x}{x+s}\right)^{1-s}\leqslant\frac{\Gamma(x+s)}{\Gamma(x)x^{s}}\leqslant 1,\quad \forall x>0,\ s\in[0,1], \tag{10.4.6} $$
 
-因此
+**推论 ($\Gamma$ 函数的比值极限)** @237
 
 $$ \lim_{x\to+\infty}\frac{\Gamma(x+s)}{\Gamma(x)x^{s}}=1 \tag{10.4.7} $$
 
@@ -11826,7 +12222,7 @@ $$ \Gamma(s)\sim\frac{1}{s},\quad s\to 0^{+}. \tag{10.4.8} $$
 
 $$ \Gamma(s+1)\sim\left(\frac{s}{\mathrm{e}}\right)^{s}\sqrt{2\pi s},\quad s\to+\infty. \tag{10.4.9} $$
 
-**注 (Stirling 公式的改进)** @238
+**注 (Stirling 公式的改进，选讲)** @238
 
 沿 Stirling 公式证明中的辅助函数 $y$ 的 Maclaurin 展开，可得更精细的结果。令 $\displaystyle\sum_{k=0}^{\infty}a_kv^{k}$ 为 $y$ 的 Maclaurin 级数，则
 
@@ -11835,8 +12231,6 @@ $$ \Gamma(s+1)=\left(\frac{s}{\mathrm{e}}\right)^{s}\sqrt{s}\left[\sum_{k=0}^{n}
 例如
 
 $$ \Gamma(s+1)=\left(\frac{s}{\mathrm{e}}\right)^{s}\sqrt{2\pi s}\left(1+\frac{1}{12s}+\frac{1}{288s^{2}}-\frac{139}{51840s^{3}}+o\left(\frac{1}{s^{3}}\right)\right),\quad s\to+\infty. \tag{10.4.13} $$
-
-（本部分为选讲内容）
 
 **命题 (Euler 公式)** @239
 
@@ -11894,13 +12288,237 @@ $$ \mathrm{B}(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)},\quad \forall p,q>0. \
 
 由该关系式，$\mathrm{B}$ 函数的很多性质可通过 $\Gamma$ 函数得到，故不再赘述其其他性质。
 
-**构造 (多重对数函数)** @242
+**构造 (多重对数函数，选讲)** @242
 
 对 $p>1$，$|x|\leqslant 1$，引入多重对数函数
 
 $$ \mathrm{Li}_p(x)=\sum_{n=1}^{\infty}\frac{x^{n}}{n^{p}}. \tag{10.4.27} $$
 
-（本部分为选讲内容）
+**命题 (多重对数函数的余元公式)** @243
+
+当 $p=2$ 时，成立 Euler 公式，这是多重对数函数的余元公式：
+
+$$ \mathrm{Li}_2(x)+\mathrm{Li}_2(1-x)=\frac{\pi^{2}}{6}-\ln x\ln(1-x),\quad x\in(0,1). \tag{10.4.28} $$
+
+#### 双 $\Gamma$ 函数（选讲） @243
+
+**定义 (双 $\Gamma$ 函数)** @243
+
+$$ \psi(x)=(\ln\Gamma(x))',\quad \forall x>0. \tag{10.4.29} $$
+
+该函数也称为 $\psi$ 函数。（原书脚注：另有多个函数也被称为 $\psi$ 函数）
+
+**命题 ($\psi$ 的函数方程与差分表示)** @243
+
+(i) 利用 $\Gamma(x+1)=x\Gamma(x)$ 立即得到
+
+$$ \psi(x+1)=\psi(x)+\frac{1}{x},\quad x>0; \tag{10.4.30} $$
+
+(ii) 设 $x,y>0$，则
+
+$$ \psi(x)-\psi(y)=\sum_{k=0}^{\infty}\left(\frac{1}{y+k}-\frac{1}{x+k}\right). \tag{10.4.31} $$
+
+**命题 ($\psi$ 的导数)** @244
+
+对 (10.4.31) 式关于 $x$ 求导得
+
+$$ \psi'(x)=\sum_{n=0}^{\infty}\frac{1}{(n+x)^{2}},\quad x>0, \tag{10.4.35} $$
+
+再求导得
+
+$$ \psi''(x)=-\sum_{n=0}^{\infty}\frac{2}{(n+x)^{3}},\quad x>0. \tag{10.4.36} $$
+
+**命题 ($\psi$ 的反射公式与乘法定理)** @244
+
+对余元公式 (10.4.16) 两边取对数后求导得
+
+$$ \psi(x)-\psi(1-x)=-\pi\cot\pi x,\quad \forall x\in(0,1); \tag{10.4.37} $$
+
+对 (10.4.15) 式两边取对数后求导得：对 $k\geqslant 2$，
+
+$$ \sum_{j=0}^{k-1}\psi\left(x+\frac{j}{k}\right)=k(\psi(kx)-\ln k),\quad \forall x>0. \tag{10.4.38} $$
+
+**命题 (Euler 常数)** @244
+
+$$ \Gamma'(1)=\psi(1)=-\gamma, $$
+
+其中 $\displaystyle\gamma=\lim_{n\to+\infty}\left(\sum_{k=1}^{n}\frac{1}{k}-\ln n\right)$ 为 Euler 常数。证明用 $\ln\Gamma$ 的凸性得 $\ln n\leqslant\psi(n+1)\leqslant\ln(n+1)$。
+
+**注 ($\psi$ 在有理点的值)** @245
+
+由上述性质可得 $\psi$ 在 $\frac{1}{2},\frac{1}{3},\frac{2}{3},\frac{1}{4},\frac{3}{4},\frac{1}{6},\frac{5}{6}$ 等点的值。例如
+
+$$ \psi\left(\frac{1}{2}\right)=-2\ln 2-\gamma. $$
+
+#### 利用 Euler 积分计算 @245
+
+**例 10.4.1** @245
+
+设 $p>-1,\ q>-1$，则
+
+$$ \int_0^{\frac{\pi}{2}}\sin^{p}x\cos^{q}x\,\mathrm{d}x=\frac{1}{2}\mathrm{B}\left(\frac{p+1}{2},\frac{q+1}{2}\right) =\frac{1}{2}\frac{\Gamma\left(\frac{p+1}{2}\right)\Gamma\left(\frac{q+1}{2}\right)}{\Gamma\left(\frac{p+q}{2}+1\right)}. $$
+
+方法：先令 $t=\sin x$，再令 $s=t^{2}$，化归 $\mathrm{B}$ 函数。作为特例，对 $\alpha\in(0,1)$ 有
+
+$$ \int_0^{\frac{\pi}{2}}\tan^{\alpha}x\,\mathrm{d}x=\frac{1}{2}\Gamma\left(\frac{1+\alpha}{2}\right)\Gamma\left(\frac{1-\alpha}{2}\right)=\frac{\pi}{2\cos\frac{\alpha\pi}{2}}. $$
+
+**例 10.4.2** @245
+
+设 $p>-1$；$q,r>0$；$qr>p+1$，则作变量代换 $t=\dfrac{1}{1+x^{q}}$ 得
+
+$$ \int_0^{+\infty}\frac{x^{p}}{(1+x^{q})^{r}}\,\mathrm{d}x=\frac{1}{q}\mathrm{B}\left(\frac{p+1}{q},r-\frac{p+1}{q}\right) =\frac{1}{q}\frac{\Gamma\left(\frac{p+1}{q}\right)\Gamma\left(r-\frac{p+1}{q}\right)}{\Gamma(r)}. $$
+
+作为特例，对 $a\in(0,1)$ 有
+
+$$ \int_0^{+\infty}\frac{1}{(1+x)x^{a}}\,\mathrm{d}x=\int_0^{+\infty}\frac{1}{(1+x)x^{1-a}}\,\mathrm{d}x=\frac{\pi}{\sin a\pi}. \tag{10.4.39} $$
+
+**例 10.4.3 (Hardy–Hilbert 不等式)** @246
+
+设 $p,q>1$ 互为对偶数，$f\in L^{p}(0,+\infty)$，$g\in L^{q}(0,+\infty)$，则
+
+$$ \iint_{\mathbb{R}_{+}\times\mathbb{R}_{+}}\frac{f(x)g(y)}{x+y}\,\mathrm{d}x\mathrm{d}y\leqslant\frac{\pi}{\sin\frac{\pi}{p}}\|f\|_{p}\|g\|_{q}. \tag{10.4.40} $$
+
+进一步，右端系数是最佳的。方法：用 Hölder 不等式估计；再取 $f_A(x)=x^{-\frac{1}{p}}\chi_{[A^{-\alpha},A^{\alpha}]}(x)$、$g_A(x)=x^{-\frac{1}{q}}\chi_{[1/A,A]}(x)$，令 $A\to+\infty,\ \alpha\to1^{-}$ 说明系数不能减小。
+
+**例 10.4.4** @247
+
+设 $a,b\in\mathbb{R}$，$p>0,\ q>0$，则作变量代换 $x=a+t(b-a)$ 得
+
+$$ \int_a^{b}(b-x)^{p-1}(x-a)^{q-1}\,\mathrm{d}x=(b-a)^{p+q-1}\mathrm{B}(p,q). $$
+
+特别地，
+
+$$ \int_{-1}^{1}(1-x)^{p-1}(1+x)^{q-1}\,\mathrm{d}x=2^{p+q-1}\mathrm{B}(p,q). $$
+
+**例 10.4.5** @247
+
+设 $0<\alpha<1$，则
+
+$$ \sum_{n=1}^{\infty}\frac{1}{n^{2}-\alpha^{2}}=\frac{1}{2\alpha^{2}}-\frac{\pi\cot(\alpha\pi)}{2\alpha}. \tag{10.4.41} $$
+
+方法：裂项为 $\dfrac{1}{2\alpha}\left(\dfrac{1}{n-\alpha}-\dfrac{1}{n+\alpha}\right)$，化为 $\psi$ 的差，再用反射公式。
+
+**例 10.4.6** @247
+
+设 $0<\alpha\leqslant 1$，则
+
+$$ \sum_{n=1}^{\infty}\frac{1}{n^{2}+\alpha^{2}}=-\frac{1}{2\alpha^{2}}+\frac{\pi}{2\alpha\tanh(\alpha\pi)}. $$
+
+方法：由上一题结果以 $\mathrm{i}\alpha$ 替换 $\alpha$ 猜想，再用解析函数的唯一性确认（参见习题 11.6.B 第 2 题）；实范围内的解答参见文献 [25] 及例 12.2.3。
+
+**例 10.4.7** @248
+
+对 $\alpha>0$，
+
+$$ \int_0^{1}\frac{x^{\alpha-1}\ln x}{1-x}\,\mathrm{d}x=-\psi'(\alpha); $$
+
+特别地，
+
+$$ \int_0^{1}\frac{\ln x}{1-x}\,\mathrm{d}x=-\psi'(1)=-\frac{\pi^{2}}{6}. $$
+
+方法：对 $\displaystyle\int_0^{1}\frac{x^{\alpha-1}-1}{1-x}\,\mathrm{d}x=\psi(1)-\psi(\alpha)$ 关于 $\alpha$ 求导，或对 $\mathrm{B}(\alpha,1-\beta)$ 求导后令 $\beta\to1^{-}$。
+
+#### 习题（p248–249）
+
+**习题 A-1** @248
+
+求实数 $a$ 的取值范围，使得积分
+
+$$\int_{0}^{+\infty}\frac{\mathrm{d}x}{x^{a}(x+1)(x+2)(x+3)}$$
+
+收敛，并计算该积分。
+
+**习题 A-2** @248
+
+试计算如下积分：
+
+(1) $\displaystyle\int_{0}^{1}\frac{\ln(1+x)}{x}\,\mathrm{d}x$；
+
+(2) $\displaystyle\int_{0}^{1}\frac{\ln(1+x^{2})}{x}\,\mathrm{d}x$，$p,q>0$（原书此处附 $p,q>0$，与积分式不符，疑为衍文）；
+
+(3) $\displaystyle\int_{0}^{1}\frac{\ln(1+x+x^{2})}{x}\,\mathrm{d}x$；
+
+(4) $\displaystyle\int_{0}^{1}\frac{\ln(1-x+x^{2})}{x}\,\mathrm{d}x$。
+
+**习题 A-3** @248
+
+设 $n\geqslant 2$，试用多种方法证明
+
+$$\prod_{k=0}^{n-1}\sin\left(x+\frac{k\pi}{n}\right)=\frac{\sin nx}{2^{n-1}}.$$
+
+**习题 A-4** @248
+
+设 $n\geqslant 2$，证明：
+
+$$\prod_{k=1}^{n-1}\sin\frac{k\pi}{n}=\frac{n}{2^{n-1}}.$$
+
+**习题 A-5** @248
+
+设 $n\geqslant 2$，证明：
+
+$$\prod_{k=1}^{n-1}\Gamma\left(\frac{k}{n}\right)=\frac{1}{\sqrt{n}}(2\pi)^{\frac{n-1}{2}}.$$
+
+**习题 A-6** @248
+
+计算
+
+$$\int_{0}^{1}\ln\Gamma(x)\,\mathrm{d}x.$$
+
+**习题 A-7** @248
+
+设 $f\in C^{1}(\mathbb{R})$ 以 $1$ 为周期，$\displaystyle f(x)+f\left(x+\frac{1}{2}\right)=f(2x)$。证明：$f\equiv 0$。
+
+**习题 B-1** @249
+
+证明：
+
+$$\int_{0}^{+\infty}\frac{\mathrm{e}^{-x}-\cos x}{x}\,\mathrm{d}x=0.$$
+
+**习题 B-2** @249
+
+计算
+
+$$\int_{0}^{+\infty}\frac{\cos x-\cos x^{2}}{x}\,\mathrm{d}x.$$
+
+**习题 B-3** @249
+
+计算
+
+$$\int_{-\infty}^{+\infty}\sin t^{2}\,\mathrm{d}t.$$
+
+**习题 B-4** @249
+
+计算
+
+$$\lim_{x\to 0^{+}}\sum_{n=1}^{\infty}\frac{nx^{2}}{1+n^{3}x^{3}}.$$
+
+**习题 B-5** @249
+
+计算
+
+$$\int_{0}^{+\infty}\frac{\ln x}{x^{2}-1}\,\mathrm{d}x.$$
+
+**习题 B-6** @249
+
+设 $p,q>1$ 为对偶数，$\displaystyle\sum_{n=1}^{\infty}|a_{n}|^{p}$ 和 $\displaystyle\sum_{n=1}^{\infty}|b_{n}|^{q}$ 收敛。证明如下离散型的 Hardy–Hilbert 不等式：
+
+$$\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}\frac{a_{m}b_{n}}{m+n}\leqslant\frac{\pi}{\sin\frac{\pi}{p}}\left(\sum_{n=1}^{\infty}|a_{n}|^{p}\right)^{\frac{1}{p}}\left(\sum_{n=1}^{\infty}|b_{n}|^{q}\right)^{\frac{1}{q}}.$$
+
+**习题 B-7** @249
+
+计算 $\psi$ 在
+
+$$\frac{1}{2},\ \frac{1}{3},\ \frac{2}{3},\ \frac{1}{4},\ \frac{3}{4},\ \frac{1}{5},\ \frac{1}{6},\ \frac{5}{6}$$
+
+等点的值。
+
+**习题 B-8** @249
+
+证明 $\Gamma$ 函数在定义域内解析。
+
+**习题 B-9** @249
+
+证明例 9.4.7 中的结论。
 
 ### 10.5 变分法初步（p250–274）
 
@@ -11914,7 +12532,7 @@ $$ J(\boldsymbol y)=\int_a^b F(x,\boldsymbol y(x),\boldsymbol y'(x),\cdots,\bold
 
 $$ J(\bar{\boldsymbol y})=\inf_{\boldsymbol y\in Y}J(\boldsymbol y). \tag{10.5.3} $$
 
-本节为选讲内容。（原书脚注 1 标明“本节为选讲内容”）
+（原书脚注 1：本节为选讲内容）
 
 #### 必要条件, Euler–Lagrange 方程 @250
 
@@ -12002,7 +12620,7 @@ $$ G(x,\bar{\boldsymbol y}(x))=\min_{\boldsymbol y\in\mathbb{R}^m}G(x,\boldsymbo
 
 **注 (捷线问题的历史)** @255
 
-捷线问题（最速降线问题）的提出与解决是变分学发展的重要标志。1696 年 6 月 Johann Bernoulli 以此问题挑战数学界；问题最早由 Galileo 提出但解答错误；1697 年由 Johann Bernoulli、Jacob Bernoulli、Leibniz、Newton、L'Hôpital 与 Tschirnhaus 各自独立解决。1744 年 Euler 得到一阶必要条件（Euler 方程），1755 年 Lagrange 引入 $\delta$ 变分，1756 年 Euler 将该学科称为变分学。
+捷线问题（最速降线问题）的提出与解决是变分学发展的重要标志：1662 年 Fermat 由最短时间原理得到光线折射结果；1685 年 Newton 研究了刻画最小阻尼的旋转刚体问题。1696 年 6 月 Johann Bernoulli 以此问题挑战数学界；问题最早由 Galileo 提出但解答错误；1697 年由 Johann Bernoulli、Jacob Bernoulli、Leibniz、Newton、L'Hôpital 与 Tschirnhaus 各自独立解决。1744 年 Euler 得到一阶必要条件（Euler 方程），1755 年 Lagrange 引入 $\delta$ 变分，1756 年 Euler 将该学科称为变分学。
 
 **构造 (捷线问题的数学表述)** @256
 
@@ -12010,7 +12628,7 @@ $$ G(x,\bar{\boldsymbol y}(x))=\min_{\boldsymbol y\in\mathbb{R}^m}G(x,\boldsymbo
 
 $$ T=J(y(\cdot))=\int_0^a\frac{\sqrt{1+(y'(x))^2}}{\sqrt{2gy(x)}}\,\mathrm{d}x, $$
 
-于问题化为在 $Y=\{y\in C^1[0,a]\mid y(0)=0,\ y(a)=b\}$ 中极小化 $J$。
+于是问题化为在 $Y=\{y\in C^1[0,a]\mid y(0)=0,\ y(a)=b\}$ 中极小化 $J$。
 
 **例 (捷线问题的最优解为摆线)** @256
 
@@ -12082,9 +12700,9 @@ $$ \int_0^1 f(x)\,\mathrm{d}x\leqslant B\left(\int_0^1|f'(x)|^2\,\mathrm{d}x\rig
 
 $$ \int_a^b|f(x)|^p\,\mathrm{d}x\leqslant C_p\int_a^b|f'(x)|^p\,\mathrm{d}x,\qquad \forall f\in C_0^1[a,b], \tag{10.5.21} $$
 
-其中 $1<p<+\infty$；寻求使 (10.5.21) 成立的最佳常数 $C_p$，可转化为变分问题 (V$_p$)。
+其中 $1<p<+\infty$；寻求使 (10.5.21) 成立的最佳常数 $C_p$，可转化为变分问题 $(\mathcal V_p)$。
 
-**构造 (变分问题 (V$_p$))** @261
+**构造 (变分问题 $(\mathcal V_p)$)** @261
 
 令 $X_p=\{f\in C_0^1[a,b]\mid \|f\|_{L^p[a,b]}=1\}$，寻找 $\bar f\in X_p$ 使
 
@@ -12098,11 +12716,219 @@ $$ J_p(g)\leqslant\varliminf_{k\to+\infty}J_p(g_k). \tag{10.5.24} $$
 
 若用 $C_0^1[a,b]$ 的通常范数 $\|f\|=\max_{x\in[a,b]}\sqrt{|f'(x)|^2+|f(x)|^2}$（或等价的 $\||f|\|=\max|f'(x)|$），得不到极小化序列的有界性；用通常收敛性时虽有下半连续性，但 $\{f_k\}$ 有界也得不到收敛子列，下半连续性用不上。
 
-**注 (变分问题的“弱解”与 Lebesgue 积分)** @261
+**注 (弱解与 Lebesgue 积分)** @261
 
 Lebesgue 积分比 Riemann 积分更适合研究变分解的存在性。若 (10.5.21) 成立，则对任何满足 $\int_a^b h(x)\,\mathrm{d}x=0$ 的 $h\in L^p[a,b]$，记
 
 $$ f(x)=f(a)+\int_a^x h(t)\,\mathrm{d}t,\qquad \forall x\in[a,b], \tag{10.5.25} $$
+
+则
+
+$$ \int_a^b|f(x)|^p\,\mathrm{d}x\leqslant C_p\int_a^b|h(x)|^p\,\mathrm{d}x. \tag{10.5.26} $$
+
+（原书 (10.5.26) 右端积分限作 $\int_0^1$，按上下文应为 $\int_a^b$，此处按 $\int_a^b$ 录）
+
+**定义 (空间 $W_0^{1,p}(a,b)$)** @262
+
+此时在几乎处处意义下 $f'=h$，而 $h\in L^1[a,b]$，故 $f\in AC[a,b]$。记
+
+$$ W_0^{1,p}(a,b)=\{f\in AC[a,b]\mid f(a)=f(b)=0,\ f'\in L^p[a,b]\}. $$
+
+（原书条件写作 $f'\in L^p[0,1]$，与区间 $[a,b]$ 不合；原书脚注 7：习惯上不写成 $W_0^{1,p}[a,b]$）
+
+**构造 (变分问题 $(\mathcal L_p)$ 与弱解)** @262
+
+把 $(\mathcal V_p)$ 中泛函的定义域扩充为 $Y_p=\{f\in W_0^{1,p}(a,b)\mid \|f\|_{L^p[a,b]}=1\}$，引入变分问题 $(\mathcal L_p)$：寻找 $\bar f\in Y_p$ 使
+
+$$ \int_a^b|\bar f'(x)|^p\,\mathrm{d}x=\inf_{f\in Y_p}\int_a^b|f'(x)|^p\,\mathrm{d}x. \tag{10.5.27} $$
+
+$X_p\subset Y_p$ 且两者的下确界相等 (10.5.28)。若 $(\mathcal V_p)$ 有最优解 $\bar f$，它也是 $(\mathcal L_p)$ 的最优解；反之若 $(\mathcal L_p)$ 的最优解 $\bar f\in C_0^1[a,b]$，它也是 $(\mathcal V_p)$ 的最优解。若 $(\mathcal L_p)$ 的最优解均不属于 $C_0^1[a,b]$，则 $(\mathcal V_p)$ 无最优解；通常称 $(\mathcal L_p)$ 的最优解为 $(\mathcal V_p)$ 的弱解。
+
+**注 (讨论 $(\mathcal L_p)$ 的困难：需要有界性与弱收敛)** @262
+
+在 $Y_p$ 中引入范数 $\|f\|_{Y_p}=\|f'\|_p$，可使极小化序列按此范数有界；但若仍以 $\|g_k-g\|_p\to0$ 定义收敛，极小化序列不一定有收敛子列，故须引入更弱的收敛性——弱收敛。完整理论涉及赋范线性空间的对偶空间理论，本教材不展开。（原书脚注 8）
+
+**定义 (弱收敛与强收敛)** @262
+
+设 $p\in(1,+\infty)$，$E\subseteq\mathbb{R}^n$ 为测度非零的可测集，$q$ 为 $p$ 的对偶数。称 $\{g_k\}$ 在 $L^p(E)$ 中弱收敛于 $g$，若
+
+$$ \lim_{k\to+\infty}\int_{\mathbb{R}^n}g_k(x)\varphi(x)\,\mathrm{d}x=\int_{\mathbb{R}^n}g(x)\varphi(x)\,\mathrm{d}x,\qquad \forall\varphi\in L^q(E), \tag{10.5.29} $$
+
+此时 $g$ 称 $\{g_k\}$ 的弱极限；若
+
+$$ \lim_{k\to+\infty}\|g_k-g\|_{L^p(E)}=0, \tag{10.5.30} $$
+
+则称 $\{g_k\}$ 强收敛于 $g$，$g$ 称（强）极限。由 Hölder 不等式，强收敛蕴涵弱收敛。（原书 (10.5.29) 积分写在 $\mathbb{R}^n$ 上；脚注 9：不考虑 $p=1$ 与 $p=+\infty$）
+
+**定义 (弱闭集与强闭集)** @263
+
+称 $L^p(E)$ 中集合 $A$ 是弱闭的，若 $A$ 中弱收敛点列的弱极限均属于 $A$。称 $A$ 是闭的，若 $A$ 中 Cauchy 列的（强）极限均属于 $A$；为区别于弱闭，$L^p(E)$ 中的闭集又称为强闭集。
+
+**引理 10.5.5 (Clarkson 不等式的初等形式)** @263
+
+设 $q\in[2,+\infty)$，$p=\dfrac{q}{q-1}$，则对任何 $\boldsymbol\xi,\boldsymbol\eta\in\mathbb{R}^n$，
+
+$$ \left(\frac{|\boldsymbol\xi+\boldsymbol\eta|}{2}\right)^q+\left(\frac{|\boldsymbol\xi-\boldsymbol\eta|}{2}\right)^q\leqslant\left(\frac{|\boldsymbol\xi|^p+|\boldsymbol\eta|^p}{2}\right)^{\frac qp}, \tag{10.5.31} $$
+
+$$ \left(\frac{|\boldsymbol\xi+\boldsymbol\eta|}{2}\right)^q+\left(\frac{|\boldsymbol\xi-\boldsymbol\eta|}{2}\right)^q\leqslant\frac{|\boldsymbol\xi|^q+|\boldsymbol\eta|^q}{2}. \tag{10.5.32} $$
+
+(10.5.32) 易证，且是 (10.5.31) 与幂平均不等式的直接推论。
+
+**定理 10.5.6 (Clarkson 不等式)** @264
+
+设 $p\in(1,+\infty)$，$E\subseteq\mathbb{R}^n$ 测度非零，则对任何 $\boldsymbol\varphi,\boldsymbol\psi\in L^p(E;\mathbb{R}^m)$，
+
+$$ \int_E\left|\frac{\boldsymbol\varphi+\boldsymbol\psi}{2}\right|^p\mathrm{d}x+\int_E\left|\frac{\boldsymbol\varphi-\boldsymbol\psi}{2}\right|^p\mathrm{d}x\leqslant\frac12\int_E|\boldsymbol\varphi|^p\mathrm{d}x+\frac12\int_E|\boldsymbol\psi|^p\mathrm{d}x,\quad 2\leqslant p<+\infty, \tag{10.5.36} $$
+
+$$ \left(\int_E\left|\frac{\boldsymbol\varphi+\boldsymbol\psi}{2}\right|^p\mathrm{d}x\right)^{\frac{1}{p-1}}+\left(\int_E\left|\frac{\boldsymbol\varphi-\boldsymbol\psi}{2}\right|^p\mathrm{d}x\right)^{\frac{1}{p-1}}\leqslant\left(\frac12\int_E|\boldsymbol\varphi|^p\mathrm{d}x+\frac12\int_E|\boldsymbol\psi|^p\mathrm{d}x\right)^{\frac{1}{p-1}},\quad 1<p\leqslant2. \tag{10.5.37} $$
+
+**定理 10.5.7 (凸闭集的最佳逼近)** @265
+
+设 $p\in(1,+\infty)$，$q$ 为 $p$ 的对偶数，$E\subseteq\mathbb{R}^n$ 可测且测度非零，$X$ 为 $L^q(E)$ 中的非空凸闭集，$g_0\in L^q(E)\setminus X$，则存在唯一的 $g^*\in X$ 使
+
+$$ \int_E|g^*(x)-g_0(x)|^q\,\mathrm{d}x=L\equiv\inf_{g\in X}\int_E|g(x)-g_0(x)|^q\,\mathrm{d}x, \tag{10.5.40} $$
+
+且 $g^*$ 由变分不等式刻画：
+
+$$ \int_E|g_0-g^*|^{q-2}(g_0-g^*)(g-g^*)\,\mathrm{d}x\leqslant0,\qquad \forall g\in X. \tag{10.5.41} $$
+
+当 $X$ 是闭线性子空间时，$f=|g_0-g^*|^{q-2}(g_0-g^*)\in L^p(E)$ 满足 $\int_E f g\,\mathrm{d}x=0\ (\forall g\in X)$ (10.5.42)，且 $\int_E f g_0\,\mathrm{d}x=L$。
+
+**定理 10.5.8 (弱下半连续性与 Mazur 定理)** @267
+
+设 $1<p<+\infty$，$E\subseteq\mathbb{R}^n$ 为测度非零的可测集，$\{f_k\}$ 在 $L^p(E)$ 中弱收敛于 $f$，则 (i)
+
+$$ \|f\|_{L^p(E)}\leqslant\varliminf_{k\to+\infty}\|f_k\|_{L^p(E)}; \tag{10.5.43} $$
+
+(ii) 设 $X=\overline{\mathrm{co}}\,F$ 为 $F=\{f_k\mid k\geqslant1\}$ 在 $L^p(E)$ 中的凸闭包，则 $f\in X$；(iii) 存在 $\{f_k\}$ 的凸组合序列在 $L^p(E)$ 中强收敛于 $f$。（(iii) 即 Mazur 定理的特例）
+
+**注 (凸集的强闭与弱闭等价)** @268
+
+由定理 10.5.8 可得：在 $L^p(E)$ 中，对凸集而言强闭等价于弱闭。
+
+**定义 (线性泛函与有界线性泛函)** @268
+
+称 $T$ 是 $L^p(E)$ 上的线性泛函，若 $T:L^p(E)\to\mathbb{R}$ 线性：
+
+$$ T(\alpha g+\beta h)=\alpha T(g)+\beta T(h),\qquad \forall g,h\in L^p(E);\ \alpha,\beta\in\mathbb{R}. \tag{10.5.45} $$
+
+若存在常数 $M>0$ 使
+
+$$ |T(g)|\leqslant M\|g\|_{L^q(E)},\qquad \forall g\in L^p(E), \tag{10.5.46} $$
+
+则称 $T$ 为 $L^p(E)$ 上的有界线性泛函。（原书此处泛函定义在 $L^p$ 而范数取 $L^q$，与定理 10.5.9 中 $T$ 定义在 $L^q(E)$ 不合，疑误）
+
+**定理 10.5.9 (Riesz 表示定理)** @268
+
+设 $1<p<+\infty$，$q$ 为 $p$ 的对偶数，$E\subseteq\mathbb{R}^n$ 为测度非零的可测集，$T$ 是 $L^q(E)$ 上的有界线性泛函，则存在 $f\in L^p(E)$ 使
+
+$$ T(g)=\int_E f(x)g(x)\,\mathrm{d}x,\qquad \forall g\in L^q(E). \tag{10.5.47} $$
+
+**定理 10.5.10 (有界列存在弱收敛子列)** @269
+
+设 $1<p<+\infty$，$E\subseteq\mathbb{R}^n$ 为测度非零的可测集，则 $L^p(E)$ 中的有界列有弱收敛子列。证明用 $L^q(E)$ 的可分性与对角线法，取可数稠密集 $G$ 如 (10.5.50)。（原书脚注 13：在 Riemann 积分框架下不成立这样的结果，这是讨论变分问题存在性时通常使用 Lebesgue 积分的主要原因）
+
+**注 (证明的副产品：弱列紧与弱$^*$ 收敛)** @270
+
+上述证明实际上（结合 Mazur 定理）证明了 $L^q(E)$ 的单位闭球是弱列紧的；本质上是如下结果：设 $X$ 为可分赋范线性空间，则其对偶空间中的有界列有弱$^*$ 收敛的子列。
+
+**注 (问题 $(\mathcal L_p)$ 必有最优解)** @270
+
+取极小化序列 $\{f_k\}$，则 $\{f_k'\}$ 在 $L^p[a,b]$ 中有界；由定理 10.5.10 取其弱收敛子列，设 $f_k'\rightharpoonup\bar h$，令 $\bar f(x)=\int_a^x\bar h(t)\,\mathrm{d}t$，则 $\bar f\in W_0^{1,p}(a,b)$ 且 $\|\bar f\|_{L^p}=1$（后一等式用控制收敛定理）；再由定理 10.5.8 得 $\int_a^b|\bar f'|^p\leqslant L$，故 $\bar f$ 是 $(\mathcal L_p)$ 的最优解。
+
+**注 (最优解满足的 Euler 方程)** @271
+
+对 $\bar f$ 作变分 $\bar f+\alpha f$ 得 $F'(0)=0$，直接计算并分部积分，由引理 10.5.2 及 $H(x)=\int_a^x|\bar f'|^{p-2}\bar f'$ 的连续可微性，可得 $\bar f$ 连续可微且
+
+$$ \left(|\bar f'(x)|^{p-2}\bar f'(x)\right)'+L|\bar f(x)|^{p-2}\bar f(x)=0,\qquad x\in[a,b]. \tag{10.5.54} $$
+
+这再次表明变分解有较好的光滑性，也说明原变分问题 $(\mathcal V_p)$ 有解。
+
+**构造 (问题 $(\mathcal V_p)$ 的进一步求解)** @271
+
+不妨设 $[a,b]=[0,1]$。$p\geqslant2$ 时由 (10.5.54) 得
+
+$$ (p-1)|\bar f'(x)|^{p-2}\bar f''(x)+L|\bar f(x)|^{p-2}\bar f(x)=0,\qquad x\in[0,1], \tag{10.5.55} $$
+
+两边乘 $p\bar f'(x)$ 并积分，得存在常数 $M$ 使
+
+$$ (p-1)|\bar f'(x)|^p+L|\bar f(x)|^p=M,\qquad x\in[0,1]. \tag{10.5.56} $$
+
+$p\in(1,2)$ 时 (10.5.55) 有问题，但利用 $\bar\psi=|\bar f'|^{p-2}\bar f'$ 的连续可微性可直接得到同一结论；故无论 $p\geqslant2$ 还是 $p<2$，(10.5.56) 都成立。
+
+**注 (最优解的不变号性、单峰性与对称性)** @272
+
+由 (10.5.56) 得 $L|\bar f|^p\leqslant M$ 且 $M>0$。若存在 $c\in(a,b)$ 使 $\bar f(c)=0$，则对 $\tilde f(x)=\bar f(cx)$ 有 $\tilde L=c^pL<L$，与 $\bar f$ 为 $(\mathcal V_p)$ 的解矛盾，故 $\bar f$ 在 $(0,1)$ 上恒正或恒负，不妨设恒正。由 (10.5.54) 知 $|\bar f'|^{p-2}\bar f'$ 严格单减，故 $\bar f$ 有唯一最大值点 $\alpha\in(0,1)$，且 $\bar f$ 关于 $x=\frac12$ 对称，从而 $\alpha=\frac12$。（原书脚注 14：对称性亦可类似证明）
+
+**构造 (问题 $(\mathcal V_p)$ 的解与 $L$ 的值)** @272
+
+记 $A=\bar f(\alpha)$，则 $M=LA$，(10.5.57) 即 $\bar f'(x)=\left(\dfrac{L}{p-1}\right)^{1/p}\left(A^p-\bar f^p(x)\right)^{1/p}$。令 $F(s)=\int_0^s(1-t^p)^{-1/p}\,\mathrm{d}t$，积分得
+
+$$ \left(\frac{L}{p-1}\right)^{\frac1p}x=F\left(\frac{\bar f(x)}{A}\right),\qquad \left(\frac{L}{p-1}\right)^{\frac1p}\alpha=F(1)=\frac1p\int_0^1(1-s)^{-\frac1p}s^{\frac1p-1}\,\mathrm{d}s=\frac{\pi}{p\sin\frac{\pi}{p}}, $$
+
+由 $\alpha=\frac12$ 得 $L=\dfrac{(p-1)(2\pi)^p}{\left(p\sin\frac{\pi}{p}\right)^p}$。
+
+**构造 (最佳常数的 Poincaré 不等式)** @273
+
+将 $L$ 代回即得
+
+$$ \int_0^1|f(x)|^p\,\mathrm{d}x\leqslant\frac{\left(p\sin\frac{\pi}{p}\right)^p}{(p-1)(2\pi)^p}\int_0^1|f'(x)|^p\,\mathrm{d}x,\qquad \forall f\in C_0^1[0,1], \tag{10.5.58} $$
+
+且等号成立当且仅当存在常数 $C$ 使
+
+$$ f(x)=CF^{-1}\left(\frac{\pi}{p\sin\frac{\pi}{p}}(1-|1-2x|)\right),\qquad x\in[0,1]. $$
+
+**注 ($p=2$ 与对偶方法)** @273
+
+$p=2$ 时上述结果可简单地通过解方程 (10.5.54) 得到，今后也可由 Fourier 级数理论得到。另外，通过对偶方法，$p<2$ 时的最佳常数可由 $p>2$ 时的最佳常数求得，反之亦然。
+
+#### 一般变分问题解的存在性的研究思路 @273
+
+**注 (一般变分问题的下半连续性与凸性)** @273
+
+对 $J(f)=\int_a^b F(x,f,f')\,\mathrm{d}x$，若 $F(x,y,z)$ 关于 $(y,z)$ 连续、关于 $z$ 凸，并满足一些常规条件，则 $J(f)$ 在 $f'$ 弱收敛的意义下下半连续，相应的（对应于问题 $(\mathcal L_p)$ 的）变分问题有最优解。当 $F$ 关于 $z$ 缺乏凸性时，最优解的存在性困难更大，需进一步恰当地拓展泛函的定义域，在更大范围内寻找一种弱最优解。
+
+**构造 (研究存在性的三步法)** @273
+
+第一步：在集合 $X$ 上最小化 $J$，先看直接研究是否方便，有困难则转下一步。第二步：引入新问题使最优解存在，通常需 (1) 扩大定义域为 $Y$ 并定义新收敛性；(2) 使极小化序列有收敛子列；(3) 使 $J$ 在新收敛性下下半连续；多数情况下 $\inf_{Y}J=\inf_{X}J$，但非必须。第三步：研究新解 $\bar y$：若 $\bar y\in X$，或可改造出 $\bar x\in X$ 使 $J(\bar x)=J(\bar y)$，则原问题有最优解；若 $\inf_{Y}J=\inf_{X}J$ 且新解均不属于 $X$，则原问题无最优解。
+
+#### 习题（p274）
+
+**习题 A-1** @274
+
+证明：对于任何 $a,b>0$，存在唯一的 $r>0$ 以及 $\theta\in(0,2\pi]$ 使得
+
+$$a=r(\theta-\sin\theta),\qquad b=r(1-\cos\theta).$$
+
+**习题 A-2** @274
+
+证明 (10.5.28) 式。
+
+**习题 A-3** @274
+
+设 $f\in C[a,b]$。若存在 $h_{1},h_{2}\in L^{1}[a,b]$ 使得
+
+$$f(x)=f(a)+\int_{a}^{x}h_{j}(t)\,\mathrm{d}t,\qquad \forall x\in[a,b],\ j=1,2.$$
+
+证明：
+
+$$\int_{a}^{b}|h_{1}(x)-h_{2}(x)|\,\mathrm{d}x=0.$$
+
+**习题 A-4** @274
+
+设 $1<q<+\infty$，$E\subseteq\mathbb{R}^{n}$ 为测度非零的可测集，$G$ 由 (10.5.50) 式给出。证明：$\forall g\in L^{q}(E)$，存在 $g_{\varepsilon}\in G$ 使得
+
+$$\|g_{\varepsilon}-g\|_{L^{q}(E)}<\varepsilon.$$
+
+**习题 B-1** @274
+
+举例说明，对于 $A\in C([a,b];\mathbb{R}^{(2m)\times(2m)})$，$A^{\mathrm{T}}(x)=A(x)\ (\forall x\in[a,b])$，条件
+
+$$\int_{a}^{b}\begin{pmatrix}\varphi(x)\\ \varphi'(x)\end{pmatrix}^{\mathrm{T}}A(x)\begin{pmatrix}\varphi(x)\\ \varphi'(x)\end{pmatrix}\mathrm{d}x\geqslant 0,\qquad \forall\varphi\in C_{0}^{1}([a,b];\mathbb{R}^{m})$$
+
+并不蕴涵
+
+$$A(x)\geqslant 0,\qquad \forall x\in[a,b].$$
 
 ## 第11章 曲线积分与曲面积分
 
@@ -12325,6 +13151,8 @@ $$ V_{k,\delta}(E)=\frac{\omega_k}{2^k}\inf\left\{\sum_{j=1}^{\infty}(\operatorn
 设 $1\leqslant k\leqslant n$，$D_0$ 为 $\mathbb{R}^k$ 中区域，单射 $\boldsymbol{\varphi}:D_0\to\mathbb{R}^n$ 连续可微，$D$ 为紧包含于 $D_0$ 的可测集，$\Sigma=\boldsymbol{\varphi}(D)$，则 $\Sigma$ 的 $k$ 维测度为
 
 $$ V_k(\Sigma)=\int_D\sqrt{\det(\boldsymbol{\varphi}_{\boldsymbol{u}}^{\mathrm{T}}\boldsymbol{\varphi}_{\boldsymbol{u}})}\,\mathrm{d}\boldsymbol{u}, \tag{11.2.7} $$
+
+（原书此处左端作 $V_m(\Sigma)$，文中未定义 $m$，按 $k$ 维测度应为 $V_k$）
 
 等价地
 
@@ -12676,6 +13504,10 @@ $$ \iint_\Sigma(P,Q,R)\cdot\boldsymbol{n}\,\mathrm{d}S. $$
 
 作轴平行划分后，小长方体流出的通量约为 $(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z})\Delta x\Delta y\Delta z$，故通量又等于散度在 $\Omega$ 上的三重积分。
 
+**定义 (单连通区域)** @314
+
+设 $\Omega\subseteq\mathbb{R}^n$ 为（闭）区域。若其中任一 $n-1$ 维闭曲面 $\Sigma$ 都可在 $\Omega$ 内连续收缩到一点（等价于 $\Sigma$ 所围区域含于 $\Omega$），称 $\Omega$ 为 $(n-1)$ 维单连通区域；若其中任一简单闭曲线都可在 $\Omega$ 内连续收缩到一点，称 $\Omega$ 为一维单连通。$\mathbb{R}^2$ 中单连通即一维单连通。直观上单连通区域就是没有“洞”的区域，$B_1(\boldsymbol{0})\setminus\{\boldsymbol{0}\}$ 的洞只含一点，称点洞。
+
 **定理 11.5.1 (Ostrogradskii–Gauss 公式，散度定理)** @315
 
 设 $\Omega\subset\mathbb{R}^n$ 是单连通有界区域，其边界 $\Sigma$ 按块 $C^1$ 光滑。若 $\boldsymbol{F}=(F_1,F_2,\cdots,F_n):\overline{\Omega}\to\mathbb{R}^n$ 连续可微，$\boldsymbol{\nu}$ 是 $\Sigma$ 的单位外法向量，则
@@ -12695,10 +13527,6 @@ $\operatorname{div}\boldsymbol{F}$ 称为 $\boldsymbol{F}$ 的散度，也常记
 $$ \iint_\Sigma P\,\mathrm{d}y\mathrm{d}z+Q\,\mathrm{d}z\mathrm{d}x+R\,\mathrm{d}x\mathrm{d}y=\iiint_\Omega\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)\mathrm{d}x\mathrm{d}y\mathrm{d}z, \tag{11.5.2} $$
 
 $\Sigma=\partial\Omega$ 取正向，$\boldsymbol{n}=(\cos\alpha,\cos\beta,\cos\gamma)$。（原书此处将 $\partial R/\partial z$ 误印为 $\partial R/\partial y$）
-
-**定义 (单连通区域)** @314
-
-设 $\Omega\subseteq\mathbb{R}^n$ 为（闭）区域。若其中任一 $n-1$ 维闭曲面 $\Sigma$ 都可在 $\Omega$ 内连续收缩到一点（等价于 $\Sigma$ 所围区域含于 $\Omega$），称 $\Omega$ 为 $(n-1)$ 维单连通区域；若其中任一简单闭曲线都可在 $\Omega$ 内连续收缩到一点，称 $\Omega$ 为一维单连通。$\mathbb{R}^2$ 中单连通即一维单连通。直观上单连通区域就是没有“洞”的区域，$B_1(\boldsymbol{0})\setminus\{\boldsymbol{0}\}$ 的洞只含一点，称点洞。
 
 **注 11.5.1 (单连通性尚未严格定义)** @316
 
@@ -13406,6 +14234,66 @@ $$ f(x)\sim\sum_{n=0}^{\infty}\frac{4}{n\pi}\sin(2n+1)x. \tag{12.1.16} $$
 
 在 (9.4.10) 式中已建立 $\sum_{n=1}^{\infty}\dfrac{\cos nx}{n}=-\ln\left(2\sin\dfrac{x}{2}\right)$，$\forall x\in(0,2\pi)$。故令 $f(x)=-\ln\left(2\sin\dfrac{x}{2}\right)\ (x\in(0,2\pi))$，可期望 $f$ 的 Fourier 级数为 $\sum_{n=1}^{\infty}\dfrac{\cos nx}{n}$，系数计算留作习题。
 
+#### 习题（p350–355）
+
+**习题 A-1** @354
+
+设 $f$ 以 $2\pi$ 为周期，对于 $x\in[0,2\pi)$，$f(x)=\chi_{[a,b]}(x)$，其中 $0\leqslant a<b<2\pi$。试将 $f$ 展开成 Fourier 级数。
+
+**习题 A-2** @354
+
+试将 $|\cos x|$ 和 $|\sin x|$ 展开成 Fourier 级数。
+
+**习题 A-3** @354
+
+设 $p,q$ 为对偶数，$f\in L^p_\#(\mathbb{R})$，$g\in L^q_\#(\mathbb{R})$。令
+
+$$ h(x)=\int_0^{2\pi}f(y)g(x-y)\,\mathrm dy,\quad x\in\mathbb{R}. $$
+
+证明：$h$ 以 $2\pi$ 为周期。进一步，试用 $f,g$ 的 Fourier 系数表示 $h$ 的 Fourier 系数。
+
+**习题 A-4** @354
+
+设 $f\in L^1_\#(\mathbb{R})$，$h_1(x)=f(-x)$，$h_2(x)=f(x+x_0)$（$x\in\mathbb{R}$），其中 $x_0\in\mathbb{R}$。试用 $f$ 的 Fourier 系数表示 $h_1$ 和 $h_2$ 的 Fourier 系数。
+
+**习题 A-5** @354
+
+设 $f(x)=x^2-x$（$x\in[0,\pi]$）。试将 $f$ 分别展开成以 $2\pi$ 为周期的余弦级数和正弦级数。
+
+**习题 A-6** @354
+
+设 $f$ 以 $2\pi$ 为周期，
+
+$$ f(x)=-\ln\left(2\sin\frac{x}{2}\right),\quad \forall x\in(0,2\pi). $$
+
+试计算 $f$ 的 Fourier 系数。
+
+**习题 A-7** @355
+
+设 $k\geqslant1$，$a_n,b_n$ 为 $f\in C^k_\#(\mathbb{R})$ 的 Fourier 系数。证明：
+
+$$ \lim_{n\to+\infty}n^k a_n=\lim_{n\to+\infty}n^k b_n=0. $$
+
+**习题 B-1** @355
+
+给定 $m\geqslant1$。
+
+(1) 证明：当 $n\to+\infty$ 时，$m$ 阶三角多项式列
+
+$$ T_n(x)=a_{n0}+\sum_{k=1}^{m}\left(a_{nk}\cos kx+b_{nk}\sin kx\right) $$
+
+关于 $x\in[0,2\pi]$ 一致收敛当且仅当对每个 $k$（$0\leqslant k\leqslant m$），$\{a_{nk}\}$ 和 $\{b_{nk}\}$ 均收敛。
+
+(2) 设 $\mathcal{T}_m$ 表示以 $2\pi$ 为周期的 $m$ 阶三角多项式全体。证明：$\forall f\in C_\#(\mathbb{R})$，存在 $S\in\mathcal{T}_m$，使得
+
+$$ \max_{x\in[0,2\pi]}|f(x)-S(x)|=\inf_{T(x)\in\mathcal{T}_m}\max_{x\in[0,2\pi]}|f(x)-T(x)|. $$
+
+**习题 B-2** @355
+
+试寻找比习题 A 第 7 题更一般的条件，使得 $f$ 的 Fourier 系数 $a_n,b_n$ 满足
+
+$$ \lim_{n\to+\infty}n^k a_n=\lim_{n\to+\infty}n^k b_n=0. $$
+
 ### 12.2 Fourier 级数的收敛性（p356–373）
 
 **定义 (Fourier 级数的部分和)** @356
@@ -13651,6 +14539,118 @@ $$ u(t,x)=a_0+\sum_{n=1}^{\infty}\mathrm{e}^{-4n^2\pi^2t}(a_n\cos2n\pi x+b_n\sin
 $$ f(x)=u(0,x)=a_0+\sum_{n=1}^{\infty}(a_n\cos2n\pi x+b_n\sin2n\pi x) \tag{12.2.49} $$
 
 确定；在何种条件下 (12.2.48)—(12.2.49) 给出唯一解，本书不展开讨论。
+
+#### 习题（p356–373）
+
+**习题 A-1** @372
+
+设 $f\in C^1_\#[0,2\pi]$，证明：
+
+$$ \int_0^{2\pi}\left|f(x)-\frac{1}{2\pi}\int_0^{2\pi}f(t)\,\mathrm dt\right|^2\mathrm dx\leqslant C\int_0^{2\pi}|f'(x)|^2\,\mathrm dx, $$
+
+且其最佳常数为 $C=1$。（原书左端积分未印 $\mathrm dx$，疑脱漏）
+
+**习题 A-2** @372
+
+按以下步骤对 $C^1$ 平面上的简单闭曲线 $C$，证明等周不等式 $4\pi S\leqslant L^2$，其中 $L,S$ 分别为 $C$ 的周长与所围区域的面积。依次证明：
+
+(1) 设 $s$ 为弧长参数，令 $t=\dfrac{2\pi s}{L}$，$C$ 的参数方程为
+
+$$ \begin{cases} x=x(t),\\ y=y(t) \end{cases}\quad (t\in[0,2\pi]), $$
+
+则
+
+$$ L^2=2\pi\int_0^{2\pi}\left(|x'(t)|^2+|y'(t)|^2\right)\mathrm dt. $$
+
+(2)
+
+$$ S=\frac{1}{2}\int_0^{2\pi}\left(x(t)y'(t)-x'(t)y(t)\right)\mathrm dt. $$
+
+(3) $4\pi S\leqslant L^2$。
+
+**习题 A-3** @372
+
+设 $f$ 在 $[0,+\infty)$ 上单调且 $\lim\limits_{x\to+\infty}f(x)=0$。证明：
+
+$$ \lim_{n\to+\infty}\int_0^{+\infty}f(x)\sin nx\,\mathrm dx=0. $$
+
+**习题 A-4** @372
+
+设 $n\geqslant1$，证明：
+
+$$ \int_0^{\frac{\pi}{2}}x\left(\frac{\sin nx}{\sin x}\right)^4\mathrm dx<\frac{n^2\pi^2}{4}. $$
+
+**习题 A-5** @372
+
+设 $f\in C(\mathbb{R})$ 以 $1$ 为周期，$f(x)+f\left(x+\dfrac{1}{2}\right)=f(2x)$。若存在 $g\in L^1[0,1]$ 使得
+
+$$ f(x)=f(0)+\int_0^x g(t)\,\mathrm dt, $$
+
+证明：$f\equiv0$。
+
+**习题 A-6** @372
+
+设 $1\leqslant p<+\infty$，$f\in L^p[0,2\pi]$，证明：
+
+$$ \lim_{n\to+\infty}\|\sigma_n(f;\cdot)-f(\cdot)\|_{L^p[0,2\pi]}=0. $$
+
+**习题 B-1** @372
+
+设 $f\in L^1_\#(\mathbb{R})$，$g_n\in L^\infty_\#(\mathbb{R})$（$n\geqslant1$），满足
+
+$$ \int_{-\pi}^{\pi}g_n(x)\,\mathrm dx=1,\quad \int_{-\pi}^{\pi}|g_n(x)|\,\mathrm dx\leqslant M,\quad \forall n\geqslant1, $$
+
+其中 $M$ 为常数。又对任何 $\delta>0$，成立
+
+$$ \lim_{n\to+\infty}\int_\delta^{\pi}\left(|g_n(x)|+|g_n(-x)|\right)\mathrm dx=0,\quad \sup_{\delta\leqslant|x|\leqslant\pi,\ n\geqslant1}|g_n(x)|<+\infty. $$
+
+证明：
+
+(1) 若 $f$ 在点 $x_0$ 连续，则
+
+$$ \lim_{n\to+\infty}\int_{-\pi}^{\pi}f(y)g_n(x_0-y)\,\mathrm dy=f(x_0). $$
+
+(2) 若 $f$ 在 $\mathbb{R}$ 上连续，则
+
+$$ \lim_{n\to+\infty}\sup_{x\in\mathbb{R}}\left|\int_{-\pi}^{\pi}f(y)g_n(x-y)\,\mathrm dy-f(x)\right|=0. $$
+
+**习题 B-2** @373
+
+推广上一题的结果。
+
+**习题 B-3** @373
+
+计算
+
+$$ \int_0^{\frac{\pi}{2}}x\ln(\sin x)\ln(\cos x)\,\mathrm dx. $$
+
+**习题 B-4** @373
+
+试考察函数 $f(x)=\sum\limits_{n=2}^{\infty}\dfrac{\cos nx}{\ln n}$ 在 $[-\pi,\pi]$ 上的可积性。
+
+**习题 B-5** @373
+
+设 $\alpha\in(0,1)$，考察函数 $f(x)=\sum\limits_{n=1}^{\infty}\dfrac{\sin nx}{n^\alpha}$ 和 $g(x)=\sum\limits_{n=1}^{\infty}\dfrac{\cos nx}{n^\alpha}$ 当 $x\to0^+$ 时的阶。
+
+**习题 B-6** @373
+
+设 $f\in C_\#[0,2\pi]$ 的 Fourier 级数为 $\sum\limits_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)$。问：$\sum\limits_{n=1}^{\infty}(b_n\cos nx-a_n\sin nx)$ 是不是某个 $g\in C_\#[0,2\pi]$ 的 Fourier 级数？
+
+**习题 B-7** @373
+
+设 $\{b_n\}$ 为单调下降的正数列，证明：$\sum\limits_{n=1}^{\infty}b_n\sin nx$ 在 $[-\pi,\pi]$ 上一致收敛的充要条件是 $nb_n\to0$。
+
+**习题 B-8** @373
+
+试讨论如何定义方程 (12.2.47) 的解，以及在何种条件下，方程 (12.2.47) 有唯一解，而 (12.2.48)—(12.2.49) 式给出了方程的解。
+
+**习题 B-9** @373
+
+对于 $p\in[1,+\infty)$，证明 (12.2.38) 式与 (12.2.40) 式的等价性。
+
+**习题 B-10** @373
+
+证明 (12.2.39) 式与 (12.2.41) 式等价。
 
 ### 12.3 Fourier 变换（p374–386）
 
@@ -13907,3 +14907,197 @@ $$ \frac{1}{2^n\sin^n\frac12}\int_0^{\infty}\frac{\sin x}{x}\prod_{k=1}^{n}\left
 $$ \int_0^{\infty}\frac{\sin x}{x}\cdot\frac{\pi^2-2a_1\pi x\sin a_1x}{\pi^2-4a_1^2x^2}\cdots\frac{\pi^2-2a_n\pi x\sin a_nx}{\pi^2-4a_n^2x^2}\,\mathrm{d}x=\frac{\pi}{2}, \tag{12.3.35} $$
 
 $$ 3^n\int_0^{\infty}\frac{\sin x}{x}\cdot\frac{\sin a_1x-a_1x\cos a_1x}{a_1^3x^3}\cdots\frac{\sin a_nx-a_nx\cos a_nx}{a_n^3x^3}\,\mathrm{d}x=\frac{\pi}{2}. \tag{12.3.36} $$
+
+#### 习题（p374–386）
+
+**习题 A-1** @385
+
+设 $f\in L^1(\mathbb{R}^n)$，$g(x)=f(rx)$，其中 $r>0$ 为给定实数。试用 $f$ 的 Fourier 变换表示 $g$ 的 Fourier 变换。
+
+**习题 A-2** @385
+
+设 $f\in C_c^2(\mathbb{R})$，证明 $\lim\limits_{x\to\infty}|x^2\widehat{f}(x)|=0$。进而对于任何 $g\in L^\infty(\mathbb{R})$，有
+
+$$ \lim_{T\to+\infty}\sum_{n=-\infty}^{\infty}\frac{1}{T}\widehat{f}\left(\frac{n}{T}\right)g\left(\frac{n}{T}\right)=\int_{\mathbb{R}}\widehat{f}(x)g(x)\,\mathrm dx. $$
+
+**习题 A-3** @385
+
+对于
+
+$$ f\in X_a=\left\{f\mid f\ \text{非负，偶，}\operatorname{supp}f=\left[-\frac{a}{2},\frac{a}{2}\right]\text{，}f\ \text{在}\ \left(-\frac{a}{2},\frac{a}{2}\right)\ \text{内 Lipschitz 连续}\right\}, $$
+
+证明：
+
+$$ \int_{\mathbb{R}}\widehat{f}(x)\,\mathrm dx=f(0). $$
+
+**习题 A-4** @385
+
+设 $f(x)=\pi\mathrm{e}^{-2\pi|x|}$（$x\in\mathbb{R}$）。试求 $f$ 的 Fourier 变换。
+
+**习题 A-5** @386
+
+证明：$g(z)=\displaystyle\int_{-\infty}^{+\infty}\mathrm{e}^{-\pi y^2}\mathrm{e}^{-2\pi yz}\,\mathrm dy$ 复可导。
+
+**习题 A-6** @386
+
+试用积分号下求导的方法计算
+
+$$ F(x)=\int_{\mathbb{R}}\mathrm{e}^{-\pi y^2}\mathrm{e}^{-2\pi\mathrm{i}xy}\,\mathrm dy,\quad x\in\mathbb{R}. $$
+
+**习题 B-1** @386
+
+试仿 (12.3.33)—(12.3.36) 式给出一些类似的等式。
+
+**习题 B-2** @386
+
+设 $f\in C^1(\mathbb{R})$，且
+
+$$ \int_{\mathbb{R}}\left(f^2(x)+(f'(x))^2\right)\mathrm dx=1. $$
+
+证明：$\lim\limits_{x\to\infty}f(x)=0$，且 $\|f\|_\infty<\dfrac{\sqrt{2}}{2}$。
+
+**习题 B-3** @386
+
+设 $\alpha\in\mathbb{R}$，计算含参变量积分
+
+$$ \int_0^{+\infty}\frac{\cos(\alpha\pi x)}{1+x^2}\,\mathrm dx,\quad \int_0^{+\infty}\frac{x\sin(\alpha\pi x)}{1+x^2}\,\mathrm dx. $$
+
+**习题 B-4** @386
+
+证明：(12.3.27) 式给出了方程 (12.3.26) 的唯一解。
+
+**习题 B-5** @386
+
+设 $p\in(1,2)$，速降函数列 $\{\varphi_k\}$ 在 $L^p(\mathbb{R}^n)$ 中强收敛于 $f$。证明：$\{\widehat{\varphi}_k\}$ 在 $L^{p'}(\mathbb{R}^n)$ 中强收敛于 $\widehat{f}$，其中 $p'$ 是 $p$ 的对偶数。
+
+**习题 B-6** @386
+
+设 $f\in L^1(\mathbb{R}^n)\cap L^2(\mathbb{R}^n)$。证明：可取到速降函数列 $\{f_k\}$ 同时在 $L^1(\mathbb{R}^n)$ 和 $L^2(\mathbb{R}^n)$ 中强收敛于 $f$。
+
+**习题 B-7** @386
+
+证明 Plancherel 定理在 $L^2(\mathbb{R}^n)$ 中成立。
+
+**习题 B-8** @386
+
+设 $p\in[1,2]$，证明 Hausdorff–Young 不等式对于 $f\in L^p(\mathbb{R}^n)$ 成立。
+
+**习题 B-9** @386
+
+试推广定理 12.3.4 和定理 12.3.5。
+
+### 12.4 Fourier 级数的唯一性（p387–393）
+
+**注 (唯一性问题)** @387
+
+设 $f\in L^1[0,2\pi]$ 等于一个三角级数
+
+$$ f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx),\qquad x\in[0,2\pi], \tag{12.4.1} $$
+
+问其系数是否必为 $f$ 的 Fourier 系数
+
+$$ a_n=\frac{1}{\pi}\int_0^{2\pi}f(x)\cos nx\,\mathrm{d}x,\quad n=0,1,2,\cdots, \tag{12.4.2} $$
+
+$$ b_n=\frac{1}{\pi}\int_0^{2\pi}f(x)\sin nx\,\mathrm{d}x,\quad n=1,2,\cdots. \tag{12.4.3} $$
+
+即三角级数展开是否唯一；若级数乘 $\sin nx$、$\cos nx$ 后可逐项积分则显然，但逐项可积性并不平凡，故远比幂级数展开的唯一性复杂（本节为选讲内容）。
+
+**注 (化为零级数的系数问题)** @387
+
+唯一性问题可归结为：若
+
+$$ \frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)=0,\qquad \forall\,x\in[0,2\pi], \tag{12.4.4} $$
+
+是否成立
+
+$$ a_n=b_n=0,\qquad \forall\,n=1,2,\cdots? \tag{12.4.5} $$
+
+**定理 12.4.1 (Cantor–Lebesgue 定理)** @387
+
+设 $E\subset[0,2\pi]$ 是闭的可列集。若
+
+$$ \frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)=0,\qquad \forall\,x\in[0,2\pi]\setminus E, \tag{12.4.6} $$
+
+则 (12.4.5) 式成立。
+
+**注 (Cantor 与集合论)** @387
+
+Cantor 正是在研究三角级数表示的唯一性（即上述问题）时，发现处理无穷集的重要性，进而建立了集合论。
+
+**注 (与 Du Bois-Reymond 结果的关系)** @388
+
+在 $[0,2\pi]\setminus E$ 上为零的函数是 $[0,2\pi]$ 上的 Riemann 可积函数，故定理 12.4.1 是下述定理 12.4.2 的特例；Du Bois-Reymond 的原始结果只要求 $f$ Riemann 可积。
+
+**定理 12.4.2 (Du Bois-Reymond–de la Vallée-Poussin 定理)** @388
+
+设 $f\in L^1_\#(\mathbb{R})$，$E$ 为可列闭集，$f$ 在 $\mathbb{R}\setminus E$ 中局部有界。若 (12.4.1) 对任何 $x\notin E$ 成立，则 (12.4.1) 右端必为 $f$ 的 Fourier 级数，即 (12.4.2)、(12.4.3) 成立。
+
+**引理 12.4.3 (Cantor 引理)** @388
+
+设 $\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)$ 在区间 $[a,b]$ 上收敛，则
+
+$$ \lim_{n\to+\infty}a_n=\lim_{n\to+\infty}b_n=0. $$
+
+**注 (Cantor 引理的推广)** @388
+
+由 Cantor 引理的证明可见，其中的区间 $[a,b]$ 可以换成正测度集。
+
+**引理 12.4.4 (Riemann 第二定理)** @388
+
+设 $\lim_{n\to+\infty}c_n=0$，则
+
+$$ \lim_{h\to0}\sum_{n=1}^{\infty}\frac{c_n\sin^2 nh}{n^2h}=0. \tag{12.4.10} $$
+
+**引理 12.4.5** @389
+
+设 $\sum_{n=1}^{\infty}c_n=A$，则
+
+$$ \lim_{h\to0}\sum_{n=1}^{\infty}c_n\left(\frac{\sin nh}{nh}\right)^2=A. \tag{12.4.11} $$
+
+**引理 12.4.6 (可列闭集必有孤立点)** @389
+
+$\mathbb{R}^n$ 中的可列闭集必有孤立点。
+
+**定义 (二阶广义导数)** @390
+
+对函数 $g$，若极限 $\lim_{h\to0}\dfrac{\Delta_h^2g(x)}{h^2}$ 存在，则称之为 $g$ 在点 $x$ 的二阶广义导数，记作 $g^{[2]}(x)$，其中当 $h\neq0$ 时
+
+$$ \Delta_h^2g(x)=g(x+h)+g(x-h)-2g(x). $$
+
+（原书该符号扫描不清，按其“二阶”之称记作 $g^{[2]}$）
+
+**引理 12.4.7** @390
+
+设函数 $g\in C[a,b]$，在区间 $[a,b]$ 内的二阶广义导数 $g^{[2]}$ 存在，且 $m\leqslant g^{[2]}\leqslant M$。则对任何 $h\in\left(0,\dfrac{b-a}{2}\right)$，当 $a+h\leqslant x\leqslant b-h$ 时，
+
+$$ m\leqslant\frac{\Delta_h^2g(x)}{h^2}\leqslant M. \tag{12.4.12} $$
+
+**注 (凸函数看法)** @390
+
+引理 12.4.7 亦可由习题 6.3.B 第 15 题得到：$\dfrac{Mx^2}{2}-g(x)$ 与 $g(x)-\dfrac{mx^2}{2}$ 均为凸函数，由此推出 (12.4.12) 式。
+
+**注 (Riemann 第一定理)** @391
+
+定理 12.4.2 的证明中不妨设 $a_0=0$，对 (12.4.1) 形式逐项积分两次得
+
+$$ F(x)=-\sum_{n=1}^{\infty}\frac{a_n\cos nx+b_n\sin nx}{n^2},\qquad x\in\mathbb{R}, \tag{12.4.13} $$
+
+由引理 12.4.3 知 $F\in C(\mathbb{R})$，且
+
+$$ F^{[2]}(x)=f(x),\qquad \forall\,x\in\mathbb{R}\setminus E. \tag{12.4.15} $$
+
+(12.4.15) 式称为 Riemann 第一定理。
+
+#### 习题（p387–393）
+
+**习题 A-1** @393
+
+试利用闭区间套定理证明引理 12.4.3。
+
+**习题 A-2** @393
+
+利用例 12.1.1（参见 (9.4.9) 式）证明引理 12.4.4。
+
+**习题 B-1** @393
+
+推广引理 12.4.5。

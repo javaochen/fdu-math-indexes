@@ -196,7 +196,7 @@ $$
 
 ### 推论 10.1.6 (绝对收敛蕴涵收敛) @205
 
-设 $f\in\mathcal{R}_{loc}[a,+\infty)$，若无穷积分 $\int_a^{+\infty}|f(x)|\,\mathrm{d}x$ 收敛，则无穷积分 $\int_a^{+\infty}f(x)\,\mathrm{d}x$ 收敛。
+设 $f\in\mathcal{R}_{loc}[a,+\infty)$，若无穷积分 $\int_a^{+\infty}|f(x)|\,\mathrm{d}x$ 收敛，则无穷积分 $\int_a^{+\infty}f(x)\,\mathrm{d}x$ 收敛。（原书后文此处称"命题 10.1.6"，书中编号为推论）
 
 ### 定义 10.1.5 (绝对收敛与条件收敛) @205
 

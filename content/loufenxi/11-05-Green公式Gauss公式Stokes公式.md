@@ -22,6 +22,10 @@ $$
 
 作轴平行划分后，小长方体流出的通量约为 $(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z})\Delta x\Delta y\Delta z$，故通量又等于散度在 $\Omega$ 上的三重积分。
 
+### 定义 (单连通区域) @314
+
+设 $\Omega\subseteq\mathbb{R}^n$ 为（闭）区域。若其中任一 $n-1$ 维闭曲面 $\Sigma$ 都可在 $\Omega$ 内连续收缩到一点（等价于 $\Sigma$ 所围区域含于 $\Omega$），称 $\Omega$ 为 $(n-1)$ 维单连通区域；若其中任一简单闭曲线都可在 $\Omega$ 内连续收缩到一点，称 $\Omega$ 为一维单连通。$\mathbb{R}^2$ 中单连通即一维单连通。直观上单连通区域就是没有“洞”的区域，$B_1(\boldsymbol{0})\setminus\{\boldsymbol{0}\}$ 的洞只含一点，称点洞。
+
 ### 定理 11.5.1 (Ostrogradskii–Gauss 公式，散度定理) @315
 
 设 $\Omega\subset\mathbb{R}^n$ 是单连通有界区域，其边界 $\Sigma$ 按块 $C^1$ 光滑。若 $\boldsymbol{F}=(F_1,F_2,\cdots,F_n):\overline{\Omega}\to\mathbb{R}^n$ 连续可微，$\boldsymbol{\nu}$ 是 $\Sigma$ 的单位外法向量，则
@@ -47,10 +51,6 @@ $$
 $$
 
 $\Sigma=\partial\Omega$ 取正向，$\boldsymbol{n}=(\cos\alpha,\cos\beta,\cos\gamma)$。（原书此处将 $\partial R/\partial z$ 误印为 $\partial R/\partial y$）
-
-### 定义 (单连通区域) @314
-
-设 $\Omega\subseteq\mathbb{R}^n$ 为（闭）区域。若其中任一 $n-1$ 维闭曲面 $\Sigma$ 都可在 $\Omega$ 内连续收缩到一点（等价于 $\Sigma$ 所围区域含于 $\Omega$），称 $\Omega$ 为 $(n-1)$ 维单连通区域；若其中任一简单闭曲线都可在 $\Omega$ 内连续收缩到一点，称 $\Omega$ 为一维单连通。$\mathbb{R}^2$ 中单连通即一维单连通。直观上单连通区域就是没有“洞”的区域，$B_1(\boldsymbol{0})\setminus\{\boldsymbol{0}\}$ 的洞只含一点，称点洞。
 
 ### 注 11.5.1 (单连通性尚未严格定义) @316
 

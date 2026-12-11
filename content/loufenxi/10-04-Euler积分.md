@@ -47,13 +47,11 @@ $$
 由 Hölder 不等式可得 $\Gamma$ 是严格 log 凸的，即 $\ln\Gamma$ 是严格凸函数：
 
 $$
-\Gamma(\alpha x+(1-\alpha)y)=\int_0^{+\infty}t^{\alpha x+(1-\alpha)y-1}\mathrm{e}^{-t}\,\mathrm{d}t
-<\left(\int_0^{+\infty}t^{x-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{\alpha}\left(\int_0^{+\infty}t^{y-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{1-\alpha}
-=\Gamma(x)^{\alpha}\Gamma(y)^{1-\alpha},
-$$
-
-$$
-\forall\alpha\in(0,1),\ x>y>0. \tag{10.4.4}
+\begin{aligned}
+\Gamma(\alpha x+(1-\alpha)y)&=\int_0^{+\infty}t^{\alpha x+(1-\alpha)y-1}\mathrm{e}^{-t}\,\mathrm{d}t\\
+&<\left(\int_0^{+\infty}t^{x-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{\alpha}\left(\int_0^{+\infty}t^{y-1}\mathrm{e}^{-t}\,\mathrm{d}t\right)^{1-\alpha}\\
+&=\Gamma(x)^{\alpha}\Gamma(y)^{1-\alpha},\quad \forall\alpha\in(0,1),\ x>y>0.
+\end{aligned} \tag{10.4.4}
 $$
 
 ### 命题 ($\Gamma$ 函数的比值估计) @236
@@ -74,7 +72,7 @@ $$
 \left(\frac{x}{x+s}\right)^{1-s}\leqslant\frac{\Gamma(x+s)}{\Gamma(x)x^{s}}\leqslant 1,\quad \forall x>0,\ s\in[0,1], \tag{10.4.6}
 $$
 
-因此
+### 推论 ($\Gamma$ 函数的比值极限) @237
 
 $$
 \lim_{x\to+\infty}\frac{\Gamma(x+s)}{\Gamma(x)x^{s}}=1 \tag{10.4.7}
@@ -98,7 +96,7 @@ $$
 \Gamma(s+1)\sim\left(\frac{s}{\mathrm{e}}\right)^{s}\sqrt{2\pi s},\quad s\to+\infty. \tag{10.4.9}
 $$
 
-### 注 (Stirling 公式的改进) @238
+### 注 (Stirling 公式的改进，选讲) @238
 
 沿 Stirling 公式证明中的辅助函数 $y$ 的 Maclaurin 展开，可得更精细的结果。令 $\displaystyle\sum_{k=0}^{\infty}a_kv^{k}$ 为 $y$ 的 Maclaurin 级数，则
 
@@ -111,8 +109,6 @@ $$
 $$
 \Gamma(s+1)=\left(\frac{s}{\mathrm{e}}\right)^{s}\sqrt{2\pi s}\left(1+\frac{1}{12s}+\frac{1}{288s^{2}}-\frac{139}{51840s^{3}}+o\left(\frac{1}{s^{3}}\right)\right),\quad s\to+\infty. \tag{10.4.13}
 $$
-
-（本部分为选讲内容）
 
 ### 命题 (Euler 公式) @239
 
@@ -182,15 +178,13 @@ $$
 
 由该关系式，$\mathrm{B}$ 函数的很多性质可通过 $\Gamma$ 函数得到，故不再赘述其其他性质。
 
-### 构造 (多重对数函数) @242
+### 构造 (多重对数函数，选讲) @242
 
 对 $p>1$，$|x|\leqslant 1$，引入多重对数函数
 
 $$
 \mathrm{Li}_p(x)=\sum_{n=1}^{\infty}\frac{x^{n}}{n^{p}}. \tag{10.4.27}
 $$
-
-（本部分为选讲内容）
 
 ### 命题 (多重对数函数的余元公式) @243
 
@@ -200,7 +194,7 @@ $$
 \mathrm{Li}_2(x)+\mathrm{Li}_2(1-x)=\frac{\pi^{2}}{6}-\ln x\ln(1-x),\quad x\in(0,1). \tag{10.4.28}
 $$
 
-## 双 $\Gamma$ 函数 @243
+## 双 $\Gamma$ 函数（选讲） @243
 
 ### 定义 (双 $\Gamma$ 函数) @243
 
@@ -208,7 +202,7 @@ $$
 \psi(x)=(\ln\Gamma(x))',\quad \forall x>0. \tag{10.4.29}
 $$
 
-该函数也称为 $\psi$ 函数。（原书脚注：另有多个函数也被称为 $\psi$ 函数；本部分为选讲内容）
+该函数也称为 $\psi$ 函数。（原书脚注：另有多个函数也被称为 $\psi$ 函数）
 
 ### 命题 ($\psi$ 的函数方程与差分表示) @243
 
@@ -279,7 +273,7 @@ $$
 =\frac{1}{2}\frac{\Gamma\left(\frac{p+1}{2}\right)\Gamma\left(\frac{q+1}{2}\right)}{\Gamma\left(\frac{p+q}{2}+1\right)}.
 $$
 
-方法：令 $t=\sin^{2}x$ 化归 $\mathrm{B}$ 函数。作为特例，对 $\alpha\in(0,1)$ 有
+方法：先令 $t=\sin x$，再令 $s=t^{2}$，化归 $\mathrm{B}$ 函数。作为特例，对 $\alpha\in(0,1)$ 有
 
 $$
 \int_0^{\frac{\pi}{2}}\tan^{\alpha}x\,\mathrm{d}x=\frac{1}{2}\Gamma\left(\frac{1+\alpha}{2}\right)\Gamma\left(\frac{1-\alpha}{2}\right)=\frac{\pi}{2\cos\frac{\alpha\pi}{2}}.
