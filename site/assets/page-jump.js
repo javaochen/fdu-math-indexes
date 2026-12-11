@@ -49,6 +49,7 @@
       if (titles.has(key)) return titles.get(key);
       const end = key.lastIndexOf("/");
       const parent = key.slice(0, end);
+      if (key.endsWith("/random") && titles.has(parent)) return `${titles.get(parent)} · 随机自测`;
       if (!titles.has(parent) || parent.split("/").length < 3) return "";
       return `${titles.get(parent)} · ${decodeURIComponent(key.slice(end + 1))}`;
     }

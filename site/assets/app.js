@@ -279,7 +279,7 @@
     SITE = data.site || SITE;
     BOOKS = data.books || [];
     if (window.PageJump) window.PageJump.init(BOOKS, {
-      canPin: () => exerciseView || mode === "read",
+      canPin: () => exerciseView || mode === "read" || mode === "random",
       getTimer: () => window.StudyTimer?.snapshot(),
       open: (hash, timing) => {
         resumedTiming = timing ? { hash, timing } : null;
@@ -1094,22 +1094,37 @@
     if (mode === "random") setMode("read");
   }
 
+  function randomUrl(bookId) {
+    return `#/${encodeURIComponent(bookId)}/random`;
+  }
+
+  function randomRoute() {
+    return parseHash().secId === "random"
+      && Boolean(BOOKS.find((meta) => meta.id === bookFromHash(location.hash)));
+  }
+
   function enterRandom() {
-    if (turnRandomGroup?.(0)) return;
     const bookId = studyIndexRoute() ? window.StudyMarks?.indexBook()
       : bookFromHash(location.hash) || (query ? bookFromHash(searchOrigin) : "");
     const book = BOOKS.find((meta) => meta.id === bookId) || currentMeta
       || BOOKS.find((meta) => meta.count || meta.exercise_count);
     if (!book) return;
     window.PageJump?.rememberTabPage?.();
-    setMode("random");
-    renderRandom(book);
+    const target = randomUrl(book.id);
+    if (location.hash === target) {
+      setMode("random");
+      renderRandom(book);
+      return;
+    }
+    location.hash = target;
+    route();
   }
 
   async function renderRandom(book = currentMeta || BOOKS[0]) {
     stopBookEntries?.();
     const token = ++loadToken;
     const hash = location.hash;
+    if (randomHash === hash && mode === "random" && $("#view").innerHTML.includes('class="random-paper"')) return;
     randomHash = hash;
     const active = () => token === loadToken && mode === "random" && location.hash === hash;
     turnRandomGroup = active;
@@ -1932,6 +1947,12 @@
       return;
     }
     if (!raw) { renderHome(); return; }
+    if (randomRoute()) {
+      const book = BOOKS.find((meta) => meta.id === parseHash().bookId);
+      setMode("random");
+      await renderRandom(book);
+      return;
+    }
     const { bookId, secId, anchor, exercises } = parseHash();
     const meta = BOOKS.find((b) => b.id === bookId) || BOOKS[0];
     if (secId === "entries" && bookFromHash(location.hash)) {
@@ -2147,8 +2168,11 @@
       if (m === "random") { enterRandom(); return; }
       if (!m || exerciseView) return;
       if (mode === "random") {
+        const randomBook = currentMeta || BOOKS.find((meta) => meta.id === bookFromHash(location.hash));
         leaveRandom();
-        route();
+        const target = randomBook ? `#/${randomBook.id}` : "#/";
+        if (location.hash === target) route();
+        else location.hash = target;
         return;
       }
       if (studyIndexRoute() || bookEntriesRoute()) {
