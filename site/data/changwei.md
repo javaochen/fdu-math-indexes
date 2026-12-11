@@ -82,6 +82,34 @@
 
 除了初值条件外，另外一种常见的定解条件是边值条件（参看第五章的悬链线之例）。在第九章中将对相应的边值问题作一简要的介绍。
 
+#### 习题（p6）
+
+**习题 1** @6
+
+验证下列函数是右侧相应微分方程的解或通解：
+
+(1) $y=C_1\mathrm{e}^{2x}+C_2\mathrm{e}^{-2x}$; $y''-4y=0$;
+
+(2) $y=\dfrac{\sin x}{x}$; $xy'+y=\cos x$;
+
+(3) $y=x\left(\displaystyle\int x^{-1}\mathrm{e}^x\,\mathrm{d}x+C\right)$; $xy'-y=x\mathrm{e}^x$;
+
+(4)
+
+$$y=\begin{cases} -\dfrac{1}{4}(x-C_1)^2, & -\infty<x<C_1,\\ 0, & C_1\leqslant x\leqslant C_2,\\ \dfrac{1}{4}(x-C_2)^2, & C_2<x<+\infty; \end{cases}\qquad y'=\sqrt{|y|}.$$
+
+**习题 2** @6
+
+求下列初值问题的解：
+
+(1) $y'''=x$, $y(0)=a_0$, $y'(0)=a_1$, $y''(0)=a_2$;
+
+(2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=f(x)$, $y(0)=0$（这里 $f(x)$ 是一个连续函数）；
+
+(3) $\dfrac{\mathrm{d}R}{\mathrm{d}t}=-aR$, $R(0)=1$（这里 $a>0$ 是一个常数）；
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=1+y^2$, $y(x_0)=y_0$.
+
 ### 1.2 微分方程及其解的几何解释（p6–10）
 
 **定义 (积分曲线)** @6
@@ -232,6 +260,30 @@ $$\frac{dy}{dx}=\frac{\bigl\{[(x-a)^2+y^2]^{3/2}-[(x+a)^2+y^2]^{3/2}\bigr\}y}{(x
 
 从这些例子我们看到，虽然在奇异点微分方程是不定式，但是在积分曲线族的分布中奇异点是关键性的点。在本书第八章中，我们将引入动力系统的概念，而这里的奇异点将称为相应动力系统的奇点。
 
+#### 习题（p10）
+
+**习题 1** @10
+
+作出如下微分方程的线索场：
+
+(1) $y'=\dfrac{xy}{|xy|}$;
+
+(2) $y'=(y-1)^2$;
+
+(3) $y'=x^2+y^2$.
+
+**习题 2** @10
+
+利用线索场研究下列微分方程的积分曲线族：
+
+(1) $y'=1+xy$;
+
+(2) $y'=x^2-y^2$.
+
+**习题 3** @10
+
+根据磁场的物理直观，试作微分方程 (1.18) 的线索场及其积分曲线族的草图。
+
 ## 第2章 初等积分法
 
 ### 2.1 恰当方程（p11–14）
@@ -275,6 +327,50 @@ $$\frac{dy}{dx}=\frac{\bigl\{[(x-a)^2+y^2]^{3/2}-[(x+a)^2+y^2]^{3/2}\bigr\}y}{(x
 **注 2 (与位势问题的联系)** @14
 
 求解恰当方程的关键是构造相应全微分的原函数 $\Phi(x,y)$，这实际上就是场论中的位势问题。在单连通区域 $R$ 上，条件 (2.3) 保证了曲线积分$$\Phi(x,y)=\int_{(x_0,y_0)}^{(x,y)}P(x,y)\,\mathrm{d}x+Q(x,y)\,\mathrm{d}y \tag{2.14}$$
+
+#### 习题（p15）
+
+**习题 1** @15
+
+判断下列方程是否为恰当方程，并且对恰当方程求解：
+
+$(3x^2-1)\,\mathrm{d}x+(2x+1)\,\mathrm{d}y=0$.
+
+**习题 2** @15
+
+$(x+2y)\,\mathrm{d}x+(2x-y)\,\mathrm{d}y=0$.
+
+**习题 3** @15
+
+$(ax+by)\,\mathrm{d}x+(bx+cy)\,\mathrm{d}y=0$（$a,b$ 和 $c$ 为常数）.
+
+**习题 4** @15
+
+$(ax-by)\,\mathrm{d}x+(bx-cy)\,\mathrm{d}y=0$（$b\neq0$）.
+
+**习题 5** @15
+
+$(t^2+1)\cos u\,\mathrm{d}u+2t\sin u\,\mathrm{d}t=0$.
+
+**习题 6** @15
+
+$(y\mathrm{e}^x+2\mathrm{e}^x+y^2)\,\mathrm{d}x+(\mathrm{e}^x+2xy)\,\mathrm{d}y=0$.
+
+**习题 7** @15
+
+$\left(\dfrac{y}{x}+x^2\right)\mathrm{d}x+(\ln x-2y)\,\mathrm{d}y=0$.
+
+**习题 8** @15
+
+$(ax^2+by^2)\,\mathrm{d}x+cxy\,\mathrm{d}y=0$（$a,b$ 和 $c$ 为常数）.
+
+**习题 9** @15
+
+$\dfrac{2s-1}{t}\,\mathrm{d}s+\dfrac{s-s^2}{t^2}\,\mathrm{d}t=0$.
+
+**习题 10** @15
+
+$xf(x^2+y^2)\,\mathrm{d}x+yf(x^2+y^2)\,\mathrm{d}y=0$，其中 $f(\cdot)$ 是连续可微的.
 
 ### 2.2 变量分离方程（p15–20）
 
@@ -321,6 +417,76 @@ $$\frac{dy}{dx}=\frac{\bigl\{[(x-a)^2+y^2]^{3/2}-[(x+a)^2+y^2]^{3/2}\bigr\}y}{(x
 现在考虑特技跳伞问题。假设跳伞员开伞前的阻尼系数为 $k_1$，开伞后的阻尼系数为 $k_2$（设 $k_2\gg k_1$），而从开始跳伞到开伞的时间为 $T$，则跳伞员降落的速度曲线如图 2-4 所示。容易看出，只要开伞后有足够的降落时间，落地速度将近似等于 $\sqrt{\dfrac{mg}{k_2}}$，其中 $k_2$ 是由降落伞的设计来调节的，以保证落地的安全。
 
 设 $v=f(t)$ 为降落伞下降的速度函数（见图 2-4），而跳伞高度为 $H_0$，则$$H_0=\int_0^{T_1}f(t)\,\mathrm{d}t,$$其中 $T_1$ 为落地的时间。因此，落地的速度为 $v_1=f(T_1)$。特技跳伞要求在给定的高度 $H_0$ 内，掌握开伞时间 $T$，使得降落的时间 $T_1$ 最短，而且有安全的落地速度 $v_1$。这是一个有趣的数学问题。
+
+#### 习题（p19–20）
+
+**习题 1** @19
+
+求解下列微分方程，并指出这些方程在 $Oxy$ 平面上有意义的区域：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{x^2}{y}$;
+
+(2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{x^2}{y(1+x^3)}$;
+
+(3) $\dfrac{\mathrm{d}y}{\mathrm{d}x}+y^2\sin x=0$;
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=1+x+y^2+xy^2$;
+
+(5) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=(\cos x\cos 2y)^2$;
+
+(6) $x\dfrac{\mathrm{d}y}{\mathrm{d}x}=\sqrt{1-y^2}$;
+
+(7) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{x-\mathrm{e}^{-x}}{y+\mathrm{e}^y}$.
+
+**习题 2** @20
+
+求解下列微分方程的初值问题：
+
+(1) $\sin 2x\,\mathrm{d}x+\cos 3y\,\mathrm{d}y=0$，$y\left(\dfrac{\pi}{2}\right)=\dfrac{\pi}{3}$;
+
+(2) $x\,\mathrm{d}x+y\mathrm{e}^{-x}\,\mathrm{d}y=0$，$y(0)=1$;
+
+(3) $\dfrac{\mathrm{d}r}{\mathrm{d}\theta}=r$，$r(0)=2$;
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{\ln|x|}{1+y^2}$，$y(1)=0$;
+
+(5) $\sqrt{1+x^2}\dfrac{\mathrm{d}y}{\mathrm{d}x}=xy^3$，$y(0)=1$.
+
+**习题 3** @20
+
+求解下列微分方程，并作出相应积分曲线族的简图：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\cos x$;
+
+(2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=ay$（$a\neq0$ 为常数）;
+
+(3) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=1-y^2$;
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=y^n$（$n=\dfrac{1}{3},1,2$）.
+
+**习题 4** @20
+
+跟踪：设某 $A$ 从 $Oxy$ 平面上的原点出发，沿 $x$ 轴正方向前进；同时某 $B$ 从点 $(0,b)$ 开始跟踪 $A$，即 $B$ 的运动方向永远指向 $A$ 并与 $A$ 保持等距 $b$。试求 $B$ 的光滑运动轨迹.
+
+**习题 5*** @20
+
+设微分方程
+
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=f(y),\tag{2.27}$$
+
+其中 $f(y)$ 在 $y=a$ 的某邻域（例如，区间 $[a-\varepsilon,a+\varepsilon]$）内连续，而且 $f(y)=0$ 当且仅当 $y=a$，则在直线 $y=a$ 上的每一点，方程 (2.27) 的解是局部唯一的，当且仅当瑕积分
+
+$$\left|\int_a^{a\pm\varepsilon}\frac{\mathrm{d}y}{f(y)}\right|=+\infty\quad\text{（发散）}.$$
+
+**习题 6** @20
+
+利用上题结果（而不解方程），作出下列微分方程积分曲线族的草图：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\sqrt{|y|}$;
+
+(2)
+
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=\begin{cases} y\ln|y|, & y\neq0,\\ 0, & y=0. \end{cases}$$
 
 ### 2.3 一阶线性方程（p21–24）
 
@@ -381,6 +547,86 @@ $$\frac{dy}{dx}=\frac{\bigl\{[(x-a)^2+y^2]^{3/2}-[(x+a)^2+y^2]^{3/2}\bigr\}y}{(x
 $RL$ 串联电路（图 2-5）：电感 $L$、电阻 $R$ 及电源电压 $U$ 均为正的常数。求电键闭合后电路中的电流强度 $i=i(t)$。
 
 利用电学中的基尔霍夫（Kirchhoff，1824—1887）定律，可得到微分方程$$L\frac{\mathrm{d}i}{\mathrm{d}t}+Ri=U.\tag{2.41}$$这是一阶线性方程，它显然有特解 $i=\dfrac{U}{R}$；而相应的齐次线性方程的通解为 $C\mathrm{e}^{-\frac{R}{L}t}$，其中 $C$ 为任意常数。因此利用上述线性方程的性质 4，可知方程 (2.41) 的通解为$$i=\frac{U}{R}+C\mathrm{e}^{-\frac{R}{L}t}.$$由此可以确定满足初值条件 $i(0)=0$ 的解为$$i=\frac{U}{R}\left(1-\mathrm{e}^{-\frac{R}{L}t}\right).$$其图形见图 2-6。
+
+#### 习题（p24–25）
+
+**习题 1** @24
+
+求解微分方程：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}+2y=x\mathrm{e}^{-x}$;
+
+(2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}+y\tan x=\sin 2x$;
+
+(3) $x\dfrac{\mathrm{d}y}{\mathrm{d}x}+2y=\sin x$，$y(\pi)=\dfrac{1}{\pi}$;
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}-\dfrac{1}{1-x^2}y=1+x$，$y(0)=1$.
+
+**习题 2** @24
+
+把下列微分方程化为线性微分方程：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{x^2+y^2}{2y}$;
+
+(2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{y}{x+y^2}$;
+
+(3) $3xy^2\dfrac{\mathrm{d}y}{\mathrm{d}x}+y^3+x^3=0$;
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{\cos y}+x\tan y$.
+
+**习题 3** @25
+
+设 $y=\varphi(x)$ 满足微分不等式
+
+$$y'+a(x)y\leqslant0\quad(x\geqslant0),$$
+
+求证：
+
+$$\varphi(x)\leqslant\varphi(0)\mathrm{e}^{-\int_0^x a(s)\,\mathrm{d}s}\quad(x\geqslant0).$$
+
+**习题 4** @25
+
+用常数变易法求解非齐次线性方程 (2.28)，即假设方程 (2.28) 有形如 (2.30) 式的解，但其中的常数 $C$ "变易"为 $x$ 的一个待定函数 $C(x)$；然后将这种形式的解代入方程 (2.28)，再去确定 $C(x)$.
+
+**习题 5** @25
+
+考虑方程
+
+$$\frac{\mathrm{d}y}{\mathrm{d}x}+p(x)y=q(x),\tag{2.42}$$
+
+其中 $p(x)$ 和 $q(x)$ 都是以 $\omega>0$ 为周期的连续函数。试证：
+
+(1) 若 $q(x)\equiv0$，则方程 (2.42) 的任一非零解以 $\omega$ 为周期，当且仅当函数 $p(x)$ 的平均值
+
+$$\overline{p}\overset{\mathrm{def}}{=}\frac{1}{\omega}\int_0^\omega p(x)\,\mathrm{d}x=0.$$
+
+(2) 若 $q(x)$ 不恒为零，则方程 (2.42) 有唯一的 $\omega$ 周期解，当且仅当 $\overline{p}\neq0$。试求出此解.
+
+**习题 6** @25
+
+设连续函数 $f(x)$ 在区间 $(-\infty,+\infty)$ 上有界，证明：方程
+
+$$y'+y=f(x)$$
+
+在区间 $(-\infty,+\infty)$ 上有并且只有一个有界解。试求出这个有界解，并进而证明：当 $f(x)$ 还是以 $\omega$ 为周期的周期函数时，这个有界解也是一个以 $\omega$ 为周期的周期函数.
+
+**习题 7** @25
+
+令集合 $H^0=\{f(x)\mid f\text{ 是以 }2\pi\text{ 为周期的连续函数}\}$，易知 $H^0$ 关于实数域构成一个线性空间。对于任意 $f\in H^0$，定义它的模
+
+$$\|f\|=\max_{0\leqslant x\leqslant2\pi}|f(x)|.$$
+
+证明：$H^0$ 是一个完备的空间（即巴拿赫（Banach, 1892—1945）空间）。利用 (2.40) 式可以在空间 $H^0$ 中定义一个变换 $\varphi$，它把 $f$ 变到 $y$。试证：$\varphi$ 是一个从 $H^0$ 到 $H^0$ 的线性算子，而且它是有界的；亦即要证：
+
+(1) 对任何常数 $C_1$ 和 $C_2$，以及任何 $f_1,f_2\in H^0$，有
+
+$$\varphi(C_1f_1+C_2f_2)=C_1\varphi(f_1)+C_2\varphi(f_2);$$
+
+(2) 对任何 $f\in H^0$，有
+
+$$\|\varphi(f)\|\leqslant k\|f\|,$$
+
+其中 $k>0$ 是常数.
 
 ### 2.4 初等变换法（p25–30）
 
@@ -452,6 +698,56 @@ $RL$ 串联电路（图 2-5）：电感 $L$、电阻 $R$ 及电源电压 $U$ 均
 
 里卡蒂方程在历史上和近代都有重要应用。例如，它曾用于证明贝塞尔（Bessel，1784—1846）方程的解不是初等函数，另外它也出现在现代控制论和向量场分支理论的一些问题中。
 
+#### 习题（p30–31）
+
+**习题 1** @30
+
+求解下列微分方程：
+
+(1) $y'=\dfrac{2y-x}{2x-y}$;
+
+(2) $y'=\dfrac{2y-x+5}{2x-y-4}$;
+
+(3) $y'=\dfrac{x+2y+1}{2x+4y-1}$;
+
+(4) $y'=x^3y^3-xy$.
+
+**习题 2** @31
+
+利用适当的变换，求解下列方程：
+
+(1) $y'=\cos(x-y)$;
+
+(2) $(3uv+v^2)\,\mathrm{d}u+(u^2+uv)\,\mathrm{d}v=0$;
+
+(3) $(x^2+y^2+3)\dfrac{\mathrm{d}y}{\mathrm{d}x}=2x\left(2y-\dfrac{x^2}{y}\right)$;
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{2x^3+3xy^2-7x}{3x^2y+2y^3-8y}$.
+
+**习题 3** @31
+
+求解下列微分方程：
+
+(1) $y'=-y^2-\dfrac{1}{4x^2}$;
+
+(2) $x^2y'=x^2y^2+xy+1$.
+
+**习题 4** @31
+
+试把二阶微分方程
+
+$$y''+p(x)y'+q(x)y=0$$
+
+化成一个里卡蒂方程.
+
+**习题 5** @31
+
+求一曲线，使得过这曲线上任意点的切线与该点向径的交角等于 $45^\circ$.
+
+**习题 6** @31
+
+探照灯的反光镜（旋转曲面）应具有何种形状，才能使点光源发射的光束反射成平行线束？
+
 ### 2.5 积分因子法（p31–35）
 
 在本章的 §2.1 中我们已经看到，假若方程$$P(x,y)\mathrm{d}x+Q(x,y)\mathrm{d}y=0\tag{2.55}$$是恰当方程（即 $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$），则它的通积分为$$\int_{x_0}^{x}P(x,y)\,\mathrm{d}x+\int_{y_0}^{y}Q(x_0,y)\,\mathrm{d}y=C.$$在 §2.2—§2.4 中，我们还讨论了当方程 (2.55) 不是恰当方程时，如何把它转化为一个恰当方程的求解问题。例如，当方程 (2.55) 具有变量分离的形式$$X(x)Y_1(y)\,\mathrm{d}x+X_1(x)Y(y)\,\mathrm{d}y=0$$时，用 $\mu(x,y)=\dfrac{1}{X_1(x)Y_1(y)}$ 乘上式两侧，就得到一个恰当方程$$\frac{X(x)}{X_1(x)}\mathrm{d}x+\frac{Y(y)}{Y_1(y)}\mathrm{d}y=0;$$当方程 (2.55) 是一个一阶线性方程，亦即$$\mathrm{d}y+\bigl(p(x)y-q(x)\bigr)\mathrm{d}x=0$$时，用 $\mu(x)=\mathrm{e}^{\int p(x)\mathrm{d}x}$ 乘上式两侧，就得到一个恰当方程$$\bigl(\mathrm{e}^{\int p(x)\mathrm{d}x}\mathrm{d}y+y\,\mathrm{e}^{\int p(x)\mathrm{d}x}p(x)\mathrm{d}x\bigr)-q(x)\mathrm{e}^{\int p(x)\mathrm{d}x}\mathrm{d}x=0.$$
@@ -516,6 +812,60 @@ $RL$ 串联电路（图 2-5）：电感 $L$、电阻 $R$ 及电源电压 $U$ 均
 
 我们看到，积分因子的方法通常比较简捷和富有技巧。而掌握本章中初等积分法的各种原则，是学习本课程所必需的基本训练。
 
+#### 习题（p35–36）
+
+**习题 1** @35
+
+求解下列微分方程：
+
+(1) $(3x^2y+2xy+y^3)\,\mathrm{d}x+(x^2+y^2)\,\mathrm{d}y=0$;
+
+(2) $y\,\mathrm{d}x+(2xy-\mathrm{e}^{-2y})\,\mathrm{d}y=0$;
+
+(3) $\left(3x+\dfrac{6}{y}\right)\mathrm{d}x+\left(\dfrac{x^2}{y}+\dfrac{3y}{x}\right)\mathrm{d}y=0$;
+
+(4) $y\,\mathrm{d}x-(x^2+y^2+x)\,\mathrm{d}y=0$;
+
+(5) $2xy^3\,\mathrm{d}x+(x^2y^2-1)\,\mathrm{d}y=0$;
+
+(6) $y(1+xy)\,\mathrm{d}x-x\,\mathrm{d}y=0$;
+
+(7) $y^3\,\mathrm{d}x+2(x^2-xy^2)\,\mathrm{d}y=0$;
+
+(8) $\mathrm{e}^x\,\mathrm{d}x+(\mathrm{e}^x\cot y+2y\cos y)\,\mathrm{d}y=0$.
+
+**习题 2** @36
+
+证明：方程 (2.55) 有形如 $\mu=\mu(\varphi(x,y))$ 的积分因子的充要条件是
+
+$$\frac{\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}}{Q\dfrac{\partial\varphi}{\partial x}-P\dfrac{\partial\varphi}{\partial y}}=f(\varphi(x,y)),$$
+
+并写出这个积分因子。然后将结果应用到下述各种情形，得出存在每一种类型积分因子的充要条件：
+
+(1) $\mu=\mu(x\pm y)$;
+
+(2) $\mu=\mu(x^2+y^2)$;
+
+(3) $\mu=\mu(xy)$;
+
+(4) $\mu=\mu\left(\dfrac{y}{x}\right)$;
+
+(5) $\mu=\mu(x^{\alpha}y^{\beta})$.
+
+**习题 3** @36
+
+证明：齐次方程 $P(x,y)\,\mathrm{d}x+Q(x,y)\,\mathrm{d}y=0$ 有积分因子
+
+$$\mu=\frac{1}{xP+yQ}.$$
+
+**习题 4** @36
+
+证明定理 2.6 及其逆定理：在定理 2.6 的假定下，若 $\mu_1$ 是微分方程 (2.55) 的另一个积分因子，则 $\mu_1$ 必可表为 $\mu_1=\mu g(\Phi)$ 的形式，其中函数 $g$ 和 $\Phi$ 的意义与在定理 2.6 中的相同.
+
+**习题 5** @36
+
+设函数 $P(x,y)$、$Q(x,y)$、$\mu_1(x,y)$ 和 $\mu_2(x,y)$ 都是连续可微的，$\mu_1$ 和 $\mu_2$ 是微分方程 (2.55) 的两个积分因子，而且 $\dfrac{\mu_1}{\mu_2}$ 不恒为常数。试证：$\dfrac{\mu_1(x,y)}{\mu_2(x,y)}=C$ 是方程 (2.55) 的一个通积分.
+
 ### 2.6 应用举例（p36–43）
 
 本节通过几个实例展示一阶微分方程的一些简单应用。
@@ -575,6 +925,48 @@ $RL$ 串联电路（图 2-5）：电感 $L$、电阻 $R$ 及电源电压 $U$ 均
 **结论.** 由 (2.87)，随着外加捕捉的增加（$\varepsilon$ 增大），捕者的平均量 $\bar x$ 减小，而被捕食者的平均量 $\bar y$ 上升；换言之，小量的外加捕捉对原来的捕者不利。若所考察的两个物种是农作物的害虫和它们的天敌，则施用少量农药会使天敌的平均量减少、害虫的平均量上升，而大量施药又会导致环境污染，因此采用生物治虫是更理想的选择。
 
 方程组 (2.82) 的由来还有一段历史：20 世纪 20 年代，意大利生物学家 D'Ancona（1896—1964）研究爱琴海中相互制约的鱼类数量变化时，从统计数字中发现第一次世界大战期间掠肉鱼（如鲨鱼等）的捕获量所占比例增大了。他无法解释这一现象，便请教数学家 Volterra（1860—1940）。Volterra 用上述方法给出了满意解释：大战期间捕鱼业受影响，即外加捕捉减少（$\varepsilon$ 下降），使捕食者 $x(t)$ 的平均量上升（见 (2.87) 式），因而捕获物中掠肉鱼的比例增加。由于这个故事，生物数学中称方程组 (2.82) 为沃尔泰拉方程。
+
+#### 习题（p42–43）
+
+**习题 1** @42
+
+求下列各曲线族的正交轨线族：
+
+(1) $x^2+y^2=Cx$;
+
+(2) $xy=C$;
+
+(3) $y^2=Cx^3$;
+
+(4) $x^2+C^2y^2=1$.
+
+**习题 2** @43
+
+求与下列各曲线族相交成 $\dfrac{\pi}{4}$ 角的曲线族：
+
+(1) $x-2y=C$;
+
+(2) $xy=C$;
+
+(3) $y=x\ln(Cx)$;
+
+(4) $y^2=4Cx$.
+
+**习题 3** @43
+
+给定双曲线族 $x^2-y^2=C$（其中 $C$ 是任意常数）。设有一个动点 $P$ 在平面 $Oxy$ 上移动，它的轨迹与每条双曲线均成 $\dfrac{\pi}{6}$ 角，又设此动点从 $P_0(0,1)$ 出发，试求这动点的轨迹.
+
+**习题 4*** @43
+
+追线：设在 $Oxy$ 平面上，有某物 $P$ 从原点 $O$ 出发，以常速 $a>0$ 沿 $x$ 轴的正方向运动。同时又有某物 $Q$ 以常速 $b$ 从点 $(0,1)$ 出发追赶 $P$。设 $b>a$，且 $Q$ 的运动方向永远指向 $P$。试求 $Q$ 的运动轨迹，与追上 $P$ 的时间.
+
+**习题 5** @43
+
+逃逸速度：取地球的半径为 $R=6437\ \mathrm{km}$，地面上的重力加速度为 $g=9.8\ \mathrm{m/s^2}$，又设质量为 $M$ 的火箭在地面以初速 $v_0$ 垂直上升。假设不计空气阻力和其他任何星球的引力，试求火箭的逃逸速度，即使火箭一去不复返的最小初速度 $v_0$.
+
+**习题 6** @43
+
+设某社会的总人数为 $N$，某段时期流行一种传染病，患者人数为 $x$。设传染病患者人数的扩大率与患病人数和未患病人数的乘积成正比。试讨论传染病患者人数的发展趋势，并以此解释对传染病患者进行隔离的必要性.
 
 ## 第3章 存在和唯一性定理
 
@@ -678,6 +1070,30 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 
 另外，可以验证 $y=\dfrac{1}{3}x^2\ (0\leqslant x\leqslant 1)$ 是初值问题 $(E_0)$ 的解；而且只要利用 $F(x,y)$ 关于 $y$ 的递减性就可证明 $(E_0)$ 的解是唯一的（见本节习题 3）。但是，初值问题 $(E_0)$ 的皮卡序列和它的任何子序列都不能充分接近 $(E_0)$ 的解。这就是说，对初值问题 $(E_0)$ 的求解，皮卡逐次迭代法是无效的。
 
+#### 习题（p49–50）
+
+**习题 1** @49
+
+利用右端函数的性质讨论下列微分方程满足初值条件 $y(0)=0$ 的解的唯一性问题：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=|y|^{\alpha}$，常数 $\alpha>0$；
+
+(2)
+
+$$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\begin{cases} 0, & y=0,\\ y\ln|y|, & y\neq 0. \end{cases}$$
+
+**习题 2** @50
+
+试求初值问题：
+
+$$\dfrac{\mathrm{d}y}{\mathrm{d}x}=x+y+1,\quad y(0)=0$$
+
+的皮卡序列，并由此取极限求解。
+
+**习题 3*** @50
+
+设连续函数 $f(x,y)$ 对 $y$ 是递减的，证明：初值问题 $(E)$ 在右侧（即 $x\geqslant x_0$）的解是唯一的。试问：在左侧（即 $x\leqslant x_0$）的解是否唯一？能举一个反例吗？
+
 ### 3.2 佩亚诺存在定理（p50–56）
 
 本节旨在放宽有关微分方程解的存在定理的条件。简言之，在皮卡定理中如果只假定 $f(x,y)$ 在 $R$ 内的连续性，那么利用下述欧拉折线仍可证明初值问题 $(E)$ 的解在区间 $[x_0-h,x_0+h]$ 上是存在的（但不一定是唯一的）。这就是本节要介绍的佩亚诺存在定理。
@@ -742,6 +1158,70 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 
 一般说来，如果不要求 $f(x,y)$ 的连续性，那么上面的初值问题 $(E)$ 可能是无解的。例如，设函数$$f^*(x,y)=\begin{cases}1, & 1\leqslant |x+y|<+\infty,\\ (-1)^n, & \dfrac{1}{n+1}\leqslant |x+y|\leqslant\dfrac{1}{n}\ (n=1,2,\cdots),\\ 0, & |x+y|=0,\end{cases}$$则用反证法易证初值问题$$(E^*):\ \frac{\mathrm{d}y}{\mathrm{d}x}=f^*(x,y),\quad y(0)=0$$没有（连续的）解。
 
+#### 习题（p56–57）
+
+**习题 1** @56
+
+利用阿斯科利引理证明：若一函数序列在有限区间 $I$ 上是一致有界和等度连续的，则在 $I$ 上它至少有一个一致收敛的子序列。
+
+**习题 2** @56
+
+试举例说明，当 $I$ 是无限区间时上面的结论不成立。
+
+**习题 3** @56
+
+我们知道：皮卡序列满足阿斯科利引理的条件。试问：能用皮卡序列来证明佩亚诺的存在定理吗？说明理由。
+
+**习题 4*** @56
+
+对于与初值问题 $(E)$ 等价的积分方程
+
+$$y(x)=y_0+\int_{x_0}^{x}f(x,y(x))\,\mathrm{d}x,$$
+
+在区间 $I=[x_0,x_0+h]$ 上（其中正数 $h$ 的意义同定理 3.3）构造序列 $y_n(x)$ 如下：
+
+任给正整数 $n$，令 $x_k=x_0+kd_n$，其中 $d_n=\dfrac{h}{n}$，$k=0,1,\cdots,n$，则分点
+
+$$x_0,x_1,x_2,\cdots,x_n(=x_0+h)$$
+
+把区间 $I$ 分成 $n$ 等份。我们从 $[x_0,x_1]$ 到 $[x_1,x_2]$，再从 $[x_1,x_2]$ 到 $[x_2,x_3]$……最后从 $[x_{n-2},x_{n-1}]$ 到 $[x_{n-1},x_0+h]$ 用分段递推法定义函数
+
+$$y_n(x)=\begin{cases} y_0, & x\in[x_0,x_1],\\ y_0+\displaystyle\int_{x_0}^{x-d_n}f(x,y_n(x))\,\mathrm{d}x, & x\in[x_1,x_0+h]. \end{cases}$$
+
+我们称序列
+
+$$y_1(x),y_2(x),\cdots,y_n(x),\cdots\qquad(x\in I)$$
+
+为托内利（Tonelli, 1885—1946）序列。
+
+试用托内利序列和阿斯科利引理证明佩亚诺存在定理（即定理 3.3）。
+
+**习题 5*** @57
+
+令函数
+
+$$\alpha(x)=\int_0^{x}\mathrm{e}^{-1/x^2}\,\mathrm{d}x\quad(0<x\leqslant 1),$$
+
+并规定 $\alpha(0)=0$。再在条形区域
+
+$$G:0\leqslant x\leqslant 1,\quad -\infty<y<+\infty$$
+
+上定义一个连续函数 $f^*(x,y)$，使得它满足条件 $f^*(0,0)=0$，且：
+
+$$f^*(x,y)=\begin{cases} x, & 0\leqslant x\leqslant 1,\ y>\alpha(x),\\ x\cos\dfrac{\pi}{x}, & 0<x\leqslant 1,\ y=0,\\ -x, & 0\leqslant x\leqslant 1,\ y<-\alpha(x). \end{cases}$$
+
+然后考虑初值问题
+
+$$(E^*):\dfrac{\mathrm{d}y}{\mathrm{d}x}=f^*(x,y),\quad y(0)=0.$$
+
+我们把区间 $[0,1]$ 分成 $n$ 等份，再仿本节 §3.2.1 中的方法可以得到一条欧拉折线 $y=\varphi_n^*(x)$ $(0\leqslant x\leqslant 1)$。当 $\dfrac{1}{n}\leqslant x\leqslant 1$ 时，我们有下述结论：
+
+(1) 若 $n$ 为偶数，则 $\varphi_n^*(x)\geqslant\alpha(x)$；
+
+(2) 若 $n$ 为奇数，则 $\varphi_n^*(x)\leqslant-\alpha(x)$。
+
+由此可见，这欧拉序列 $y=\varphi_n^*(x)$ 当 $n\to\infty$ 时是不收敛的（从而 $(E^*)$ 的解是不唯一的）。
+
 ### 3.3 解的延伸（p57–62）
 
 **定理 3.4 (解的延伸定理)** @57
@@ -785,6 +1265,48 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 设微分方程$$\frac{\mathrm{d}y}{\mathrm{d}x}=f(x,y),\tag{3.25}$$其中函数 $f(x,y)$ 在条形区域$$S:\ \alpha<x<\beta,\quad -\infty<y<+\infty$$内连续，而且满足不等式$$|f(x,y)|\leqslant A(x)|y|+B(x),\tag{3.26}$$其中 $A(x)\geqslant 0$ 和 $B(x)\geqslant 0$ 在区间 $(\alpha,\beta)$ 上是连续的，则微分方程 (3.25) 的每一个解都以区间 $(\alpha,\beta)$ 为最大存在区间。
 
 一般说来，微分方程解的最大存在区间因解而异，对不同的解需要在不同的区间上进行讨论。因此，当我们并不知道解的最大存在区间时，就无从下手。定理 3.5 在特定条件下对解的最大存在区间作出了先验的断言。
+
+#### 习题（p63）
+
+**习题 1** @63
+
+利用定理 3.5 证明：线性微分方程
+
+$$\dfrac{\mathrm{d}y}{\mathrm{d}x}=a(x)y+b(x)\quad(x\in I)$$
+
+的每一个解 $y=y(x)$ 的（最大）存在区间为 $I$，这里假设 $a(x)$ 和 $b(x)$ 在区间 $I$ 上是连续的。
+
+**习题 2** @63
+
+讨论下列微分方程解的存在区间：
+
+(1) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{x^2+y^2}$；
+
+(2) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=y(y-1)$；
+
+(3) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=y\sin(xy)$；
+
+(4) $\dfrac{\mathrm{d}y}{\mathrm{d}x}=1+y^2$。
+
+**习题 3** @63
+
+考虑对称形式的微分方程 $x\,\mathrm{d}x+y\,\mathrm{d}y=0$，定义域为 $G=\{(x,y)\mid x^2+y^2>0\}$，则单位圆 $(x^2+y^2=1)$ 是一条积分曲线，它在区域 $G$ 的内部，并没有延伸到 $G$ 的边界。这一点是否与上述解的延伸定理相矛盾？为什么？
+
+**习题 4*** @63
+
+设初值问题
+
+$$(E):\dfrac{\mathrm{d}y}{\mathrm{d}x}=(y^2-2y-3)\mathrm{e}^{(x+y)^2},\quad y(x_0)=y_0$$
+
+的解的最大存在区间为 $(a,b)$，其中 $(x_0,y_0)$ 是平面上的任一点。则 $a=-\infty$ 和 $b=+\infty$ 中至少有一个成立。
+
+**习题 5*** @63
+
+设初值问题
+
+$$(E):\dfrac{\mathrm{d}y}{\mathrm{d}x}=(x^2-y^2)f(x,y),\quad y(x_0)=y_0,$$
+
+其中函数 $f(x,y)$ 在全平面连续且满足当 $y\neq 0$ 时，$yf(x,y)>0$，则对于任意的 $(x_0,y_0)$，当 $x_0<0$ 和 $|y_0|$ 适当小时，初值问题 $(E)$ 的解可延伸到 $(-\infty,+\infty)$。
 
 ### 3.4 比较定理及其应用（p63–70）
 
@@ -848,6 +1370,24 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 
 (3) 最后证 $\beta>\dfrac{\pi}{4}$。取正数 $\lambda$，使 $0<1-\lambda\ll 1$，则初值问题$$(E_4):\ \frac{\mathrm{d}y}{\mathrm{d}x}=\lambda^2+(y+1)^2,\qquad y(0)=0$$的解在右侧的最大存在区间为 $[0,\tilde C(\lambda))$。计算表明 $\tilde C(1)=\dfrac{\pi}{4}$ 而且$$\left.\frac{\mathrm{d}\tilde C(\lambda)}{\mathrm{d}\lambda}\right|_{\lambda=1}<0,$$因此当 $0<1-\lambda\ll 1$ 时 $\tilde C(\lambda)>\dfrac{\pi}{4}$。最后再对 (3.36) 和 $(E_4)$ 应用比较定理可得 $\beta>\dfrac{\pi}{4}$。
 
+#### 习题（p69–70）
+
+**习题 1** @69
+
+设初值问题 $(E)$，矩形区域 $R$ 和正数 $h$ 的意义同定理 3.1。试证在 $(E)$ 的最小解 $y=W(x)$ 和最大解 $y=Z(x)$ 之间充满了 $(E)$ 的其他解，即任取一点 $(x_1,y_1)$，其中
+
+$$|x_1-x_0|\leqslant h,\quad W(x_1)\leqslant y_1\leqslant Z(x_1),$$
+
+则 $(E)$ 在 $[x_0-h,x_0+h]$ 上至少有一个解 $y=\varphi(x)$ 满足 $\varphi(x_1)=y_1$。
+
+**习题 2** @70
+
+证明定理 3.8。
+
+**习题 3** @70
+
+对本节例 2 的证明作出详细的推导。
+
 ## 第4章 奇解
 
 ### 4.1 一阶隐式微分方程（p71–76）
@@ -902,6 +1442,30 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 
 用参数法求解微分方程$$\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2+y-x=0. \tag{4.21}$$令 $u=x$ 和 $v=\dfrac{\mathrm{d}y}{\mathrm{d}x}$ 为两个参变量，则可由方程 (4.21) 得到$$x=u,\qquad \frac{\mathrm{d}y}{\mathrm{d}x}=v,\qquad y=u-v^2.$$因此，我们得到$$v=\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\mathrm{d}u-2v\,\mathrm{d}v}{\mathrm{d}u},$$亦即$$(v-1)\mathrm{d}u+2v\,\mathrm{d}v=0.$$容易求得它的通解$$u=-2v-\ln(v-1)^2+C$$和一个特解 $v=1$。由此得到微分方程 (4.21) 的通解$$\begin{cases} x=C-2v-\ln(v-1)^2,\\ y=C-2v-\ln(v-1)^2-v^2\end{cases}$$和一个特解$$\begin{cases} x=u,\\ y=u-1\end{cases}\qquad(\text{亦即 } y=x-1).$$
 
+#### 习题（p76–77）
+
+**习题 1** @76
+
+求解下列微分方程：
+
+(1) $2y=p^2+4px+2x^2$ $\left(p=\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)$；
+
+(2) $y=px\ln x+(xp)^2$；
+
+(3) $2xp=2\tan y+p^3\cos^2 y$.
+
+**习题 2** @77
+
+用参数法求解下列微分方程：
+
+(1) $2y^2+5\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^2=4$；
+
+(2) $x^2-3\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^2=1$；
+
+(3) $\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^2+y-x^2=0$；
+
+(4) $x^3+\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^3=4x\dfrac{\mathrm{d}y}{\mathrm{d}x}$.
+
 ### 4.2 奇解（p77–79）
 
 在上一节我们已经看到某些一阶隐式微分方程的个别解具有特殊的几何意义，即它们满足如下奇解的定义。
@@ -943,6 +1507,44 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 **例 (定理 4.2 的应用)** @79
 
 考虑微分方程$$\left[(y-1)\dfrac{\mathrm{d}y}{\mathrm{d}x}\right]^2=y\mathrm{e}^{xy},\tag{4.30}$$它的 $p$-判别式为$$\begin{cases} (y-1)^2p^2-y\mathrm{e}^{xy}=0,\\[2pt] 2p(y-1)^2=0,\end{cases}$$
+
+#### 习题（p80）
+
+**习题 1** @80
+
+利用 $p$-判别式求下列微分方程的奇解：
+
+(1) $y=x\dfrac{\mathrm{d}y}{\mathrm{d}x}+\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^2$；
+
+(2) $y=2x\dfrac{\mathrm{d}y}{\mathrm{d}x}+\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^2$；
+
+(3) $(y-1)^2\left(\dfrac{\mathrm{d}y}{\mathrm{d}x}\right)^2=\dfrac{4}{9}y$.
+
+**习题 2** @80
+
+举例说明，在定理 4.2 的条件 (4.28) 中的两个不等式是缺一不可的.
+
+**习题 3** @80
+
+研究下面的例子，说明定理 4.2 的条件 (4.29) 是不可缺少的：
+
+$$ y=2x+y'-\frac{1}{3}(y')^3. $$
+
+**习题 4** @80
+
+设连续函数 $E(y)$ 满足条件：
+
+$$ E(0)=0,\quad \text{而当 } 0<y\leqslant 1 \text{ 时 } E(y)\neq 0, $$
+
+则 $y=0$ 是微分方程
+
+$$ \frac{\mathrm{d}y}{\mathrm{d}x}=E(y) $$
+
+的奇解当且仅当瑕积分
+
+$$ \int_0^1\frac{\mathrm{d}y}{E(y)} $$
+
+收敛. (注意，类似的积分在习题 2-2 中也出现过，其实那里的唯一性问题和在这里的奇解问题实质上是同一问题的不同方面.)
 
 ### 4.3 包络（p80–84）
 
@@ -993,6 +1595,16 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 求解微分方程$$\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^4-\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^3-y^2\frac{\mathrm{d}y}{\mathrm{d}x}+y^2=0.\tag{4.45}$$
 
 解：这微分方程可写成$$[(y')^3-y^2](y'-1)=0,$$它等价于 $(y')^3=y^2$ 或 $y'=1$。由此分别求解，得到$$y=\frac{1}{27}(x-C_1)^3\quad\text{或}\quad y=x-C_2,$$其中 $C_1$ 和 $C_2$ 为任意常数。不失一般性可取 $C_1=C_2$，得到方程 (4.45) 的通积分$$\left[y-\frac{1}{27}(x-C)^3\right][y-(x-C)]=0,\tag{4.46}$$它的 $C$-判别式为$$\begin{cases}\left[y-\dfrac{1}{27}(x-C)^3\right](y-x+C)=0,\\ \left[y-\dfrac{1}{27}(x-C)^3\right]+\dfrac{1}{9}(x-C)^2(y-x+C)=0.\end{cases}$$由此得到$$\Lambda:\ x=C,\quad y=0\quad(-\infty<C<+\infty).$$易知，$\Lambda$ 是曲线族 (4.46) 中第一个曲线族的包络。因此，$y=0$ 是奇解。
+
+#### 习题（p85）
+
+**习题 1** @85
+
+试求克莱罗方程的通解及其包络.
+
+**习题 2** @85
+
+试求一微分方程，使它有奇解 $y=\sin x$.
 
 ### 4.4 奇解的存在定理（p85–87）
 
@@ -1076,6 +1688,32 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 
 由 (5.22)—(5.24) 式推出$$C_1x+C_2y+C_3z=0.$$这证明了地球运动的轨道永远在一个平面上；或者说，二体问题是一个平面问题。因此，我们不妨设地球的轨道永远在平面 $z=0$ 上。这样一来，方程组 (5.20) 就可降为一个 4 阶方程组$$\begin{cases} \ddot{x}+\mu x\left(\sqrt{x^2+y^2}\right)^{-3}=0,\\[2mm] \ddot{y}+\mu y\left(\sqrt{x^2+y^2}\right)^{-3}=0, \end{cases}\tag{5.25}$$其中常数 $\mu=Gm_s$。由此可得$$(\dot{x}\ddot{x}+\dot{y}\ddot{y})+\mu(x\dot{x}+y\dot{y})\left(\sqrt{x^2+y^2}\right)^{-3}=0,$$亦即$$\frac{\mathrm{d}}{\mathrm{d}t}(\dot{x}^2+\dot{y}^2)-2\mu\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{\sqrt{x^2+y^2}}\right)=0.$$由此又得到一个首次积分$$\dot{x}^2+\dot{y}^2-\frac{2\mu}{\sqrt{x^2+y^2}}=C_4.\tag{5.26}$$利用极坐标 $x=r\cos\theta$，$y=r\sin\theta$，则 (5.26) 式变成$$\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2+\left(r\frac{\mathrm{d}\theta}{\mathrm{d}t}\right)^2-\frac{2\mu}{r}=C_4,\tag{5.27}$$而首次积分 (5.24) 变成$$r^2\frac{\mathrm{d}\theta}{\mathrm{d}t}=-C_3.\tag{5.28}$$然后，由 (5.27) 式和 (5.28) 式可知$$\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2=C_4+\left(\frac{\mu}{C_3}\right)^2-\left(\frac{C_3}{r}-\frac{\mu}{C_3}\right)^2,$$它蕴涵积分常数 $C_4$ 必须满足$$C_4+\left(\frac{\mu}{C_3}\right)^2>0.$$因此，我们有$$\frac{\mathrm{d}r}{\mathrm{d}t}=\pm\sqrt{C_4+\left(\frac{\mu}{C_3}\right)^2-\left(\frac{C_3}{r}-\frac{\mu}{C_3}\right)^2}.$$再利用 (5.28) 式推出$$\frac{\mathrm{d}r}{\mathrm{d}\theta}=\pm\frac{r^2}{C_3}\sqrt{C_4+\left(\frac{\mu}{C_3}\right)^2-\left(\frac{C_3}{r}-\frac{\mu}{C_3}\right)^2},$$亦即$$\frac{\mathrm{d}\left(\dfrac{C_3}{r}\right)}{\pm\sqrt{C_4+\left(\dfrac{\mu}{C_3}\right)^2-\left(\dfrac{C_3}{r}-\dfrac{\mu}{C_3}\right)^2}}=\mathrm{d}\theta.$$
 
+#### 习题（p99）
+
+**习题 1** @99
+
+利用线性单摆方程估计读者所在地的重力加速度大小 $g$.
+
+**习题 2** @99
+
+如果在非线性单摆方程中取 $\sin x$ 的三次近似，即
+
+$$\sin x\approx x-\frac{1}{6}x^3,$$
+
+则有单摆的三次近似方程
+
+$$\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+a\left(x-\frac{1}{6}x^3\right)=0.$$
+
+由此证明单摆振动是不等时的，而且它的相图表明可以发生进动.
+
+**习题 3** @99
+
+在悬链线问题中当 $L=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ 时如何处理？
+
+**习题 4** @99
+
+微分方程组 (5.20) 表示二体问题的运动方程. 在前面求解过程中，试适当选择积分常数，使运动 $(x(t),y(t),z(t))$ 的轨道在一条直线上并且趋于 $O$ 点（即二体发生碰撞）；或者使轨道是一圆周.
+
 ### 5.2 n 维线性空间中的微分方程（p99–102）
 
 本节把 $n$ 阶微分方程化为一阶标准微分方程组，并引进向量记法，使高阶方程可以在 $n$ 维线性空间 $\mathbb{R}^n$ 中统一处理。
@@ -1129,6 +1767,20 @@ $$y_n(x)=(-1)^{n+1}x^2\qquad(0\leqslant x\leqslant 1;\ n=1,2,\cdots).$$
 **定义 (线性微分方程组)** @102
 
 最后指出一点，如果在方程组 (5.34) 中函数 $f_1,f_2,\cdots,f_n$ 都是 $y_1,y_2,\cdots,y_n$ 的线性函数，即$$f_k(x,y_1,y_2,\cdots,y_n)=\sum_{i=1}^{n}a_{ik}(x)y_i+e_k(x)\quad(k=1,2,\cdots,n),$$则称微分方程 (5.34)（或 (5.35)）是**线性**的；否则，称它是**非线性**的。线性微分方程组$$\frac{\mathrm{d}y_k}{\mathrm{d}x}=\sum_{i=1}^{n}a_{ik}(x)y_i+e_k(x)\quad(k=1,2,\cdots,n)\tag{5.37}$$的向量形式可以写成$$\frac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}x}=\boldsymbol{y}A(x)+\boldsymbol{e}(x).\tag{5.38}$$
+
+#### 习题（p103）
+
+**习题 1** @103
+
+将单摆方程 (5.7)、悬链线方程 (5.15) 和二体运动方程 (5.20) 分别写成标准微分方程组.
+
+**习题 2** @103
+
+对 $n$ 维向量形式的微分方程，叙述相应的皮卡存在和唯一性定理以及佩亚诺存在定理，并写出证明的主要步骤.
+
+**习题 3** @103
+
+对 $n$ 阶线性微分方程组的初值问题，试叙述并证明解的存在和唯一性定理.
 
 ### 5.3 解对初值和参数的连续依赖性（p103–107）
 
@@ -1250,6 +1902,24 @@ $$D_\delta:\ a\leqslant x\leqslant b,\qquad a\leqslant x_0\leqslant b,\qquad |\b
 
 上是连续的。
 
+#### 习题（p108）
+
+**习题 1** @108
+
+证明定理 5.1 的推论.
+
+**习题 2** @108
+
+设 $f(x,y)$ 在区域 $R$ 上连续，而且微分方程
+
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=f(x,y)$$
+
+经过 $R$ 内任何一个内点的积分曲线都是（存在）唯一的，则上述微分方程的解对初值是连续依赖的. 这里区域 $R$ 的定义见定理 5.1 的推论.
+
+**习题 3** @108
+
+试举例说明，如果微分方程不满足解的唯一性条件，则它的积分曲线族在局部范围内也不能视作平行直线族.
+
 ### 5.4 解对初值和参数的连续可微性（p108–115）
 
 本节将讨论微分方程的解对初值和参数的连续可微性。如上节一样，不失一般性，我们只考虑微分方程$$\frac{\mathrm{d}y}{\mathrm{d}x}=f(x,y,\lambda)\tag{5.52}$$满足初值条件$$y(0)=0$$的解 $y=\varphi(x,\lambda)$ 对参数 $\lambda$ 的连续可微性。
@@ -1283,6 +1953,44 @@ $$D_\delta:\ a\leqslant x\leqslant b,\qquad a\leqslant x_0\leqslant b,\qquad |\b
 **注 2 (高维情形)** @114
 
 这里需要指出，前面的注 1 对高维的情形也是成立的。见本节习题 1 和习题 2。
+
+#### 习题（p114–115）
+
+**习题 1** @114
+
+利用定理 5.3（在 $\boldsymbol{y}$ 为列向量的情况）证明
+
+$$\boldsymbol{z}=\frac{\partial\boldsymbol{\varphi}}{\partial\boldsymbol{\lambda}}(x,\boldsymbol{\lambda})=\left(\frac{\partial\varphi_i}{\partial\lambda_k}(x,\boldsymbol{\lambda})\right)_{n\times m}$$
+
+满足线性（变分）方程
+
+$$\frac{\mathrm{d}\boldsymbol{z}}{\mathrm{d}x}=\boldsymbol{A}(x,\boldsymbol{\lambda})\boldsymbol{z}+\boldsymbol{B}(x,\boldsymbol{\lambda})$$
+
+和初值条件 $\boldsymbol{z}(x_0,\boldsymbol{\lambda})=\boldsymbol{0}$，其中
+
+$$\boldsymbol{A}(x,\boldsymbol{\lambda})=\boldsymbol{f}'_{\boldsymbol{y}}(x,\boldsymbol{\varphi}(x,\boldsymbol{\lambda}),\boldsymbol{\lambda})=\left(\frac{\partial f_i}{\partial y_j}(x,\boldsymbol{\varphi}(x,\boldsymbol{\lambda}),\boldsymbol{\lambda})\right)_{n\times n},$$
+
+和
+
+$$\boldsymbol{B}(x,\boldsymbol{\lambda})=\boldsymbol{f}'_{\boldsymbol{\lambda}}(x,\boldsymbol{\varphi}(x,\boldsymbol{\lambda}),\boldsymbol{\lambda})=\left(\frac{\partial f_i}{\partial\lambda_k}(x,\boldsymbol{\varphi}(x,\boldsymbol{\lambda}),\boldsymbol{\lambda})\right)_{n\times m}.$$
+
+试在 $\boldsymbol{y}$ 为行向量的情况考虑相应的变分方程.
+
+**习题 2** @114
+
+在本节最后的推论中，试求 $z=\dfrac{\partial\varphi}{\partial\eta}(x,\eta)$ 所满足的微分方程和初值条件.（只要求作形式的计算.）
+
+**习题 3** @115
+
+设标量函数 $y=y(x,\eta)$（$\eta$ 为实参数）是微分方程初值问题
+
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=\sin(xy),\quad y(0)=\eta$$
+
+的解. 证明：不等式
+
+$$\frac{\partial y}{\partial\eta}(x,\eta)>0$$
+
+对一切 $x$ 和 $\eta$ 都成立.
 
 ## 第6章 线性微分方程组
 
@@ -1612,6 +2320,68 @@ $$\begin{pmatrix}y_1\\ y_2\end{pmatrix}=C_1\begin{pmatrix}\mathrm{e}^x\\ 0\end{p
 
 注意，这里基解矩阵的朗斯基行列式在 $x=0$ 的值为 $\det[\Phi(0)]=0$。试问：这是否与定理 6.2 的结论不相容？
 
+#### 习题（p124–125）
+
+**习题 1** @124
+
+求出齐次线性微分方程组
+
+$$\frac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}t}=\boldsymbol{A}(t)\boldsymbol{y}$$
+
+的通解，其中 $\boldsymbol{A}(t)$ 分别为
+
+(1) $\boldsymbol{A}(t)=\begin{pmatrix}\dfrac{1}{t}&0\\0&\dfrac{1}{t}\end{pmatrix}$, $t\neq 0$;
+
+(2) $\boldsymbol{A}(t)=\begin{pmatrix}1&1\\0&1\end{pmatrix}$;
+
+(3) $\boldsymbol{A}(t)=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$;
+
+(4) $\boldsymbol{A}(t)=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}$.
+
+**习题 2** @125
+
+求解非齐次线性微分方程组的初值问题：
+
+(1)
+
+$$\begin{cases} \dfrac{\mathrm{d}x}{\mathrm{d}t}=1-\dfrac{2}{t}x,\quad \dfrac{\mathrm{d}y}{\mathrm{d}t}=x+y-1+\dfrac{2}{t}x \quad (t>0),\\ x(1)=\dfrac{1}{3},\quad y(1)=-\dfrac{1}{3}; \end{cases}$$
+
+(2)
+
+$$\begin{cases} \dfrac{\mathrm{d}x}{\mathrm{d}t}=\dfrac{2t}{1+t^2}x,\quad \dfrac{\mathrm{d}y}{\mathrm{d}t}=-\dfrac{1}{t}y+x+t \quad (t>0),\\ x(1)=0,\quad y(1)=\dfrac{4}{3}. \end{cases}$$
+
+**习题 3** @125
+
+试证向量函数组
+
+$$\begin{pmatrix}1\\0\\0\end{pmatrix},\quad \begin{pmatrix}x\\0\\0\end{pmatrix},\quad \begin{pmatrix}x^2\\0\\0\end{pmatrix}$$
+
+在任意区间 $(a,b)$ 上线性无关.（显然，它们的朗斯基行列式 $W(x)\equiv 0$. 对照定理 6.2 可知，上述三个线性无关的向量函数不可能同时满足任何一个三阶的齐次线性微分方程组.）
+
+**习题 4** @125
+
+试证基解矩阵完全决定齐次线性微分方程组，即如果方程组
+
+$$\frac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}x}=\boldsymbol{A}(x)\boldsymbol{y}\quad\text{与}\quad\frac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}x}=\boldsymbol{B}(x)\boldsymbol{y}$$
+
+有一个相同的基解矩阵，则 $\boldsymbol{A}(x)\equiv\boldsymbol{B}(x)$.
+
+**习题 5** @125
+
+设 $\boldsymbol{\Phi}(x)$ 是线性齐次微分方程组 (6.2) 的一个基解矩阵，并且 $n$ 维向量函数 $\boldsymbol{f}(x,\boldsymbol{y})$ 在区域 $E=\{(x,\boldsymbol{y})\mid a<x<b,\,|\boldsymbol{y}|<+\infty\}$ 上连续，则求解初值问题
+
+$$\begin{cases} \dfrac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}x}=\boldsymbol{A}(x)\boldsymbol{y}+\boldsymbol{f}(x,\boldsymbol{y}),\\ \boldsymbol{y}(x_0)=\boldsymbol{y}_0 \end{cases}$$
+
+等价于求解（向量形式的）积分方程
+
+$$\boldsymbol{y}(x)=\boldsymbol{\Phi}(x)\boldsymbol{\Phi}^{-1}(x_0)\boldsymbol{y}_0+\int_{x_0}^{x}\boldsymbol{\Phi}(x)\boldsymbol{\Phi}^{-1}(s)\boldsymbol{f}(s,\boldsymbol{y}(s))\,\mathrm{d}s,$$
+
+其中 $x_0\in(a,b)$.
+
+**习题 6** @125
+
+设当 $a<x<b$ 时，非齐次线性微分方程组 (6.1) 中的 $\boldsymbol{f}(x)$ 不恒为零. 证明：方程组 (6.1) 至多有 $(n+1)$ 个线性无关解.
+
 ### 6.2 常系数线性微分方程组（p125–140）
 
 我们在上一节指出，由于基解矩阵 $\boldsymbol{\Phi}(x)$ 只有理论上的存在性，所以公式 (6.21) 和 (6.22) 并没有完全解决微分方程组 (6.1) 的求解问题。本节把讨论的范围限于常系数的情形，则我们可以利用矩阵的指数函数解决相应的求解问题。
@@ -1768,6 +2538,60 @@ $$\begin{pmatrix}y_1\\ y_2\end{pmatrix}=C_1\begin{pmatrix}\mathrm{e}^x\\ 0\end{p
 
 求解方程组$$\frac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}x}=\begin{pmatrix}2&2&0\\0&-1&1\\0&0&2\end{pmatrix}\boldsymbol{y}.\tag{6.45}$$容易看出，上面的矩阵 $\boldsymbol{A}$ 有单特征根 $-1$ 和二重特征根 $2$，因此可用例 5 的方法求解。但是，我们可以充分利用矩阵 $\boldsymbol{A}$ 的特点，采用较简捷的方法。例如，注意到 (6.45) 式的第三个（分量）方程是$$\frac{\mathrm{d}y_3}{\mathrm{d}x}=2y_3,$$因而很容易求得$$y_3=C_1\mathrm{e}^{2x}.$$把它代入第二个方程，得到$$\frac{\mathrm{d}y_2}{\mathrm{d}x}=-y_2+C_1\mathrm{e}^{2x},$$这是关于 $y_2$ 的一阶线性方程，可求出它的解$$y_2=C_2\mathrm{e}^{-x}+\frac{1}{3}C_1\mathrm{e}^{2x}.$$最后，再把 $y_2$ 的表达式代入第一个方程，得到$$\frac{\mathrm{d}y_1}{\mathrm{d}x}=2y_1+2C_2\mathrm{e}^{-x}+\frac{2}{3}C_1\mathrm{e}^{2x},$$同样可求得它的解$$y_1=C_3\mathrm{e}^{2x}-\frac{2}{3}C_2\mathrm{e}^{-x}+\frac{2}{3}C_1x\mathrm{e}^{2x}.$$这样，方程组 (6.45) 的通解为$$\boldsymbol{y}=C_1\begin{pmatrix}\frac{2}{3}x\\ \frac{1}{3}\\1\end{pmatrix}\mathrm{e}^{2x}+C_2\begin{pmatrix}-\frac{2}{3}\\1\\0\end{pmatrix}\mathrm{e}^{-x}+C_3\begin{pmatrix}1\\0\\0\end{pmatrix}\mathrm{e}^{2x},$$其中 $C_1,C_2$ 和 $C_3$ 是任意常数。
 
+#### 习题（p139–140）
+
+**习题 1** @139
+
+求出常系数齐次线性微分方程组 (6.25) 的通解，其中的矩阵 $\boldsymbol{A}$ 分别为:
+
+(1) $\begin{pmatrix}3&4\\5&2\end{pmatrix}$;
+
+(2) $\begin{pmatrix}0&a\\-a&0\end{pmatrix}$;
+
+(3) $\begin{pmatrix}-1&1&0\\0&-1&0\\1&0&-4\end{pmatrix}$;
+
+(4) $\begin{pmatrix}1&\dfrac{2}{3}&-\dfrac{2}{3}\\0&\dfrac{2}{3}&\dfrac{1}{3}\\0&-\dfrac{1}{3}&\dfrac{4}{3}\end{pmatrix}$;
+
+(5) $\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix}$.
+
+**习题 2** @140
+
+求出常系数非齐次线性微分方程组 (6.24) 的通解，其中:
+
+(1) $\boldsymbol{A}=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}1\\0\end{pmatrix}$;
+
+(2) $\boldsymbol{A}=\begin{pmatrix}0&-n^2\\-n^2&0\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}\cos nx\\\sin nx\end{pmatrix}$;
+
+(3) $\boldsymbol{A}=\begin{pmatrix}2&-1\\1&0\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}0\\2\mathrm{e}^x\end{pmatrix}$;
+
+(4) $\boldsymbol{A}=\begin{pmatrix}2&1&-2\\-1&0&0\\1&1&-1\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}2-x\\0\\1-x\end{pmatrix}$;
+
+(5) $\boldsymbol{A}=\begin{pmatrix}-1&-1&0\\0&-1&-1\\0&0&-1\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}x^2\\2x\\x\end{pmatrix}$.
+
+**习题 3** @140
+
+求出微分方程组 (6.24) 满足初值条件 $\boldsymbol{y}(0)=\boldsymbol{\eta}$ 的解，其中:
+
+(1) $\boldsymbol{A}=\begin{pmatrix}-5&-1\\1&-3\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}\mathrm{e}^x\\\mathrm{e}^{2x}\end{pmatrix}$, $\boldsymbol{\eta}=\begin{pmatrix}1\\0\end{pmatrix}$;
+
+(2) $\boldsymbol{A}=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}3x\\4\end{pmatrix}$, $\boldsymbol{\eta}=\begin{pmatrix}2\\3\end{pmatrix}$;
+
+(3) $\boldsymbol{A}=\begin{pmatrix}4&-3\\2&-1\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}\sin x\\-2\cos x\end{pmatrix}$, $\boldsymbol{\eta}=\begin{pmatrix}0\\0\end{pmatrix}$;
+
+(4) $\boldsymbol{A}=\begin{pmatrix}16&14&38\\-9&-7&-18\\-4&-4&-11\end{pmatrix}$, $\boldsymbol{f}(x)=\begin{pmatrix}-2\mathrm{e}^{-x}\\-3\mathrm{e}^{-x}\\2\mathrm{e}^{-x}\end{pmatrix}$, $\boldsymbol{\eta}=\begin{pmatrix}0\\0\\0\end{pmatrix}$.
+
+**习题 4** @140
+
+求解微分方程组
+
+$$\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}a&-b\\b&a\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix},$$
+
+其中 $a$ 和 $b$ 为实常数，而且 $b\neq 0$.
+
+**习题 5** @140
+
+证明：常系数齐次线性微分方程组 (6.25) 的任何解当 $x\to+\infty$ 时都趋于零当且仅当系数矩阵 $\boldsymbol{A}$ 的所有特征根都具有负的实部.
+
 ### 6.3 高阶线性微分方程（p141–152）
 
 **注 (编号说明)** @141
@@ -1879,6 +2703,108 @@ $$\begin{pmatrix}y_1\\ y_2\end{pmatrix}=C_1\begin{pmatrix}\mathrm{e}^x\\ 0\end{p
 **例 8 (消元法解方程组)** @150
 
 求解线性微分方程组$$\begin{cases}\dfrac{\mathrm{d}x}{\mathrm{d}t}=x-5y,\\[6pt]\dfrac{\mathrm{d}y}{\mathrm{d}t}=2x-y.\end{cases}$$从第一个方程可得$$y=\frac{1}{5}\left(x-\frac{\mathrm{d}x}{\mathrm{d}t}\right),\tag{6.75}$$把它代入第二个方程，就得到关于 $x$ 的二阶方程$$\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+9x=0.$$不难求出它的一个基本解组为$$x_1=\cos 3t,\qquad x_2=\sin 3t,$$把 $x_1$ 和 $x_2$ 分别代入 (6.75) 式，得出 $y$ 的两个相应的解为$$y_1=\frac{1}{5}(\cos 3t+3\sin 3t),\qquad y_2=\frac{1}{5}(\sin 3t-3\cos 3t).$$由此得到原来微分方程组的通解为$$\begin{pmatrix}x\\y\end{pmatrix}=C_1\begin{pmatrix}5\cos 3t\\\cos 3t+3\sin 3t\end{pmatrix}+C_2\begin{pmatrix}5\sin 3t\\\sin 3t-3\cos 3t\end{pmatrix},$$其中 $C_1$ 和 $C_2$ 为任意常数.
+
+#### 习题（p151–152）
+
+**习题 1** @151
+
+证明函数组
+
+$$\varphi_1(x)=\begin{cases}x^2,&x\geqslant 0,\\0,&x<0;\end{cases}\qquad \varphi_2(x)=\begin{cases}0,&x\geqslant 0,\\x^2,&x<0\end{cases}$$
+
+在区间 $(-\infty,+\infty)$ 上线性无关，但它们的朗斯基行列式恒等于零. 这与本节的定理 6.2* 是否矛盾？如果并不矛盾，那么它说明了什么？
+
+**习题 2** @151
+
+试证命题 5.
+
+**习题 3** @151
+
+考虑微分方程 $y''+q(x)y=0$.
+
+(1) 设 $y=\varphi(x)$ 与 $y=\psi(x)$ 是它的任意两个解，试证 $\varphi(x)$ 与 $\psi(x)$ 的朗斯基行列式恒等于一个常数.
+
+(2) 已知方程有一个特解为 $y=\mathrm{e}^x$，试求这方程的通解，并确定 $q(x)$.
+
+**习题 4** @151
+
+考虑微分方程
+
+$$y''+p(x)y'+q(x)y=0,$$
+
+其中 $p(x)$ 和 $q(x)$ 是区间 $I=(a,b)$ 上的连续函数.
+
+(1) 设 $y=\varphi(x)$ 是方程 (6.76) 在区间 $I$ 上的一个非零解（即 $\varphi(x)$ 在区间 $I$ 上不恒等于零），试证 $\varphi(x)$ 在区间 $I$ 上只有简单零点（即：如果存在 $x_0\in I$，使得 $\varphi(x_0)=0$，那么必有 $\varphi'(x_0)\neq 0$）. 并由此进一步证明，$\varphi(x)$ 在任意有限闭区间上至多有有限个零点，从而每一个零点都是孤立的.
+
+(2) 在例 1 中，对一般的情形证明相应的结论.
+
+**习题 5** @151
+
+设函数 $u(x)$ 和 $v(x)$ 是方程 (6.76) 的一个基本解组，试证：
+
+(1) 方程的系数函数 $p(x)$ 和 $q(x)$ 能由这个基本解组唯一地确定.
+
+(2) $u(x)$ 和 $v(x)$ 没有共同的零点.
+
+**习题 6** @151
+
+试用常数变易法证明定理 6.3*.
+
+**习题 7** @151
+
+设欧拉方程
+
+$$x^ny^{(n)}+a_1x^{n-1}y^{(n-1)}+\cdots+a_{n-1}xy'+a_ny=0,$$
+
+其中 $a_1,a_2,\cdots,a_n$ 都是常数，$x>0$. 试利用适当的变换把它化成常系数齐次线性微分方程.
+
+**习题 8** @151
+
+求解有阻尼的弹簧振动方程
+
+$$m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+r\frac{\mathrm{d}x}{\mathrm{d}t}+kx=0,$$
+
+其中 $m,r$ 和 $k$ 都是正的常数. 并就 $\Delta=r^2-4mk$ 大于、等于和小于零的不同情况，说明相应解的物理意义.
+
+**习题 9** @151
+
+求解弹簧振子在无阻尼下的强迫振动方程
+
+$$m\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+kx=p\cos\omega t,$$
+
+其中 $m,k,p$ 和 $\omega$ 都是正的常数. 并对外加频率 $\omega\neq\omega_0$ 和 $\omega=\omega_0$ 两种不同的情况，说明解的物理意义，这里 $\omega_0=\sqrt{\dfrac{k}{m}}$ 是弹簧振子的固有频率.
+
+**习题 10** @151
+
+求解下列常系数线性微分方程：
+
+(1) $y''+y'-2y=2x$, $y(0)=0$, $y'(0)=1$;
+
+(2) $2y''-4y'-6y=3\mathrm{e}^{2x}$;
+
+(3) $y''+2y'=3+4\sin 2x$;
+
+(4) $y'''+3y'-4y=0$;
+
+(5) $y'''-2y''-3y'+10y=0$;
+
+(6) $y'''-3ay''+3a^2y'-a^3y=0$;
+
+(7) $y^{(4)}-4y'''+8y''-8y'+3y=0$;
+
+(8) $y^{(5)}+2y'''+y'=0$;
+
+(9) $y^{(4)}+2y''+y=\sin x$, $y(0)=1$, $y'(0)=-2$, $y''(0)=3$, $y'''(0)=0$;
+
+(10) $y^{(4)}+y=2\mathrm{e}^x$, $y(0)=y'(0)=y''(0)=y'''(0)=1$;
+
+(11) $y''-2y'+2y=4\mathrm{e}^x\cos x$;
+
+(12) $y''-5y'+6y=(12x-7)\mathrm{e}^{-x}$;
+
+(13) $x^2y''+5xy'+13y=0$ $(x>0)$;
+
+(14) $(2x+1)^2y''-4(2x+1)y'+8y=0$.
 
 ## 第7章 幂级数解法
 
@@ -2014,6 +2940,24 @@ $$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{M}{\left(1-\dfrac{x}{a}\right)\left(1-\d
 
 有解 $y=y(x)$，则 $y_i=y(x)\ (i=1,2,\cdots,n)$ 就是方程组 (7.14) 的解．再与引理 7.2 类似可证，初值问题 (7.15) 在 $x=0$ 的某邻域内确有收敛的幂级数解．这样，就可以推断出微分方程组 (7.12) 有收敛的幂级数解．
 
+#### 习题（p158）
+
+**习题 1** @158
+
+陈述并详细证明解析的微分方程组的柯西定理.
+
+**习题 2** @158
+
+设初值问题
+
+$$(E):\ y''+p(x)y'+q(x)y=0,\qquad y(x_0)=y_0,\quad y'(x_0)=y_0',$$
+
+其中 $p(x)$ 和 $q(x)$ 在区间 $(x_0-a,x_0+a)$ 内可以展成 $(x-x_0)$ 的收敛的幂级数，则 $(E)$ 的解析解 $y=y(x)$ 在 $(x_0-a,x_0+a)$ 内存在且唯一.
+
+**习题 3** @158
+
+叙述并证明解析的微分方程的解关于初值和参数的解析性定理.
+
 ### 7.2 幂级数解法（p159–162）
 
 从本节开始，我们限于讨论二阶齐次线性微分方程$$A(x)y''+B(x)y'+C(x)y=0,\tag{7.16}$$其中 $A(x),B(x)$ 和 $C(x)$ 都在区间 $(x_0-r,x_0+r)$ 内解析（下文实际考虑的都是多项式的情形）。如果它们有公因子 $(x-x_0)$，那么在方程 (7.16) 中我们不妨先把它约去。如果 $A(x_0)\neq 0$，那么在 $x_0$ 点附近 $A(x)\neq 0$，因此方程 (7.16) 可以写成如下形式：$$y''+p(x)y'+q(x)y=0,\tag{7.17}$$其中系数函数$$p(x)=\frac{B(x)}{A(x)},\qquad q(x)=\frac{C(x)}{A(x)}$$在 $x_0$ 点附近是解析的。
@@ -2057,6 +3001,42 @@ $$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{M}{\left(1-\dfrac{x}{a}\right)\left(1-\d
 **注 2 (幂级数解法的推广)** @162
 
 上述对二阶齐次线性微分方程的幂级数解法可以自然地推广到 $n$ 阶的情形，并且对非齐次线性微分方程也是适用的。这里不要求读者具备复变函数论的基础，因而我们把讨论只局限在实变量的范围内。但是，整个讨论都可以在复变量的范围内进行，实际上，作为 19 世纪常微分方程主要成就之一的解析理论，就是研究复变域中的微分方程，它利用复变函数论的方法来研究微分方程解的解析性质。对此有兴趣的读者可以参考有关微分方程解析理论的著作，例如文献 [5] 和 [7]。
+
+#### 习题（p162–163）
+
+**习题 1** @162
+
+求出下列微分方程在 $x=x_0$ 处展开的两个线性无关的幂级数解，并写出相应的递推公式：
+
+(1) $y''-xy'-y=0$，$x_0=0$；
+
+(2) $y''-xy'-y=0$，$x_0=1$；
+
+(3) $(1-x)y''+y=0$，$x_0=0$.
+
+**习题 2** @162
+
+对于下列初值问题求出 $y''(x_0),y^{(3)}(x_0)$ 和 $y^{(4)}(x_0)$，从而写出相应初值问题的解在 $x_0$ 点的泰勒级数的前几项：
+
+(1) $y''+xy'+y=0$；$y(0)=1$，$y'(0)=0$；
+
+(2) $y''+(\sin x)y'+(\cos x)y=0$；$y(0)=0$，$y'(0)=1$.
+
+**习题 3** @162
+
+求解埃尔米特 (Hermite, 1822—1901) 方程
+
+$$y''-2xy'+\lambda y=0\quad (-\infty<x<+\infty),$$
+
+其中 $\lambda$ 是常数.
+
+**习题 4** @163
+
+求微分方程
+
+$$y''+(\sin x)y=0$$
+
+在 $x=0$ 处展开的两个线性无关的幂级数解.
 
 ### 7.3 勒让德多项式（p163–165）
 
@@ -2103,6 +3083,34 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 那么 (7.35) 式右侧的广义傅里叶级数在 $x=\xi$（$-1<\xi<1$）收敛到$$\frac{1}{2}[f(\xi+0)+f(\xi-0)].$$
 
 特别地，如果 $f(x)$ 还在 $x=\xi$ 连续，则它的广义傅里叶级数在 $x=\xi$ 就收敛到 $f(\xi)$。
+
+#### 习题（p166）
+
+**习题 1*** @166
+
+令函数
+
+$$G(x,t)=(1-2xt+t^2)^{-1/2},$$
+
+则 $G(x,t)$ 关于 $t$ 展开的幂级数为
+
+$$G(x,t)=\sum_{n=0}^{\infty}\mathrm{P}_n(x)t^n,$$
+
+其中 $\mathrm{P}_n(x)$ 是勒让德多项式（函数 $G(x,t)$ 称为勒让德多项式的母函数）.
+
+**习题 2** @166
+
+利用上题中的 $G(x,t)$ 所满足的恒等式
+
+$$(1-2xt+t^2)\frac{\partial G}{\partial t}=(x-t)G,$$
+
+证明递推公式
+
+$$(n+1)\mathrm{P}_{n+1}(x)-(2n+1)x\mathrm{P}_n(x)+n\mathrm{P}_{n-1}(x)=0\quad(n\geqslant 1).$$
+
+**习题 3*** @166
+
+利用刘维尔公式（见 §6.1）求出勒让德方程的另一个与 $\mathrm{P}_n(x)$ 线性无关的解 $Q_n(x)$，并且证明：当 $x<1$ 而 $x\to 1$ 时，$|Q_n(x)|\to+\infty$.
 
 ### 7.4 广义幂级数解法（p166–173）
 
@@ -2170,6 +3178,62 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 
 此时，为了求出与 $\mathrm{J}_n(x)$ 线性无关的另一个解，对应于这个整数 $n\geqslant 0$，我们取参数 $\alpha\neq n$，但 $\alpha$ 充分接近 $n$，则 $\mathrm{J}_\alpha(x)$ 和 $\mathrm{J}_{-\alpha}(x)$ 都有意义，而且函数$$y_\alpha(x)=\frac{\mathrm{J}_\alpha(x)\cos\alpha\pi-\mathrm{J}_{-\alpha}(x)}{\sin\alpha\pi}\qquad (\sin\alpha\pi\neq 0)$$是贝塞尔方程 (7.49)（把方程中的 $n$ 改写为 $\alpha$ 时）的一个解，并且它在 $x=0$ 的邻域内是无界的。注意，当 $\alpha\to n$ 时，上述 $y_\alpha(x)$ 是一个 $\dfrac{0}{0}$ 型不定式。我们对其应用洛必达法则。令$$\mathrm{Y}_n(x)=\lim_{\alpha\to n}y_\alpha(x),$$即$$\mathrm{Y}_n(x)=\lim_{\alpha\to n}\frac{\mathrm{J}_\alpha(x)\cos\alpha\pi-\mathrm{J}_{-\alpha}(x)}{\sin\alpha\pi}.\tag{7.55}$$可以证明，$y=\mathrm{Y}_n(x)$ 是贝塞尔方程 (7.49) 的解，且与第一类贝塞尔函数 $\mathrm{J}_n(x)$ 线性无关。它称为**诺伊曼（Neumann, 1832—1925）函数**或（相应于整数 $n$ 的）**第二类贝塞尔函数**。
 
+#### 习题（p173–174）
+
+**习题 1** @173
+
+试判别 $x=-1,0,1$ 是下列微分方程的什么点（常点，正则奇点或非正则奇点）？
+
+(1) $xy''+(1-x)y'+xy=0$；
+
+(2) $(1-x^2)y''-2xy'+n(n+1)y=0$；
+
+(3) $2x^4(1-x^2)y''+2xy'+3x^2y=0$；
+
+(4) $x^2(1-x^2)y''+2x^{-1}y'+4y=0$；
+
+(5) $y''+\left(\dfrac{x}{1+x}\right)^2y'+3(1+x)^2y=0$.
+
+**习题 2** @173
+
+用广义幂级数求解下列微分方程：
+
+(1) $2xy''+y'+xy=0$；
+
+(2) $x^2y''+xy'+\left(x^2-\dfrac{1}{9}\right)y=0$；
+
+(3) $2x^2y''-xy'+(1+x)y=0$；
+
+(4) $xy''+y=0$；
+
+(5) $xy''+y'-y=0$.
+
+**习题 3** @173
+
+设超几何方程
+
+$$x(1-x)y''+[\gamma-(1+\alpha+\beta)x]y'-\alpha\beta y=0,$$
+
+其中 $\alpha,\beta,\gamma$ 是常数.
+
+(1) 证明：$x=0$ 是一个正则奇点，相应的指标根为
+
+$$\rho_1=0\quad\text{和}\quad\rho_2=1-\gamma;$$
+
+(2) 证明：$x=1$ 也是一个正则奇点，相应的指标根为
+
+$$\rho_1=0\quad\text{和}\quad\rho_2=\gamma-\alpha-\beta;$$
+
+(3) 设 $1-\gamma$ 不是正整数，证明：超几何方程在 $x=0$ 的邻域内有一个幂级数解为（超几何级数）
+
+$$y_1=1+\frac{\alpha\beta}{\gamma\cdot 1!}x+\frac{\alpha(\alpha+1)\beta(\beta+1)}{\gamma(\gamma+1)\cdot 2!}x^2+\cdots.$$
+
+试问它的收敛半径是什么？
+
+(4) 设 $1-\gamma$ 不是整数，证明：第二个解是
+
+$$y_2=x^{1-\gamma}\left[1+\frac{(\alpha-\gamma+1)(\beta-\gamma+1)}{(2-\gamma)\cdot 1!}x+\frac{(\alpha-\gamma+1)(\alpha-\gamma+2)(\beta-\gamma+1)(\beta-\gamma+2)}{(2-\gamma)(3-\gamma)\cdot 2!}x^2+\cdots\right].$$
+
 ### 7.5 贝塞尔函数（p174–179）
 
 在上一节中，我们求出了贝塞尔方程$$x^2y''+xy'+(x^2-n^2)y=0\tag{7.56}$$的广义幂级数解（其中常数 $n\geqslant0$），并且用它定义了两个重要的特殊函数：第一类贝塞尔函数 $y=\mathrm{J}_n(x)$（见 (7.52) 式）和第二类贝塞尔函数 $y=\mathrm{J}_{-n}(x)$（当 $n$ 不是整数时，见 (7.54) 式）或 $y=\mathrm{Y}_n(x)$（当 $n$ 是整数时，见 (7.55) 式；$\mathrm{Y}_n(x)$ 又名诺伊曼函数）。由于在实用上主要是 $n$ 为整数的情况，所以我们在下面都假设 $n$ 为非负整数。通常称 $\mathrm{J}_n(x)$ 为 $n$ 阶贝塞尔函数，而称 $\mathrm{Y}_n(x)$ 为 $n$ 阶诺伊曼函数。本节主要讨论有关这两个函数的某些性质。
@@ -2193,6 +3257,36 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 因此，与傅里叶级数相仿，我们也可以讨论函数 $f(t)$ 在区间 $[0,1]$ 上关于贝塞尔正交函数系 (7.65) 的展开问题。设函数 $f(x)$ 在区间 $[0,1]$ 上可积，则可考虑它关于贝塞尔正交函数系 (7.65) 的如下展开：$$f(x)\sim\sum_{k=1}^{\infty}a_k\mathrm{J}_n(\beta_kx),\tag{7.68}$$其中广义傅里叶系数$$a_k=\frac{2}{[\mathrm{J}'_n(\beta_k)]^2}\int_0^1 tf(t)\mathrm{J}_n(\beta_kt)\,\mathrm{d}t.$$可以证明，如果 $\sqrt{x}f(x)$ 在 $[0,1]$ 上绝对可积，并且在 §7.3 末所列的条件之一成立，则 (7.68) 式右侧的广义傅里叶级数在 $x=x_0$ 点（$0<x_0<1$）收敛到 $\frac{1}{2}[f(x_0-0)+f(x_0+0)]$；特别地，如果 $f(x)$ 还在 $x_0$ 点连续，则它的广义傅里叶级数就收敛到 $f(x_0)$。
 
 在数学物理方法的应用中，关于贝塞尔正交函数系的傅里叶级数 (7.68) 是经常用到的公式。
+
+#### 习题（p178–179）
+
+**习题 1** @178
+
+试证：
+
+$$\frac{\mathrm{d}}{\mathrm{d}x}\left[x^{-n}\mathrm{J}_n(x)\right]=-x^{-n}\mathrm{J}_{n+1}(x),$$
+
+$$\frac{\mathrm{d}}{\mathrm{d}x}\left[x^{n}\mathrm{J}_n(x)\right]=x^{n}\mathrm{J}_{n-1}(x).$$
+
+**习题 2** @178
+
+证明：半整数阶的贝塞尔函数为
+
+$$\mathrm{J}_{\frac{1}{2}}(x)=\sqrt{\frac{2}{\pi x}}\sin x,\quad \mathrm{J}_{-\frac{1}{2}}(x)=\sqrt{\frac{2}{\pi x}}\cos x\ \text{（并作图）},$$
+
+$$\mathrm{J}_{n+\frac{1}{2}}(x)=\frac{(-1)^n}{\sqrt{\pi}}(2x)^{n+\frac{1}{2}}\frac{\mathrm{d}^n}{(\mathrm{d}x^2)^n}\frac{\sin x}{x},$$
+
+$$\mathrm{J}_{-n-\frac{1}{2}}(x)=\frac{1}{\sqrt{\pi}}(2x)^{n+\frac{1}{2}}\frac{\mathrm{d}^n}{(\mathrm{d}x^2)^n}\frac{\cos x}{x}\quad(n=0,1,2,\cdots).$$
+
+**习题 3*** @179
+
+用贝塞尔函数表达微分方程
+
+$$y''+xy=0$$
+
+的通解.
+
+**校注**（第 179 页）：该页在扫描件中残缺，仅存一条极窄的条状影像，第 3 题的方程按残片字形转写为 $y''+xy=0$，建议对照纸本核实.
 
 ## 第8章 定性理论与分支理论初步
 
@@ -2388,6 +3482,90 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 
 在结束本节之前还应指出，虽然用李雅普诺夫第二方法判断解的稳定性具有直接而简明的优点，但却没有一般的方法去具体寻找李雅普诺夫函数，尽管它的存在性在很多情形下是已经证明了的（这就是所谓李雅普诺夫稳定性定理的反问题）。因此，对于给定的微分方程，如何构造李雅普诺夫函数，从而判断其解的稳定性，至今仍是一个吸引人的研究课题。
 
+#### 习题（p190–191）
+
+**习题 1** @190
+
+证明：线性方程零解的渐近稳定性等价于它的全局渐近稳定性.
+
+**习题 2** @190
+
+设 $x$ 与 $t$ 都是标量，试求出方程
+
+$$\frac{\mathrm{d}x}{\mathrm{d}t}=a(t)x$$
+
+的零解为稳定或渐近稳定的充要条件.
+
+**习题 3** @191
+
+对于极坐标下的方程
+
+$$\dot\theta=1,\qquad \dot r=\begin{cases} r^2\sin\dfrac{1}{r}, & r>0,\\ 0, & r=0, \end{cases}$$
+
+试作出原点附近的相图，并研究平衡点 $r=0$ 的稳定性质.
+
+**习题 4** @191
+
+设二阶常系数线性方程
+
+$$\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t}=\boldsymbol{A}\boldsymbol{x},$$
+
+其中 $\boldsymbol{A}$ 是一个 $2\times 2$ 的常矩阵. 记
+
+$$\begin{cases} p=-\operatorname{tr}[\boldsymbol{A}] & (\text{与矩阵 } \boldsymbol{A} \text{ 的迹反号}),\\ q=\det[\boldsymbol{A}] & (\text{矩阵 } \boldsymbol{A} \text{ 的行列式}). \end{cases}$$
+
+再设 $p^2+q^2\neq 0$，试证：
+
+(1) 当 $p>0$ 且 $q>0$ 时，零解是渐近稳定的；
+
+(2) 当 $p>0$ 且 $q=0$，或 $p=0$ 且 $q>0$ 时，零解是稳定的，但不是渐近稳定的；
+
+(3) 在其他情形下，零解都是不稳定的.
+
+**习题 5** @191
+
+讨论二维的微分方程组
+
+$$\begin{cases} \dot x=y-xf(x,y),\\ \dot y=-x-yf(x,y) \end{cases}$$
+
+零解的稳定性，其中函数 $f(x,y)$ 在 $(0,0)$ 点附近是连续可微的.
+
+**习题 6** @191
+
+设 $x\in\mathbb{R}^1$，函数 $g(x)$ 连续，且当 $x\neq 0$ 时，$xg(x)>0$. 试证方程
+
+$$\ddot x+g(x)=0$$
+
+的零解是稳定的，但不是渐近稳定的.
+
+**习题 7** @191
+
+研究二维微分方程组
+
+$$\begin{cases} \dot x=y,\\ \dot y=-1+x^2 \end{cases}$$
+
+的两个平衡点的稳定性.
+
+**习题 8** @191
+
+讨论下列方程零解的稳定性：
+
+(1)
+
+$$\begin{cases} \dot x=-y-xy^2,\\ \dot y=x-x^4y; \end{cases}$$
+
+(2)
+
+$$\begin{cases} \dot x=-y^3-x^5,\\ \dot y=x^3-y^5; \end{cases}$$
+
+(3)
+
+$$\begin{cases} \dot x=-x+2x(x+y)^2,\\ \dot y=-y^3+2y^3(x+y)^2; \end{cases}$$
+
+(4)
+
+$$\begin{cases} \dot x=2x^2y+y^3,\\ \dot y=-xy^2+2x^5. \end{cases}$$
+
 ### 8.3 平面上的动力系统，奇点与极限环（p192–204）
 
 本节讨论平面上的动力系统$$\begin{cases}\dfrac{\mathrm{d}x}{\mathrm{d}t}=X(x,y),\\[6pt]\dfrac{\mathrm{d}y}{\mathrm{d}t}=Y(x,y),\end{cases}\tag{8.20}$$其中 $X(x,y)$ 和 $Y(x,y)$ 在 $Oxy$ 平面上连续，并且满足进一步的条件，以保证初值问题的解唯一。由于平面的某些特性，特别是由于若尔当定理在平面上成立（即：平面上的简单闭曲线 $\gamma$ 把平面分成两部分，连接这两部分中任意点的连续路径必定与 $\gamma$ 相交），就使得平面动力系统的轨线分布比较单纯：如果一条轨线既不是闭轨也不是奇点，那么在轨线上的任何一点都有一个小邻域，使得轨线在走出这邻域以后永不复还。而在三维（或更高维）相空间中轨线的分布可以没有这种单纯的性质。所以平面动力系统的理论也比较单纯和完善。
@@ -2580,6 +3758,38 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 
 系统 (8.20) 的单重极限环 $\Gamma$ 是结构稳定的。亦即：存在 $\varepsilon>0$ 和 $\Gamma$ 的环形邻域 $U$，使得系统 (8.20) 的任何 $\varepsilon$-邻近系统在 $U$ 内仍有唯一闭轨，而且它与 $\Gamma$ 有相同的稳定性。$\square$
 
+#### 习题（p204–205）
+
+**习题 1** @204
+
+设线性系统 (8.22) 以 $(0,0)$ 点为高阶奇点，试作出其相图.
+
+**习题 2** @204
+
+判断下列方程的奇点 $(0,0)$ 的类型，并作出该奇点附近的相图：
+
+(1) $\dot x=4y-x$，$\dot y=-9x+y$；
+
+(2) $\dot x=2x+y+xy^2$，$\dot y=x+2y+x^2+y^2$；
+
+(3) $\dot x=2x+4y+\sin y$，$\dot y=x+y+\mathrm{e}^y-1$；
+
+(4) $\dot x=x+2y$，$\dot y=5y-2x+x^3$；
+
+(5) $\dot x=x(1-y)$，$\dot y=y(1-x)$.
+
+**习题 3** @204
+
+设函数 $P(x,y)$ 和 $Q(x,y)$ 在单连通区域 $D$ 内连续可微，且
+
+$$\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\neq 0,\quad (x,y)\in D.$$
+
+试证系统
+
+$$\dot x=P(x,y),\quad \dot y=Q(x,y)$$
+
+在 $D$ 内不存在闭轨线.
+
 ### 8.4 结构稳定与分支现象（p205–215）
 
 在 §8.3.1 结尾处给出了动力系统结构稳定性和奇点双曲性的定义，并介绍了局部结构稳定性定理。本节进一步介绍一个大范围的结构稳定性定理，然后举例说明当这个定理的条件不成立时可能出现的分支现象，最后通过波格丹诺夫-塔肯什（Bogdanov-Takens）系统的分支现象粗浅地介绍普适开折和分支的余维这两个概念。
@@ -2732,6 +3942,48 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 
 设微分方程$$y''+Q(x)y=0,\tag{9.13}$$其中 $Q(x)$ 在区间 $[a,+\infty)$ 上是连续的，而且满足不等式$$Q(x)\geqslant m>0\qquad (m\ \text{是常数}),$$则微分方程 (9.13) 的任何非零解 $y=\varphi(x)$ 在区间 $[a,+\infty)$ 上是无限振动的，而且它的任何两个相邻零点的间距不大于常数 $\dfrac{\pi}{\sqrt{m}}$。
 
+#### 习题（p221）
+
+**习题 1** @221
+
+如果在定理 9.2 中假设
+
+$$R(x)>Q(x)\quad (x\in J),$$
+
+则该定理的结论可以加强到：$x_1<x_0<x_2$.
+
+**习题 2** @221
+
+如果微分方程
+
+$$y''+Q(x)y=0$$
+
+中的系数函数 $Q(x)$ 满足不等式
+
+$$Q(x)\leqslant M\quad (a\leqslant x<+\infty),$$
+
+其中常数 $M>0$，则它的任何非零解 $y=\varphi(x)$ 的相邻零点的间距不小于常数 $\dfrac{\pi}{\sqrt{M}}$.
+
+**习题 3** @221
+
+利用定理 9.2 证明：贝塞尔函数 $\mathrm{J}_n(x)$ 和诺伊曼函数 $\mathrm{Y}_n(x)$ 都有无穷多个零点，而且它们各自相邻零点的间距当 $x\to+\infty$ 时趋于 $\pi$.
+
+**习题 4*** @221
+
+设微分方程
+
+$$\frac{\mathrm{d}^2x}{\mathrm{d}t^2}+P(t)x=0,$$
+
+其中 $P(t)$ 是 $t$ 的连续函数，而且满足
+
+$$n^2<P(t)<(n+1)^2,$$
+
+这里 $n$ 是一个非负整数，则上述方程的任何非零解都不以 $2\pi$ 为周期.
+
+**习题 5** @221
+
+利用定理 9.2 证明：齐次线性微分方程 (9.1) 的任何两个线性无关的解的零点是互相交错的.
+
 ### 9.2 施图姆-刘维尔边值问题的特征值（p221–228）
 
 **例 1 (杆的弯曲问题)** @221
@@ -2798,6 +4050,28 @@ $\mathrm{P}_n(x)$ 满足罗德里格斯（Rodrigues，1795—1851）公式$$\mat
 
 S-L 边值问题有无限多个（简单的）特征值，而且可把它们排列如下：$$\lambda_0<\lambda_1<\cdots<\lambda_k<\cdots,$$其中$$\lim_{k\to\infty}\lambda_k=+\infty.$$
 
+#### 习题（p228）
+
+**习题 1** @228
+
+求解下列边值问题：
+
+(1) $y''+\lambda y=0$；$y(0)=0$, $y'(1)=0$.
+
+(2) $y''+(\lambda+1)y=0$；$y'(0)=0$, $y'(1)=0$.
+
+**习题 2** @228
+
+证明边值问题
+
+$$\begin{cases} x^2y''-\lambda xy'+\lambda y=0 & (1\leqslant x\leqslant 2),\\ y(1)=0,\ y(2)=0 \end{cases}$$
+
+没有非零解（其中 $\lambda$ 是实的参数）. 这是否与定理 9.3 矛盾？
+
+**习题 3*** @228
+
+试把一般的 S-L 边值问题 (9.16)+(9.17) 化成特殊形式的 S-L 边值问题 (9.20)+(9.21).
+
 ### 9.3 特征函数系的正交性（p228–232）
 
 为了方便，我们现在把上节的 S-L 边值问题 (9.20)+(9.21) 重写如下：$$y''+[\lambda+q(x)]y=0\tag{9.33}$$和$$\begin{cases}y(0)\cos\alpha-y'(0)\sin\alpha=0,\\[2pt] y(1)\cos\beta-y'(1)\sin\beta=0,\end{cases}\tag{9.34}$$其中 $\lambda$ 是参数，而函数 $q(x)$ 在区间 $[0,1]$ 上是连续的；又设常数 $\alpha$ 和 $\beta$ 满足不等式$$0\leqslant\alpha<\pi,\qquad 0<\beta\leqslant\pi.$$
@@ -2840,6 +4114,36 @@ S-L 边值问题有无限多个（简单的）特征值，而且可把它们排�
 
 当 $\lambda>0$ 时，令 $\lambda=R^2\ (R>0)$，则边值问题 (9.37) 中方程的通解为$$y=C_1\cos(Rx)+C_2\sin(Rx).$$再利用边值条件，我们有$$\begin{cases}C_1+C_2R=0,\\[2pt] C_1\cos R+C_2\sin R=0.\end{cases}\tag{9.40}$$它的系数行列式为$$\Delta(R)=\sin R-R\cos R.$$因此，方程组 (9.40) 关于 $(C_1,C_2)$ 有非零解的充要条件为 $\Delta(R)=0$，即$$R=\tan R\quad(R>0).\tag{9.41}$$由简单的作图法可见，方程 (9.41) 有无限多个正根$$0<R_1<R_2<\cdots<R_n<\cdots,$$其中$$\left(n-\frac12\right)\pi<R_n<\left(n+\frac12\right)\pi\quad(n=1,2,\cdots),$$而且由图形不难得到近似公式$$R_n\approx\left(n+\frac12\right)\pi\quad(n\gg1).$$因此，当 $\lambda>0$ 时，我们得到的特征值为$$\lambda_n=R_n^2\quad(n=1,2,\cdots),$$而且$$\lambda_n\approx\left(n+\frac12\right)^2\pi^2\quad(n\gg1).$$而相应的特征函数为$$\varphi_n(x)=R_n\cos(R_nx)-\sin(R_nx)\quad(n=1,2,\cdots).\tag{9.42}$$联合 (9.39) 式和 (9.42) 式，我们在区间 $[0,1]$ 上得到一个完全的正交特征函数系$$\varphi_0(x),\varphi_1(x),\cdots,\varphi_n(x),\cdots.\tag{9.43}$$容易算出$$\delta_0=\int_0^1[\varphi_0(x)]^2\,\mathrm{d}x=\int_0^1(x-1)^2\,\mathrm{d}x=\frac13,$$$$\delta_n=\int_0^1[\varphi_n(x)]^2\,\mathrm{d}x=\int_0^1[R_n\cos(R_nx)-\sin(R_nx)]^2\,\mathrm{d}x,$$利用 $R_n=\tan R_n\ (n\geqslant1)$，可把上式改写为$$\begin{aligned}\delta_n&=\frac{1}{\cos^2R_n}\int_0^1\sin^2[R_n(1-x)]\,\mathrm{d}x\\[2pt] &=\frac{1}{2\cos^2R_n}\int_0^1\{1-\cos[2R_n(1-x)]\}\,\mathrm{d}x.\end{aligned}$$
 
+#### 习题（p233）
+
+**习题 1** @233
+
+求解边值问题：
+
+$$\begin{cases} y''+\lambda y=0,\\ y(a)=0,\ y'(b)=0, \end{cases}$$
+
+其中 $a$ 和 $b$ 是常数（$a<b$），而 $\lambda$ 是参数.
+
+**习题 2** @233
+
+求解周期性边值问题：
+
+$$\begin{cases} y''+\lambda y=0,\\ y(0)=y(1),\ y'(0)=y'(1), \end{cases}$$
+
+并比较它与 S-L 边值问题的异同.
+
+**习题 3*** @233
+
+讨论非齐次方程的 S-L 边值问题：
+
+$$\begin{cases} y''+[\lambda+q(x)]y=f(x),\\ y(0)\cos\alpha-y'(0)\sin\alpha=0,\ y(1)\cos\beta-y'(1)\sin\beta=0. \end{cases}$$
+
+试证明：当 $\lambda$ 不是相应齐次方程的 S-L 边值问题的特征值时，它有并且只有一个解；而当 $\lambda$ 等于某个特征值 $\lambda_m$ 时，它有解的充要条件为
+
+$$\int_0^1 f(x)\varphi_m(x)\,\mathrm{d}x=0,$$
+
+其中 $\varphi_m(x)$ 为相应于特征值 $\lambda_m$ 的特征函数.
+
 ### 9.4 一个非线性边值问题的例子（p233–237）
 
 本节将用一个具体的例子来说明，对某些边值问题只作线性化处理是不够的。因此，还要考虑非线性的边值问题。
@@ -2872,6 +4176,20 @@ S-L 边值问题有无限多个（简单的）特征值，而且可把它们排�
 
 当 $p_0<p<p_1$ 时，由 (9.53) 与 $F$ 的严格单调性可唯一确定 $\xi$，再由 $u_0=\sqrt{\xi(2-\xi)}$ 唯一确定 $u_0>0$，从而由初值条件 (9.49) 唯一确定方程 (9.45) 的解 $y=y(s)$，即钢条的弯曲形状唯一。
 
+#### 习题（p237）
+
+**习题 1** @237
+
+试比较本节例 1 和 §9.2 例 1 的异同.
+
+**习题 2** @237
+
+证明前述积分 $F(\xi)$ 对 $\xi\ (0\leqslant\xi\leqslant 1)$ 是严格上升的连续函数，而且
+
+$$F(0)=\pi\quad\text{和}\quad F(1)=\frac{1}{2\sqrt{\pi}}\left[\Gamma\left(\frac14\right)\right]^2,$$
+
+其中 $\Gamma(\cdot)$ 是 $\Gamma$ 函数. 从而算出钢条允许承受的最大压力 $p_1$.
+
 ### 9.5 周期边值问题（p237–240）
 
 本节讨论二阶的微分方程$$\ddot{x}+\omega_0^2x=p(t)+\lambda f(t,x,\dot{x}),\tag{9.56}$$其中 $\omega_0>0$ 是常数，$\lambda$ 是小参数，$p(t)$ 是 $t$ 的连续的 $2\pi$ 周期函数，$f(t,x,\dot{x})$ 是 $t,x,\dot{x}$ 的连续函数，它对 $t$ 是 $2\pi$ 周期的，而对 $x$ 和 $\dot{x}$ 是连续可微的。这类方程在电讯和机械的振动理论中占有重要的地位。一个令人关注的问题是关于它的有界振动，特别是 $2\pi$ 周期振动（解）的存在性。
@@ -2893,6 +4211,46 @@ S-L 边值问题有无限多个（简单的）特征值，而且可把它们排�
 **注 (正整数频率的情形)** @239
 
 这里顺便指出，当 $\omega_0$ 为正整数或 $\lambda$ 不是小参数时，关于微分方程 (9.56) 的 $2\pi$ 周期解的存在性问题就不是如此简单了。
+
+#### 习题（p240）
+
+**习题 1** @240
+
+证明微分方程
+
+$$\ddot{x}+2x=3\sin 2\pi t+\lambda x^3$$
+
+当 $\lambda$ 是小参数时至少有一个 1 周期解.
+
+**习题 2** @240
+
+证明微分方程
+
+$$\ddot{x}+2x=\lambda\sin 2\pi t+5x^3$$
+
+当 $\lambda$ 是小参数时至少有一个 1 周期解.
+
+**习题 3** @240
+
+设微分方程组
+
+$$\frac{\mathrm{d}x}{\mathrm{d}t}=\boldsymbol{f}(t,\boldsymbol{x})\quad (\boldsymbol{x}\in\mathbb{R}^n),$$
+
+其中 $\boldsymbol{f}(t,\boldsymbol{x})$ 对 $(t,\boldsymbol{x})\in\mathbb{R}^{n+1}$ 是连续的，对 $\boldsymbol{x}$ 满足局部利普希茨条件，而且对 $t$ 是周期的. 试证明：这微分方程的解 $\boldsymbol{x}=\boldsymbol{x}(t)$ 是 $T$ 周期的，当且仅当它满足边值条件
+
+$$\boldsymbol{x}(0)=\boldsymbol{x}(T).$$
+
+**习题 4*** @240
+
+设微分方程
+
+$$\ddot{x}+g(x)=p(t),$$
+
+其中 $p(t)$ 是 $t$ 的连续的 $2\pi$ 周期函数，$g(x)$ 是 $x$ 的连续可微函数，且满足条件
+
+$$n^2<g'(x)<(n+1)^2\quad (-\infty<x<+\infty),$$
+
+其中 $n$ 是某个正整数. 试证明这微分方程的 $2\pi$ 周期解（如果存在的话）是唯一的.
 
 ## 第10章 首次积分
 
@@ -2984,6 +4342,32 @@ S-L 边值问题有无限多个（简单的）特征值，而且可把它们排�
 
 设已知微分方程组 (10.17) 在区域 $G_1$ 内的 $n$ 个互相独立的首次积分 (10.28)，则可由它们得到微分方程组 (10.17) 在区域 $G_1$ 内的通解$$\begin{cases}y_1=\varphi_1(x,C_1,C_2,\cdots,C_n),\\ y_2=\varphi_2(x,C_1,C_2,\cdots,C_n),\\ \cdots\cdots\cdots\cdots\cdots\cdots\\ y_n=\varphi_n(x,C_1,C_2,\cdots,C_n),\end{cases}\tag{10.30}$$其中 $C_1,C_2,\cdots,C_n$ 为 $n$ 个任意常数（在允许的范围内）；而且上述通解表示了微分方程组 (10.17) 在 $G_1$ 内所有的解。
 
+#### 习题（p250）
+
+**习题 1** @250
+
+设已知微分方程组 (10.17) 的 $k\ (1\leqslant k\leqslant n)$ 个互相独立的首次积分
+
+$$V_i(x,y_1,y_2,\cdots,y_n)=C_i\quad (i=1,2,\cdots,k),\qquad (10.35)$$
+
+(这里所谓 $k$ 个互相独立的首次积分，其含意是：矩阵
+
+$$\left(\frac{\partial V_i}{\partial y_j}\right)_{k\times n}$$
+
+的秩等于 $k$，或不妨设雅可比行列式
+
+$$\frac{D(V_1,V_2,\cdots,V_k)}{D(y_1,y_2,\cdots,y_k)}$$
+
+不等于 $0$)，则利用这 $k$ 个互相独立的首次积分 (10.35) 可以把微分方程组 (10.17) 降低 $k$ 阶。
+
+**习题 2** @250
+
+设给定首次积分如 (10.35) 式，又设 $H(z_1,z_2,\cdots,z_k)$ 是连续可微的函数，而且它不是常数，则
+
+$$H(V_1(x,y_1,y_2,\cdots,y_n),\cdots,V_k(x,y_1,y_2,\cdots,y_n))=C$$
+
+是微分方程组 (10.17) 的一个首次积分。
+
 ### 10.3 首次积分的存在性（p250–252）
 
 一般而言，要实际找出微分方程的首次积分是有困难的。但是，在相当广泛的条件下，可以证明首次积分的（局部）存在性。
@@ -3045,6 +4429,28 @@ S-L 边值问题有无限多个（简单的）特征值，而且可把它们排�
 反之，对于一个保守系统（或一个与保守系统等价的系统），在何种条件下一定存在两个互相独立的大范围的驻定的首次积分呢？这在物理、力学中是受人关注的一个问题，可惜直到现在尚无完整的解答。
 
 在结束本章之前，让我们对以上的分析作一扼要的力学解释。假想微分方程组 (10.47) 在区域 $\Omega$ 内代表一流体的运动方程，那么这流体在点 $(x,y,z)$ 的流速等于$$\boldsymbol{v}(x,y,z)=(E(x,y,z),F(x,y,z),G(x,y,z)),$$而其流线就是微分方程组 (10.47) 在 $\Omega$ 内的轨线。设 $\Lambda$ 是系统 (10.47) 的一个静止点或闭轨等，而且周围的所有流线都奔向（或离开）它，则称 $\Lambda$ 是系统 (10.47) 的一个**完全的渊**（或**源**）。容易证明，如果系统 (10.47) 有完全的渊或源，那么它不可能等价于任何保守系统，从而也不可能有两个互相独立的大范围的驻定的首次积分。
+
+#### 习题（p256）
+
+**习题 1** @256
+
+对一般的自治系统
+
+$$\frac{\mathrm{d}x_i}{\mathrm{d}t}=f_i(x_1,x_2,\cdots,x_n)\quad (i=1,2,\cdots,n,\ n\geqslant 2)$$
+
+建立类似于定理 10.7 的理论；并且当 $n=2$ 时说明上述分析就是在第二章中大范围的恰当方程或积分因子的理论。
+
+**习题 2** @256
+
+证明 §10.1 的例 1 没有大范围的首次积分 $\Phi(x,y)=C$。
+
+**习题 3** @256
+
+验证 §10.1 的例 2 满足定理 10.7 的条件和结论。
+
+**习题 4** @256
+
+根据首次积分的定义直接证明：如果一个自治系统有完全的源或渊，那么它不可能有大范围的首次积分。
 
 ## 第11章 一阶偏微分方程
 
@@ -3130,6 +4536,30 @@ $$f(x,y,z)=\varphi\left(\sqrt{x}-\sqrt{y},\,2\sqrt{y}-\ln z\right),\tag{11.9}$$
 
 $$\varphi\left(\sqrt{x}-\sqrt{y},\,2\sqrt{y}\right)=xy.\tag{11.10}$$
 
+#### 习题（p260）
+
+**习题 1** @260
+
+求解下列偏微分方程：
+
+(1) $x_1\dfrac{\partial y}{\partial x_1}+x_2\dfrac{\partial y}{\partial x_2}+\cdots+x_n\dfrac{\partial y}{\partial x_n}=0\quad(n\geqslant 2)$;
+
+(2) $(y+z)\dfrac{\partial u}{\partial x}+(z+x)\dfrac{\partial u}{\partial y}+(x+y)\dfrac{\partial u}{\partial z}=0$;
+
+(3) $a(b^2+c^2)\dfrac{\partial h}{\partial a}+b(c^2+a^2)\dfrac{\partial h}{\partial b}+c(b^2-a^2)\dfrac{\partial h}{\partial c}=0$.
+
+**习题 2** @260
+
+求解下列初值问题：
+
+(1)
+
+$$\begin{cases} \sqrt{x}\dfrac{\partial u}{\partial x}+\sqrt{y}\dfrac{\partial u}{\partial y}+\sqrt{z}\dfrac{\partial u}{\partial z}=0,\\ \text{当 }x=1\text{ 时},\ u=y-z; \end{cases}$$
+
+(2)
+
+$$\begin{cases} (x-y^2)\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=0,\\ \text{当 }x=1\text{ 时},\ z=f_0(y). \end{cases}$$
+
 ### 11.2 一阶拟线性偏微分方程（p260–264）
 
 **定义 (拟线性偏微分方程)** @260
@@ -3163,6 +4593,26 @@ $$\varphi\left(\sqrt{x}-\sqrt{y},\,2\sqrt{y}\right)=xy.\tag{11.10}$$
 先写出偏微分方程 (11.24) 的特征方程$$\frac{\mathrm{d}x_1}{x_1}=\frac{\mathrm{d}x_2}{x_2}=\cdots=\frac{\mathrm{d}x_n}{x_n}=\frac{\mathrm{d}y}{ky},$$它是 $n$ 阶常微分方程。易知，它有 $n$ 个独立的首次积分$$\frac{x_1}{x_n}=C_1,\quad\frac{x_2}{x_n}=C_2,\quad\cdots,\quad\frac{x_{n-1}}{x_n}=C_{n-1},\quad\frac{y}{(x_n)^k}=C_n.$$因此，偏微分方程 (11.24) 的通解为$$\Phi\left[\frac{x_1}{x_n},\frac{x_2}{x_n},\cdots,\frac{x_{n-1}}{x_n},\frac{y}{(x_n)^k}\right]=0.$$由此可确定所求的通解为$$y=(x_n)^k\varphi\left(\frac{x_1}{x_n},\frac{x_2}{x_n},\cdots,\frac{x_{n-1}}{x_n}\right),$$它关于 $x_1,x_2,\cdots,x_n$ 显然是 $k$ 次齐次的。
 
 因此，我们推出，可微函数 $y=y(x_1,x_2,\cdots,x_n)$ 关于 $x_1,x_2,\cdots,x_n$ 是 $k$ 次齐次的，当且仅当它是偏微分方程 (11.24) 的解。
+
+#### 习题（p264）
+
+**习题 1** @264
+
+求下列偏微分方程的通解：
+
+(1) $\dfrac{\partial u}{\partial x}+2\dfrac{\partial u}{\partial y}+3\dfrac{\partial u}{\partial z}=xyz$;
+
+(2) $(xy^3-2x^4)\dfrac{\partial z}{\partial x}+(2y^4-x^3y)\dfrac{\partial z}{\partial y}=9z(x^3-y^3)$.
+
+**习题 2** @264
+
+求解初值问题
+
+$$\begin{cases} \sqrt{x}\dfrac{\partial f}{\partial x}+\sqrt{y}\dfrac{\partial f}{\partial y}+\sqrt{z}\dfrac{\partial f}{\partial z}=f,\\ \text{当 }y=1\text{ 时},\ f(x,y,z)=xz. \end{cases}$$
+
+**习题 3** @264
+
+试讨论一般的拟线性偏微分方程 (11.11) 的解法.
 
 ### 11.3 几何解释（p265–268）
 
@@ -3226,4 +4676,16 @@ $$\varphi\left(\sqrt{x}-\sqrt{y},\,2\sqrt{y}\right)=xy.\tag{11.10}$$
 
 本章介绍的只是一阶拟线性偏微分方程. 至于一般的一阶非线性偏微分方程的理论和解法，有兴趣的读者可以参考文献 [4] 和 [7].
 
-> 本书尚未录入习题。
+#### 习题（p269）
+
+**习题 1** @269
+
+求解初值问题：
+
+$$\begin{cases} \sqrt{x}\dfrac{\partial z}{\partial x}+\sqrt{y}\dfrac{\partial z}{\partial y}=\sqrt{z};\\ \text{通过初始曲线 }\Lambda:\ x=y=z. \end{cases}$$
+
+**习题 2** @269
+
+求解初值问题：
+
+$$\begin{cases} (x^2+y^2)\dfrac{\partial z}{\partial x}+2xy\dfrac{\partial z}{\partial y}=0;\\ \text{当 }x=2y\text{ 时},\ z=y^2. \end{cases}$$
