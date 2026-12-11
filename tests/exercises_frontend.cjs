@@ -26,6 +26,7 @@ class Element {
     this.events = {};
     this.attributes = {};
     this.hidden = false;
+    this.isConnected = true;
     this.disabled = false;
     this.value = "";
     this.scrollTop = 0;
@@ -55,7 +56,82 @@ async function settle() {
   for (let i = 0; i < 10; i++) await new Promise((resolve) => setImmediate(resolve));
 }
 
-async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map() } = {}) {
+function studyClock() {
+  let time = 0;
+  let id = 0;
+  const tasks = new Map();
+  return {
+    now: () => time,
+    set(callback, delay) {
+      tasks.set(++id, { callback, at: time + delay });
+      return id;
+    },
+    clear: (key) => tasks.delete(key),
+    pending: () => tasks.size,
+    advance(delay) {
+      const end = time + delay;
+      while (tasks.size) {
+        const [key, task] = [...tasks].sort((a, b) => a[1].at - b[1].at)[0];
+        if (task.at > end) break;
+        time = task.at;
+        tasks.delete(key);
+        task.callback();
+      }
+      time = end;
+    },
+  };
+}
+
+function checkTouchReadingFog() {
+  const clock = studyClock();
+  const cards = [new Element(), new Element()];
+  for (const card of cards) card.closest = () => card;
+  let attached = cards;
+  let centered = cards[0];
+  let observe;
+  const view = {
+    getBoundingClientRect: () => ({ left: 0, right: 390 }),
+    contains: (card) => attached.includes(card),
+    querySelector: () => attached[0] || null,
+  };
+  const events = {};
+  const context = {
+    $: () => view,
+    window: {
+      matchMedia: () => ({ matches: true }),
+      innerWidth: 390,
+      innerHeight: 844,
+      addEventListener(name, callback) { events[name] = callback; },
+    },
+    document: { elementFromPoint: () => centered },
+    MutationObserver: class {
+      constructor(callback) { observe = callback; }
+      observe() {}
+    },
+    setTimeout: clock.set,
+    clearTimeout: clock.clear,
+  };
+  const body = source.slice(source.indexOf("  function watchReadingFog()"), source.indexOf("  function itemHtml("));
+  vm.runInNewContext(body + "\nwatchReadingFog();", context);
+  observe();
+  clock.advance(100);
+  assert.ok(cards[0].classList.contains("reading-fog-open"));
+  centered = cards[1];
+  events.scroll();
+  clock.advance(60);
+  events.scroll();
+  clock.advance(60);
+  assert.ok(cards[0].classList.contains("reading-fog-open"), "The current card stays open while scrolling");
+  clock.advance(40);
+  assert.ok(!cards[0].classList.contains("reading-fog-open"));
+  assert.ok(cards[1].classList.contains("reading-fog-open"));
+  events.scroll();
+  attached = [];
+  observe();
+  assert.equal(clock.pending(), 0, "Leaving the reading page cancels the pending reveal");
+}
+
+async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null } = {}) {
   const elements = new Map();
   const element = (selector) => {
     if (!elements.has(selector)) elements.set(selector, new Element());
@@ -65,11 +141,11 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     const el = new Element(); el.dataset.mode = mode; return el;
   });
   const src = element("#src-btn");
-  element("#bh-resources").isConnected = true;
+  element("#modal").hidden = true;
   const jumps = [];
   const document = {
     body: new Element(), documentElement: new Element(), events: {}, listeners: {},
-    querySelector: element,
+    querySelector(selector) { return selector === "dialog[open]" ? null : element(selector); },
     querySelectorAll(selector) {
       if (selector === ".mode" || selector === ".mode[data-mode]") return modes;
       if (selector === ".mode, #src-btn") return [...modes, src];
@@ -78,6 +154,9 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     addEventListener(name, callback) {
       (this.listeners[name] ||= []).push(callback);
       this.events[name] = (event) => Promise.all(this.listeners[name].map((listener) => listener(event)));
+    },
+    removeEventListener(name, callback) {
+      this.listeners[name] = this.listeners[name]?.filter((listener) => listener !== callback) || [];
     },
     getElementById(id) {
       if (id === "data-btn") return element("#data-btn");
@@ -90,7 +169,10 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   const window = {
     StudyTimer: timing,
     events: {}, addEventListener(name, callback) { this.events[name] = callback; },
-    scrollTo() {}, isSecureContext: true,
+    removeEventListener(name, callback) { if (this.events[name] === callback) delete this.events[name]; },
+    scrollY: 0,
+    scrollTo({ top }) { this.scrollY = top; },
+    isSecureContext: true,
   };
   const location = { hash, search, href: `http://localhost/${search}${hash}` };
   const requests = [];
@@ -98,9 +180,14 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   const math = Object.create(Math);
   if (random !== null) math.random = () => random;
   const context = {
-    document, window, location, URLSearchParams, URL, Map, Set, console, Math: math,
+    document, window, location, URLSearchParams, URL, Map, Set, console, Math: math, Date: clock || Date,
     // Execute the search debounce without sleeping for wall-clock time.
-    setTimeout(callback) { queueMicrotask(callback); return 1; }, clearTimeout() {},
+    setTimeout(callback, delay) {
+      if (clock && delay >= 5000) return clock.set(callback, delay);
+      queueMicrotask(callback);
+      return 0;
+    },
+    clearTimeout(id) { clock?.clear(id); },
     localStorage: { getItem(key) { return storage.get(key) ?? null; }, setItem(key, value) { storage.set(key, value); } },
     navigator: { clipboard: { async writeText(text) { clipboard.push(text); } } },
     history: { replaceState() {}, pushState() {} },
@@ -117,7 +204,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   vm.runInNewContext(source, context, { filename: "site/assets/app.js" });
   await settle();
   return {
-    element, modes, src, document, location, requests, jumps, clipboard, timing,
+    element, modes, src, document, window, location, requests, jumps, clipboard, timing,
     html: () => element("#view").innerHTML,
     async navigate(hash) { location.hash = hash; window.events.hashchange(); await settle(); },
     async search(value) { element("#search").value = value; element("#search").events.input(); await settle(); },
@@ -139,6 +226,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
 }
 
 async function main() {
+  checkTouchReadingFog();
   const appearanceHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
   assert.ok(!/data-accent-opt|class="swatch"/.test(appearanceHTML), 'Retired accent controls must not appear');
   const legacyPalette = await start({search:'?accent=plum&theme=dark'});
@@ -371,7 +459,70 @@ async function main() {
   await randomApp.key("ArrowRight");
   assert.deepEqual(drawnKeys(), round.keys.slice((finalGroup - 1) * 10));
 
+  const clock = studyClock();
+  const walkStorage = new Map([[storageKey, JSON.stringify({ ...round, page: 0 })]]);
+  const walkApp = await start({ hash: "#/fanhan/random", random: 0, storage: walkStorage, clock });
+  const walk = () => walkApp.element("#random-walk").onclick();
+  assert.equal(clock.pending(), 0, "Automatic turns must be opt-in");
+  walk();
+  await walkApp.navigate("#/fanhan/random"); // The second routing notification must keep the current view alive.
+  assert.equal(clock.pending(), 1);
+  walkApp.document.activeElement = { matches: () => true };
+  clock.advance(30000);
+  assert.deepEqual(drawnKeys(walkApp), round.keys.slice(0, 10), "Typing must suspend turns");
+  walkApp.document.activeElement = null;
+  walkApp.window.scrollY = 240;
+  clock.advance(5000);
+  assert.deepEqual(drawnKeys(walkApp), round.keys.slice(10, 20));
+  assert.equal(JSON.parse(walkStorage.get(storageKey)).page, 0, "Automatic turns must preserve the saved page");
+  assert.match(walkApp.html(), /回到第 1 卷/);
+  walkApp.element("#random-walk-back").onclick();
+  assert.equal(walkApp.window.scrollY, 240);
+  await jumpGroup(2, walkApp);
+  await jumpGroup(3, walkApp);
+  clock.advance(30000);
+  assert.deepEqual(drawnKeys(walkApp), round.keys.slice(0, 10), "Earlier papers can return after intervening papers");
+  assert.equal(JSON.parse(walkStorage.get(storageKey)).page, 2);
+  walkApp.document.hidden = true;
+  await walkApp.document.events.visibilitychange();
+  assert.equal(clock.pending(), 0);
+  clock.advance(60000);
+  assert.deepEqual(drawnKeys(walkApp), round.keys.slice(0, 10));
+  walkApp.document.hidden = false;
+  await walkApp.document.events.visibilitychange();
+  assert.equal(clock.pending(), 1);
+  walk();
+  assert.equal(clock.pending(), 0);
+  walk();
+  await walkApp.navigate("#/fanhan/1.1");
+  assert.equal(clock.pending(), 0, "Leaving the route must clear the walk timer");
+  assert.equal(walkApp.document.listeners.visibilitychange.length, 0);
+  clock.advance(60000);
+  assert.doesNotMatch(walkApp.html(), /class="random-paper"/);
+
+  const explore = await start({ hash: "#/gailv/1.2", random: 0 });
+  assert.match(explore.html(), /随机题 · 第2章/);
+  assert.ok(!explore.requests.includes("data/gailv-exercises.json"));
+  explore.window.scrollY = 420;
+  await explore.element("#reading-draw").onclick();
+  assert.match(explore.location.hash, /^#\/gailv\/2\.1\/exercises\/.+/);
+  await explore.navigate(explore.location.hash);
+  assert.match(explore.html(), /class="reading-return" href="#\/gailv\/1\.2"/);
+  assert.ok(explore.jumps.length > 0, "The random entry must scroll to the chosen exercise");
+  await explore.navigate("#/gailv/1.2");
+  assert.equal(explore.window.scrollY, 420);
+  assert.match(explore.html(), /随机题 · 第3章/);
+  assert.equal(explore.requests.filter((url) => url === "data/gailv-exercises.json").length, 1);
+
   const readingApp = await start({ hash: "#/fanhan/1.1" });
+  const sectionItems = readJSON("fanhan.json").chapters[0].sections[0].items;
+  const coveredTypes = [...readingApp.html().matchAll(/<article[^>]*data-reading-fog tabindex="0"[^>]*data-type="([^"]+)"/g)]
+    .map((match) => match[1]);
+  assert.deepEqual(coveredTypes, sectionItems.filter((item) => ["定理", "命题", "引理", "推论"].includes(item.type))
+    .map((item) => item.type));
+  assert.ok(coveredTypes.length > 0);
+  assert.doesNotMatch(app.html(), /data-reading-fog/);
+  assert.doesNotMatch(randomApp.html(), /data-reading-fog/);
   await readingApp.key("ArrowRight");
   assert.equal(readingApp.location.hash, "#/fanhan/1.1/exercises");
   const batch = drawnKeys();
@@ -406,7 +557,7 @@ async function main() {
 
   await checkProbabilityChapters();
   const probabilityTotal = bookData.books.find((book) => book.id === "gailv").exercise_count;
-  console.log(`PASS: Functional Analysis 315 questions; Probability ${probabilityTotal} questions in 10 chapters; original numbering, topic/question routes, cross-topic search/copy, chapter links/counts, lazy loading, empty states, controls and card-mode regression.`);
+  console.log(`PASS: Functional Analysis 315 questions; Probability ${probabilityTotal} questions in 10 chapters; exercise routes, search/copy, lazy loading, reading draws, timed paper walks, controls and card-mode regression.`);
 }
 
 async function checkProbabilityChapters() {

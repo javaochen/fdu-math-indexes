@@ -24,7 +24,11 @@
   const randomGroupDefaults = 10;
   const unsavedRandomGroups = new Map();
   let turnRandomGroup = null;
+  let stopRandomWalk = null;
   let randomHash = null;
+  const readingChaptersSeen = new Map();
+  let readingDraw = null;
+  let readingReturn = null;
   let cardIdx = 0;
   let resumedTiming;
   let defsOpen = false;
@@ -54,6 +58,7 @@
   /* ---------------- 工具 ---------------- */
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => String(s).toLowerCase().replace(/\\/g, "").replace(/\$/g, "").replace(/\s+/g, " ");
+  const randomChoice = (items) => items[Math.floor(Math.random() * items.length)];
 
   // 与 tools/build.py 的 src_from_html 对应：书数据只存 html，源码按需还原。
   function srcFromHtml(html) {
@@ -218,6 +223,7 @@
     ["例", "例", ["例", "反例"]],
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
+  const FOG_TYPES = new Set(["定理", "命题", "引理", "推论"]);
 
   function typeset(el) {
     if (!window.renderMathInElement) return;
@@ -655,6 +661,44 @@
     }).observe(view, { childList: true });
   }
 
+  function watchReadingFog() {
+    if (!window.matchMedia?.("(hover: none)").matches || typeof MutationObserver === "undefined") return;
+    const view = $("#view");
+    const selector = "[data-reading-fog]";
+    let open = null;
+    let hasFog = false;
+    let timer;
+
+    function revealAtReadingPosition() {
+      const { left, right } = view.getBoundingClientRect();
+      const x = (Math.max(0, left) + Math.min(window.innerWidth, right)) / 2;
+      // Prefer the middle, with nearby points for short items and the last item on a page.
+      for (const height of [0.5, 0.65, 0.35, 0.8, 0.2]) {
+        const item = document.elementFromPoint(x, window.innerHeight * height)?.closest(selector);
+        if (!item || !view.contains(item)) continue;
+        if (item !== open) {
+          open?.classList.remove("reading-fog-open");
+          open = item;
+          open.classList.add("reading-fog-open");
+        }
+        return;
+      }
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (hasFog) timer = setTimeout(revealAtReadingPosition, 100);
+    }
+
+    new MutationObserver(() => {
+      if (open && !view.contains(open)) open = null;
+      hasFog = Boolean(view.querySelector(selector));
+      schedule();
+    }).observe(view, { childList: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+  }
+
   function itemHtml(it, opts = {}) {
     const key = `${it.bookId || ""}/${it.secId || ""}/${it.anchor}`;
     const showSrc = srcAll || srcSet.has(key);
@@ -687,7 +731,7 @@
       ? `<div class="stmt hidden-stmt">${inner}</div>
          <button class="reveal" type="button" aria-keyshortcuts="Space">显示陈述</button>`
       : `<div class="stmt">${inner}</div>${foldable ? `<div class="fold-hint">点击条目或“展开”查看陈述</div>` : ""}`;
-    return `<article class="item${hide ? "" : " revealed"}${folded ? " folded" : ""}"${foldable ? ' data-foldable="1"' : ""}
+    return `<article class="item${hide ? "" : " revealed"}${folded ? " folded" : ""}"${foldable ? ' data-foldable="1"' : ""}${opts.fog ? ' data-reading-fog tabindex="0"' : ""}
       data-type="${esc(it.type)}" data-anchor="${esc(it.anchor)}" data-key="${esc(key)}"
       id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${opts.starlight === false ? "" : itemStarlight(key)}</article>`;
   }
@@ -793,13 +837,15 @@
 
   // 共用页头：正文、节习题、章习题、随机都用同一套结构（标题行、元信息、标签、头像）。
   function pageHead({ book, title, meta, tagline = "", tabs = "", extra = "", note = "" }) {
+    const back = readingReturn?.to === location.hash
+      ? `<a class="reading-return" href="${esc(readingReturn.from)}">← 返回原处</a>` : "";
     return `<div class="sec-head">
       <div class="sec-body">
         <div class="sec-main">
           <div class="sec-title-row">
             <h1 class="section-title">${title}</h1>
           </div>
-          ${meta ? `<div class="meta">${meta}</div>` : ""}
+          ${meta || back ? `<div class="meta">${back}${meta || ""}</div>` : ""}
           ${tagline ? `<p class="page-tagline">${esc(tagline)}</p>` : ""}
           ${note}
           ${tabs}
@@ -820,8 +866,61 @@
   };
 
   function pickPhrase(kind) {
-    const pool = PHRASES[kind];
-    return pool[Math.floor(Math.random() * pool.length)];
+    return randomChoice(PHRASES[kind]);
+  }
+
+  function chooseReadingChapter(section) {
+    if (readingDraw?.section === section) return readingDraw.chapter;
+    const book = section.book;
+    let seen = readingChaptersSeen.get(book.id);
+    if (!seen) readingChaptersSeen.set(book.id, seen = new Set());
+    seen.add(section.chapter);
+    const chapters = (book.chapters || []).filter((chapter) =>
+      exerciseInfo(chapter).status === "ready" || chapter.sections.some((sec) =>
+        sec.count || exerciseInfo(sec).status === "ready"));
+    const other = chapters.filter((chapter) => chapter.no !== section.chapter);
+    const unseen = other.filter((chapter) => !seen.has(chapter.no));
+    const chapter = randomChoice(unseen.length ? unseen : other.length ? other : chapters);
+    readingDraw = { section, chapter };
+    return chapter;
+  }
+
+  async function openReadingDraw(section, chapter, button) {
+    const from = location.hash;
+    const token = loadToken;
+    button.disabled = true;
+    let href;
+    const exerciseIds = chapter.sections
+      .filter((sec) => exerciseInfo(sec).status === "ready")
+      .map((sec) => sec.id);
+    if (exerciseInfo(chapter).status === "ready") exerciseIds.push(chapterExerciseId(chapter));
+    if (exerciseIds.length) {
+      try {
+        const records = await ensureExercises(section.book.id);
+        const id = randomChoice(exerciseIds.filter((id) => records[id]?.items?.length));
+        if (id) href = `${sectionUrl(section.book.id, id, true)}/${encodeURIComponent(randomChoice(records[id].items).anchor)}`;
+      } catch (_) { /* Fall back to the already loaded chapter text. */ }
+    }
+    if (token !== loadToken || location.hash !== from || !button.isConnected) return;
+    if (!href) {
+      const sections = (CACHE.get(section.book.id)?.sections || [])
+        .filter((sec) => sec.chapter === chapter.no && sec.items.length);
+      const other = sections.filter((sec) => sec.id !== section.id);
+      const target = randomChoice(other.length ? other : sections);
+      if (target) {
+        const examples = target.items.filter((item) => item.type === "例" || item.type === "问题");
+        const item = randomChoice(examples.length ? examples : target.items);
+        href = `${sectionUrl(section.book.id, target.id)}/${encodeURIComponent(item.anchor)}`;
+      }
+    }
+    if (!href || href === from) {
+      button.disabled = false;
+      return;
+    }
+    readingChaptersSeen.get(section.book.id).add(chapter.no);
+    readingDraw = null;
+    readingReturn = { from, to: href, top: window.scrollY };
+    location.hash = href;
   }
 
   function sectionHead(s, items) {
@@ -835,11 +934,14 @@
     }).join("");
     const defsBtn = `<button class="chip${defsOpen ? " active" : ""}" type="button" data-defs>${defsOpen ? "收起定义" : "展开定义"}</button>`;
     const pickBtn = `<button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>`;
+    const chapter = chooseReadingChapter(s);
+    const randomBtn = chapter ? `<button id="reading-draw" class="chip" type="button"
+      title="${esc(chapter.title || "")}">随机题 · 第${esc(chapter.no)}章</button>` : "";
     return pageHead({
       book: b,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
       tabs: sectionTabs(s),
-      extra: `<div class="filters">${chips}${defsBtn}${pickBtn}</div>`,
+      extra: `<div class="filters">${chips}${defsBtn}${pickBtn}${randomBtn}</div>`,
     });
   }
 
@@ -905,7 +1007,7 @@
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
     const itemNode = (it) => itemHtml({ ...it, bookId: b.id, secId: s.id },
-      { foldable: it.type === "定义", folded: !defsOpen && it.type === "定义", showStudyTags: true });
+      { foldable: it.type === "定义", folded: !defsOpen && it.type === "定义", showStudyTags: true, fog: FOG_TYPES.has(it.type) });
     let body;
     if (!items.length) {
       body = `<div class="empty">这一节没有该类型的条目。</div>`;
@@ -926,6 +1028,11 @@
       body = parts.join("");
     }
     $("#view").innerHTML = searchBackLink() + sectionHead(s, items) + body + pickBarHtml() + sectionNav(s);
+    const draw = $("#reading-draw");
+    if (draw) {
+      const chapter = readingDraw.chapter;
+      draw.onclick = () => openReadingDraw(s, chapter, draw);
+    }
     updatePickBar();
     typesetLazy($("#view"), blocks ? ".item, .prose, .subhead" : ".item");
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(s.id)} ${esc(s.title)}`;
@@ -1089,6 +1196,7 @@
   }
 
   function leaveRandom() {
+    stopRandomWalk?.();
     randomHash = null;
     turnRandomGroup = null;
     if (mode === "random") setMode("read");
@@ -1111,12 +1219,7 @@
     if (!book) return;
     window.PageJump?.rememberTabPage?.();
     const target = randomUrl(book.id);
-    if (location.hash === target) {
-      setMode("random");
-      renderRandom(book);
-      return;
-    }
-    location.hash = target;
+    if (location.hash !== target) location.hash = target;
     route();
   }
 
@@ -1124,7 +1227,6 @@
     stopBookEntries?.();
     const token = ++loadToken;
     const hash = location.hash;
-    if (randomHash === hash && mode === "random" && $("#view").innerHTML.includes('class="random-paper"')) return;
     randomHash = hash;
     const active = () => token === loadToken && mode === "random" && location.hash === hash;
     turnRandomGroup = active;
@@ -1142,6 +1244,7 @@
       rows = await loadStudyCatalogue(book);
     } catch (err) {
       if (active()) {
+        randomHash = null;
         turnRandomGroup = null;
         $("#view").innerHTML = `<div class="empty">加载失败：${esc(err.message)}</div>`;
       }
@@ -1172,6 +1275,86 @@
           ? Math.max(0, Math.min(saved.page, Math.ceil(saved.keys.length / saved.size) - 1)) : 0;
       }
     } catch (_) { /* 无法读取时仍可在当前页面分组。 */ }
+    let walking = false;
+    let walkTimer;
+    let walkBack = null;
+    let lastInteraction = 0;
+    let recentPages = grouping ? [grouping.page] : [];
+    const pageCount = () => grouping ? Math.ceil(grouping.keys.length / grouping.size) : 0;
+
+    function noteInteraction() {
+      lastInteraction = Date.now();
+    }
+
+    function syncWalkVisibility() {
+      scheduleWalk();
+    }
+
+    function stopWalk() {
+      walking = false;
+      clearTimeout(walkTimer);
+      stopRandomWalk = null;
+      document.removeEventListener("visibilitychange", syncWalkVisibility);
+      document.removeEventListener("pointerdown", noteInteraction);
+      document.removeEventListener("keydown", noteInteraction);
+      window.removeEventListener("scroll", noteInteraction);
+    }
+
+    function toggleWalk(button) {
+      if (walking) stopWalk();
+      else {
+        walking = true;
+        stopRandomWalk = stopWalk;
+        document.addEventListener("visibilitychange", syncWalkVisibility);
+        document.addEventListener("pointerdown", noteInteraction);
+        document.addEventListener("keydown", noteInteraction);
+        window.addEventListener("scroll", noteInteraction, { passive: true });
+        scheduleWalk();
+      }
+      button.setAttribute("aria-pressed", String(walking));
+    }
+
+    function nextWalkPage() {
+      const page = grouping.page;
+      const total = pageCount();
+      const available = (n) => {
+        const start = n * grouping.size;
+        return grouping.keys.slice(start, start + grouping.size).some((key) => pool.has(key));
+      };
+      // Occasionally revisit a paper once two other papers have intervened.
+      const latest = recentPages.slice(-2);
+      const review = recentPages.findLast((n) => !latest.includes(n) && available(n));
+      if (review !== undefined && Math.random() < 1 / 3) return review;
+      const neighbors = [];
+      for (const direction of [-1, 1]) {
+        let n = page + direction;
+        while (n >= 0 && n < total && !available(n)) n += direction;
+        if (n >= 0 && n < total) neighbors.push(n);
+      }
+      return randomChoice(neighbors);
+    }
+
+    function scheduleWalk(delay = 30000) {
+      clearTimeout(walkTimer);
+      if (!walking || !active() || document.hidden || pageCount() < 2) return;
+      walkTimer = setTimeout(() => {
+        if (!walking || !active() || document.hidden) return;
+        const busy = Date.now() - lastInteraction < 5000
+          || document.getSelection?.()?.isCollapsed === false
+          || document.activeElement?.matches("input, textarea, select, [contenteditable]")
+          || $("#page-commands").open || !$("#modal").hidden
+          || document.querySelector("dialog[open]");
+        if (!busy && Math.random() < 0.1) {
+          const next = nextWalkPage();
+          if (next !== undefined) {
+            const keepFocus = document.activeElement?.id === "random-walk" ? "#random-walk" : "";
+            goTo(next, keepFocus, { automatic: true });
+            return;
+          }
+        }
+        scheduleWalk(5000);
+      }, delay);
+    }
 
     function save(regroup = false) {
       try {
@@ -1191,12 +1374,15 @@
       }
     }
 
-    function goTo(page, focus) {
+    function goTo(page, focus, { automatic = false, top = 0 } = {}) {
       if (!active() || !grouping || !Number.isSafeInteger(page) || page < 0
-          || page >= Math.ceil(grouping.keys.length / grouping.size) || page === grouping.page) return;
-      grouping.page = page;
-      save();
-      paint();
+          || page >= pageCount() || page === grouping.page) return;
+      walkBack = automatic ? { page: grouping.page, top: window.scrollY } : null;
+      grouping = { ...grouping, page };
+      if (!automatic) save();
+      recentPages.push(page);
+      if (recentPages.length > 6) recentPages.shift();
+      paint(top);
       if (focus) {
         const control = $(focus);
         const opposite = focus === "#random-prev" ? "#random-next" : "#random-prev";
@@ -1204,8 +1390,8 @@
       }
     }
 
-    function paint() {
-      const total = grouping ? Math.ceil(grouping.keys.length / grouping.size) : 0;
+    function paint(top = 0) {
+      const total = pageCount();
       const page = grouping?.page ?? 0;
       const keys = grouping?.keys.slice(page * grouping.size, (page + 1) * grouping.size) || [];
       const picks = keys.filter((key) => pool.has(key));
@@ -1229,6 +1415,10 @@
             <input id="random-count" type="number" min="1" max="${pool.size}" step="1" value="${size}" required>
             <button id="again" class="ghost-btn" type="submit">${grouping ? "重新分试卷" : "分试卷"}</button>
           </form>
+          ${total > 1 ? `<div class="random-draw">
+            <button id="random-walk" class="ghost-btn" type="button" aria-pressed="${walking}">自动游走</button>
+            ${walkBack ? `<button id="random-walk-back" class="ghost-btn" type="button">回到第 ${walkBack.page + 1} 卷</button>` : ""}
+          </div>` : ""}
         </div>`;
       const describe = (key) => {
         const [, sid, part, exerciseAnchor] = key.split("/");
@@ -1261,6 +1451,9 @@
           [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
         grouping = { keys: shuffled, size: requested, page: 0 };
+        recentPages = [0];
+        walkBack = null;
+        if (walking && pageCount() < 2) stopWalk();
         save(true);
         window.StudyTimer?.clear();
         paint();
@@ -1274,6 +1467,11 @@
           goTo($("#random-group-number").valueAsNumber - 1, "#random-go");
         };
       }
+      if (total > 1) {
+        const walkButton = $("#random-walk");
+        walkButton.onclick = () => toggleWalk(walkButton);
+        if (walkBack) $("#random-walk-back").onclick = () => goTo(walkBack.page, "#random-walk", { top: walkBack.top });
+      }
       setPageCommands(picks.length ? "random" : null);
       if (picks.length) {
         const copy = $("#copy-btn");
@@ -1286,7 +1484,8 @@
           return copyText(text, copy);
         };
       }
-      window.scrollTo({ top: 0 });
+      window.scrollTo({ top, behavior: "instant" });
+      scheduleWalk();
     }
 
     turnRandomGroup = (direction) => {
@@ -1656,12 +1855,20 @@
   }
 
   async function route() {
-    if (randomHash !== null && randomHash !== location.hash) leaveRandom();
-    const tabPage = window.PageJump?.beginTabPage?.(location.hash);
+    const hash = location.hash;
+    if (randomHash !== null && randomHash !== hash) leaveRandom();
+    if (randomHash === hash && mode === "random") return;
+    const returning = readingReturn?.from === hash ? readingReturn : null;
+    if (!returning && readingReturn?.to !== hash) readingReturn = null;
+    const tabPage = window.PageJump?.beginTabPage?.(hash);
     try {
       await renderRoute();
     } finally {
       window.PageJump?.completeTabPage?.(tabPage);
+      if (returning && returning === readingReturn && location.hash === hash) {
+        readingReturn = null;
+        window.scrollTo({ top: returning.top, behavior: "instant" });
+      }
     }
   }
 
@@ -2013,7 +2220,11 @@
           if (!filterItems([rec.item]).length) typeFilter = "all";
           renderSection(rec.section);
           const el = document.getElementById(`i-${meta.id}-${secId}-${anchor}`);
-          if (el) { el.classList.add("revealed", "flash"); el.scrollIntoView({ block: "center" }); }
+          if (el) {
+            el.classList.add("revealed", "flash");
+            el.scrollIntoView({ block: "center" });
+            if (FOG_TYPES.has(rec.item.type)) el.focus({ preventScroll: true });
+          }
           return;
         }
       }
@@ -2256,7 +2467,7 @@
       commandToggle.focus();
       return;
     }
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, .commands, [data-tab-grip], .random-paper button, .random-paper a")) return;
+    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, .commands, [data-tab-grip], #reading-draw, .reading-return, .random-controls button, .random-paper button, .random-paper a")) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) {
         e.preventDefault();
@@ -2452,6 +2663,7 @@
 
   /* ---------------- 启动 ---------------- */
   watchStarlight();
+  watchReadingFog();
   loadBooks()
     .then(() => {
       const qs = new URLSearchParams(location.search);
