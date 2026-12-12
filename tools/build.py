@@ -54,7 +54,7 @@ HEADING_NUM_RE = re.compile(
     r"|[一二三四五六七八九十]+、"          # 一、
     r")\s*(?P<title>.+)$"
 )
-TYPES = {"定义", "定理", "命题", "引理", "推论", "例", "另解", "反例", "注", "构造", "算法", "公理", "附录"}
+TYPES = {"定义", "定理", "命题", "引理", "推论", "例", "另解", "反例", "注", "构造", "算法", "公理", "附录", "思考题"}
 BIG_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 
 
@@ -380,7 +380,14 @@ def write_bundle(book: dict, exercises: dict | None, path: Path) -> int:
         if record and record.get("status") == "ready" and record.get("items"):
             any_exercise = True
             lines += [f"### 第{ch['no']}章 习题（p{record['pages']}）", ""]
+            group_titles = {number: group["title"] for group in record.get("groups", [])
+                            for number in group["numbers"] if isinstance(number, str)}
+            previous_title = ""
             for it in record["items"]:
+                title = group_titles.get(it.get("groupNumber"), "")
+                if title and title != previous_title:
+                    lines += [f"#### {title}", ""]
+                previous_title = title
                 lines += md_exercise(it)
 
     if not any_exercise:

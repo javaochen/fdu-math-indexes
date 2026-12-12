@@ -281,10 +281,12 @@ async function main() {
 
   await app.navigate("#/fanhan/A/exercises");
   assert.match(app.html(), /\u5df2\u6838\u5bf9\u539f\u4e66/);
+  const hasUnrecordedExercises = ({ exercises }) =>
+    exercises.status === "unrecorded" && !exercises.chapter_id;
   const unrecordedBook = bookData.books.find((book) => book.chapters.some((chapter) =>
-    chapter.sections.some((section) => section.exercises.status === "unrecorded")));
+    chapter.sections.some(hasUnrecordedExercises)));
   const unrecorded = unrecordedBook.chapters.flatMap((chapter) => chapter.sections)
-    .find((section) => section.exercises.status === "unrecorded");
+    .find(hasUnrecordedExercises);
   await app.navigate(`#/${unrecordedBook.id}/${unrecorded.id}/exercises`);
   assert.match(app.html(), /\u5c1a\u672a\u5f55\u5165/);
   assert.ok(!app.requests.includes(`data/${unrecordedBook.id}-exercises.json`));
@@ -717,6 +719,19 @@ async function checkProbabilityChapters() {
   assert.match(app.element("#data-btn").href, /\/site\/data\/books\.json$/, "Home must fall back to the catalog data");
   const expectedTotal = bookData.books.reduce((sum, book) => sum + (book.exercise_count || 0), 0);
   assert.ok(app.html().includes(`${expectedTotal} 道习题`));
+
+  const references = readJSON("xiehuimin-exercises.json").sections["chapter-14"];
+  const first = references.items.find((item) => item.groupNumber === "1-1");
+  const second = references.items.find((item) => item.groupNumber === "2-1");
+  assert.equal(first.number, "1");
+  assert.equal(second.number, "1");
+  assert.notEqual(first.anchor, second.anchor);
+  await app.navigate(`#/xiehuimin/chapter-14/exercises/${second.anchor}`);
+  assert.match(app.html(), /topic-reference-2" aria-current="page"/);
+  assert.ok(app.jumps.includes(`i-xiehuimin-chapter-14/exercises-${second.anchor}`));
+  await app.navigate("#/xiehuimin/14.3.2");
+  assert.match(app.html(), /思考题/);
+  assert.doesNotMatch(app.html(), /class="exercise-items"/);
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

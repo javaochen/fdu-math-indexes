@@ -1708,15 +1708,21 @@
     const chapterRec = records[chapterId];
     if (chapterRec && chapterRec.status === "ready") {
       for (const it of chapterRec.items) {
-        rows.push({ it, sid: chapterId, href: `${sectionUrl(s.book.id, chapterId, true)}/${it.anchor}` });
+        const title = it.groupNumber && chapterRec.groups.find((group) => group.numbers.includes(it.groupNumber))?.title;
+        rows.push({ it, title, sid: chapterId, href: `${sectionUrl(s.book.id, chapterId, true)}/${it.anchor}` });
       }
     }
     if (!rows.length) return fallbackRows;
+    if (rows.some(({ it }) => it.groupNumber)) return rows;
     rows.sort((a, b) => {
       const na = Number(a.it.number), nb = Number(b.it.number);
       return Number.isFinite(na) && Number.isFinite(nb) ? na - nb : 0;
     });
     return rows;
+  }
+
+  function questionJumpLabel(row) {
+    return row.title ? `${row.title} · ${row.it.number}` : row.it.number;
   }
 
   function renderExercises(s, record, anchor = "", error = "") {
@@ -1742,7 +1748,7 @@
     } else {
       body = `<div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
-          `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
+          `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
           itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true })).join("")}</div>`;
     }
@@ -1773,12 +1779,13 @@
     const mixed = !!info.mixed;
     const allItems = record && record.items || [];
     const groups = record && record.groups || info.groups || [];
+    const groupNumber = (item) => item.groupNumber ?? parseInt(item.number, 10);
     const target = /^p\d+$/.test(anchor) ? allItems.find((it) => it.page === Number(anchor.slice(1)))
       : allItems.find((it) => it.anchor === anchor);
     const group = anchor.startsWith("topic-") ? groups.find((g) => g.id === anchor.slice(6)) || groups[0]
-      : target ? groups.find((g) => g.numbers.includes(parseInt(target.number, 10))) || groups[0] : groups[0];
+      : target ? groups.find((g) => g.numbers.includes(groupNumber(target))) || groups[0] : groups[0];
     const numbers = new Set(group && group.numbers || []);
-    const items = group ? allItems.filter((it) => numbers.has(parseInt(it.number, 10))) : allItems;
+    const items = group ? allItems.filter((it) => numbers.has(groupNumber(it))) : allItems;
     setPickPage(items, `${s.book.id}/${s.id}/exercises`);
     const questionIndex = chapterQuestionIndex(s, allItems);
     s.exerciseGroup = group ? group.id : "";
@@ -1808,7 +1815,7 @@
             return `<a href="${esc(sectionUrl(s.book.id, sid))}">${esc(sid)}${sec ? ` ${esc(sec.title)}` : ""}</a>`;
           }).join(" · ")}</span>` : ""}
         </div>
-        <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(parseInt(row.it.number, 10)) ? ' class="in-topic"' : ""}>${esc(row.it.number)}</a>`).join("")}</nav></details>
+        <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(groupNumber(row.it)) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
           itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true })).join("")}</div>`;
     }

@@ -9,6 +9,12 @@ ROOT = Path(__file__).resolve().parent.parent
 HEAD_RE = re.compile(r"^###\s+习题\s+(?P<number>[0-9A-Za-z]+(?:[.\-][0-9A-Za-z]+)*\*?)\s*(?:[（(](?P<title>.*)[）)])?\s*@(?P<page>\d+)\s*$")
 
 
+def group_number(item: dict) -> int | str:
+    if "groupNumber" in item:
+        return item["groupNumber"]
+    return int(item["number"].rstrip("*"))
+
+
 def summary(section: dict | None) -> dict:
     if section is None:
         return {"status": "unrecorded", "count": 0, "pages": ""}
@@ -30,7 +36,7 @@ def chapter_groups(config: object, chapter: str, items: list[dict], where: str,
     order = {sid: i for i, sid in enumerate((chapter_sections or {}).get(chapter, []))}
     if not isinstance(config, list) or not config:
         raise ValueError(f"{where}: 第 {chapter} 章必须有非空主题分组")
-    known = {int(item["number"].rstrip("*")) for item in items}
+    known = {group_number(item) for item in items}
     seen_numbers, seen_ids, groups = set(), set(), []
     for group in config:
         if not isinstance(group, dict):
@@ -46,7 +52,7 @@ def chapter_groups(config: object, chapter: str, items: list[dict], where: str,
         if not isinstance(numbers, list) or not numbers:
             raise ValueError(f"{where}: 第 {chapter} 章主题 {gid} 不能是空组")
         for number in numbers:
-            if type(number) is not int or number not in known:
+            if type(number) not in (int, str) or number not in known:
                 raise ValueError(f"{where}: 第 {chapter} 章主题 {gid} 引用未知题号 {number!r}")
             if number in seen_numbers:
                 raise ValueError(f"{where}: 第 {chapter} 章题号 {number} 重复分组")
@@ -114,6 +120,7 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
         if lo > hi:
             raise ValueError(f"{where}: 印刷页码范围倒置")
         first_no = int(fm.get("start") or 1)
+        grouped = bool(chapter) and fm.get("numbering") == "grouped"
         lines = body.splitlines()
         heads = []
         for i, line in enumerate(lines):
@@ -131,6 +138,13 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 raise ValueError(f"{where}: 题号 {number} 重复")
             seen_numbers.add(number)
             stem = number.rstrip("*")
+            item_number = number
+            group_fields = {}
+            if grouped:
+                if not re.fullmatch(r"[1-9]\d*-[1-9]\d*", stem):
+                    raise ValueError(f"{where}: 分组题号须为组号-原题号，实际 {number}")
+                item_number = number.split("-", 1)[1]
+                group_fields["groupNumber"] = stem
             if stem.isdigit() and int(stem) != first_no + n:
                 raise ValueError(f"{where}: 题号缺漏或重复，期望 {first_no+n}，实际 {number}")
             if not (previous <= page <= hi):
@@ -147,7 +161,8 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 raise ValueError("；".join(problems))
             if re.search(r"!\[|<img\b|pdf_page|assets/exercises", src):
                 raise ValueError(f"{where}: 习题应为文字与公式，来源只保留书内页码")
-            items.append({"type": "习题", "number": number, "title": title, "page": page,
+            items.append({"type": "习题", "number": item_number, "title": title, "page": page,
+                          **group_fields,
                           "anchor": "习题-" + number.replace("*", "-star"),
                           "src": src, "html": "".join(f"<p>{build.inline(p)}</p>" for p in paras)})
         sections[sid] = {"status": status, "count": len(items), "pages": pages, "items": items, **extra}
@@ -172,7 +187,7 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 raise ValueError(f"{map_where}: 第 {chapter} 章没有对应的已录入章习题")
             if not isinstance(numbers, dict):
                 raise ValueError(f"{map_where}: 第 {chapter} 章必须为题号到小节的映射")
-            known = {int(item["number"].rstrip("*")) for item in record["items"]}
+            known = {group_number(item) for item in record["items"]}
             valid = set((chapter_sections or {}).get(chapter, []))
             assigned: dict[str, set[int]] = {}
             for number, sid in numbers.items():
@@ -189,7 +204,7 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 if sid in sections:
                     raise ValueError(f"{map_where}: 小节 {sid} 已有独立习题，不能再从章习题归入")
                 moved = [item for item in record["items"]
-                         if int(item["number"].rstrip("*")) in nums]
+                         if group_number(item) in nums]
                 pages = [item["page"] for item in moved]
                 sections[sid] = {
                     "status": "ready", "count": len(moved),
@@ -198,7 +213,7 @@ def build_data(book_id: str, section_ids: set[str], chapter_ids: set[str] | None
                 }
             moved_numbers = {n for nums in assigned.values() for n in nums}
             record["items"] = [item for item in record["items"]
-                               if int(item["number"].rstrip("*")) not in moved_numbers]
+                               if group_number(item) not in moved_numbers]
             record["count"] = len(record["items"])
             left_pages = [item["page"] for item in record["items"]]
             if left_pages:
