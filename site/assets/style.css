@@ -10,6 +10,7 @@
   --starlight-core: #fffdf5;
   --starlight-halo: #fff4c8;
   --fog-light: 78%;
+  --reading-scene-opacity: .42;
   --def: #1f5c8c;
   --thm: #28594c;
   --prop: #4a6b1f;
@@ -36,6 +37,7 @@
     --accent: #bdd3c0;
     --accent-soft: #27392e;
     --fog-light: 25%;
+    --reading-scene-opacity: .24;
     --def: #7db3dd;
     --thm: #bdd3c0;
     --prop: #a8c977;
@@ -56,6 +58,7 @@
   --accent: #bdd3c0;
   --accent-soft: #27392e;
   --fog-light: 25%;
+  --reading-scene-opacity: .24;
   --def: #7db3dd;
   --thm: #bdd3c0;
   --prop: #a8c977;
@@ -841,6 +844,21 @@ kbd {
 /* ---------- 紧凑化 ---------- */
 #view { padding: 14px 22px 64px; max-width: 820px; }
 .home-mode #view, #view:has(> .book-home) { max-width: 1180px; }
+#reading-scene { display: none; }
+@media screen and (min-width: 861px) and (hover: hover) and (forced-colors: none) {
+  #app:has(#view > [data-reading-section]) > #reading-scene:not([hidden]) {
+    display: block;
+    position: fixed; inset: 0 auto 0 0; z-index: -1;
+    width: min(50%, 680px); height: 100%;
+    object-fit: cover; object-position: 42% center;
+    opacity: var(--reading-scene-opacity);
+    mask-image: linear-gradient(90deg, #000 var(--sidebar-w), transparent);
+    pointer-events: none;
+  }
+  #app:has(#view > [data-reading-section]):has(> #reading-scene:not([hidden])) > #sidebar {
+    background: color-mix(in srgb, var(--panel) 64%, transparent);
+  }
+}
 .sec-head {
   position: sticky; top: 46px; z-index: 3;
   margin: 0 -2px 10px; padding: 8px 2px 8px;

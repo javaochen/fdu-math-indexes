@@ -3,6 +3,7 @@
   "use strict";
 
   const $ = (s) => document.querySelector(s);
+  const scheduleReadingScene = createReadingScene($("#reading-scene"));
   function closeSidebar() {
     if (window.SiteDrawer) window.SiteDrawer.close();
     else $("#sidebar").classList.remove("open");
@@ -238,11 +239,11 @@
   }
 
   // 只渲染视口附近的条目，长节首屏更快
-  function typesetLazy(root, sel = ".item") {
-    if (!window.renderMathInElement) return;
+  function typesetLazy(root, sel = ".item", firstPass) {
+    if (!window.renderMathInElement) { firstPass?.(); return; }
     if (mathObserver) { mathObserver.disconnect(); mathObserver = null; }
     const items = [...root.querySelectorAll(sel)];
-    if (!items.length) return;
+    if (!items.length) { firstPass?.(); return; }
     mathObserver = new IntersectionObserver((entries, ob) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {
@@ -251,11 +252,53 @@
           ob.unobserve(en.target);
         }
       });
+      firstPass?.();
+      firstPass = null;
     }, { rootMargin: "400px 0px" });
     items.forEach((el, i) => {
       if (i < 6) { typeset(el); el.classList.add("math-done"); }
       else mathObserver.observe(el);
     });
+    if (items.length <= 6) firstPass?.();
+  }
+
+  function createReadingScene(image) {
+    const wide = window.matchMedia?.("screen and (min-width: 861px) and (hover: hover) and (forced-colors: none)");
+    if (!image || !wide) return () => {};
+    let page;
+    let revision = 0;
+
+    async function schedule() {
+      const token = ++revision;
+      const active = () => token === revision && page?.head?.isConnected
+        && page.hash === location.hash && wide.matches && !document.hidden
+        && !navigator.connection?.saveData && !image.getAttribute("src");
+      if (!active()) return;
+
+      // Let the first layout and its formula fonts settle before requesting decoration.
+      await new Promise((ready) => window.requestAnimationFrame(() => window.requestAnimationFrame(ready)));
+      if (!active()) return;
+      await document.fonts?.ready;
+      if (!active()) return;
+
+      function load() {
+        if (!active()) return;
+        if (!image.decode) image.addEventListener("load", () => { image.hidden = false; }, { once: true });
+        image.src = "assets/bg/library-reading-room.webp";
+        image.decode?.().then(() => { image.hidden = false; }).catch(() => {});
+      }
+
+      if (window.requestIdleCallback) window.requestIdleCallback(load);
+      else setTimeout(load, 180);
+    }
+
+    wide.addEventListener?.("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    return (head, hash) => {
+      if (!head?.isConnected || hash !== location.hash || image.getAttribute("src")) return;
+      page = { head, hash };
+      schedule();
+    };
   }
 
   function copyText(text, btn) {
@@ -836,10 +879,10 @@
   }
 
   // 共用页头：正文、节习题、章习题、随机都用同一套结构（标题行、元信息、标签、头像）。
-  function pageHead({ book, title, meta, tagline = "", tabs = "", extra = "", note = "" }) {
+  function pageHead({ book, title, meta, tagline = "", tabs = "", extra = "", note = "", readingSection = false }) {
     const back = readingReturn?.to === location.hash
       ? `<a class="reading-return" href="${esc(readingReturn.from)}">← 返回原处</a>` : "";
-    return `<div class="sec-head">
+    return `<div class="sec-head"${readingSection ? " data-reading-section" : ""}>
       <div class="sec-body">
         <div class="sec-main">
           <div class="sec-title-row">
@@ -940,6 +983,7 @@
     return pageHead({
       book: b,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
+      readingSection: items.length > 0,
       tabs: sectionTabs(s),
       extra: `<div class="filters">${chips}${defsBtn}${pickBtn}${randomBtn}</div>`,
     });
@@ -1027,14 +1071,17 @@
       }
       body = parts.join("");
     }
-    $("#view").innerHTML = searchBackLink() + sectionHead(s, items) + body + pickBarHtml() + sectionNav(s);
+    const view = $("#view");
+    view.innerHTML = searchBackLink() + sectionHead(s, items) + body + pickBarHtml() + sectionNav(s);
     const draw = $("#reading-draw");
     if (draw) {
       const chapter = readingDraw.chapter;
       draw.onclick = () => openReadingDraw(s, chapter, draw);
     }
     updatePickBar();
-    typesetLazy($("#view"), blocks ? ".item, .prose, .subhead" : ".item");
+    const head = $("#view > [data-reading-section]");
+    const hash = location.hash;
+    typesetLazy(view, blocks ? ".item, .prose, .subhead" : ".item", () => scheduleReadingScene(head, hash));
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(s.id)} ${esc(s.title)}`;
     markActive();
     window.scrollTo({ top: 0 });

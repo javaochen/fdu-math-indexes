@@ -131,6 +131,82 @@ function checkTouchReadingFog() {
   assert.equal(clock.pending(), 0, "Leaving the reading page cancels the pending reveal");
 }
 
+async function checkReadingScene() {
+  const frames = [], idle = [], requests = [], math = [];
+  const wide = { matches: true };
+  const location = { hash: "#/fanhan/1.1" };
+  let resolveFonts, resolveDecode, formulasEntered;
+  const image = {
+    hidden: true,
+    getAttribute: () => requests.at(-1),
+    set src(url) { requests.push(url); },
+    decode: () => new Promise((resolve) => { resolveDecode = resolve; }),
+  };
+  const cards = Array.from({ length: 7 }, () => new Element());
+  const context = {
+    location,
+    navigator: { connection: { saveData: false } },
+    window: {
+      matchMedia: () => wide,
+      renderMathInElement() {},
+      requestAnimationFrame: (callback) => frames.push(callback),
+      requestIdleCallback: (callback) => idle.push(callback),
+    },
+    document: { addEventListener() {}, fonts: { ready: new Promise((resolve) => { resolveFonts = resolve; }) } },
+    IntersectionObserver: class {
+      constructor(callback) {
+        formulasEntered = () => callback([{ target: cards.at(-1), isIntersecting: true }], this);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+    typeset: (card) => math.push(card),
+    image,
+  };
+  const body = source.slice(source.indexOf("  function typesetLazy("), source.indexOf("  function copyText("));
+  const { ready, schedule } = vm.runInNewContext(
+    "let mathObserver;" + body + "({ ready: typesetLazy, schedule: createReadingScene(image) });", context);
+  const first = new Element();
+  ready({ querySelectorAll: () => cards }, ".item", () => schedule(first, location.hash));
+  assert.equal(math.length, 6);
+  assert.equal(frames.length, 0, "The background waits for the first lazy formula pass");
+  formulasEntered();
+  assert.equal(math.length, 7);
+  frames.shift()();
+  frames.shift()();
+  await settle();
+  assert.equal(idle.length, 0, "The background waits for formula fonts");
+  resolveFonts();
+  await settle();
+  assert.equal(idle.length, 1);
+  location.hash = "#/fanhan/1.2";
+  idle.shift()();
+  assert.deepEqual(requests, [], "A stale page cannot start a request");
+
+  const second = new Element();
+  wide.matches = false;
+  schedule(second, location.hash);
+  assert.equal(frames.length, 0, "A narrow viewport skips the image");
+  wide.matches = true;
+  context.navigator.connection.saveData = true;
+  schedule(second, location.hash);
+  assert.equal(frames.length, 0, "Data saver skips the image");
+  context.navigator.connection.saveData = false;
+  schedule(second, location.hash);
+  frames.shift()();
+  frames.shift()();
+  await settle();
+  idle.shift()();
+  assert.deepEqual(requests, ["assets/bg/library-reading-room.webp"]);
+  assert.equal(image.hidden, true);
+  resolveDecode();
+  await settle();
+  assert.equal(image.hidden, false);
+  schedule(new Element(), "#/fanhan/1.2");
+  assert.equal(frames.length, 0, "Subsequent sections reuse the decoded image");
+}
+
 async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null } = {}) {
   const elements = new Map();
   const element = (selector) => {
@@ -227,7 +303,10 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
 
 async function main() {
   checkTouchReadingFog();
+  await checkReadingScene();
   const appearanceHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  assert.match(appearanceHTML, /id="reading-scene"[^>]*\bfetchpriority="low"[^>]*\bhidden/);
+  assert.doesNotMatch(appearanceHTML, /id="reading-scene"[^>]*\bsrc=/);
   assert.ok(!/data-accent-opt|class="swatch"/.test(appearanceHTML), 'Retired accent controls must not appear');
   const legacyPalette = await start({search:'?accent=plum&theme=dark'});
   assert.equal(legacyPalette.document.documentElement.dataset.theme, 'dark');
@@ -517,6 +596,8 @@ async function main() {
   assert.equal(explore.requests.filter((url) => url === "data/gailv-exercises.json").length, 1);
 
   const readingApp = await start({ hash: "#/fanhan/1.1" });
+  assert.match(readingApp.html(), /data-reading-section/);
+  assert.doesNotMatch(randomApp.html(), /data-reading-section/);
   const sectionItems = readJSON("fanhan.json").chapters[0].sections[0].items;
   const coveredTypes = [...readingApp.html().matchAll(/<article[^>]*data-reading-fog tabindex="0"[^>]*data-type="([^"]+)"/g)]
     .map((match) => match[1]);
