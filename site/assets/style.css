@@ -11,6 +11,11 @@
   --starlight-halo: #fff4c8;
   --fog-light: 78%;
   --reading-scene-opacity: .42;
+  --reading-sidebar-panel: var(--panel);
+  --reading-sidebar-ink: var(--ink);
+  --reading-sidebar-muted: var(--muted);
+  --reading-sidebar-line: var(--line);
+  --reading-sidebar-selected: var(--accent-soft);
   --def: #1f5c8c;
   --thm: #28594c;
   --prop: #4a6b1f;
@@ -37,7 +42,12 @@
     --accent: #bdd3c0;
     --accent-soft: #27392e;
     --fog-light: 25%;
-    --reading-scene-opacity: .24;
+    --reading-scene-opacity: .31;
+    --reading-sidebar-panel: #212225;
+    --reading-sidebar-ink: #f0efed;
+    --reading-sidebar-muted: #c6c7cb;
+    --reading-sidebar-line: #47484e;
+    --reading-sidebar-selected: #35363c;
     --def: #7db3dd;
     --thm: #bdd3c0;
     --prop: #a8c977;
@@ -58,7 +68,12 @@
   --accent: #bdd3c0;
   --accent-soft: #27392e;
   --fog-light: 25%;
-  --reading-scene-opacity: .24;
+  --reading-scene-opacity: .31;
+  --reading-sidebar-panel: #212225;
+  --reading-sidebar-ink: #f0efed;
+  --reading-sidebar-muted: #c6c7cb;
+  --reading-sidebar-line: #47484e;
+  --reading-sidebar-selected: #35363c;
   --def: #7db3dd;
   --thm: #bdd3c0;
   --prop: #a8c977;
@@ -846,6 +861,13 @@ kbd {
 .home-mode #view, #view:has(> .book-home) { max-width: 1180px; }
 #reading-scene { display: none; }
 @media screen and (min-width: 861px) and (hover: hover) and (forced-colors: none) {
+  #app:has(#view > [data-reading-section]) > #sidebar {
+    --panel: var(--reading-sidebar-panel);
+    --ink: var(--reading-sidebar-ink);
+    --muted: var(--reading-sidebar-muted);
+    --line: var(--reading-sidebar-line);
+    --accent-soft: var(--reading-sidebar-selected);
+  }
   #app:has(#view > [data-reading-section]) > #reading-scene:not([hidden]) {
     display: block;
     position: fixed; inset: 0 auto 0 0; z-index: -1;
