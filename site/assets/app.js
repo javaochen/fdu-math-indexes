@@ -33,7 +33,6 @@
   let cardIdx = 0;
   let resumedTiming;
   let defsOpen = false;
-  let lastFoldCard = null;
   let typeFilter = "all";
   let selectMode = false;
   const selectedItems = new Set();
@@ -224,7 +223,7 @@
     ["例", "例", ["例", "反例"]],
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
-  const FOG_TYPES = new Set(["定理", "命题", "引理", "推论"]);
+  const FOG_TYPES = new Set(["定义", "定理", "命题", "引理", "推论"]);
 
   function typeset(el) {
     if (!window.renderMathInElement) return;
@@ -705,7 +704,7 @@
   }
 
   function watchReadingFog() {
-    if (!window.matchMedia?.("(hover: none)").matches || typeof MutationObserver === "undefined") return;
+    if (!window.matchMedia?.("(hover: none)").matches || typeof MutationObserver === "undefined") return () => {};
     const view = $("#view");
     const selector = "[data-reading-fog]";
     let open = null;
@@ -733,20 +732,20 @@
       if (hasFog) timer = setTimeout(revealAtReadingPosition, 100);
     }
 
-    new MutationObserver(() => {
+    function refresh() {
       if (open && !view.contains(open)) open = null;
       hasFog = Boolean(view.querySelector(selector));
       schedule();
-    }).observe(view, { childList: true });
+    }
+    new MutationObserver(refresh).observe(view, { childList: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    return refresh;
   }
 
   function itemHtml(it, opts = {}) {
     const key = `${it.bookId || ""}/${it.secId || ""}/${it.anchor}`;
     const showSrc = srcAll || srcSet.has(key);
-    const foldable = !!opts.foldable;
-    const folded = foldable && !!opts.folded;
     const head = `
       <div class="item-head">
         <span class="badge">${esc(it.type)}</span>
@@ -760,8 +759,6 @@
             : opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
           <span class="pageref">p.${it.page}</span>
           ${window.StudyMarks ? window.StudyMarks.button(key, it, opts.showStudyTags) : ""}
-          ${foldable ? `<button class="src-toggle fold-btn" type="button" data-fold="${esc(key)}"
-            title="展开/收起该条">${folded ? "展开" : "收起"}</button>` : ""}
           <button class="src-copy" type="button" data-copy-src="${esc(key)}"
             title="复制该条的 Markdown/LaTeX 源码">复制</button>
           <button class="src-toggle" type="button" data-src-toggle="${esc(key)}"
@@ -773,8 +770,8 @@
     const body = hide
       ? `<div class="stmt hidden-stmt">${inner}</div>
          <button class="reveal" type="button" aria-keyshortcuts="Space">显示陈述</button>`
-      : `<div class="stmt">${inner}</div>${foldable ? `<div class="fold-hint">点击条目或“展开”查看陈述</div>` : ""}`;
-    return `<article class="item${hide ? "" : " revealed"}${folded ? " folded" : ""}"${foldable ? ' data-foldable="1"' : ""}${opts.fog ? ' data-reading-fog tabindex="0"' : ""}
+      : `<div class="stmt">${inner}</div>`;
+    return `<article class="item${hide ? "" : " revealed"}"${opts.fog ? ' data-reading-fog tabindex="0" aria-keyshortcuts="Space"' : ""}
       data-type="${esc(it.type)}" data-anchor="${esc(it.anchor)}" data-key="${esc(key)}"
       id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${opts.starlight === false ? "" : itemStarlight(key)}</article>`;
   }
@@ -790,30 +787,19 @@
     return `<div class="prose">${block.html || ""}</div>`;
   }
 
-  function toggleFold(card) {
-    if (!card) return;
-    card.classList.toggle("folded");
-    lastFoldCard = card;
-    const btn = card.querySelector("[data-fold]");
-    if (btn) btn.textContent = card.classList.contains("folded") ? "展开" : "收起";
-  }
-
-  function spaceTarget() {
-    if (mode === "card") return document.querySelector(".item[data-foldable]");
+  function spaceTarget(target) {
     const random = mode === "random";
-    if (!random && lastFoldCard && document.contains(lastFoldCard)) {
-      const r = lastFoldCard.getBoundingClientRect();
-      if (r.bottom > 8 && r.top < window.innerHeight - 8) return lastFoldCard;
+    if (!random) {
+      const focused = target.closest("[data-reading-fog]");
+      if (focused) return focused;
     }
-    const cards = [...document.querySelectorAll(random ? ".random-items .item:not(.revealed)" : ".item[data-foldable]")];
-    if (random && !cards.length) return null;
-    if (!cards.length) return document.querySelector(".item:not(.revealed)");
+    const cards = document.querySelectorAll(random ? ".random-items .item:not(.revealed)" : "[data-reading-fog]");
     const mid = window.innerHeight / 2;
     let best = null, bestD = Infinity;
     for (const el of cards) {
       const r = el.getBoundingClientRect();
-      if (random && (r.bottom <= 0 || r.top >= window.innerHeight)) continue;
-      const d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (r.bottom <= 0 || r.top >= window.innerHeight) continue;
+      const d = random ? Math.abs((r.top + r.bottom) / 2 - mid) : Math.max(r.top - mid, mid - r.bottom, 0);
       if (d < bestD) { best = el; bestD = d; }
     }
     return best;
@@ -975,7 +961,7 @@
       const n = types ? s.items.filter((it) => types.includes(it.type)).length : s.items.length;
       return `<button class="chip${typeFilter === key ? " active" : ""}" type="button" data-filter="${key}">${label}<em>${n}</em></button>`;
     }).join("");
-    const defsBtn = `<button class="chip${defsOpen ? " active" : ""}" type="button" data-defs>${defsOpen ? "收起定义" : "展开定义"}</button>`;
+    const defsBtn = `<button class="chip${defsOpen ? " active" : ""}" type="button" data-defs aria-pressed="${defsOpen}">${defsOpen ? "蒙上定义" : "展开定义"}</button>`;
     const pickBtn = `<button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>`;
     const chapter = chooseReadingChapter(s);
     const randomBtn = chapter ? `<button id="reading-draw" class="chip" type="button"
@@ -1051,7 +1037,7 @@
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
     const itemNode = (it) => itemHtml({ ...it, bookId: b.id, secId: s.id },
-      { foldable: it.type === "定义", folded: !defsOpen && it.type === "定义", showStudyTags: true, fog: FOG_TYPES.has(it.type) });
+      { showStudyTags: true, fog: FOG_TYPES.has(it.type) });
     let body;
     if (!items.length) {
       body = `<div class="empty">这一节没有该类型的条目。</div>`;
@@ -1111,8 +1097,8 @@
           <span class="card-count">${cardIdx + 1} / ${items.length}</span>
           <button class="card-nav" type="button" data-card="1" ${cardIdx === items.length - 1 ? "disabled" : ""}>下一条 →</button>
         </div>
-        ${itemHtml({ ...it, bookId: b.id, secId: current.id }, { foldable: true, folded: true })}
-        <p class="card-hint">← → 翻卡 · 空格 显示/隐藏 · j / k 翻页 · Esc 回到阅读</p>
+        ${itemHtml({ ...it, bookId: b.id, secId: current.id }, { fog: true })}
+        <p class="card-hint">← → 翻卡 · 空格 固定或取消揭雾 · j / k 翻页 · Esc 回到阅读</p>
       </div>`;
     typesetLazy($("#view"));
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(current.id)} 卡片`;
@@ -2150,7 +2136,7 @@
     }
     if (!item) return "";
     const secId = kind === "exercises" ? `${section}/exercises` : section;
-    return itemHtml({ ...item, bookId: book, secId }, { foldable: true, folded: true });
+    return itemHtml({ ...item, bookId: book, secId }, { fog: true });
   }
 
   async function renderRoute() {
@@ -2185,6 +2171,7 @@
         rendered: () => typesetLazy($("#view")),
         onPage: keys => {
           if (token !== loadToken) return;
+          refreshReadingFog();
           if (keys.length) showStudyTimer(`index/${JSON.stringify(keys)}`);
           else window.StudyTimer?.clear();
         },
@@ -2373,9 +2360,6 @@
     const cardBtn = e.target.closest("[data-card]");
     if (cardBtn) { renderCard(cardIdx + Number(cardBtn.dataset.card)); return; }
 
-    const foldBtn = e.target.closest("[data-fold]");
-    if (foldBtn) { toggleFold(foldBtn.closest(".item")); return; }
-
     // 多选模式下，点条目任意空白处即可选中/取消，省去逐个点小按钮。
     if (selectMode) {
       const pickCard = e.target.closest(".item[data-key]");
@@ -2385,18 +2369,20 @@
       }
     }
 
-    const foldableCard = e.target.closest(".item[data-foldable]");
-    if (foldableCard && !e.target.closest("button, a")) {
+    const fogCard = e.target.closest("[data-reading-fog]");
+    if (fogCard && !e.target.closest("button, a, input, .src")) {
       const sel = window.getSelection();
-      if (!sel || sel.isCollapsed) { toggleFold(foldableCard); return; }
+      if (!sel || sel.isCollapsed) fogCard.classList.toggle("reading-fog-pinned");
+      return;
     }
 
     const defsBtn = e.target.closest("[data-defs]");
     if (defsBtn) {
-      const y = window.scrollY;
       defsOpen = !defsOpen;
-      if (current) { if (mode === "card") renderCard(cardIdx); else renderSection(current); }
-      window.scrollTo({ top: y });
+      $("#view").classList.toggle("show-definitions", defsOpen);
+      defsBtn.classList.toggle("active", defsOpen);
+      defsBtn.setAttribute("aria-pressed", String(defsOpen));
+      defsBtn.textContent = defsOpen ? "蒙上定义" : "展开定义";
       return;
     }
 
@@ -2521,7 +2507,7 @@
       commandToggle.focus();
       return;
     }
-    if (e.key === " " && e.target.closest("[data-study-key], #study-index-btn, #study-pick-cancel, #study-timer, #search-toggle, .commands, [data-tab-grip], #reading-draw, .reading-return, .random-controls button, .random-paper button, .random-paper a")) return;
+    if (e.key === " " && (e.defaultPrevented || e.target.closest("button, a, summary, [role=button]"))) return;
     if (e.target.matches("input, textarea, select, [contenteditable]")) {
       if (e.key === "Escape" && e.target === searchEl) {
         e.preventDefault();
@@ -2587,11 +2573,11 @@
     if (e.key === "s" && !bookEntriesRoute()) { e.preventDefault(); setSrcAll(!srcAll); return; }
     if (e.key === " ") {
       if (e.repeat) return;
-      const card = spaceTarget();
+      const card = spaceTarget(e.target);
       if (!card) return;
       e.preventDefault();
-      if (card.hasAttribute("data-foldable")) { toggleFold(card); return; }
-      revealItem(card);
+      if (mode === "random") revealItem(card);
+      else card.classList.toggle("reading-fog-pinned");
       return;
     }
     if (horizontal) {
@@ -2717,7 +2703,7 @@
 
   /* ---------------- 启动 ---------------- */
   watchStarlight();
-  watchReadingFog();
+  const refreshReadingFog = watchReadingFog();
   loadBooks()
     .then(() => {
       const qs = new URLSearchParams(location.search);

@@ -207,7 +207,7 @@ async function checkReadingScene() {
   assert.equal(frames.length, 0, "Subsequent sections reuse the decoded image");
 }
 
-async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null } = {}) {
+async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null, mountStudyIndex = null } = {}) {
   const elements = new Map();
   const element = (selector) => {
     if (!elements.has(selector)) elements.set(selector, new Element());
@@ -250,6 +250,11 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     scrollTo({ top }) { this.scrollY = top; },
     isSecureContext: true,
   };
+  if (mountStudyIndex) window.StudyMarks = {
+    setBooks() {},
+    button() { return ""; },
+    mountIndex: (options) => mountStudyIndex(options, element("#view")),
+  };
   const location = { hash, search, href: `http://localhost/${search}${hash}` };
   const requests = [];
   const clipboard = [];
@@ -284,8 +289,8 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     html: () => element("#view").innerHTML,
     async navigate(hash) { location.hash = hash; window.events.hashchange(); await settle(); },
     async search(value) { element("#search").value = value; element("#search").events.input(); await settle(); },
-    async key(key, { shiftKey = false, input = false } = {}) {
-      await document.events.keydown({ key, shiftKey, target: { matches: () => input }, preventDefault() {} });
+    async key(key, { shiftKey = false, input = false, target = { matches: () => input, closest: () => null } } = {}) {
+      await document.events.keydown({ key, shiftKey, target, preventDefault() {} });
       await settle();
     },
     async copy(key) {
@@ -412,6 +417,8 @@ async function main() {
 
   const timerApp = await start({ hash: "#/fanhan/1.1", search: "?mode=card" });
   assert.match(timerApp.timing.key, /^card\/fanhan\/1\.1\//);
+  assert.match(timerApp.html(), /<article[^>]*data-reading-fog tabindex="0"/);
+  assert.doesNotMatch(timerApp.html(), /data-foldable|fold-hint/);
   assert.match(appearanceHTML, /id="study-timer"/);
   assert.doesNotMatch(timerApp.html(), /data-card-timer/);
   await timerApp.navigate("#/fanhan/1.1/exercises");
@@ -601,11 +608,40 @@ async function main() {
   const sectionItems = readJSON("fanhan.json").chapters[0].sections[0].items;
   const coveredTypes = [...readingApp.html().matchAll(/<article[^>]*data-reading-fog tabindex="0"[^>]*data-type="([^"]+)"/g)]
     .map((match) => match[1]);
-  assert.deepEqual(coveredTypes, sectionItems.filter((item) => ["定理", "命题", "引理", "推论"].includes(item.type))
+  assert.deepEqual(coveredTypes, sectionItems.filter((item) => ["定义", "定理", "命题", "引理", "推论"].includes(item.type))
     .map((item) => item.type));
-  assert.ok(coveredTypes.length > 0);
+  assert.ok(coveredTypes.includes("定义"));
+  assert.doesNotMatch(readingApp.html(), /data-foldable|fold-hint/);
+  const defs = new Element();
+  defs.closest = (selector) => selector === "button" || selector === "[data-defs]" ? defs : null;
+  const readingHTML = readingApp.html();
+  await readingApp.document.events.click({ target: defs });
+  assert.equal(defs.getAttribute("aria-pressed"), "true");
+  assert.ok(readingApp.element("#view").classList.contains("show-definitions"));
+  assert.equal(readingApp.html(), readingHTML, "Revealing definitions must avoid rebuilding the reading page");
+  await readingApp.document.events.click({ target: defs });
+  assert.ok(!readingApp.element("#view").classList.contains("show-definitions"));
+  const focusedFog = new Element();
+  focusedFog.closest = (selector) => selector === "[data-reading-fog]" ? focusedFog : null;
+  focusedFog.matches = () => false;
+  await readingApp.key(" ", { target: focusedFog });
+  assert.ok(focusedFog.classList.contains("reading-fog-pinned"));
+  await readingApp.key(" ", { target: focusedFog });
+  assert.ok(!focusedFog.classList.contains("reading-fog-pinned"));
   assert.doesNotMatch(app.html(), /data-reading-fog/);
   assert.doesNotMatch(randomApp.html(), /data-reading-fog/);
+  const indexApp = await start({
+    hash: "#/index/fanhan",
+    async mountStudyIndex({ card, rendered, onPage }, view) {
+      const exercise = records["1.1"].items[0];
+      const key = `fanhan/1.1/exercises/${exercise.anchor}`;
+      view.innerHTML = await card({ key, item: exercise });
+      rendered();
+      onPage([key]);
+    },
+  });
+  assert.match(indexApp.html(), /<article[^>]*data-reading-fog[^>]*data-type="习题"/);
+  assert.doesNotMatch(indexApp.html(), /data-foldable|fold-hint/);
   await readingApp.key("ArrowRight");
   assert.equal(readingApp.location.hash, "#/fanhan/1.1/exercises");
   const batch = drawnKeys();

@@ -771,8 +771,9 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
       linear-gradient(115deg, var(--accent-soft), var(--panel) 84%);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 65%, transparent);
   }
-  [data-reading-fog]:is(:focus-within, .reading-fog-open) > .stmt::after,
-  [data-reading-fog] > .stmt:has(> pre.src)::after { content: none; }
+  [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > .stmt::after,
+  [data-reading-fog] > .stmt:has(> pre.src)::after,
+  #view.show-definitions > [data-reading-fog][data-type="定义"] > .stmt::after { content: none; }
 }
 @media (hover: hover) {
   [data-reading-fog]:hover > .stmt::after { content: none; }
@@ -1022,17 +1023,6 @@ kbd {
 :root[data-card-size="xl"] { --reading-size: 1.5rem; --card-size: 1.625rem; }
 :root[data-card-size="xl"] .card-item { padding: 26px 28px 22px; }
 :root[data-card-size="xl"] .card-item .head-right { transform: scale(1.05); }
-
-/* 可折叠条目 */
-.fold-hint { display: none; }
-.item.folded .stmt { display: none; }
-.item.folded .fold-hint {
-  display: block; font-size: 12.5px; color: var(--muted);
-  border: 1px dashed var(--line); border-radius: 6px;
-  padding: 6px 10px; cursor: pointer;
-}
-.item.folded .fold-hint:hover { border-color: var(--accent); color: var(--accent); }
-.item.folded { cursor: pointer; }
 
 /* 内容区使用中性边界；当前节仅保留一条实色定位线。 */
 .item { position: relative; overflow: hidden; }
