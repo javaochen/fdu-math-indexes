@@ -228,6 +228,11 @@
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
   const FOG_HUES = [36, 56, 160, 208, 269, 326];
+  // Mirrors the 8×4 atlas grid; the last three cells are empty.
+  const FOG_TILES = Array.from({ length: 29 }, (_, index) => ({
+    index,
+    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 3).toFixed(4)}%`,
+  }));
 
   function typeset(el) {
     if (!window.renderMathInElement) return;
@@ -318,7 +323,7 @@
       image.decoding = "async";
       const ready = () => document.documentElement.classList.add("fog-atlas-ready");
       if (!image.decode) image.addEventListener("load", ready, { once: true });
-      image.src = "assets/fog-fractals.webp?v=2";
+      image.src = "assets/fog-fractals.webp?v=3";
       image.decode?.().then(ready).catch(() => {});
     });
   }
@@ -718,14 +723,15 @@
     let bits = Math.imul(seed ^ (seed >>> 16), 0x7feb352d);
     bits = Math.imul(bits ^ (bits >>> 15), 0x846ca68b);
     bits = (bits ^ (bits >>> 16)) >>> 0;
-    const form = bits & 15;
-    const tile = form < 8 ? "" : ` data-fog-fractal="${form - 8}"`;
+    const tile = (bits & 7) === 0 ? null : FOG_TILES[(seed >>> 8) % FOG_TILES.length];
+    const motif = tile ? ` data-fog-fractal="${tile.index}"` : "";
     const x = 18 + ((bits >>> 4) & 63);
     const y = 12 + ((((bits >>> 10) & 127) * 77) >>> 7);
     const width = 10 + ((((bits >>> 17) & 15) * 15) >>> 4);
     const height = 24 + ((((bits >>> 21) & 31) * 22) >>> 5);
     const hue = FOG_HUES[((bits >>> 26) * FOG_HUES.length) >>> 6];
-    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space"${tile} style="--fog-hue:${hue};--fog-x:${x}%;--fog-y:${y}%;--fog-width:${width}%;--fog-height:${height}px"`;
+    const tilePosition = tile ? `;--fog-tile-position:${tile.position}` : "";
+    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space"${motif} style="--fog-hue:${hue};--fog-x:${x}%;--fog-y:${y}%;--fog-width:${width}%;--fog-height:${height}px${tilePosition}"`;
   }
 
   function watchStarlight() {

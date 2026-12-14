@@ -5,9 +5,13 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from fog_book_motifs import BOOK_MOTIFS
+
 
 SIZE = 64
 SCALE = 4
+TILE_SIZE = 48
+COLUMNS = 8
 
 
 def midpoint(a, b):
@@ -127,14 +131,22 @@ def saddle_surface(draw):
 def main():
     motifs = (branches, triangles, cantor_dust, snowflake,
               trefoil, mobius_strip, poincare_disk, saddle_surface)
-    atlas = Image.new("RGBA", (SIZE * len(motifs), SIZE))
-    for index, motif in enumerate(motifs):
+    count = len(motifs) + len(BOOK_MOTIFS)
+    rows = (count + COLUMNS - 1) // COLUMNS
+    atlas = Image.new("RGBA", (TILE_SIZE*COLUMNS, TILE_SIZE*rows))
+    for index in range(count):
         mask = Image.new("L", (SIZE * SCALE, SIZE * SCALE))
-        motif(ImageDraw.Draw(mask))
+        draw = ImageDraw.Draw(mask)
+        if index < len(motifs):
+            motifs[index](draw)
+        else:
+            _, motif = BOOK_MOTIFS[index-len(motifs)]
+            for points, width, alpha in motif():
+                draw_line(draw, points, width, alpha)
         glow = mask.filter(ImageFilter.GaussianBlur(2.5 * SCALE)).point(lambda value: value * 0.55)
-        tile = Image.new("RGBA", (SIZE, SIZE), "white")
-        tile.putalpha(ImageChops.lighter(mask, glow).resize((SIZE, SIZE), Image.Resampling.LANCZOS))
-        atlas.paste(tile, (index * SIZE, 0))
+        tile = Image.new("RGBA", (TILE_SIZE, TILE_SIZE), "white")
+        tile.putalpha(ImageChops.lighter(mask, glow).resize(tile.size, Image.Resampling.LANCZOS))
+        atlas.paste(tile, (index%COLUMNS*TILE_SIZE, index//COLUMNS*TILE_SIZE))
     atlas.save(Path(__file__).resolve().parents[1] / "site/assets/fog-fractals.webp", lossless=True)
 
 
