@@ -62,6 +62,9 @@ async function start({ hash = "#/fanhan/1.1", search = "" } = {}) {
     if (!elements.has(selector)) elements.set(selector, new Element());
     return elements.get(selector);
   };
+  const chapterContent = element("#chapter-content");
+  chapterContent.children = [];
+  chapterContent.insertAdjacentHTML = () => {};
   const modes = ["read", "card", "random"].map((mode) => {
     const el = new Element(); el.dataset.mode = mode; return el;
   });
@@ -296,12 +299,12 @@ async function main() {
   assert.equal(emptyNav.location.hash, "#/gaodai/1.2", "Skip unrecorded exercises");
   const mixed = await start({ hash: "#/gailv/4.5/exercises" });
   await mixed.key("ArrowRight");
-  const mixedPage = "#/gailv/chapter-4/exercises/topic-mixed";
-  assert.equal(mixed.location.hash, mixedPage, "The chapter's mixed exercises follow its final section");
-  assert.match(mixed.html(), /href="#\/gailv\/chapter-4\/exercises\/topic-mixed" rel="next"/);
+  const mixedPage = "#/gailv/chapter-4/exercises";
+  assert.equal(mixed.location.hash, mixedPage, "The chapter exercise page follows its final section");
+  assert.match(mixed.html(), /href="#\/gailv\/chapter-4\/exercises" rel="next"/);
   await mixed.navigate(mixedPage);
   await mixed.key("ArrowRight");
-  assert.equal(mixed.location.hash, "#/gailv/5.1");
+  assert.equal(mixed.location.hash, "#/gailv/chapter-5");
   await mixed.navigate("#/gailv/5.1");
   await mixed.key("ArrowLeft");
   assert.equal(mixed.location.hash, mixedPage, "Reverse navigation visits the same pages");
@@ -327,7 +330,7 @@ async function main() {
   assert.equal(topExApp.clipboard.at(-1), expectedExerciseSrc(dense, denseEx));
 
   const topChApp = await start({ hash: "#/gailv/chapter-4/exercises" });
-  assert.equal(topChApp.element("#copy-btn").textContent, "复制综合");
+  assert.equal(topChApp.element("#copy-btn").textContent, "复制本章");
 
   // Chapter-level exercise books: a section copy must not append the whole chapter's questions.
   const gailvSec = findSection(gailv, "7.3");
@@ -358,15 +361,17 @@ async function main() {
   // Chapter exercise page: copy every question across all topics.
   const ch4 = gailv.chapters.find((ch) => String(ch.no) === "4");
   const ch4Record = gailvEx["chapter-4"];
+  const allQuestions = [...ch4.sections.flatMap((part) => gailvEx[part.id]?.items || []), ...ch4Record.items]
+    .sort((a, b) => a.page - b.page || parseInt(a.number, 10) - parseInt(b.number, 10));
   const chapterSection = { id: "chapter-4", scope: "chapter", chapter: "4", chapterTitle: ch4.title, title: "", items: [] };
   const chApp = await start({ hash: "#/gailv/chapter-4/exercises" });
   assert.doesNotMatch(chApp.html(), /data-copy-exercises/);
   await chApp.copyCommand();
   const chCopied = chApp.clipboard.at(-1);
-  assert.equal(chCopied, expectedExerciseSrc(chapterSection, ch4Record));
+  assert.equal(chCopied, expectedExerciseSrc(chapterSection, { items: allQuestions }));
   assert.ok(chCopied.startsWith(`## 第4章 ${ch4.title} · 习题\n\n`));
-  assert.equal((chCopied.match(/### /g) || []).length, ch4Record.items.length,
-    "Chapter copy must include every topic");
+  assert.equal((chCopied.match(/### /g) || []).length, allQuestions.length,
+    "Chapter copy includes section and comprehensive exercises in printed order");
 
   // No copy button when there is nothing to copy.
   const noneExApp = await start({ hash: "#/fanhan/A/exercises" });

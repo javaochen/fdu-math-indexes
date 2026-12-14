@@ -241,6 +241,15 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     if (!elements.has(selector)) elements.set(selector, new Element());
     return elements.get(selector);
   };
+  const chapterContent = element("#chapter-content");
+  chapterContent.children = [];
+  chapterContent.insertAdjacentHTML = (_position, html) => { chapterContent.innerHTML += html; };
+  const view = element("#view");
+  let markup = "";
+  Object.defineProperty(view, "innerHTML", {
+    get: () => markup.replace('<div id="chapter-content"></div>', `<div id="chapter-content">${chapterContent.innerHTML}</div>`),
+    set: (html) => { markup = html; chapterContent.innerHTML = ""; },
+  });
   const modes = ["read", "card", "random"].map((mode) => {
     const el = new Element(); el.dataset.mode = mode; return el;
   });
@@ -502,10 +511,12 @@ async function main() {
   assert.match(app.element("#bh-resources").innerHTML, /泛函分析课件/);
   const overview = app.html().match(/<section class="bh-contents"[\s\S]*?<\/section>/)[0];
   for (const chapter of fanhan.chapters) {
-    const section = chapter.sections.find((sec) => sec.count);
-    if (section) assert.ok(overview.includes(`href="#/fanhan/${section.id}"`));
+    const href = `#/fanhan/chapter-${chapter.no}`;
+    assert.ok(overview.includes(`href="${href}"`));
+    if (chapter.sections.some((sec) => sec.exercises.status === "ready")) {
+      assert.ok(overview.includes(`href="${href}/exercises"`));
+    }
   }
-  assert.doesNotMatch(overview, /href="#\/fanhan\/chapter-[^"/]+"/);
   const figuresHTML = app.element("#bh-figures").innerHTML;
   assert.match(figuresHTML, /assets\/book-figures\/fanhan-1\.webp\?v=1" loading="lazy"/);
   assert.match(figuresHTML, /assets\/book-figures\/fanhan-2\.webp\?v=1" loading="lazy"/);
@@ -872,7 +883,7 @@ async function checkProbabilityChapters() {
       }
     }
 
-    // Fully assigned chapters have no chapter exercise page; each section owns its questions.
+    // Entirely section-assigned chapters still expose an aggregate chapter page.
     if (info.status !== "ready") {
       for (const sec of chapter.sections) {
         if (sec.exercises.status !== "ready") continue;
@@ -887,7 +898,16 @@ async function checkProbabilityChapters() {
     }
 
     await app.navigate(`#/gailv/${info.id}/exercises`);
-    assert.deepEqual(itemAnchors(), record.items.filter((item) => record.groups[0].numbers.includes(parseInt(item.number, 10))).map((item) => item.anchor), "Chapter entry defaults to the first topic");
+    assert.match(app.html(), /章习题<\/h1>/);
+    const all = [...chapter.sections.flatMap((sec) => data[sec.id]?.items || []), ...record.items]
+      .sort((a, b) => a.page - b.page || parseInt(a.number, 10) - parseInt(b.number, 10));
+    assert.deepEqual(itemAnchors(), all.slice(0, 12).map((it) => it.anchor));
+    while (!app.element("#chapter-more").hidden) app.element("#chapter-more").onclick();
+    assert.deepEqual(itemAnchors(), all.map((item) => item.anchor));
+    if (info.mixed) assert.match(app.html(), /class="item revealed comprehensive-exercise"/);
+    const jumpId = `i-gailv-${info.id}/exercises-${record.items.at(-1).anchor}`;
+    await app.navigate(`#/gailv/${info.id}/exercises/${info.id}~${record.items.at(-1).anchor}`);
+    assert.ok(app.jumps.includes(jumpId), "A shared chapter question link mounts its target before scrolling");
     for (const [i, group] of record.groups.entries()) {
       await app.navigate(`#/gailv/${info.id}/exercises/topic-${group.id}`);
       const expected = record.items.filter((item) => group.numbers.includes(parseInt(item.number, 10)));
@@ -912,10 +932,9 @@ async function checkProbabilityChapters() {
     await app.copy(`gailv/${info.id}/exercises/${lastItem.anchor}`);
     assert.equal(app.clipboard.at(-1), lastItem.src, "Copy must use original Markdown/LaTeX after topic switching");
     await app.navigate(`#/gailv/${info.id}`);
-    assert.match(app.html(), /class="book-home"/);
-    assert.ok(app.html().includes(`id="${info.id}"`), "Returning to an exercise chapter opens its directory");
-    assert.equal((app.html().match(/class="bh-chap"/g) || []).length, 1);
-    for (const group of record.groups) assert.ok(app.html().includes(`#/gailv/${info.id}/exercises/topic-${group.id}`));
+    assert.match(app.html(), /id="chapter-content"/);
+    assert.match(app.html(), /class="chapter-section-head"/);
+    assert.ok(app.html().includes(`#/gailv/${info.id}/exercises`), "Chapter text links to the chapter exercise page");
 
     const related = record.groups.find((group) => group.sections && group.sections.length);
     const section = related
@@ -925,7 +944,8 @@ async function checkProbabilityChapters() {
     await app.navigate(`#/gailv/${section.id}`);
     if (related) {
       assert.ok(app.html().includes(`href="#/gailv/${info.id}/exercises\"`));
-      assert.ok(app.html().includes(`本章习题 ${info.count} 题`));
+      const total = chapter.sections.reduce((sum, sec) => sum + sec.exercises.count, info.count);
+      assert.ok(app.html().includes(`本章习题 ${total} 题`));
       assert.match(app.html(), /class="tab-topic"/);
       assert.ok(app.html().includes(`#/gailv/${info.id}/exercises/topic-${related.id}"`),
         "Section page must link to its related chapter topic");
@@ -944,6 +964,17 @@ async function checkProbabilityChapters() {
       : `#/gailv/${section.id}/exercises`);
     assert.match(app.html(), /class="exercise-items"/);
   }
+
+  const chapterRead = await start({ hash: "#/fanhan/chapter-1" });
+  const firstChapter = readJSON("fanhan.json").chapters[0];
+  const chapterItems = firstChapter.sections.flatMap((sec) => sec.items.map((it) => `fanhan/${sec.id}/${it.anchor}`));
+  const visibleItems = () => [...chapterRead.html().matchAll(/data-key="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chapterRead.requests, ["data/books.json", "data/fanhan.json"]);
+  assert.ok(visibleItems().length > 0 && visibleItems().length < chapterItems.length);
+  while (!chapterRead.element("#chapter-more").hidden) chapterRead.element("#chapter-more").onclick();
+  assert.deepEqual(visibleItems(), chapterItems);
+  assert.equal(chapterRead.timing.key, "read/fanhan/chapter-1");
+  assert.match(chapterRead.element("#toc").innerHTML, /class="chap-title">[\s\S]*?href="#\/fanhan\/chapter-1"[\s\S]*?href="#\/fanhan\/chapter-1\/exercises"[\s\S]*?<\/div><div class="chap-secs"/);
 
   // Section 5.3 contains nonconsecutive original numbers after per-question assignment.
   const density = data["5.3"];

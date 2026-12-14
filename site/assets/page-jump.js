@@ -6,15 +6,22 @@
     const result=[];
     for(const b of books) for(const ch of b.chapters || []) {
       function add(label,href,kind){result.push({bookId:b.id,book:b.title,chapter:ch.title,label,href,kind});}
+      const ex=ch.exercises;
+      const id=ex?.id || `chapter-${ch.no}`;
+      const number=/^\d+$/.test(ch.no) ? `第${ch.no}章` : `附录 ${ch.no}`;
+      const title=`${number} ${ch.title || ""}`.trim();
+      add(title,`#/${b.id}/${id}`,'章正文');
       for(const s of ch.sections) {
         add(`${s.id} ${s.title}`,`#/${b.id}/${s.id}`,'正文');
         if(s.exercises && s.exercises.status==='ready') add(`${s.id} ${s.title} · 习题`,`#/${b.id}/${s.id}/exercises`,'习题');
       }
-      const ex=ch.exercises;
+      if(ex?.status==='ready' || ch.sections.some(s=>s.exercises?.status==='ready')) {
+        add(`${title} · 习题`,`#/${b.id}/${id}/exercises`,'章习题');
+      }
       if(ex && ex.status==='ready') {
-        const id=ex.id || `chapter-${ch.no}`;
-        add(`第${ch.no}章 ${ch.title} · 习题`,`#/${b.id}/${id}/exercises`,'章习题');
-        for(const group of ex.groups || []) add(`第${ch.no}章 · ${group.title}`,`#/${b.id}/${id}/exercises/topic-${group.id}`,'习题主题');
+        for(const group of ex.groups || []) if(group.id!=='mixed') {
+          add(`${number} · ${group.title}`,`#/${b.id}/${id}/exercises/topic-${group.id}`,'习题主题');
+        }
       }
     }
     return result;
@@ -398,6 +405,7 @@
         restoring = "";
         const position = saved.get(currentTab);
         if (!position) return;
+        options.prepareScroll?.(position.item, position.top);
         const item = position.item && document.getElementById(position.item);
         const top = item && Number.isFinite(position.offset)
           ? item.getBoundingClientRect().top + window.scrollY - position.offset : position.top;

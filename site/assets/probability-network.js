@@ -107,8 +107,9 @@
     const chapter = meta.chapters.find((ch) => String(ch.no) === selected.chapter);
     const exercise = chapter && chapter.exercises;
     const sectionExercise = selected.exercises && selected.exercises.status === "ready";
-    const selectedExercise = sectionExercise ? selected.exercises : exercise;
-    const selectedExerciseId = sectionExercise ? selected.id : exercise && exercise.id;
+    const chapterCount = (ch) => ch.sections.reduce((sum, sec) => sum + (sec.exercises?.count || 0), ch.exercises?.count || 0);
+    const selectedCount = sectionExercise ? selected.exercises.count : chapterCount(chapter);
+    const selectedExerciseId = sectionExercise ? selected.id : exercise?.id || `chapter-${chapter.no}`;
     const practice = [];
     for (const ch of meta.chapters) {
       for (const sec of ch.sections) {
@@ -119,12 +120,13 @@
           });
         }
       }
-      if (ch.exercises && ch.exercises.status === "ready") {
+      const count = chapterCount(ch);
+      if (count) {
         practice.push({
-          href: `#/${meta.id}/${ch.exercises.id}/exercises`,
-          kicker: ch.exercises.mixed ? "章末综合" : "章末习题",
-          title: `第 ${ch.no} 章 · ${ch.title}`, count: ch.exercises.count,
-          groups: ch.exercises.groups || [],
+          href: `#/${meta.id}/${ch.exercises?.id || `chapter-${ch.no}`}/exercises`,
+          kicker: "章习题",
+          title: `第 ${ch.no} 章 · ${ch.title}`, count,
+          groups: (ch.exercises?.groups || []).filter((group) => group.id !== "mixed"),
         });
       }
     }
@@ -153,7 +155,7 @@
       <section class="pn-workbench"><div class="pn-path"><p class="pn-eyebrow">沿着问题，向前一步</p><h2>${app.title}</h2><ol>${app.steps.map(([id,reason],i) => `<li><button type="button" data-pn-node="${id}" aria-pressed="${selected.id===id}"><small>0${i+1}</small><strong>${esc(byId.get(id).title)}</strong><span>${reason}</span></button></li>`).join("")}</ol></div>
         <aside class="pn-detail" aria-live="polite"><p class="pn-detail-kicker">第 ${selected.chapter} 章 / ${esc(selected.chapterTitle)}</p><h3><small>${esc(selected.id)}</small>${esc(selected.title)}</h3>
           <p>${esc((app.steps.find(([id]) => id===selected.id)||[])[1] || "这也是全书网络中的一个节点。可以直接进入本节，或选择上方的问题，观察另一组知识联系。")}</p>
-          <div class="pn-detail-links"><a href="#/${meta.id}/${selected.id}">阅读本节 <span>↗</span></a>${selectedExercise && selectedExercise.status==='ready' ? `<a href="#/${meta.id}/${selectedExerciseId}/exercises">${sectionExercise ? "本节习题" : "本章习题"} · ${selectedExercise.count} 题 <span>↗</span></a>` : ""}</div>
+          <div class="pn-detail-links"><a href="#/${meta.id}/${selected.id}">阅读本节 <span>↗</span></a>${selectedCount ? `<a href="#/${meta.id}/${selectedExerciseId}/exercises">${sectionExercise ? "本节习题" : "本章习题"} · ${selectedCount} 题 <span>↗</span></a>` : ""}</div>
           <div class="pn-connections"><p class="pn-detail-kicker">与本节相连 · ${neighbors.length} 个联系</p>${neighbors.map((edge) => {
             const other=byId.get(edge.from===selected.id ? edge.to : edge.from);
             return `<button type="button" data-pn-node="${other.id}"><strong>${esc(other.id+' '+other.title)} <span>↗</span></strong><span>${esc(edge.reason)}</span></button>`;

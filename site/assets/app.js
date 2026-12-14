@@ -42,6 +42,7 @@
   let pickPrefix = "";
   let pickItems = [];
   let pickSig = "";
+  let pickKey;
   let currentMeta = null;
   let current = null;
   let query = "";
@@ -50,6 +51,8 @@
   let searchOrigin = "";        // 进入搜索前的页面，清空搜索时恢复
   let searchBook = "";          // 当前搜索优先显示的书
   let mathObserver = null;
+  let stopChapterContent = null;
+  let restoreChapterPosition = null;
   let loadToken = 0;
   let stopBookEntries = null;
   let turnBookEntries = null;
@@ -117,6 +120,11 @@
 
   // 本节/本章习题源码：标题 + 题号头 + 题干。数据由 ensureExercises 按需加载。
   function exerciseSectionSrc(s) {
+    if (s.chapterRows) {
+      const parts = [`## ${s.title} · 习题`];
+      for (const { it } of s.chapterRows) parts.push(itemHeadSrc(it), it.src || srcFromHtml(it.html));
+      return parts.join("\n\n");
+    }
     const rec = s.book && EXERCISES.get(s.book.id)?.[s.id];
     if (!rec || !rec.items.length) return "";
     const head = s.scope === "chapter"
@@ -132,6 +140,7 @@
 
   // 正文页“复制本小节”：正文 + 节级习题（仅该节有独立习题时追加，章级习题不并入）。
   async function sectionText(s) {
+    if (s.scope === "chapter") return s.parts.map(sectionSrc).join("\n\n");
     let text = sectionSrc(s);
     if (exerciseInfo(s).status === "ready") {
       await ensureExercises(s.book.id);
@@ -182,15 +191,16 @@
   }
 
   // 切换页面时换一套可选条目；前缀变化就清空旧选择。
-  function setPickPage(items, prefix) {
+  function setPickPage(items, prefix, key = (it) => `${prefix}/${it.anchor}`) {
     const list = items || [];
-    const sig = `${prefix}|${list.map((it) => it.anchor).join("|")}`;
+    const sig = `${prefix}|${list.map(key).join("|")}`;
     if (pickPrefix !== prefix || pickSig !== sig) {
       selectedItems.clear();
       pickPrefix = prefix;
       pickSig = sig;
     }
     pickItems = list;
+    pickKey = key;
     updatePickBar();
   }
 
@@ -203,11 +213,12 @@
 
   function selectedSource() {
     const parts = [];
-    for (const it of pickItems) {
-      const key = `${pickPrefix}/${it.anchor}`;
+    for (const entry of pickItems) {
+      const key = pickKey(entry);
       if (!selectedItems.has(key)) continue;
+      const it = entry.it || entry;
       parts.push(itemHeadSrc(it));
-      parts.push(SRC.get(key) || srcFromHtml(it.html));
+      parts.push(entrySource(key, it));
     }
     return parts.filter(Boolean).join("\n\n");
   }
@@ -268,6 +279,80 @@
       else mathObserver.observe(el);
     });
     if (items.length <= 6) firstPass?.();
+  }
+
+  function appendChapterRows(rows, renderRow, targetId, firstPass) {
+    stopChapterContent?.();
+    if (mathObserver) { mathObserver.disconnect(); mathObserver = null; }
+    const list = $("#chapter-content");
+    const more = $("#chapter-more");
+    const batchSize = 12;
+    let offset = 0;
+    let frame = null;
+    const hasObserver = typeof IntersectionObserver === "function";
+    const math = hasObserver && new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          if (!target.classList.contains("math-done")) {
+            typeset(target);
+            target.classList.add("math-done");
+          }
+          math.unobserve(target);
+        }
+      }
+    }, { rootMargin: "240px 0px" });
+    const tail = hasObserver && new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && frame === null) {
+        frame = requestAnimationFrame(() => {
+          frame = null;
+          append(offset + batchSize);
+        });
+      }
+    }, { rootMargin: "360px 0px" });
+
+    function append(end) {
+      if (tail) tail.unobserve(more);
+      const first = list.children.length;
+      const batch = rows.slice(offset, end);
+      if (batch.length) list.insertAdjacentHTML("beforeend", batch.map(renderRow).join(""));
+      offset += batch.length;
+      for (let i = first; i < list.children.length; i++) {
+        const node = list.children[i];
+        if (node.matches(".item, .prose, .subhead")) {
+          if (math) math.observe(node);
+          else typeset(node);
+        }
+        if (node.matches(".item")) {
+          bookEntryItems.set(node, batch[i - first].it);
+          trackChapterStarlight(node);
+        }
+      }
+      more.hidden = offset >= rows.length;
+      if (tail && !more.hidden) tail.observe(more);
+    }
+
+    function ensureVisible(id, top) {
+      const where = id ? rows.findIndex((row) => row.id === id) : -1;
+      if (where >= offset) append(where + batchSize);
+      if (where < 0 && top > 0) {
+        while (offset < rows.length && document.documentElement.scrollHeight < top + window.innerHeight) {
+          append(offset + batchSize);
+        }
+      }
+    }
+
+    restoreChapterPosition = ensureVisible;
+    more.onclick = () => append(offset + batchSize);
+    stopChapterContent = () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      if (tail) tail.disconnect();
+      if (math) math.disconnect();
+      more.onclick = null;
+      stopChapterContent = restoreChapterPosition = null;
+    };
+    append(batchSize);
+    ensureVisible(targetId);
+    firstPass?.();
   }
 
   async function afterContentPaint(active, load) {
@@ -357,6 +442,7 @@
     if (window.PageJump) window.PageJump.init(BOOKS, {
       canPin: () => exerciseView || mode === "read" || mode === "random",
       getTimer: () => window.StudyTimer?.snapshot(),
+      prepareScroll: (id, top) => restoreChapterPosition?.(id, top),
       open: (hash, timing) => {
         resumedTiming = timing ? { hash, timing } : null;
         clearTimeout(timer);
@@ -402,10 +488,12 @@
     const meta = BOOKS.find((b) => b.id === id);
     if (!meta) throw new Error(`未知的书 ${id}`);
     const data = await fetchBook(id);
+    if (CACHE.has(id)) return CACHE.get(id);
+    const metadata = new Map(meta.chapters.flatMap((ch) => ch.sections.map((s) => [s.id, s])));
     const sections = [];
     for (const ch of data.chapters) {
       for (const s of ch.sections) {
-        const listed = (meta.chapters || []).flatMap((c) => c.sections).find((x) => x.id === s.id);
+        const listed = metadata.get(s.id);
         const sec = { ...s, exercises: listed && listed.exercises, chapter: ch.no, chapterTitle: ch.title, book: meta };
         sections.push(sec);
         for (const it of sec.items) {
@@ -489,6 +577,18 @@
     return chapter.exercises && chapter.exercises.id || `chapter-${chapter.no}`;
   }
 
+  function chapterExerciseCount(chapter) {
+    return [chapter, ...chapter.sections].reduce((count, entry) => {
+      const info = exerciseInfo(entry);
+      return count + (info.status === "ready" ? info.count : 0);
+    }, 0);
+  }
+
+  function chapterTitle(chapter) {
+    const number = /^\d+$/.test(chapter.no) ? `第${chapter.no}章` : `附录 ${chapter.no}`;
+    return chapter.title ? `${number} ${chapter.title}` : number;
+  }
+
   function chapterExerciseForSection(s) {
     const id = exerciseInfo(s).chapter_id;
     return id && (s.book.chapters || []).find((ch) => chapterExerciseId(ch) === id);
@@ -522,16 +622,15 @@
 
   function sectionTabs(s, exercises = false) {
     if (s.scope === "chapter") {
-      const label = exerciseInfo(s).mixed ? "综合习题" : "本章习题";
       return `<nav class="section-tabs" aria-label="本章内容">
-        <a href="${esc(sectionUrl(s.book.id, s.id))}"${exercises ? "" : ' aria-current="page"'}>返回本章</a>
-        <a href="${esc(sectionUrl(s.book.id, s.id, true))}"${exercises ? ' aria-current="page"' : ""}>${label}</a>
+        <a href="${esc(sectionUrl(s.book.id, s.id))}"${exercises ? "" : ' aria-current="page"'}>${exercises ? "返回本章" : "章正文"}</a>
+        ${s.exerciseCount || exercises ? `<a href="${esc(sectionUrl(s.book.id, s.id, true))}"${exercises ? ' aria-current="page"' : ""}>章习题</a>` : ""}
       </nav>`;
     }
     const chapter = chapterExerciseForSection(s);
     const chapterInfo = chapter && chapter.exercises;
     const exerciseId = chapterInfo ? chapterExerciseId(chapter) : s.id;
-    const label = chapterInfo ? `本章习题 ${chapterInfo.count} 题` : exerciseLabel(s);
+    const label = chapterInfo ? `本章习题 ${chapterExerciseCount(chapter)} 题` : exerciseLabel(s);
     const related = chapterGroupsForSection(s);
     const topicTabs = related.groups.map((group) =>
       `<a class="tab-topic" href="${esc(topicUrl(s.book.id, chapterExerciseId(related.chapter), group.id))}">相关习题 · ${esc(group.title)}<span>${group.count} 题</span></a>`).join("");
@@ -564,13 +663,18 @@
     let html = "";
     for (const ch of meta.chapters) {
       const key = `${meta.id}/${ch.no}`;
+      const id = chapterExerciseId(ch);
+      const count = chapterExerciseCount(ch);
+      const title = ch.title || `第${ch.no}章`;
       const holdsCurrent = !!(current && currentMeta && currentMeta.id === meta.id &&
         (ch.sections.some((s) => s.id === current.id) || current.scope === "chapter" && String(current.chapter) === String(ch.no)));
       const collapsed = !holdsCurrent && collapsedChapters.has(key);
       html += `<div class="chap${collapsed ? " collapsed" : ""}" data-ch="${esc(String(ch.no))}">
-        <div class="chap-title" role="button" tabindex="0" aria-expanded="${collapsed ? "false" : "true"}">
-          <span class="ch-name">${esc(ch.title || "未命名章")}</span><span class="ch-meta">${ch.sections.length} 节</span>
-        </div><div class="chap-secs">`;
+        <div class="chap-title">
+          <button class="chap-toggle" type="button" aria-expanded="${!collapsed}" aria-label="${esc(title)}的小节目录" aria-controls="toc-${esc(id)}"></button>
+          <a class="sec-link ch-name" href="${esc(sectionUrl(meta.id, id))}" data-sec="${esc(id)}" title="${esc(title)}">${esc(title)}</a>
+          ${count ? chapterExerciseLink(meta, ch, count, true) : ""}
+        </div><div class="chap-secs" id="toc-${esc(id)}">`;
       for (const s of ch.sections) {
         html += `<div class="toc-section-row"><a class="sec-link" href="#/${esc(meta.id)}/${esc(s.id)}" data-sec="${esc(s.id)}">
           <span>${esc(s.id)}&nbsp;${esc(s.title)}</span><span class="n">${s.count}</span></a>`;
@@ -580,21 +684,20 @@
         }
         html += `</div>`;
       }
-      if (ch.exercises && ch.exercises.status === "ready") {
-        const id = chapterExerciseId(ch);
-        html += `<a class="sec-link toc-exercises chapter-exercises" href="${esc(sectionUrl(meta.id, id, true))}" data-sec="${esc(id)}" data-exercises="1">
-          <span>本章习题</span><span class="n">${ch.exercises.count} 题</span></a>`;
-        html += (ch.exercises.groups || []).map((group) => `<a class="sec-link toc-exercise-topic" href="${esc(topicUrl(meta.id, id, group.id))}" data-sec="${esc(id)}" data-exercises="1" data-topic="${esc(group.id)}">
-          <span>${esc(group.title)}</span><span class="n">${group.count} 题</span></a>`).join("");
-      }
       html += `</div></div>`;
     }
     nav.innerHTML = html;
     nav.scrollTop = 0;
   }
 
+  function chapterExerciseLink(meta, ch, count, sidebar = false) {
+    const id = chapterExerciseId(ch);
+    return `<a class="${sidebar ? "sec-link " : ""}chapter-exercises" href="${esc(sectionUrl(meta.id, id, true))}" data-sec="${esc(id)}" data-exercises="1"
+      aria-label="${esc(chapterTitle(ch))}，章习题 ${count} 题" title="${count} 道习题">章习题</a>`;
+  }
+
   function toggleChapter(head) {
-    const chap = head.parentElement;
+    const chap = head.closest(".chap");
     chap.classList.toggle("collapsed");
     const on = !chap.classList.contains("collapsed");
     head.setAttribute("aria-expanded", on ? "true" : "false");
@@ -605,15 +708,8 @@
   function bindToc() {
     const nav = $("#toc");
     nav.addEventListener("click", (e) => {
-      const head = e.target.closest(".chap-title");
+      const head = e.target.closest(".chap-toggle");
       if (head) toggleChapter(head);
-    });
-    nav.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      const head = e.target.closest(".chap-title");
-      if (!head) return;
-      e.preventDefault();
-      toggleChapter(head);
     });
   }
 
@@ -639,9 +735,7 @@
 
   function firstExerciseLink(book) {
     for (const chapter of book.chapters || []) {
-      if (chapter.exercises?.status === "ready") return sectionUrl(book.id, chapterExerciseId(chapter), true);
-      const section = chapter.sections.find((s) => exerciseInfo(s).status === "ready");
-      if (section) return sectionUrl(book.id, section.id, true);
+      if (chapterExerciseCount(chapter)) return sectionUrl(book.id, chapterExerciseId(chapter), true);
     }
     return "";
   }
@@ -661,12 +755,11 @@
 
   function markActive() {
     let active = null;
-    const markExercises = exerciseView && current && exerciseInfo(current).status === "ready";
+    const markExercises = exerciseView && current && (current.exerciseCount || exerciseInfo(current).status === "ready");
     document.querySelectorAll(".sec-link").forEach((a) => {
       const on = !!(current && a.dataset.sec === current.id &&
         a.getAttribute("href").includes(`/${currentMeta.id}/`) &&
-        Boolean(a.dataset.exercises) === Boolean(markExercises) &&
-        (a.dataset.topic || "") === (current.exerciseGroup || ""));
+        Boolean(a.dataset.exercises) === Boolean(markExercises));
       a.classList.toggle("active", on);
       if (on) active = a;
     });
@@ -676,7 +769,7 @@
     const chap = active.closest(".chap");
     if (chap && chap.classList.contains("collapsed")) {
       chap.classList.remove("collapsed");
-      const head = chap.querySelector(".chap-title");
+      const head = chap.querySelector(".chap-toggle");
       if (head) head.setAttribute("aria-expanded", "true");
       collapsedChapters.delete(`${currentMeta.id}/${chap.dataset.ch}`);
     }
@@ -692,6 +785,7 @@
 
   /* ---------------- 条目 ---------------- */
   function entrySource(key, item) {
+    item ||= INDEX.get(key)?.item;
     return SRC.get(key) || item?.src || (item ? srcFromHtml(item.html) : "");
   }
 
@@ -735,7 +829,7 @@
   }
 
   function watchStarlight() {
-    if (typeof IntersectionObserver === "undefined" || typeof MutationObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined" || typeof MutationObserver === "undefined") return () => {};
     const view = $("#view");
     const visible = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -747,6 +841,7 @@
       visible.disconnect();
       view.querySelectorAll(".item").forEach((item) => visible.observe(item));
     }).observe(view, { childList: true });
+    return (item) => visible.observe(item);
   }
 
   function watchReadingFog() {
@@ -820,7 +915,7 @@
       ? `<div class="stmt hidden-stmt">${inner}</div>
          <button class="reveal" type="button" aria-keyshortcuts="Space">显示陈述</button>`
       : `<div class="stmt">${inner}</div>`;
-    return `<article class="item${hide ? "" : " revealed"}"${fog}
+    return `<article class="item${hide ? "" : " revealed"}${opts.comprehensive ? " comprehensive-exercise" : ""}"${fog}
       data-type="${esc(it.type)}" data-anchor="${esc(it.anchor)}" data-key="${esc(key)}"
       id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${hasStarlight ? itemStarlight(seed) : ""}</article>`;
   }
@@ -906,10 +1001,10 @@
     delete btn.dataset.copySection;
     delete btn.dataset.copyExercises;
     if (!kind) return;
-    const label = { section: "复制小节", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
+    const label = { section: "复制小节", chapterText: "复制章正文", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
     btn.textContent = label;
     btn.dataset.label = label;
-    if (kind === "section") btn.dataset.copySection = "";
+    if (kind === "section" || kind === "chapterText") btn.dataset.copySection = "";
     else if (kind !== "random") btn.dataset.copyExercises = "";
   }
 
@@ -979,10 +1074,11 @@
         if (id) href = `${sectionUrl(section.book.id, id, true)}/${encodeURIComponent(randomChoice(records[id].items).anchor)}`;
       } catch (_) { /* Fall back to the already loaded chapter text. */ }
     }
-    if (token !== loadToken || location.hash !== from || !button.isConnected) return;
     if (!href) {
-      const sections = (CACHE.get(section.book.id)?.sections || [])
-        .filter((sec) => sec.chapter === chapter.no && sec.items.length);
+      const cached = CACHE.get(section.book.id);
+      const book = cached || await fetchBook(section.book.id).catch(() => null);
+      const sections = (book?.chapters.find((ch) => ch.no === chapter.no)?.sections || [])
+        .filter((sec) => sec.items.length);
       const other = sections.filter((sec) => sec.id !== section.id);
       const target = randomChoice(other.length ? other : sections);
       if (target) {
@@ -991,6 +1087,7 @@
         href = `${sectionUrl(section.book.id, target.id)}/${encodeURIComponent(item.anchor)}`;
       }
     }
+    if (token !== loadToken || location.hash !== from || !button.isConnected) return;
     if (!href || href === from) {
       button.disabled = false;
       return;
@@ -1031,7 +1128,7 @@
 
   function sectionHead(s, readingSection = false) {
     setExerciseView(false);
-    setPageCommands("section");
+    setPageCommands(s.scope === "chapter" ? "chapterText" : "section", true);
     document.body.classList.remove("home-mode", "card-mode");
     const b = s.book;
     const chips = FILTERS.map(([key, label, types]) => {
@@ -1045,7 +1142,7 @@
       title="${esc(chapter.title || "")}">随机题 · 第${esc(chapter.no)}章</button>` : "";
     return pageHead({
       book: b,
-      title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
+      title: s.scope === "chapter" ? esc(s.title) : `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
       readingSection,
       tabs: sectionTabs(s),
       extra: `<div class="filters">${chips}${revealBtn}${pickBtn}${randomBtn}</div>`,
@@ -1068,14 +1165,13 @@
       const info = exerciseInfo(chapter);
       if (info.status !== "ready") continue;
       const id = chapterExerciseId(chapter);
-      const title = `第${chapter.no}章 · ${info.mixed ? "综合习题" : "章末习题"}`;
-      if (info.groups?.length) {
+      if (info.groups?.length && !info.mixed) {
         for (const group of info.groups) {
-          const groupTitle = info.mixed && info.groups.length === 1 ? title : `第${chapter.no}章 · ${group.title}`;
+          const groupTitle = `第${chapter.no}章 · ${group.title}`;
           pages.push({ href: topicUrl(book.id, id, group.id), title: groupTitle, chapter: chapter.no });
         }
       } else {
-        pages.push({ href: sectionUrl(book.id, id, true), title, chapter: chapter.no });
+        pages.push({ href: sectionUrl(book.id, id, true), title: `${chapterTitle(chapter)} · 章习题`, chapter: chapter.no });
       }
     }
     readingOrders.set(book, pages);
@@ -1083,9 +1179,22 @@
   }
 
   function pageNeighbors(s, exercises) {
+    if (s.scope === "chapter" && !s.exerciseGroup) {
+      const chapters = s.book.chapters;
+      const index = chapters.findIndex((ch) => String(ch.no) === String(s.chapter));
+      const page = (ch, ex = false) => ch && ({
+        href: sectionUrl(s.book.id, chapterExerciseId(ch), ex),
+        title: chapterTitle(ch) + (ex ? " · 章习题" : ""),
+      });
+      const previous = chapters[index - 1];
+      return {
+        previous: exercises ? page(chapters[index]) : page(previous, previous && chapterExerciseCount(previous) > 0),
+        next: !exercises && s.exerciseCount ? page(chapters[index], true) : page(chapters[index + 1]),
+      };
+    }
     const pages = readingOrder(s.book);
     const groups = exercises && s.scope === "chapter" ? exerciseInfo(s).groups : null;
-    const href = groups?.length
+    const href = groups?.length && !exerciseInfo(s).mixed
       ? topicUrl(s.book.id, s.id, s.exerciseGroup || groups[0].id)
       : sectionUrl(s.book.id, s.id, exercises);
     const index = pages.findIndex(page => page.href === href);
@@ -1108,45 +1217,55 @@
     </nav>`;
   }
 
-  function renderSection(s) {
-    const b = s.book;
-    setPickPage(s.items, `${b.id}/${s.id}`);
+  function sectionRows(s) {
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
-    const hasText = items.length > 0 || Boolean(blocks?.some((block) => block.kind === "prose"));
-    const itemNode = (it) => itemHtml({ ...it, bookId: b.id, secId: s.id },
-      { showStudyTags: true, fog: true });
-    let body;
-    if (!items.length && !blocks?.length) {
-      body = `<div class="empty">这一节没有该类型的条目。</div>`;
-    } else if (!blocks) {
-      body = items.map(itemNode).join("");
-    } else {
-      const byItem = new Map();
-      for (const [index, block] of blocks.entries()) {
-        const at = Math.max(0, Math.min(items.length, block.before | 0));
-        if (!byItem.has(at)) byItem.set(at, []);
-        byItem.get(at).push(blockHtml(block, `${b.id}/${s.id}/prose/${index}`));
-      }
-      const parts = [];
-      for (let i = 0; i <= items.length; i++) {
-        parts.push(...(byItem.get(i) || []));
-        if (i < items.length) parts.push(itemNode(items[i]));
-      }
-      body = parts.join("");
+    const byItem = new Map();
+    for (const [index, block] of (blocks || []).entries()) {
+      const at = Math.max(0, Math.min(items.length, block.before | 0));
+      if (!byItem.has(at)) byItem.set(at, []);
+      byItem.get(at).push({ block, blockKey: `${s.book.id}/${s.id}/prose/${index}` });
     }
-    const view = $("#view");
-    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + body + pickBarHtml() + sectionNav(s);
-    syncReadingReveal();
+    const rows = [];
+    for (let i = 0; i <= items.length; i++) {
+      rows.push(...(byItem.get(i) || []));
+      if (i < items.length) rows.push({
+        it: items[i], sid: s.id, id: `i-${s.book.id}-${s.id}-${items[i].anchor}`,
+      });
+    }
+    return rows;
+  }
+
+  function readingRow(row, bookId) {
+    if (row.heading) return row.heading;
+    if (row.block) return blockHtml(row.block, row.blockKey);
+    return itemHtml({ ...row.it, bookId, secId: row.sid }, { showStudyTags: true, fog: true });
+  }
+
+  function bindReadingDraw(s) {
     const draw = $("#reading-draw");
     if (draw) {
       const chapter = readingDraw.chapter;
       draw.onclick = () => openReadingDraw(s, chapter, draw);
     }
+  }
+
+  function renderSection(s) {
+    if (s.scope === "chapter") { renderChapter(s); return; }
+    const b = s.book;
+    setPickPage(s.items, `${b.id}/${s.id}`);
+    const rows = sectionRows(s);
+    const hasText = rows.some((row) => row.it || row.block?.kind === "prose");
+    const body = rows.length ? rows.map((row) => readingRow(row, b.id)).join("")
+      : `<div class="empty">这一节没有该类型的条目。</div>`;
+    const view = $("#view");
+    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + body + pickBarHtml() + sectionNav(s);
+    syncReadingReveal();
+    bindReadingDraw(s);
     updatePickBar();
     const head = $("#view > [data-reading-section]");
     const hash = location.hash;
-    typesetLazy(view, blocks ? ".item, .prose, .subhead" : ".item", () => {
+    typesetLazy(view, ".item, .prose, .subhead", () => {
       scheduleReadingScene(head, hash);
       scheduleFogAtlas();
     });
@@ -1154,6 +1273,43 @@
     markActive();
     window.scrollTo({ top: 0 });
     showStudyTimer(`read/${b.id}/${s.id}`);
+  }
+
+  const chapterContent = '<div id="chapter-content"></div><button id="chapter-more" class="chip" type="button" aria-controls="chapter-content" hidden>继续加载</button>';
+
+  function renderChapter(s) {
+    stopChapterContent?.();
+    const rows = [];
+    for (const part of s.parts) {
+      const section = sectionRows(part);
+      if (!section.length) continue;
+      const href = sectionUrl(s.book.id, part.id);
+      rows.push({ heading: `<div class="chapter-section-head">
+        <h2><a href="${esc(href)}">${esc(part.id)} ${esc(part.title)}</a></h2>
+        ${exerciseInfo(part).status === "ready" ? `<a class="chapter-exercises" href="${esc(href)}/exercises">习题</a>` : ""}
+      </div>` }, ...section);
+    }
+    const picks = rows.filter((row) => row.it);
+    setPickPage(picks, `${s.book.id}/${s.id}`, ({ sid, it }) => `${s.book.id}/${sid}/${it.anchor}`);
+    const view = $("#view");
+    view.innerHTML = searchBackLink() + sectionHead(s, rows.length > 0) +
+      (rows.length ? chapterContent : '<div class="empty">本章没有该类型的正文条目。</div>') +
+      pickBarHtml() + sectionNav(s);
+    syncReadingReveal();
+    bindReadingDraw(s);
+    if (rows.length) {
+      const head = $("#view > [data-reading-section]");
+      const hash = location.hash;
+      appendChapterRows(rows, (row) => readingRow(row, s.book.id), null, () => {
+        scheduleReadingScene(head, hash);
+        scheduleFogAtlas();
+      });
+    }
+    updatePickBar();
+    window.scrollTo({ top: 0 });
+    setChapterCrumbs(s);
+    markActive();
+    showStudyTimer(`read/${s.book.id}/${s.id}`);
   }
 
   function showStudyTimer(key) {
@@ -1235,7 +1391,8 @@
     host.hidden = false;
   }
 
-  function renderBookHome(meta, { chapterNo = "", network = false } = {}) {
+  function renderBookHome(meta, { network = false } = {}) {
+    stopChapterContent?.();
     setSelectMode(false);
     window.StudyTimer?.clear();
     setBookBackground(meta);
@@ -1250,36 +1407,17 @@
       return;
     }
     const chapters = meta.chapters || [];
-    const chapter = chapters.find((ch) => String(ch.no) === String(chapterNo));
     const secs = chapters.flatMap((c) => c.sections);
     const exerciseCount = meta.exercise_count || 0;
-    const first = chapter ? chapter.sections[0] : secs[0];
-    const firstExercise = firstExerciseLink(chapter ? { ...meta, chapters: [chapter] } : meta);
-    const blocks = (chapter ? [chapter] : []).map((ch) => `
-      <section class="bh-chap" id="chapter-${esc(String(ch.no))}">
-        <h2 class="bh-chap-head"><span class="bh-chap-no">${esc(String(ch.no))}</span>
-          <span class="bh-chap-name">${esc(ch.title || "未命名章")}</span>
-          <span class="bh-chap-count">${ch.sections.length} 节</span></h2>
-        <ul class="bh-secs">
-          ${ch.sections.map((s) => `<li><a href="#/${esc(meta.id)}/${esc(s.id)}">
-            <span class="bh-sec-id">${esc(s.id)}</span>
-            <span class="bh-sec-title">${esc(s.title)}</span>
-            <span class="bh-sec-count">${s.count}</span></a>
-            ${exerciseInfo(s).status === "ready" ? `<a class="bh-exercises" href="${esc(sectionUrl(meta.id, s.id, true))}">${esc(exerciseLabel(s))} →</a>` : ""}</li>`).join("")}
-        </ul>
-        ${ch.exercises && ch.exercises.status === "ready" ? `<div class="bh-chapter-exercises">
-          <a class="bh-exercises" href="${esc(sectionUrl(meta.id, chapterExerciseId(ch), true))}">${ch.exercises.mixed ? "综合习题" : "本章习题"} · ${ch.exercises.count} 题 →</a>
-          <ul class="bh-exercise-topics">${(ch.exercises.groups || []).map((group) => `<li><a href="${esc(topicUrl(meta.id, chapterExerciseId(ch), group.id))}"><span>${esc(group.title)}${group.sections && group.sections.length ? `<em class="bh-topic-secs">${esc(group.sections.join(" · "))}</em>` : ""}</span><span>${group.count} 题</span></a></li>`).join("")}</ul>
-        </div>` : ""}
-      </section>`).join("");
+    const first = secs[0];
+    const firstExercise = firstExerciseLink(meta);
     const overview = chapters.length ? `<section class="bh-contents" aria-labelledby="bh-contents-title">
       <h2 id="bh-contents-title">全书一览</h2>
       <ol>${chapters.map((ch) => {
-        const section = ch.sections.find((sec) => sec.count);
-        const href = section ? sectionUrl(meta.id, section.id)
-          : firstExerciseLink({ id: meta.id, chapters: [ch] });
+        const href = sectionUrl(meta.id, chapterExerciseId(ch));
+        const count = chapterExerciseCount(ch);
         const label = `<span class="bh-chap-no">${esc(String(ch.no))}</span><span>${esc(ch.title || "未命名章")}</span>`;
-        return href ? `<li><a href="${esc(href)}">${label}</a></li>` : `<li><span class="bh-chapter-label">${label}</span></li>`;
+        return `<li><a href="${esc(href)}">${label}</a>${count ? chapterExerciseLink(meta, ch, count) : ""}</li>`;
       }).join("")}</ol>
     </section>` : "";
     $("#view").innerHTML = `
@@ -1287,29 +1425,25 @@
         <header class="bh-head" data-cover="${esc(BOOK_BG[meta.id] || "library")}">
           ${coverMark(meta)}
           <div class="bh-info">
-            <h1>${esc(chapter ? chapter.title || "未命名章" : meta.title)}</h1>
-            <div class="bh-meta">${chapter ? `${esc(meta.title)} · ${chapter.sections.length} 节`
-              : `${esc(meta.author || "作者待确认")} · ${chapters.length} 章 · ${secs.length} 节 · ${meta.count || 0} 条${exerciseCount ? ` · 习题 ${exerciseCount} 题` : ""}`}</div>
-            ${!chapter && meta.note ? `<details class="bh-note">
+            <h1>${esc(meta.title)}</h1>
+            <div class="bh-meta">${esc(meta.author || "作者待确认")} · ${chapters.length} 章 · ${secs.length} 节 · ${meta.count || 0} 条${exerciseCount ? ` · 习题 ${exerciseCount} 题` : ""}</div>
+            ${meta.note ? `<details class="bh-note">
               <summary>版本与录入说明</summary><p>${esc(meta.note)}</p>
             </details>` : ""}
             ${first ? `<nav class="bh-start" aria-label="进入书籍">
               <a class="bh-read" href="${esc(sectionUrl(meta.id, first.id))}">开始阅读 <span aria-hidden="true">→</span></a>
               ${firstExercise ? `<a href="${esc(firstExercise)}">开始做题 <span aria-hidden="true">→</span></a>` : ""}
-              ${chapter ? `<a href="#/${encodeURIComponent(meta.id)}">书首页</a>` : ""}
-              ${!chapter && meta.id === "gailv" && window.ProbabilityNetwork ? '<a href="#/gailv/network">知识网络</a>' : ""}
+              ${meta.id === "gailv" && window.ProbabilityNetwork ? '<a href="#/gailv/network">知识网络</a>' : ""}
             </nav>` : ""}
           </div>
         </header>
         ${first ? "" : `<div class="empty">这本书还没有录入条目。</div>`}
-        ${chapter ? `<div class="bh-index">${blocks}</div>` : `${overview}
+        ${overview}
           <section id="bh-resources" class="bh-resources" aria-labelledby="bh-resources-title" hidden></section>
-          <section id="bh-figures" class="bh-figures" aria-labelledby="bh-figures-title" hidden></section>`}
+          <section id="bh-figures" class="bh-figures" aria-labelledby="bh-figures-title" hidden></section>
       </div>`;
-    if (!chapter) {
-      renderBookResources(meta.id, $("#bh-resources"));
-      renderBookFigures(meta.id, $("#bh-figures"));
-    }
+    renderBookResources(meta.id, $("#bh-resources"));
+    renderBookFigures(meta.id, $("#bh-figures"));
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.short || meta.title)}</b>`;
     document.querySelectorAll(".book-btn").forEach((x) => x.classList.toggle("active", x.dataset.book === meta.id));
     document.querySelectorAll(".sec-link").forEach((x) => x.classList.remove("active"));
@@ -1756,6 +1890,7 @@
   async function renderSearch(q, preferredBook = "") {
     leaveRandom();
     stopBookEntries?.();
+    stopChapterContent?.();
     const token = ++loadToken;
     window.StudyTimer?.clear();
     setBookBackground({ id: "none" });
@@ -1802,6 +1937,7 @@
 
   function renderHome() {
     stopBookEntries?.();
+    stopChapterContent?.();
     setSelectMode(false);
     window.StudyTimer?.clear();
     ++loadToken;
@@ -1886,6 +2022,91 @@
 
   function questionJumpLabel(row) {
     return row.title ? `${row.title} · ${row.it.number}` : row.it.number;
+  }
+
+  function chapterQuestions(s, chapter, records) {
+    const end = { id: s.id };
+    const rows = [];
+    for (const part of [...chapter.sections, end]) {
+      const record = records[part.id];
+      if (record?.status !== "ready") continue;
+      const chapterRecord = part === end;
+      const groups = new Map((record.groups || []).flatMap((g) => g.numbers.map((number) => [number, g])));
+      for (const it of record.items) {
+        const group = groups.get(it.groupNumber ?? parseInt(it.number, 10));
+        const comprehensive = chapterRecord && (record.mixed || group?.id === "mixed");
+        const title = comprehensive ? "综合习题" : chapterRecord ? group?.title || "" : part.id;
+        rows.push({
+          it, sid: part.id, comprehensive, title,
+          id: `i-${s.book.id}-${part.id}/exercises-${it.anchor}`,
+          jump: `${part.id}~${it.anchor}`,
+        });
+      }
+    }
+    // Redistributed chapter exercises share the original printed numbering.
+    const chapterRecord = records[s.id];
+    if (chapterRecord?.mixed || chapterRecord?.status === "none") {
+      rows.sort((a, b) => a.it.page - b.it.page || parseInt(a.it.number, 10) - parseInt(b.it.number, 10));
+    }
+    return rows;
+  }
+
+  function renderChapterPractice(s, chapter, records, anchor = "", error = "") {
+    setExerciseView(true);
+    document.body.classList.remove("home-mode", "card-mode");
+    const rows = s.chapterRows = chapterQuestions(s, chapter, records);
+    const prefix = `${s.book.id}/${s.id}`;
+    const href = sectionUrl(s.book.id, s.id, true);
+    setPickPage(rows, `${prefix}/exercises`, ({ sid, it }) => `${s.book.id}/${sid}/exercises/${it.anchor}`);
+    const target = rows.find((row) => row.jump === anchor);
+    const groups = exerciseInfo(chapter).groups || [];
+    const comprehensive = rows.find((row) => row.comprehensive);
+    const head = pageHead({
+      book: s.book,
+      title: `${esc(s.title)} · 章习题`,
+      tabs: sectionTabs(s, true),
+      extra: !rows.length ? "" : `<div class="exercise-toolbar">
+        <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
+        <nav class="exercise-topic-links" aria-label="本章习题主题">
+          ${comprehensive ? `<a class="comprehensive-link" href="${esc(href)}/${encodeURIComponent(comprehensive.jump)}" data-chapter-target="${esc(comprehensive.id)}">综合习题</a>` : ""}
+          ${groups.filter((g) => g.id !== "mixed" && g.id !== "all").map((g) =>
+            `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}">${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}
+        </nav>
+      </div>`,
+    });
+    const body = error
+      ? `<div class="empty" role="alert">${esc(error)} <button type="button" class="ghost-btn" data-exercise-retry>重新加载</button></div>`
+      : !rows.length ? '<div class="empty">本章没有已录入的习题。</div>'
+      : `<details class="question-jump"><summary>题号 · ${rows.length} 题</summary>
+          <nav class="exercise-question-links" aria-label="全章习题题号">${rows.map((row) =>
+            `<a href="${esc(href)}/${encodeURIComponent(row.jump)}" data-chapter-target="${esc(row.id)}"${row.comprehensive ? ' class="comprehensive-link"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav>
+        </details>${chapterContent}`;
+    $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + sectionNav(s, true);
+    if (rows.length) appendChapterRows(rows, (row) =>
+      itemHtml({ ...row.it, bookId: s.book.id, secId: `${row.sid}/exercises` },
+        { showStudyTags: true, label: row.title, comprehensive: row.comprehensive }), target?.id);
+    updatePickBar();
+    setPageCommands(rows.length ? "chapter" : null);
+    setChapterCrumbs(s);
+    markActive();
+    if (target) scrollChapterTarget(target.id);
+    else window.scrollTo({ top: 0 });
+    if (rows.length) showStudyTimer(`exercises/${prefix}`);
+    else window.StudyTimer?.clear();
+  }
+
+  function scrollChapterTarget(id) {
+    restoreChapterPosition?.(id);
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.classList.add("flash");
+    node.tabIndex = -1;
+    node.focus({ preventScroll: true });
+    node.scrollIntoView({ block: "start" });
+  }
+
+  function setChapterCrumbs(s) {
+    $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · ${esc(s.title)}`;
   }
 
   function renderExercises(s, record, anchor = "", error = "") {
@@ -2033,6 +2254,7 @@
       window.PageJump?.completeTabPage?.(tabPage);
       if (returning && returning === readingReturn && location.hash === hash) {
         readingReturn = null;
+        restoreChapterPosition?.(null, returning.top);
         window.scrollTo({ top: returning.top, behavior: "instant" });
       }
     }
@@ -2267,6 +2489,7 @@
 
   async function renderRoute() {
     stopBookEntries?.();
+    stopChapterContent?.();
     const token = ++loadToken;
     if (resumedTiming?.hash !== location.hash) resumedTiming = null;
     window.StudyTimer?.wait();
@@ -2348,12 +2571,41 @@
       current = null; renderBookHome(meta, { network: true }); return;
     }
     const exerciseChapter = (meta.chapters || []).find((ch) => chapterExerciseId(ch) === secId);
-    if (exerciseChapter && !exercises) {
-      current = null; renderBookHome(meta, { chapterNo: exerciseChapter.no }); return;
+    const legacyExercise = exercises && exerciseInfo(exerciseChapter || {}).status === "ready"
+      && anchor && !anchor.includes("~");
+    if (exerciseChapter && !legacyExercise) {
+      const ch = exerciseChapter;
+      const s = current = {
+        id: secId, book: meta, scope: "chapter", chapter: ch.no, chapterTitle: ch.title,
+        title: chapterTitle(ch), exerciseCount: chapterExerciseCount(ch), exercises: ch.exercises,
+        parts: [], items: [],
+      };
+      setMode("read");
+      setExerciseView(exercises);
+      showLoading();
+      try {
+        if (exercises) {
+          const records = s.exerciseCount ? await fetchExercises(meta.id) : {};
+          if (token === loadToken) renderChapterPractice(s, ch, records, anchor);
+        } else {
+          const data = meta.count ? await fetchBook(meta.id) : null;
+          if (token !== loadToken) return;
+          const sections = data?.chapters.find((part) => String(part.no) === String(ch.no))?.sections || [];
+          const metadata = new Map(ch.sections.map((part) => [part.id, part]));
+          s.parts = sections.map((part) => ({ ...part, book: meta, exercises: metadata.get(part.id)?.exercises }));
+          s.items = s.parts.flatMap((part) => part.items);
+          renderChapter(s);
+        }
+      } catch (err) {
+        if (token !== loadToken) return;
+        if (exercises) renderChapterPractice(s, ch, {}, "", err.message);
+        else $("#view").innerHTML = `<div class="empty" role="alert">${esc(err.message)} <button type="button" class="ghost-btn" data-exercise-retry>重新加载</button></div>`;
+      }
+      return;
     }
     if (exercises) {
       const chapter = exerciseChapter || (meta.chapters || []).find((ch) => ch.sections.some((s) => s.id === secId));
-      const listed = exerciseChapter ? { id: secId, scope: "chapter", exercises: chapter.exercises }
+      const listed = exerciseChapter ? { id: secId, scope: "chapter", exercises: chapter.exercises, exerciseCount: chapterExerciseCount(chapter) }
         : chapter && chapter.sections.find((s) => s.id === secId);
       setExerciseView(true);
       if (!listed) {
@@ -2422,6 +2674,12 @@
     }
     if (e.target.closest(".study-read-tags")) return;
     if (e.target.closest("[data-exercise-retry]")) { route(); return; }
+    const target = e.target.closest("[data-chapter-target]");
+    if (target && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && !(e.button > 0)) {
+      e.preventDefault();
+      scrollChapterTarget(target.dataset.chapterTarget);
+      return;
+    }
     const srcBtn = e.target.closest("[data-src-toggle]");
     if (srcBtn) {
       const key = srcBtn.dataset.srcToggle;
@@ -2431,7 +2689,7 @@
     }
 
     const copyBtn = e.target.closest("[data-copy]");
-    if (copyBtn) { copyText(SRC.get(copyBtn.dataset.copy) || "", copyBtn); return; }
+    if (copyBtn) { copyText(entrySource(copyBtn.dataset.copy), copyBtn); return; }
 
     const copySrc = e.target.closest("[data-copy-src]");
     if (copySrc) {
@@ -2827,7 +3085,7 @@
   });
 
   /* ---------------- 启动 ---------------- */
-  watchStarlight();
+  const trackChapterStarlight = watchStarlight();
   const refreshReadingFog = watchReadingFog();
   document.addEventListener("visibilitychange", () => {
     syncReadingReveal();
