@@ -9,10 +9,10 @@
   --accent-soft: #e7ecdf;
   --starlight-core: #fffdf5;
   --starlight-halo: #fff4c8;
-  --fog-base: #eff3ff;
-  --fog-blue: #d5ebfa;
-  --fog-rose: #f4dff5;
-  --fog-glint: #fff9ed;
+  --fog-base-light: 96%;
+  --fog-edge-light: 90%;
+  --fog-halo-light: 83%;
+  --fog-glint-light: 99%;
   --reading-scene-opacity: .42;
   --sidebar-panel: var(--panel);
   --sidebar-ink: var(--ink);
@@ -44,10 +44,10 @@
     --line: #394b40;
     --accent: #bdd3c0;
     --accent-soft: #27392e;
-    --fog-base: #343753;
-    --fog-blue: #2b4864;
-    --fog-rose: #674b78;
-    --fog-glint: #817ec1;
+    --fog-base-light: 26%;
+    --fog-edge-light: 33%;
+    --fog-halo-light: 51%;
+    --fog-glint-light: 82%;
     --reading-scene-opacity: .31;
     --sidebar-panel: #212225;
     --sidebar-ink: #f0efed;
@@ -73,10 +73,10 @@
   --line: #394b40;
   --accent: #bdd3c0;
   --accent-soft: #27392e;
-  --fog-base: #343753;
-  --fog-blue: #2b4864;
-  --fog-rose: #674b78;
-  --fog-glint: #817ec1;
+  --fog-base-light: 26%;
+  --fog-edge-light: 33%;
+  --fog-halo-light: 51%;
+  --fog-glint-light: 82%;
   --reading-scene-opacity: .31;
   --sidebar-panel: #212225;
   --sidebar-ink: #f0efed;
@@ -769,14 +769,17 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 @media screen and (forced-colors: none) {
   [data-reading-fog] > .stmt { position: relative; isolation: isolate; }
   [data-reading-fog] > .stmt::after {
+    --fog-base: hsl(var(--fog-hue, 208) 40% var(--fog-base-light));
+    --fog-edge: hsl(calc(var(--fog-hue, 208) + 14) 62% var(--fog-edge-light));
+    --fog-halo: hsl(var(--fog-hue, 208) 73% var(--fog-halo-light) / .82);
+    --fog-glint: hsl(var(--fog-hue, 208) 83% var(--fog-glint-light));
     content: "";
     position: absolute; inset: 0; z-index: 1; border-radius: 6px;
-    background-color: var(--fog-base);
+    background-color: var(--panel);
     background-image:
-      radial-gradient(ellipse 46% 145% at 81% -24%, var(--fog-glint), transparent),
-      radial-gradient(ellipse 59% 155% at 3% 12%, var(--fog-rose), transparent),
-      linear-gradient(112deg, var(--fog-base) 22%, var(--fog-blue));
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fog-glint) 55%, transparent);
+      radial-gradient(ellipse 29% 115% at 78% 0%, var(--fog-glint) 10%, transparent 83%),
+      radial-gradient(ellipse 65% 155% at 78% 5%, var(--fog-halo), transparent 84%),
+      linear-gradient(112deg, var(--fog-base) 12%, var(--fog-edge));
   }
   [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > .stmt::after,
   [data-reading-fog] > .stmt:has(> pre.src)::after,

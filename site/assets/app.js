@@ -224,6 +224,7 @@
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
   const FOG_TYPES = new Set(["定义", "定理", "命题", "引理", "推论"]);
+  const FOG_HUES = [36, 56, 160, 208, 269, 326];
 
   function typeset(el) {
     if (!window.renderMathInElement) return;
@@ -671,13 +672,15 @@
     return `<pre class="src">${esc(entrySource(key, item))}</pre>`;
   }
 
-  function itemStarlight(key) {
-    // Derive a position from the item key so it stays put across renders.
+  function itemSeed(key) {
     let hash = 2166136261;
     for (let i = 0; i < key.length; i++) {
       hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
     }
-    const position = hash >>> 0;
+    return hash >>> 0;
+  }
+
+  function itemStarlight(position) {
     const side = position & 1 ? "right" : "left";
     const inset = 1 + ((position >>> 1) % 2);
     const height = 22 + ((position >>> 3) % 57);
@@ -746,6 +749,11 @@
   function itemHtml(it, opts = {}) {
     const key = `${it.bookId || ""}/${it.secId || ""}/${it.anchor}`;
     const showSrc = srcAll || srcSet.has(key);
+    const hasStarlight = opts.starlight !== false;
+    const seed = opts.fog || hasStarlight ? itemSeed(key) : 0;
+    const fog = opts.fog
+      ? ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" style="--fog-hue:${FOG_HUES[(seed >>> 9) % FOG_HUES.length]}"`
+      : "";
     const head = `
       <div class="item-head">
         <span class="badge">${esc(it.type)}</span>
@@ -771,9 +779,9 @@
       ? `<div class="stmt hidden-stmt">${inner}</div>
          <button class="reveal" type="button" aria-keyshortcuts="Space">显示陈述</button>`
       : `<div class="stmt">${inner}</div>`;
-    return `<article class="item${hide ? "" : " revealed"}"${opts.fog ? ' data-reading-fog tabindex="0" aria-keyshortcuts="Space"' : ""}
+    return `<article class="item${hide ? "" : " revealed"}"${fog}
       data-type="${esc(it.type)}" data-anchor="${esc(it.anchor)}" data-key="${esc(key)}"
-      id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${opts.starlight === false ? "" : itemStarlight(key)}</article>`;
+      id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${hasStarlight ? itemStarlight(seed) : ""}</article>`;
   }
 
   function blockHtml(block) {
