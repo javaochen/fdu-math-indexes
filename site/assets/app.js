@@ -691,6 +691,15 @@
     return `<span class="item-starlight" aria-hidden="true" style="${side}:${inset}px;top:${height}%;--star-hue:${hue};--star-duration:${duration}s;--star-delay:${delay}s;--star-peak:${peak}">✦</span>`;
   }
 
+  function fogStyle(seed) {
+    const hue = FOG_HUES[(seed >>> 9) % FOG_HUES.length];
+    const x = 18 + ((seed >>> 3) % 65);
+    const y = 6 + ((seed >>> 17) % 21);
+    const width = 10 + ((seed >>> 23) % 15);
+    const height = 24 + ((seed >>> 12) % 22);
+    return `--fog-hue:${hue};--fog-center:${x}% ${y}px;--fog-radius:${width}% ${height}px`;
+  }
+
   function watchStarlight() {
     if (typeof IntersectionObserver === "undefined" || typeof MutationObserver === "undefined") return;
     const view = $("#view");
@@ -752,7 +761,7 @@
     const hasStarlight = opts.starlight !== false;
     const seed = opts.fog || hasStarlight ? itemSeed(key) : 0;
     const fog = opts.fog
-      ? ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" style="--fog-hue:${FOG_HUES[(seed >>> 9) % FOG_HUES.length]}"`
+      ? ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" style="${fogStyle(seed)}"`
       : "";
     const head = `
       <div class="item-head">

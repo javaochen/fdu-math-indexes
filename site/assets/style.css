@@ -9,8 +9,6 @@
   --accent-soft: #e7ecdf;
   --starlight-core: #fffdf5;
   --starlight-halo: #fff4c8;
-  --fog-base-light: 96%;
-  --fog-edge-light: 90%;
   --fog-halo-light: 83%;
   --fog-glint-light: 99%;
   --reading-scene-opacity: .42;
@@ -44,8 +42,6 @@
     --line: #394b40;
     --accent: #bdd3c0;
     --accent-soft: #27392e;
-    --fog-base-light: 26%;
-    --fog-edge-light: 33%;
     --fog-halo-light: 51%;
     --fog-glint-light: 82%;
     --reading-scene-opacity: .31;
@@ -73,8 +69,6 @@
   --line: #394b40;
   --accent: #bdd3c0;
   --accent-soft: #27392e;
-  --fog-base-light: 26%;
-  --fog-edge-light: 33%;
   --fog-halo-light: 51%;
   --fog-glint-light: 82%;
   --reading-scene-opacity: .31;
@@ -769,17 +763,15 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 @media screen and (forced-colors: none) {
   [data-reading-fog] > .stmt { position: relative; isolation: isolate; }
   [data-reading-fog] > .stmt::after {
-    --fog-base: hsl(var(--fog-hue, 208) 40% var(--fog-base-light));
-    --fog-edge: hsl(calc(var(--fog-hue, 208) + 14) 62% var(--fog-edge-light));
-    --fog-halo: hsl(var(--fog-hue, 208) 73% var(--fog-halo-light) / .82);
+    --fog-halo: hsl(var(--fog-hue, 208) 73% var(--fog-halo-light) / .46);
     --fog-glint: hsl(var(--fog-hue, 208) 83% var(--fog-glint-light));
+    --fog-ellipse: ellipse var(--fog-radius, 18% 36px) at var(--fog-center, 70% 15px);
     content: "";
     position: absolute; inset: 0; z-index: 1; border-radius: 6px;
     background-color: var(--panel);
     background-image:
-      radial-gradient(ellipse 29% 115% at 78% 0%, var(--fog-glint) 10%, transparent 83%),
-      radial-gradient(ellipse 65% 155% at 78% 5%, var(--fog-halo), transparent 84%),
-      linear-gradient(112deg, var(--fog-base) 12%, var(--fog-edge));
+      radial-gradient(var(--fog-ellipse), var(--fog-glint), transparent 40%),
+      radial-gradient(var(--fog-ellipse), var(--fog-halo), transparent 84%);
   }
   [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > .stmt::after,
   [data-reading-fog] > .stmt:has(> pre.src)::after,

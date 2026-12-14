@@ -615,12 +615,15 @@ async function main() {
   assert.deepEqual(coveredTypes, sectionItems.filter((item) => ["定义", "定理", "命题", "引理", "推论"].includes(item.type))
     .map((item) => item.type));
   assert.ok(coveredTypes.includes("定义"));
-  const fogHues = () => [...readingApp.html().matchAll(/--fog-hue:(\d+)/g)].map((match) => Number(match[1]));
-  const hues = fogHues();
-  assert.equal(hues.length, coveredTypes.length);
-  assert.ok(new Set(hues).size >= 3, "Reading items should use varied fog colors");
+  const fogStyles = () => [...readingApp.html().matchAll(/--fog-hue:(\d+);--fog-center:(\d+% \d+px);--fog-radius:(\d+% \d+px)/g)]
+    .map((match) => match.slice(1));
+  const styles = fogStyles();
+  assert.equal(styles.length, coveredTypes.length);
+  for (const property of [0, 1, 2]) {
+    assert.ok(new Set(styles.map((style) => style[property])).size >= 3);
+  }
   await readingApp.navigate("#/fanhan/1.1");
-  assert.deepEqual(fogHues(), hues, "Rendering the same items must preserve their colors");
+  assert.deepEqual(fogStyles(), styles, "Rendering the same items must preserve their highlights");
   assert.doesNotMatch(readingApp.html(), /data-foldable|fold-hint/);
   const defs = new Element();
   defs.closest = (selector) => selector === "button" || selector === "[data-defs]" ? defs : null;
