@@ -392,7 +392,7 @@ def write_bundle(book: dict, exercises: dict | None, path: Path) -> int:
 
     if not any_exercise:
         lines += ["> 本书尚未录入习题。", ""]
-    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n")
     return path.stat().st_size
 
 

@@ -254,6 +254,7 @@
     const { fields, cards, status, prev, next } = state;
     const { book, range, kind, priority, intent, level } = Object.fromEntries(new FormData(fields));
     state.book = book;
+    state.onBook?.(book);
     state.dirty = false;
     let catalogue = [];
     if (book) {
@@ -348,7 +349,7 @@
     paintIndex(state);
   }
 
-  function mountIndex({ book, range, back, load, card, rendered, onPage }) {
+  function mountIndex({ book, range, back, load, card, rendered, onBook, onPage }) {
     hideQuick();
     const meta = bookDetails.find((item) => item.id === book)
       || (!records.size ? bookDetails.find((item) => item.count) : null);
@@ -375,7 +376,7 @@
     </section>`;
     const panel = view.firstElementChild;
     const state = mountedIndex = {
-      panel, load, card, rendered, onPage, book: meta?.id, page: 0, request: 0, keys: [],
+      panel, load, card, rendered, onBook, onPage, book: meta?.id, page: 0, request: 0, keys: [],
       fields: panel.querySelector("form"),
       status: panel.querySelector("[role=status]"),
       prev: panel.querySelector("[data-index-prev]"),

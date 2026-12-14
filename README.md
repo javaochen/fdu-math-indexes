@@ -68,7 +68,7 @@ python tools/status.py [书id]         # 打印各书/各章录入进度（读 b
 python -m http.server 8000 -d site    # 本地预览 http://127.0.0.1:8000/
 ```
 
-数据按书拆分。`books.json` 提供书目、目录和条目统计；`<书>.json` 和 `<书>-exercises.json` 分别提供正文和习题数据；`search/<书>.json` 和 `search.json` 分别提供单书和全库搜索索引。校对以书内印刷页码为准，构建和发布无需原始 PDF。推送 `main` 后 GitHub Actions 自动发布。
+数据按书拆分。`books.json` 提供书目、目录和条目统计，`<书>.json` 和 `<书>-exercises.json` 分别提供正文和习题数据，`search/<书>.json` 和 `search.json` 分别提供单书和全库搜索索引。左下角「数据」提供当前书的整书 Markdown，包含正文和已录入的习题。首页与全站搜索提供书目 JSON。推送 `main` 后 GitHub Actions 先从源文件构建，再将网页和数据一起发布。校对以书内印刷页码为准，构建和发布无需原始 PDF。
 
 ## 目录结构
 

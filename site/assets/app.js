@@ -1873,16 +1873,12 @@
   /* ---------------- 路由 ---------------- */
   /* 旧 id 别名：fanyan 是早期拼写错误（泛函 = fanhan），保留以兼容已分享的链接 */
   const BOOK_ALIAS = { fanyan: "fanhan" };
-  const DATA_RAW = "https://raw.githubusercontent.com/javaochen/fdu-math-indexes/main/site/data/";
-
-  // 左下角“数据”：当前书的 raw JSON，首页指向书目数据。raw 便于直接交给 AI 阅读。
-  function updateDataLink() {
+  // 左下角“数据”与正文使用同一次部署的数据。
+  function updateDataLink(id = bookFromHash(location.hash)) {
     const el = document.getElementById("data-btn");
     if (!el) return;
-    const first = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/").filter(Boolean)[0] || "";
-    const id = BOOK_ALIAS[first] || first;
     const book = BOOKS.find((b) => b.id === id);
-    el.href = book ? `${DATA_RAW}${book.id}.md` : `${DATA_RAW}books.json`;
+    el.href = book ? `data/${encodeURIComponent(book.id)}.md` : "data/books.json";
     el.title = book ? `${book.title}的整本书 Markdown（正文 + 已录入习题），可直接交给 AI` : "全部书目与数据的索引（JSON），可直接交给 AI";
   }
 
@@ -2169,6 +2165,9 @@
       await window.StudyMarks.mountIndex({
         book, range, back: indexBack, load: loadStudyCatalogue, card: studyCard,
         rendered: () => typesetLazy($("#view")),
+        onBook: id => {
+          if (token === loadToken) updateDataLink(id);
+        },
         onPage: keys => {
           if (token !== loadToken) return;
           refreshReadingFog();

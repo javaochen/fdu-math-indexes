@@ -310,6 +310,10 @@ async function main() {
   checkTouchReadingFog();
   await checkReadingScene();
   const appearanceHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const bookIds = bookData.books.map((book) => book.id);
+  assert.equal(bookIds.indexOf("gailv") + 1, bookIds.indexOf("shibian"));
+  assert.equal(bookIds.indexOf("tongji") + 1, bookIds.indexOf("fanhan"));
+  assert.equal(bookData.books.find((book) => book.id === "shufen").short, "陈纪修");
   assert.match(appearanceHTML, /id="reading-scene"[^>]*\bfetchpriority="low"[^>]*\bhidden/);
   assert.doesNotMatch(appearanceHTML, /id="reading-scene"[^>]*\bsrc=/);
   assert.ok(!/data-accent-opt|class="swatch"/.test(appearanceHTML), 'Retired accent controls must not appear');
@@ -630,17 +634,25 @@ async function main() {
   assert.ok(!focusedFog.classList.contains("reading-fog-pinned"));
   assert.doesNotMatch(app.html(), /data-reading-fog/);
   assert.doesNotMatch(randomApp.html(), /data-reading-fog/);
+  let selectIndexBook;
   const indexApp = await start({
     hash: "#/index/fanhan",
-    async mountStudyIndex({ card, rendered, onPage }, view) {
+    async mountStudyIndex({ card, rendered, onBook, onPage }, view) {
       const exercise = records["1.1"].items[0];
       const key = `fanhan/1.1/exercises/${exercise.anchor}`;
+      selectIndexBook = onBook;
+      onBook("fanhan");
       view.innerHTML = await card({ key, item: exercise });
       rendered();
       onPage([key]);
     },
   });
   assert.match(indexApp.html(), /<article[^>]*data-reading-fog[^>]*data-type="习题"/);
+  assert.equal(indexApp.element("#data-btn").href, "data/fanhan.md");
+  selectIndexBook("gailv");
+  assert.equal(indexApp.element("#data-btn").href, "data/gailv.md");
+  selectIndexBook("");
+  assert.equal(indexApp.element("#data-btn").href, "data/books.json");
   assert.doesNotMatch(indexApp.html(), /data-foldable|fold-hint/);
   await readingApp.key("ArrowRight");
   assert.equal(readingApp.location.hash, "#/fanhan/1.1/exercises");
@@ -827,13 +839,13 @@ async function checkProbabilityChapters() {
   assert.match(app.html(), /href="#\/gailv\/network"/);
   assert.match(app.element("#bh-resources").innerHTML, /BV19LAUz7E4T/);
   assert.ok(app.html().includes(`习题 ${probability.exercise_count} 题`));
-  assert.match(app.element("#data-btn").href, /\/site\/data\/gailv\.md$/, "Footer data link must follow the current book");
+  assert.equal(app.element("#data-btn").href, "data/gailv.md", "Footer data link must use the published book data");
   assert.ok(!app.html().includes("习题 138 题"), "Chapter summaries must not be counted once per section");
   await app.navigate("#/gailv/network");
   assert.match(app.html(), /class="pn-home"/);
   assert.ok(app.html().includes('href="#/gailv">概率论首页</a>'));
   await app.navigate("#/");
-  assert.match(app.element("#data-btn").href, /\/site\/data\/books\.json$/, "Home must fall back to the catalog data");
+  assert.equal(app.element("#data-btn").href, "data/books.json", "Home must fall back to the catalog data");
   const expectedTotal = bookData.books.reduce((sum, book) => sum + (book.exercise_count || 0), 0);
   assert.ok(app.html().includes(`${expectedTotal} 道习题`));
 
