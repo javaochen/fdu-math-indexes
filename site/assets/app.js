@@ -1149,37 +1149,26 @@
     });
   }
 
-  const readingOrders = new WeakMap();
+  const sectionReadingOrders = new WeakMap();
 
-  function readingOrder(book) {
-    if (readingOrders.has(book)) return readingOrders.get(book);
+  function sectionReadingOrder(book) {
+    if (sectionReadingOrders.has(book)) return sectionReadingOrders.get(book);
     const pages = [];
     for (const chapter of book.chapters || []) {
       for (const section of chapter.sections) {
         const title = `${section.id} ${section.title}`;
-        pages.push({ href: sectionUrl(book.id, section.id), title, chapter: chapter.no });
+        pages.push({ href: sectionUrl(book.id, section.id), title });
         if (exerciseInfo(section).status === "ready" && !exerciseInfo(section).chapter_id) {
-          pages.push({ href: sectionUrl(book.id, section.id, true), title: `${title} · 习题`, chapter: chapter.no });
+          pages.push({ href: sectionUrl(book.id, section.id, true), title: `${title} · 习题` });
         }
-      }
-      const info = exerciseInfo(chapter);
-      if (info.status !== "ready") continue;
-      const id = chapterExerciseId(chapter);
-      if (info.groups?.length && !info.mixed) {
-        for (const group of info.groups) {
-          const groupTitle = `第${chapter.no}章 · ${group.title}`;
-          pages.push({ href: topicUrl(book.id, id, group.id), title: groupTitle, chapter: chapter.no });
-        }
-      } else {
-        pages.push({ href: sectionUrl(book.id, id, true), title: `${chapterTitle(chapter)} · 章习题`, chapter: chapter.no });
       }
     }
-    readingOrders.set(book, pages);
+    sectionReadingOrders.set(book, pages);
     return pages;
   }
 
   function pageNeighbors(s, exercises) {
-    if (s.scope === "chapter" && !s.exerciseGroup) {
+    if (s.scope === "chapter") {
       const chapters = s.book.chapters;
       const index = chapters.findIndex((ch) => String(ch.no) === String(s.chapter));
       const page = (ch, ex = false) => ch && ({
@@ -1187,23 +1176,26 @@
         title: chapterTitle(ch) + (ex ? " · 章习题" : ""),
       });
       const previous = chapters[index - 1];
+      const groups = exercises && s.exerciseGroup ? exerciseInfo(s).groups || [] : [];
+      const groupIndex = groups.findIndex((group) => group.id === s.exerciseGroup);
+      const topic = (group) => group && ({
+        href: topicUrl(s.book.id, s.id, group.id),
+        title: `第${s.chapter}章 · ${group.title}`,
+      });
       return {
-        previous: exercises ? page(chapters[index]) : page(previous, previous && chapterExerciseCount(previous) > 0),
-        next: !exercises && s.exerciseCount ? page(chapters[index], true) : page(chapters[index + 1]),
+        previous: topic(groups[groupIndex - 1]) ||
+          (exercises ? page(chapters[index]) : page(previous, previous && chapterExerciseCount(previous) > 0)),
+        next: (groupIndex >= 0 && topic(groups[groupIndex + 1])) ||
+          (!exercises && s.exerciseCount ? page(chapters[index], true) : page(chapters[index + 1])),
       };
     }
-    const pages = readingOrder(s.book);
-    const groups = exercises && s.scope === "chapter" ? exerciseInfo(s).groups : null;
-    const href = groups?.length && !exerciseInfo(s).mixed
-      ? topicUrl(s.book.id, s.id, s.exerciseGroup || groups[0].id)
-      : sectionUrl(s.book.id, s.id, exercises);
+    const pages = sectionReadingOrder(s.book);
+    const href = sectionUrl(s.book.id, s.id, exercises);
     const index = pages.findIndex(page => page.href === href);
     if (index >= 0) return { previous: pages[index - 1], next: pages[index + 1], index, total: pages.length };
     // An old direct link can still show an unrecorded exercise page between these neighbors.
     if (!exercises) return {};
-    const before = s.scope === "chapter"
-      ? pages.findLastIndex(page => String(page.chapter) === String(s.chapter))
-      : pages.findIndex(page => page.href === sectionUrl(s.book.id, s.id));
+    const before = pages.findIndex(page => page.href === sectionUrl(s.book.id, s.id));
     return before >= 0 ? { previous: pages[before], next: pages[before + 1] } : {};
   }
 

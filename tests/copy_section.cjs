@@ -297,17 +297,36 @@ async function main() {
   const emptyNav = await start({ hash: "#/gaodai/1.1" });
   await emptyNav.key("ArrowRight");
   assert.equal(emptyNav.location.hash, "#/gaodai/1.2", "Skip unrecorded exercises");
-  const mixed = await start({ hash: "#/gailv/4.5/exercises" });
-  await mixed.key("ArrowRight");
-  const mixedPage = "#/gailv/chapter-4/exercises";
-  assert.equal(mixed.location.hash, mixedPage, "The chapter exercise page follows its final section");
-  assert.match(mixed.html(), /href="#\/gailv\/chapter-4\/exercises" rel="next"/);
-  await mixed.navigate(mixedPage);
-  await mixed.key("ArrowRight");
-  assert.equal(mixed.location.hash, "#/gailv/chapter-5");
-  await mixed.navigate("#/gailv/5.1");
-  await mixed.key("ArrowLeft");
-  assert.equal(mixed.location.hash, mixedPage, "Reverse navigation visits the same pages");
+  const crossSection = await start({ hash: "#/gailv/4.5/exercises" });
+  assert.match(crossSection.html(), /href="#\/gailv\/5\.1" rel="next"/);
+  await crossSection.key("ArrowRight");
+  assert.equal(crossSection.location.hash, "#/gailv/5.1");
+  await crossSection.navigate("#/gailv/5.1");
+  assert.match(crossSection.html(), /href="#\/gailv\/4\.5\/exercises" rel="prev"/);
+  await crossSection.key("ArrowLeft");
+  assert.equal(crossSection.location.hash, "#/gailv/4.5/exercises");
+
+  const crossChapter = await start({ hash: "#/gailv/chapter-4" });
+  assert.match(crossChapter.html(), /href="#\/gailv\/chapter-4\/exercises" rel="next"/);
+  await crossChapter.key("ArrowRight");
+  assert.equal(crossChapter.location.hash, "#/gailv/chapter-4/exercises");
+  await crossChapter.navigate("#/gailv/chapter-4/exercises");
+  assert.match(crossChapter.html(), /href="#\/gailv\/chapter-5" rel="next"/);
+  await crossChapter.key("ArrowRight");
+  assert.equal(crossChapter.location.hash, "#/gailv/chapter-5");
+  await crossChapter.navigate("#/gailv/chapter-5");
+  await crossChapter.key("ArrowLeft");
+  assert.equal(crossChapter.location.hash, "#/gailv/chapter-4/exercises");
+  await crossChapter.navigate("#/gailv/chapter-4/exercises");
+  await crossChapter.key("ArrowLeft");
+  assert.equal(crossChapter.location.hash, "#/gailv/chapter-4");
+
+  await crossChapter.navigate("#/gailv/chapter-4/exercises/topic-mixed");
+  assert.match(crossChapter.html(), /href="#\/gailv\/chapter-5" rel="next"/);
+  assert.match(crossChapter.html(), /href="#\/gailv\/chapter-4" rel="prev"/);
+  const noChapterExercises = await start({ hash: "#/gaodai/chapter-1" });
+  await noChapterExercises.key("ArrowRight");
+  assert.equal(noChapterExercises.location.hash, "#/gaodai/chapter-2");
 
   // The shared copy command follows the active page and hides elsewhere.
   const topApp = await start({ hash: "#/fanhan/1.1" });
