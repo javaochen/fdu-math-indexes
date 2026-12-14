@@ -228,10 +228,10 @@
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
   const FOG_HUES = [36, 56, 160, 208, 269, 326];
-  // Mirrors the 8×4 atlas grid; the last three cells are empty.
-  const FOG_TILES = Array.from({ length: 29 }, (_, index) => ({
+  // Mirrors the 8×9 atlas grid; the last cell is empty.
+  const FOG_TILES = Array.from({ length: 71 }, (_, index) => ({
     index,
-    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 3).toFixed(4)}%`,
+    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 8).toFixed(4)}%`,
   }));
 
   function typeset(el) {
@@ -323,7 +323,7 @@
       image.decoding = "async";
       const ready = () => document.documentElement.classList.add("fog-atlas-ready");
       if (!image.decode) image.addEventListener("load", ready, { once: true });
-      image.src = "assets/fog-fractals.webp?v=3";
+      image.src = "assets/fog-fractals.webp?v=4";
       image.decode?.().then(ready).catch(() => {});
     });
   }
@@ -1190,6 +1190,25 @@
   }
 
   let bookResourcesRequest;
+  let bookFiguresRequest;
+
+  async function renderBookFigures(bookId, host) {
+    if (!host) return;
+    bookFiguresRequest ||= fetch("data/book-figures.json").then((response) => {
+      if (!response.ok) throw new Error("无法加载图解");
+      return response.json();
+    }).catch(() => {
+      bookFiguresRequest = null;
+      return {};
+    });
+    const figures = (await bookFiguresRequest)[bookId];
+    if (!host.isConnected || !figures?.length) return;
+    host.innerHTML = `<h2 id="bh-figures-title">图解</h2><div class="bh-figure-grid">${figures.map(({ title, description }, index) =>
+      `<figure><img src="assets/book-figures/${encodeURIComponent(bookId)}-${index+1}.webp?v=1" loading="lazy"
+        decoding="async" fetchpriority="low" alt="" width="720" height="480">
+        <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`).join("")}</div>`;
+    host.hidden = false;
+  }
 
   async function renderBookResources(bookId, host) {
     if (!host) return;
@@ -1255,9 +1274,13 @@
       </section>`).join("");
     const overview = chapters.length ? `<section class="bh-contents" aria-labelledby="bh-contents-title">
       <h2 id="bh-contents-title">全书一览</h2>
-      <ol>${chapters.map((ch) => `<li><a href="${esc(sectionUrl(meta.id, chapterExerciseId(ch)))}">
-        <span class="bh-chap-no">${esc(String(ch.no))}</span><span>${esc(ch.title || "未命名章")}</span>
-      </a></li>`).join("")}</ol>
+      <ol>${chapters.map((ch) => {
+        const section = ch.sections.find((sec) => sec.count);
+        const href = section ? sectionUrl(meta.id, section.id)
+          : firstExerciseLink({ id: meta.id, chapters: [ch] });
+        const label = `<span class="bh-chap-no">${esc(String(ch.no))}</span><span>${esc(ch.title || "未命名章")}</span>`;
+        return href ? `<li><a href="${esc(href)}">${label}</a></li>` : `<li><span class="bh-chapter-label">${label}</span></li>`;
+      }).join("")}</ol>
     </section>` : "";
     $("#view").innerHTML = `
       <div class="book-home">
@@ -1280,9 +1303,13 @@
         </header>
         ${first ? "" : `<div class="empty">这本书还没有录入条目。</div>`}
         ${chapter ? `<div class="bh-index">${blocks}</div>` : `${overview}
-          <section id="bh-resources" class="bh-resources" aria-labelledby="bh-resources-title" hidden></section>`}
+          <section id="bh-resources" class="bh-resources" aria-labelledby="bh-resources-title" hidden></section>
+          <section id="bh-figures" class="bh-figures" aria-labelledby="bh-figures-title" hidden></section>`}
       </div>`;
-    if (!chapter) renderBookResources(meta.id, $("#bh-resources"));
+    if (!chapter) {
+      renderBookResources(meta.id, $("#bh-resources"));
+      renderBookFigures(meta.id, $("#bh-figures"));
+    }
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.short || meta.title)}</b>`;
     document.querySelectorAll(".book-btn").forEach((x) => x.classList.toggle("active", x.dataset.book === meta.id));
     document.querySelectorAll(".sec-link").forEach((x) => x.classList.remove("active"));

@@ -226,7 +226,7 @@ async function checkReadingScene() {
   await settle();
   assert.equal(atlasRequests.length, 0, "The atlas waits for an idle callback");
   idle.shift()();
-  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=3", priority: "low" }]);
+  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=4", priority: "low" }]);
   assert.ok(!context.document.documentElement.classList.contains("fog-atlas-ready"));
   resolveAtlas();
   await settle();
@@ -390,6 +390,15 @@ async function main() {
   checkTouchReadingFog();
   await checkReadingScene();
   await checkSearchBookPriority();
+  const gallery = readJSON("book-figures.json");
+  assert.deepEqual(Object.keys(gallery).sort(), bookData.books.map((book) => book.id).sort());
+  for (const [id, figures] of Object.entries(gallery)) {
+    assert.equal(figures.length, 2);
+    for (const [index, pair] of figures.entries()) {
+      assert.ok(pair.title.trim() && pair.description.trim());
+      assert.ok(fs.statSync(path.join(site, "assets/book-figures", `${id}-${index+1}.webp`)).size < 25000);
+    }
+  }
   const appearanceHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
   const bookIds = bookData.books.map((book) => book.id);
   assert.equal(bookIds.indexOf("gailv") + 1, bookIds.indexOf("shibian"));
@@ -491,6 +500,16 @@ async function main() {
   assert.match(app.html(), /全书一览/);
   assert.doesNotMatch(app.html(), /class="bh-secs"/);
   assert.match(app.element("#bh-resources").innerHTML, /泛函分析课件/);
+  const overview = app.html().match(/<section class="bh-contents"[\s\S]*?<\/section>/)[0];
+  for (const chapter of fanhan.chapters) {
+    const section = chapter.sections.find((sec) => sec.count);
+    if (section) assert.ok(overview.includes(`href="#/fanhan/${section.id}"`));
+  }
+  assert.doesNotMatch(overview, /href="#\/fanhan\/chapter-[^"/]+"/);
+  const figuresHTML = app.element("#bh-figures").innerHTML;
+  assert.match(figuresHTML, /assets\/book-figures\/fanhan-1\.webp\?v=1" loading="lazy"/);
+  assert.match(figuresHTML, /assets\/book-figures\/fanhan-2\.webp\?v=1" loading="lazy"/);
+  assert.match(figuresHTML, /Volterra/);
 
   // Regression: the prior card preference must not render a lightweight,
   // empty exercise section after searching and pressing Escape outside input.
@@ -706,9 +725,8 @@ async function main() {
   }
   const motifs = () => [...readingApp.html().matchAll(/data-fog-fractal="(\d+)"/g)].map((match) => Number(match[1]));
   const variants = motifs();
-  assert.ok(variants.some((variant) => variant < 4), "Reading should still draw from the original motifs");
-  assert.ok(variants.some((variant) => variant >= 4), "Reading should draw from the new geometric motifs");
-  assert.ok(variants.some((variant) => variant >= 8) && variants.every((variant) => variant < 29));
+  assert.ok(variants.some((variant) => variant < 29), "Reading should still draw from the previous shared motifs");
+  assert.ok(variants.some((variant) => variant >= 29) && variants.every((variant) => variant < 71));
   assert.ok(variants.length > styles.length / 2 && variants.length < styles.length, "Motifs should outnumber regular spots");
   const heights = styles.map(([, , y]) => parseInt(y, 10));
   assert.ok(heights.some((height) => height <= 30));

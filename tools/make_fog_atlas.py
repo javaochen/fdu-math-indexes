@@ -1,16 +1,18 @@
 """Generate the fog highlight mask atlas. Pillow is needed only to regenerate it."""
 
+import json
 from math import cos, pi, radians, sin, tan, tau
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from book_home_figures import HOME_FIGURES
 from fog_book_motifs import BOOK_MOTIFS
 
 
 SIZE = 64
 SCALE = 4
-TILE_SIZE = 48
+TILE_SIZE = 36
 COLUMNS = 8
 
 
@@ -128,26 +130,77 @@ def saddle_surface(draw):
         draw_line(draw, (point(-1, t), point(1, t)), width, alpha)
 
 
+def curve_mask(strokes):
+    def paint(draw):
+        for points, width, alpha in strokes:
+            draw_line(draw, points, width, alpha)
+    return paint
+
+
+def home_background():
+    paper = Image.new("RGB", (720, 480))
+    ink = ImageDraw.Draw(paper)
+    for y in range(480):
+        warm = 1 - abs(y / 479 - .35)
+        ink.line((0, y, 720, y), fill=(17+round(12*warm), 22+round(8*warm), 40+round(15*warm)))
+    for x in range(40, 720, 32):
+        ink.line((x, 24, x, 456), fill=(38, 43, 64))
+    for y in range(48, 480, 32):
+        ink.line((28, y, 692, y), fill=(38, 43, 64))
+    return paper
+
+
+def home_illustration(strokes, background, palette):
+    linework = Image.new("RGBA", background.size)
+    draw = ImageDraw.Draw(linework)
+    scale = 6.2
+    for i, (points, width, alpha) in enumerate(strokes):
+        coords = [(round(360+(x-32)*scale), round(240+(y-32)*scale)) for x,y in points]
+        if len(coords) >= 2:
+            draw.line(coords, fill=(*palette[i%len(palette)], alpha),
+                      width=max(1,round(width*scale*.48)), joint="curve")
+    framed = background.convert("RGBA")
+    framed.alpha_composite(linework.filter(ImageFilter.GaussianBlur(3.5)))
+    framed.alpha_composite(linework)
+    return framed.convert("RGB")
+
+
 def main():
-    motifs = (branches, triangles, cantor_dust, snowflake,
-              trefoil, mobius_strip, poincare_disk, saddle_surface)
-    count = len(motifs) + len(BOOK_MOTIFS)
+    root = Path(__file__).resolve().parents[1]
+    folder = root/"site/assets/book-figures"
+    folder.mkdir(parents=True, exist_ok=True)
+    background = home_background()
+    palettes = (((179,224,250), (225,169,236), (248,215,153)),
+                ((217,204,252), (132,229,215), (245,182,180)),
+                ((251,210,157), (180,193,254), (141,216,206)))
+    catalogue = {}
+    home_glyphs = []
+    for book_index, (book, figures) in enumerate(HOME_FIGURES.items()):
+        catalogue[book] = []
+        for number, (title, description, motif) in enumerate(figures, 1):
+            strokes = [(tuple(points), width, alpha) for points, width, alpha in motif()]
+            home_glyphs.append(strokes)
+            home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
+                folder/f"{book}-{number}.webp", quality=83, method=5)
+            catalogue[book].append({"title":title,"description":description})
+    (root/"site/data/book-figures.json").write_text(
+        json.dumps(catalogue, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
+
+    motifs = [branches, triangles, cantor_dust, snowflake,
+              trefoil, mobius_strip, poincare_disk, saddle_surface]
+    motifs.extend(curve_mask(motif()) for _, motif in BOOK_MOTIFS)
+    motifs.extend(curve_mask(strokes) for strokes in home_glyphs)
+    count = len(motifs)
     rows = (count + COLUMNS - 1) // COLUMNS
     atlas = Image.new("RGBA", (TILE_SIZE*COLUMNS, TILE_SIZE*rows))
     for index in range(count):
         mask = Image.new("L", (SIZE * SCALE, SIZE * SCALE))
-        draw = ImageDraw.Draw(mask)
-        if index < len(motifs):
-            motifs[index](draw)
-        else:
-            _, motif = BOOK_MOTIFS[index-len(motifs)]
-            for points, width, alpha in motif():
-                draw_line(draw, points, width, alpha)
+        motifs[index](ImageDraw.Draw(mask))
         glow = mask.filter(ImageFilter.GaussianBlur(2.5 * SCALE)).point(lambda value: value * 0.55)
         tile = Image.new("RGBA", (TILE_SIZE, TILE_SIZE), "white")
         tile.putalpha(ImageChops.lighter(mask, glow).resize(tile.size, Image.Resampling.LANCZOS))
         atlas.paste(tile, (index%COLUMNS*TILE_SIZE, index//COLUMNS*TILE_SIZE))
-    atlas.save(Path(__file__).resolve().parents[1] / "site/assets/fog-fractals.webp", lossless=True)
+    atlas.save(root/"site/assets/fog-fractals.webp", lossless=True)
 
 
 if __name__ == "__main__":

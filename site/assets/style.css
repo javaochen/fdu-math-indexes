@@ -564,7 +564,7 @@ body.select-mode #view { padding-bottom: 96px; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr));
   gap: 1px 8px; margin: 0; padding: 0; list-style: none;
 }
-.bh-contents a {
+.bh-contents :is(a, .bh-chapter-label) {
   display: grid; grid-template-columns: 1.9em minmax(0, 1fr); align-items: baseline;
   gap: 4px; padding: 3px 4px; border-radius: 3px; color: var(--ink);
   font-size: .78rem; text-decoration: none; line-height: 1.4;
@@ -589,9 +589,17 @@ body.select-mode #view { padding-bottom: 96px; }
 .bh-resource-description { color: var(--muted); }
 .bh-resource:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .bh-resource:focus-visible, .bh-contents a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bh-figures { margin-top: 22px; }
+.bh-figures h2 { margin: 0 0 8px; font: 700 1.25rem var(--serif); }
+.bh-figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bh-figure-grid figure { margin: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.bh-figure-grid img { display: block; width: 100%; height: auto; }
+.bh-figure-grid figcaption { display: grid; gap: 2px; padding: 9px 11px; line-height: 1.5; }
+.bh-figure-grid figcaption strong { font: 700 1rem/1.35 var(--serif); }
+.bh-figure-grid figcaption span { color: var(--muted); font-size: .8rem; }
 @media (max-width: 600px) {
   .bh-contents ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 3px; }
-  .bh-resource-list { grid-template-columns: 1fr; }
+  .bh-resource-list, .bh-figure-grid { grid-template-columns: 1fr; }
 }
 .bh-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 16px 24px; align-items: start; }
 .bh-chap { border-top: 1px solid var(--accent); padding: 10px 0 4px; }
@@ -788,7 +796,7 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
       transform: translate(-50%, -50%);
       height: min(var(--fog-height), 76%); aspect-ratio: 1;
       background: var(--fog-glint); pointer-events: none;
-      mask: url("fog-fractals.webp?v=3") var(--fog-tile-position, 0 0) / 800% 400% no-repeat;
+      mask: url("fog-fractals.webp?v=4") var(--fog-tile-position, 0 0) / 800% 900% no-repeat;
     }
   }
   [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > :is(.stmt, .prose-content),
