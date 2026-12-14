@@ -1,6 +1,6 @@
 """Generate the fog highlight mask atlas. Pillow is needed only to regenerate it."""
 
-from math import cos, radians, sin
+from math import cos, pi, radians, sin, tan, tau
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -14,10 +14,10 @@ def midpoint(a, b):
     return tuple((x + y) / 2 for x, y in zip(a, b))
 
 
-def draw_line(draw, points, width):
+def draw_line(draw, points, width, alpha=236):
     draw.line(
         [(round(x * SCALE), round(y * SCALE)) for x, y in points],
-        fill=236, width=max(1, round(width * SCALE)), joint="curve",
+        fill=alpha, width=max(1, round(width * SCALE)), joint="curve",
     )
 
 
@@ -66,8 +66,67 @@ def snowflake(draw):
     draw_line(draw, points + [points[0]], 1.8)
 
 
+def trefoil(draw):
+    # In this projection the lower strands cross where sin(3t) reaches -1.
+    stroke = []
+    for step in range(241):
+        t = tau * step / 240
+        if sin(3 * t) < -0.96:
+            if stroke:
+                draw_line(draw, stroke, 2.4)
+                stroke = []
+            continue
+        radius = 8.4 * (2 + cos(3 * t))
+        angle = 2 * t - pi / 2
+        stroke.append((32 + radius * cos(angle), 32 + radius * sin(angle)))
+    draw_line(draw, stroke, 2.4)
+
+
+def mobius_strip(draw):
+    def point(t, offset):
+        radial = 19 + offset * cos(t / 2)
+        x, y, z = radial * cos(t + 0.65), radial * sin(t + 0.65), offset * sin(t / 2)
+        return 32 + x, 32 + 0.63 * y - 1.15 * z
+
+    for step in range(9):
+        t = tau * step / 9
+        draw_line(draw, (point(t, -6.5), point(t, 6.5)), 1.25, 145)
+    # Following the same edge through two turns traces the single boundary.
+    draw_line(draw, [point(2 * tau * step / 240, 6.5) for step in range(241)], 1.95)
+
+
+def poincare_disk(draw):
+    radius = 24
+    draw_line(draw, [(32 + radius * cos(tau * i / 96), 32 + radius * sin(tau * i / 96))
+                     for i in range(97)], 1.5, 180)
+    half_gap = pi / 3
+    offset, arc_radius = radius / cos(half_gap), radius * tan(half_gap)
+    arc_half = pi / 2 - half_gap
+    for step in range(6):
+        rotation = step * pi / 3 + pi / 6
+        points = []
+        for i in range(33):
+            angle = pi - arc_half + 2 * arc_half * i / 32
+            x, y = offset + arc_radius * cos(angle), arc_radius * sin(angle)
+            points.append((32 + x * cos(rotation) - y * sin(rotation),
+                           32 + x * sin(rotation) + y * cos(rotation)))
+        draw_line(draw, points, 1.6)
+
+
+def saddle_surface(draw):
+    def point(u, v):
+        return 32 + 13 * u - 9 * v, 33 + 9 * u + 4 * v - 13 * u * v
+
+    for t in (-1, -0.5, 0, 0.5, 1):
+        edge = abs(t) == 1
+        width, alpha = (1.9, 236) if edge else (1.2, 167)
+        draw_line(draw, (point(t, -1), point(t, 1)), width, alpha)
+        draw_line(draw, (point(-1, t), point(1, t)), width, alpha)
+
+
 def main():
-    motifs = (branches, triangles, cantor_dust, snowflake)
+    motifs = (branches, triangles, cantor_dust, snowflake,
+              trefoil, mobius_strip, poincare_disk, saddle_surface)
     atlas = Image.new("RGBA", (SIZE * len(motifs), SIZE))
     for index, motif in enumerate(motifs):
         mask = Image.new("L", (SIZE * SCALE, SIZE * SCALE))

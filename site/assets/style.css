@@ -779,9 +779,13 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   }
   @supports (mask-image: linear-gradient(#000, #000)) {
     .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content) { --fog-point: none; }
-    [data-fog-fractal="1"] { --fog-tile-position: 33.3333%; }
-    [data-fog-fractal="2"] { --fog-tile-position: 66.6667%; }
-    [data-fog-fractal="3"] { --fog-tile-position: 100%; }
+    [data-fog-fractal="1"] { --fog-tile-position: 14.285714%; }
+    [data-fog-fractal="2"] { --fog-tile-position: 28.571429%; }
+    [data-fog-fractal="3"] { --fog-tile-position: 42.857143%; }
+    [data-fog-fractal="4"] { --fog-tile-position: 57.142857%; }
+    [data-fog-fractal="5"] { --fog-tile-position: 71.428571%; }
+    [data-fog-fractal="6"] { --fog-tile-position: 85.714286%; }
+    [data-fog-fractal="7"] { --fog-tile-position: 100%; }
     .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content)::before {
       --fog-half: min(calc(var(--fog-height) / 2), 38%);
       content: var(--fog-content);
@@ -791,7 +795,7 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
       transform: translate(-50%, -50%);
       height: min(var(--fog-height), 76%); aspect-ratio: 1;
       background: var(--fog-glint); pointer-events: none;
-      mask: url("fog-fractals.webp?v=1") var(--fog-tile-position, 0%) 0 / 400% 100% no-repeat;
+      mask: url("fog-fractals.webp?v=2") var(--fog-tile-position, 0%) 0 / 800% 100% no-repeat;
     }
   }
   [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > :is(.stmt, .prose-content),

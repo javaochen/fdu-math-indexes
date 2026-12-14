@@ -317,7 +317,7 @@
       image.decoding = "async";
       const ready = () => document.documentElement.classList.add("fog-atlas-ready");
       if (!image.decode) image.addEventListener("load", ready, { once: true });
-      image.src = "assets/fog-fractals.webp?v=1";
+      image.src = "assets/fog-fractals.webp?v=2";
       image.decode?.().then(ready).catch(() => {});
     });
   }
@@ -717,9 +717,9 @@
     let bits = Math.imul(seed ^ (seed >>> 16), 0x7feb352d);
     bits = Math.imul(bits ^ (bits >>> 15), 0x846ca68b);
     bits = (bits ^ (bits >>> 16)) >>> 0;
-    const form = bits & 7;
-    const tile = form < 4 ? "" : ` data-fog-fractal="${form - 4}"`;
-    const x = 18 + ((((bits >>> 3) & 127) * 65) >>> 7);
+    const form = bits & 15;
+    const tile = form < 8 ? "" : ` data-fog-fractal="${form - 8}"`;
+    const x = 18 + ((bits >>> 4) & 63);
     const y = 12 + ((((bits >>> 10) & 127) * 77) >>> 7);
     const width = 10 + ((((bits >>> 17) & 15) * 15) >>> 4);
     const height = 24 + ((((bits >>> 21) & 31) * 22) >>> 5);
