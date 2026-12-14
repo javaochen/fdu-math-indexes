@@ -616,13 +616,17 @@ async function main() {
     .map((match) => match[1]);
   assert.deepEqual(coveredTypes, sectionItems.map((item) => item.type));
   assert.ok(coveredTypes.includes("定义"));
-  const fogStyles = () => [...readingApp.html().matchAll(/--fog-hue:(\d+);--fog-center:(\d+% \d+px);--fog-radius:(\d+% \d+px)/g)]
+  const fogStyles = () => [...readingApp.html().matchAll(/--fog-hue:(\d+);--fog-center:(\d+% \d+%);--fog-radius:(\d+% \d+px)/g)]
     .map((match) => match.slice(1));
   const styles = fogStyles();
   assert.equal(styles.length, coveredTypes.length);
   for (const property of [0, 1, 2]) {
     assert.ok(new Set(styles.map((style) => style[property])).size >= 3);
   }
+  const heights = styles.map(([, center]) => parseInt(center.split(" ")[1], 10));
+  assert.ok(heights.some((height) => height <= 30));
+  assert.ok(heights.some((height) => height >= 40 && height <= 60));
+  assert.ok(heights.some((height) => height >= 70), "Highlights should reach the lower part of the entries");
   await readingApp.navigate("#/fanhan/1.1");
   assert.deepEqual(fogStyles(), styles, "Rendering the same items must preserve their highlights");
   assert.doesNotMatch(readingApp.html(), /data-foldable|fold-hint/);

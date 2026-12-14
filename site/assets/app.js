@@ -695,10 +695,10 @@
   function fogStyle(seed) {
     const hue = FOG_HUES[(seed >>> 9) % FOG_HUES.length];
     const x = 18 + ((seed >>> 3) % 65);
-    const y = 6 + ((seed >>> 17) % 21);
+    const y = 12 + ((seed >>> 17) % 77);
     const width = 10 + ((seed >>> 23) % 15);
     const height = 24 + ((seed >>> 12) % 22);
-    return `--fog-hue:${hue};--fog-center:${x}% ${y}px;--fog-radius:${width}% ${height}px`;
+    return `--fog-hue:${hue};--fog-center:${x}% ${y}%;--fog-radius:${width}% ${height}px`;
   }
 
   function fogAttributes(seed) {

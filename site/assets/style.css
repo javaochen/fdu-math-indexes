@@ -766,7 +766,7 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   [data-reading-fog] > :is(.stmt, .prose-content)::after {
     --fog-halo: hsl(var(--fog-hue, 208) 73% var(--fog-halo-light) / .46);
     --fog-glint: hsl(var(--fog-hue, 208) 83% var(--fog-glint-light));
-    --fog-ellipse: ellipse var(--fog-radius, 18% 36px) at var(--fog-center, 70% 15px);
+    --fog-ellipse: ellipse var(--fog-radius, 18% 36px) at var(--fog-center, 70% 50%);
     content: "";
     position: absolute; inset: 0; z-index: 1; border-radius: 6px;
     background-color: var(--reading-fog-surface, var(--panel));
