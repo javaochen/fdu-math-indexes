@@ -554,6 +554,7 @@ async function main() {
   const clock = studyClock();
   const walkStorage = new Map([[storageKey, JSON.stringify({ ...round, page: 0 })]]);
   const walkApp = await start({ hash: "#/fanhan/random", random: 0, storage: walkStorage, clock });
+  const visibilityListeners = walkApp.document.listeners.visibilitychange.length;
   const walk = () => walkApp.element("#random-walk").onclick();
   assert.equal(clock.pending(), 0, "Automatic turns must be opt-in");
   walk();
@@ -588,7 +589,7 @@ async function main() {
   walk();
   await walkApp.navigate("#/fanhan/1.1");
   assert.equal(clock.pending(), 0, "Leaving the route must clear the walk timer");
-  assert.equal(walkApp.document.listeners.visibilitychange.length, 0);
+  assert.equal(walkApp.document.listeners.visibilitychange.length, visibilityListeners);
   clock.advance(60000);
   assert.doesNotMatch(walkApp.html(), /class="random-paper"/);
 
@@ -606,14 +607,14 @@ async function main() {
   assert.match(explore.html(), /随机题 · 第3章/);
   assert.equal(explore.requests.filter((url) => url === "data/gailv-exercises.json").length, 1);
 
-  const readingApp = await start({ hash: "#/fanhan/1.1" });
+  const readingClock = studyClock();
+  const readingApp = await start({ hash: "#/fanhan/1.1", clock: readingClock });
   assert.match(readingApp.html(), /data-reading-section/);
   assert.doesNotMatch(randomApp.html(), /data-reading-section/);
   const sectionItems = readJSON("fanhan.json").chapters[0].sections[0].items;
   const coveredTypes = [...readingApp.html().matchAll(/<article[^>]*data-reading-fog tabindex="0"[^>]*data-type="([^"]+)"/g)]
     .map((match) => match[1]);
-  assert.deepEqual(coveredTypes, sectionItems.filter((item) => ["定义", "定理", "命题", "引理", "推论"].includes(item.type))
-    .map((item) => item.type));
+  assert.deepEqual(coveredTypes, sectionItems.map((item) => item.type));
   assert.ok(coveredTypes.includes("定义"));
   const fogStyles = () => [...readingApp.html().matchAll(/--fog-hue:(\d+);--fog-center:(\d+% \d+px);--fog-radius:(\d+% \d+px)/g)]
     .map((match) => match.slice(1));
@@ -625,15 +626,27 @@ async function main() {
   await readingApp.navigate("#/fanhan/1.1");
   assert.deepEqual(fogStyles(), styles, "Rendering the same items must preserve their highlights");
   assert.doesNotMatch(readingApp.html(), /data-foldable|fold-hint/);
-  const defs = new Element();
-  defs.closest = (selector) => selector === "button" || selector === "[data-defs]" ? defs : null;
+  const reveal = readingApp.element("#reveal-reading");
+  reveal.closest = (selector) => selector === "button" || selector === "#reveal-reading" ? reveal : null;
+  const revealed = () => readingApp.element("#view").classList.contains("reading-unveiled");
   const readingHTML = readingApp.html();
-  await readingApp.document.events.click({ target: defs });
-  assert.equal(defs.getAttribute("aria-pressed"), "true");
-  assert.ok(readingApp.element("#view").classList.contains("show-definitions"));
-  assert.equal(readingApp.html(), readingHTML, "Revealing definitions must avoid rebuilding the reading page");
-  await readingApp.document.events.click({ target: defs });
-  assert.ok(!readingApp.element("#view").classList.contains("show-definitions"));
+  await readingApp.document.events.click({ target: reveal });
+  assert.equal(reveal.getAttribute("aria-pressed"), "true");
+  assert.ok(revealed());
+  assert.equal(readingApp.html(), readingHTML, "Revealing a section must avoid rebuilding the reading page");
+  await readingApp.navigate("#/fanhan/3.1");
+  assert.match(readingApp.html(), /class="prose" data-reading-fog[^>]*><div class="prose-content">/);
+  assert.ok(!revealed(), "The next section defaults to covered");
+  await readingApp.navigate("#/fanhan/1.1");
+  readingClock.advance(89999);
+  assert.ok(revealed());
+  readingClock.advance(1);
+  assert.ok(!revealed(), "The section is covered again at 90 seconds");
+  assert.equal(reveal.getAttribute("aria-pressed"), "false");
+  await readingApp.document.events.click({ target: reveal });
+  await readingApp.document.events.click({ target: reveal });
+  assert.ok(!revealed());
+  assert.equal(readingClock.pending(), 0, "Covering a section early cancels the timer");
   const focusedFog = new Element();
   focusedFog.closest = (selector) => selector === "[data-reading-fog]" ? focusedFog : null;
   focusedFog.matches = () => false;

@@ -32,7 +32,9 @@
   let readingReturn = null;
   let cardIdx = 0;
   let resumedTiming;
-  let defsOpen = false;
+  const readingRevealDuration = 90000;
+  let readingReveal = null;
+  let readingRevealTimer;
   let typeFilter = "all";
   let selectMode = false;
   const selectedItems = new Set();
@@ -223,7 +225,6 @@
     ["例", "例", ["例", "反例"]],
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
-  const FOG_TYPES = new Set(["定义", "定理", "命题", "引理", "推论"]);
   const FOG_HUES = [36, 56, 160, 208, 269, 326];
 
   function typeset(el) {
@@ -700,6 +701,10 @@
     return `--fog-hue:${hue};--fog-center:${x}% ${y}px;--fog-radius:${width}% ${height}px`;
   }
 
+  function fogAttributes(seed) {
+    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" style="${fogStyle(seed)}"`;
+  }
+
   function watchStarlight() {
     if (typeof IntersectionObserver === "undefined" || typeof MutationObserver === "undefined") return;
     const view = $("#view");
@@ -760,9 +765,7 @@
     const showSrc = srcAll || srcSet.has(key);
     const hasStarlight = opts.starlight !== false;
     const seed = opts.fog || hasStarlight ? itemSeed(key) : 0;
-    const fog = opts.fog
-      ? ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" style="${fogStyle(seed)}"`
-      : "";
+    const fog = opts.fog ? fogAttributes(seed) : "";
     const head = `
       <div class="item-head">
         <span class="badge">${esc(it.type)}</span>
@@ -793,7 +796,7 @@
       id="i-${esc(it.bookId || "")}-${esc(it.secId || "")}-${esc(it.anchor)}">${head}${body}${hasStarlight ? itemStarlight(seed) : ""}</article>`;
   }
 
-  function blockHtml(block) {
+  function blockHtml(block, key) {
     if (block.kind === "heading") {
       return `<h2 class="subhead">
         ${block.number ? `<span class="subhead-no">${esc(block.number)}</span>` : ""}
@@ -801,7 +804,7 @@
         ${block.page ? `<span class="subhead-page">p.${block.page}</span>` : ""}
       </h2>`;
     }
-    return `<div class="prose">${block.html || ""}</div>`;
+    return `<div class="prose"${fogAttributes(itemSeed(key))}><div class="prose-content">${block.html || ""}</div></div>`;
   }
 
   function spaceTarget(target) {
@@ -969,7 +972,35 @@
     location.hash = href;
   }
 
-  function sectionHead(s, items) {
+  function isReadingRevealed(section) {
+    return Boolean(readingReveal && readingReveal.section === section && readingReveal.until > Date.now());
+  }
+
+  function syncReadingReveal() {
+    const button = $("#reveal-reading");
+    const open = Boolean(button && isReadingRevealed(current));
+    $("#view").classList.toggle("reading-unveiled", open);
+    if (button) {
+      button.classList.toggle("active", open);
+      button.setAttribute("aria-pressed", String(open));
+      button.textContent = open ? "恢复遮挡" : "全部展开 90 秒";
+    }
+  }
+
+  function toggleReadingReveal() {
+    const open = !isReadingRevealed(current);
+    clearTimeout(readingRevealTimer);
+    readingReveal = open ? { section: current, until: Date.now() + readingRevealDuration } : null;
+    if (open) {
+      readingRevealTimer = setTimeout(() => {
+        readingReveal = null;
+        syncReadingReveal();
+      }, readingRevealDuration);
+    }
+    syncReadingReveal();
+  }
+
+  function sectionHead(s, readingSection = false) {
     setExerciseView(false);
     setPageCommands("section");
     document.body.classList.remove("home-mode", "card-mode");
@@ -978,7 +1009,7 @@
       const n = types ? s.items.filter((it) => types.includes(it.type)).length : s.items.length;
       return `<button class="chip${typeFilter === key ? " active" : ""}" type="button" data-filter="${key}">${label}<em>${n}</em></button>`;
     }).join("");
-    const defsBtn = `<button class="chip${defsOpen ? " active" : ""}" type="button" data-defs aria-pressed="${defsOpen}">${defsOpen ? "蒙上定义" : "展开定义"}</button>`;
+    const revealBtn = readingSection ? '<button class="chip" id="reveal-reading" type="button">全部展开 90 秒</button>' : "";
     const pickBtn = `<button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>`;
     const chapter = chooseReadingChapter(s);
     const randomBtn = chapter ? `<button id="reading-draw" class="chip" type="button"
@@ -986,9 +1017,9 @@
     return pageHead({
       book: b,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
-      readingSection: items.length > 0,
+      readingSection,
       tabs: sectionTabs(s),
-      extra: `<div class="filters">${chips}${defsBtn}${pickBtn}${randomBtn}</div>`,
+      extra: `<div class="filters">${chips}${revealBtn}${pickBtn}${randomBtn}</div>`,
     });
   }
 
@@ -1053,29 +1084,31 @@
     setPickPage(s.items, `${b.id}/${s.id}`);
     const items = filterItems(s.items);
     const blocks = typeFilter === "all" && Array.isArray(s.blocks) ? s.blocks : null;
+    const hasText = items.length > 0 || Boolean(blocks?.some((block) => block.kind === "prose"));
     const itemNode = (it) => itemHtml({ ...it, bookId: b.id, secId: s.id },
-      { showStudyTags: true, fog: FOG_TYPES.has(it.type) });
+      { showStudyTags: true, fog: true });
     let body;
-    if (!items.length) {
+    if (!items.length && !blocks?.length) {
       body = `<div class="empty">这一节没有该类型的条目。</div>`;
     } else if (!blocks) {
       body = items.map(itemNode).join("");
     } else {
       const byItem = new Map();
-      for (const block of blocks) {
+      for (const [index, block] of blocks.entries()) {
         const at = Math.max(0, Math.min(items.length, block.before | 0));
         if (!byItem.has(at)) byItem.set(at, []);
-        byItem.get(at).push(block);
+        byItem.get(at).push(blockHtml(block, `${b.id}/${s.id}/prose/${index}`));
       }
       const parts = [];
       for (let i = 0; i <= items.length; i++) {
-        for (const block of byItem.get(i) || []) parts.push(blockHtml(block));
+        parts.push(...(byItem.get(i) || []));
         if (i < items.length) parts.push(itemNode(items[i]));
       }
       body = parts.join("");
     }
     const view = $("#view");
-    view.innerHTML = searchBackLink() + sectionHead(s, items) + body + pickBarHtml() + sectionNav(s);
+    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + body + pickBarHtml() + sectionNav(s);
+    syncReadingReveal();
     const draw = $("#reading-draw");
     if (draw) {
       const chapter = readingDraw.chapter;
@@ -1105,7 +1138,7 @@
     cardIdx = Math.max(0, Math.min(items.length - 1, idx | 0));
     const it = items[cardIdx];
     const b = current.book;
-    const head = sectionHead(current, items);
+    const head = sectionHead(current);
     document.body.classList.add("card-mode");
     $("#view").innerHTML = searchBackLink() + head + `
       <div class="card-view">
@@ -2280,7 +2313,7 @@
           if (el) {
             el.classList.add("revealed", "flash");
             el.scrollIntoView({ block: "center" });
-            if (FOG_TYPES.has(rec.item.type)) el.focus({ preventScroll: true });
+            el.focus({ preventScroll: true });
           }
           return;
         }
@@ -2392,13 +2425,8 @@
       return;
     }
 
-    const defsBtn = e.target.closest("[data-defs]");
-    if (defsBtn) {
-      defsOpen = !defsOpen;
-      $("#view").classList.toggle("show-definitions", defsOpen);
-      defsBtn.classList.toggle("active", defsOpen);
-      defsBtn.setAttribute("aria-pressed", String(defsOpen));
-      defsBtn.textContent = defsOpen ? "蒙上定义" : "展开定义";
+    if (e.target.closest("#reveal-reading")) {
+      toggleReadingReveal();
       return;
     }
 
@@ -2720,6 +2748,7 @@
   /* ---------------- 启动 ---------------- */
   watchStarlight();
   const refreshReadingFog = watchReadingFog();
+  document.addEventListener("visibilitychange", syncReadingReveal);
   loadBooks()
     .then(() => {
       const qs = new URLSearchParams(location.search);
