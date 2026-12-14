@@ -48,6 +48,7 @@
   let lastSearch = "";          // 最近一次搜索词，用于从结果页返回
   let searchState = null;       // 当前搜索结果，供“复制全部”使用
   let searchOrigin = "";        // 进入搜索前的页面，清空搜索时恢复
+  let searchBook = "";          // 当前搜索优先显示的书
   let mathObserver = null;
   let loadToken = 0;
   let stopBookEntries = null;
@@ -1618,11 +1619,18 @@
     }).join("");
   }
 
-  function searchHashQuery() {
+  function searchFromHash() {
     const raw = location.hash.replace(/^#\/?/, "");
-    if (raw === "search") return "";
+    if (raw === "search") return { query: "", book: "" };
     if (!raw.startsWith("search/")) return null;
-    return decodeURIComponent(raw.slice(7));
+    const [query, params] = raw.slice(7).split("?", 2);
+    const book = new URLSearchParams(params).get("book") || "";
+    try { return { query: decodeURIComponent(query), book: BOOKS.some((b) => b.id === book) ? book : "" }; }
+    catch (_) { return { query: "", book: "" }; }
+  }
+
+  function searchHref(query) {
+    return `#/search/${encodeURIComponent(query)}${searchBook ? `?book=${encodeURIComponent(searchBook)}` : ""}`;
   }
 
   function searchHitTitle(e) {
@@ -1650,7 +1658,7 @@
 
   function searchBackLink() {
     if (!lastSearch) return "";
-    return `<a class="search-back" href="#/search/${encodeURIComponent(lastSearch)}">← 返回搜索“${esc(lastSearch)}”</a>`;
+    return `<a class="search-back" href="${esc(searchHref(lastSearch))}">← 返回搜索“${esc(lastSearch)}”</a>`;
   }
 
   function bookFromHash(hash) {
@@ -1662,22 +1670,31 @@
     } catch (_) { return ""; }
   }
 
-  function searchIndex(entries) {
-    return { entries, norms: entries.map((e) => e[7] || norm(`${e[3]} ${e[4]} ${e[5]} ${e[6]}`)) };
+  function activeSearchBook() {
+    if (studyIndexRoute()) return window.StudyMarks?.indexBook?.() || "";
+    if (searchFromHash()) return searchBook;
+    if (!location.hash.replace(/^#\/?/, "")) return "";
+    return bookFromHash(location.hash) || current?.book?.id || "";
   }
 
-  function renderSearchResults(q, index, partial = false) {
+  function appendSearchHits(hits, entries, terms, skipBook) {
+    for (const entry of entries) {
+      if (hits.length >= 200) break;
+      if (entry[0] === skipBook) continue;
+      const searchable = entry[7] || norm(`${entry[3]} ${entry[4]} ${entry[5]} ${entry[6]}`);
+      if (terms.every((term) => searchable.includes(term))) hits.push(entry);
+    }
+  }
+
+  function renderSearchResults(q, entries, partial = false) {
     setSelectMode(false);
     const terms = norm(q).split(" ").filter(Boolean);
-    const hitIdx = [];
-    for (let i = 0; i < index.entries.length && hitIdx.length < 200; i++) {
-      if (terms.every((t) => index.norms[i].includes(t))) hitIdx.push(i);
-    }
-    const shown = hitIdx.slice(0, 80);
-    const hits = hitIdx.map((i) => index.entries[i]);
+    const hits = [];
+    if (!partial && searchBook) appendSearchHits(hits, SEARCH_PARTS.get(searchBook) || [], terms);
+    appendSearchHits(hits, entries, terms, partial ? undefined : searchBook);
+    const shown = hits.slice(0, 80);
     searchState = { q, hits, partial };
-    const rows = shown.map((i) => {
-      const e = index.entries[i];
+    const rows = shown.map((e) => {
       const book = BOOKS.find((b) => b.id === e[0]);
       const sourceLocation = searchHitLocation(e, book);
       return `<a class="hit" href="#/${esc(e[0])}/${esc(e[1])}/${esc(e[2])}">
@@ -1688,14 +1705,13 @@
         <p class="hit-text">${highlight(e[6], terms)}</p>
       </a>`;
     }).join("");
-    const origin = partial && bookFromHash(searchOrigin);
-    const originBook = origin && BOOKS.find((b) => b.id === origin);
+    const originBook = partial && BOOKS.find((b) => b.id === searchBook);
     const scope = originBook ? `《${esc(originBook.short || originBook.title)}》内` : "";
     $("#view").innerHTML = `
       <div class="sec-head"><h1>搜索</h1>
-        <div class="meta"><span>${scope}“${esc(q)}” 命中 ${hitIdx.length} 条${hitIdx.length > shown.length ? `（显示前 ${shown.length} 条）` : ""}${partial ? "，正在搜索全库…" : ""}</span>
+        <div class="meta"><span>${scope}“${esc(q)}” 命中 ${hits.length} 条${hits.length > shown.length ? `（显示前 ${shown.length} 条）` : ""}${partial ? "，正在搜索全库…" : ""}</span>
           ${partial ? `<button class="sec-copy" type="button" data-search-all>搜索全部书</button>` : ""}
-          ${hitIdx.length ? `<button class="sec-copy" type="button" data-copy-search title="复制全部命中结果为 Markdown">${partial ? "复制本书" : "复制全部"} ${hitIdx.length} 条</button>` : ""}
+          ${hits.length ? `<button class="sec-copy" type="button" data-copy-search title="复制全部命中结果为 Markdown">${partial ? "复制本书" : "复制全部"} ${hits.length} 条</button>` : ""}
         </div>
         <p class="page-tagline">${esc(pickPhrase("search"))}</p>
       </div>` + (rows || `<div class="empty">${partial ? "本书没有匹配的条目，可搜索全部书。" : "没有匹配的条目。"}</div>`);
@@ -1704,34 +1720,40 @@
     markActive();
   }
 
-  async function renderSearch(q) {
+  async function renderSearch(q, preferredBook = "") {
     leaveRandom();
     stopBookEntries?.();
     const token = ++loadToken;
     window.StudyTimer?.clear();
     setBookBackground({ id: "none" });
     lastSearch = q;
-    const h = `#/search/${encodeURIComponent(q)}`;
+    const routeSearch = searchFromHash();
+    if (routeSearch) {
+      searchOrigin = history.state?.searchOrigin
+        || (searchBook === routeSearch.book && searchOrigin)
+        || (routeSearch.book ? `#/${encodeURIComponent(routeSearch.book)}` : "#/");
+      searchBook = routeSearch.book;
+    } else {
+      searchOrigin = location.hash || (preferredBook ? `#/${encodeURIComponent(preferredBook)}` : "#/");
+      searchBook = preferredBook || activeSearchBook();
+    }
+    const h = searchHref(q);
     window.PageJump?.beginTabPage?.(h);
     if (location.hash !== h) {
-      const fromSearch = location.hash.startsWith("#/search/");
-      if (fromSearch) history.replaceState(null, "", h);
-      else {
-        searchOrigin = location.hash || "#/";
-        history.pushState(null, "", h);
-      }
+      if (routeSearch) history.replaceState({ searchOrigin }, "", h);
+      else history.pushState({ searchOrigin }, "", h);
     }
     updateDataLink();
     setPageCommands(null);
     if (exerciseView) current = null;
     setExerciseView(false);
     document.body.classList.remove("home-mode");
-    const originBook = searchAll ? "" : bookFromHash(searchOrigin);
+    const originBook = searchAll ? "" : searchBook;
     if (originBook && !SEARCH) {
       try {
         const entries = await loadSearchBook(originBook);
         if (token !== loadToken) return;
-        renderSearchResults(q, searchIndex(entries), true);
+        renderSearchResults(q, entries, true);
         // 本书结果先显示，再后台补齐全库；完成后自动换成全库结果。
         loadSearch().then(() => {
           if (token === loadToken && !searchAll && query === q) renderSearch(q);
@@ -1742,7 +1764,7 @@
     if (!SEARCH) $("#view").innerHTML = `<div class="empty">正在加载搜索索引…</div>`;
     await loadSearch();
     if (token !== loadToken) return;
-    renderSearchResults(q, searchIndex(SEARCH), false);
+    renderSearchResults(q, SEARCH, false);
   }
 
   function renderHome() {
@@ -2262,8 +2284,9 @@
       const entryBook = bookFromHash(location.hash);
       indexLink.href = "#/index" + (entryBook ? `/${encodeURIComponent(entryBook)}` : "");
     }
-    const sq = searchHashQuery();
-    if (sq !== null) {
+    const search = searchFromHash();
+    if (search) {
+      const sq = search.query;
       if (!sq) { history.replaceState(null, "", "#/"); renderHome(); return; }
       searchEl.value = sq;
       setSearchOpen(true);
@@ -2528,7 +2551,7 @@
   });
   const warmSearch = () => {
     if (SEARCH) return;
-    const active = bookFromHash(location.hash);
+    const active = activeSearchBook();
     (active ? loadSearchBook(active) : loadSearch()).catch(() => {});
   };
   searchEl.addEventListener("focus", warmSearch, { once: true });
@@ -2582,7 +2605,7 @@
         e.preventDefault();
         setSearchOpen(false);
         searchToggle.focus();
-        if (searchEl.value || searchHashQuery() !== null) {
+        if (searchEl.value || searchFromHash()) {
           searchEl.value = "";
           clearSearch();
         }
@@ -2797,8 +2820,14 @@
       applyCardSize(qs.get("card") || savedCard);
       if (qs.get("src") === "1") setSrcAll(true);
       const qq = qs.get("q");
-      if (qq) { searchEl.value = qq; setSearchOpen(true); query = qq; renderSearch(qq); return; }
       const qb = qs.get("book");
+      if (qq) {
+        searchEl.value = qq;
+        setSearchOpen(true);
+        query = qq;
+        renderSearch(qq, BOOKS.find((book) => book.id === qb)?.id);
+        return;
+      }
       if (qb) {
         const b = BOOKS.find((x) => x.id === qb);
         if (b && !location.hash) { location.hash = `#/${b.id}`; return; }

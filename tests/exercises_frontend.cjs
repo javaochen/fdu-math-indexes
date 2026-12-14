@@ -235,7 +235,7 @@ async function checkReadingScene() {
   assert.equal(frames.length, 0, "The decoded atlas is reused");
 }
 
-async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null, mountStudyIndex = null } = {}) {
+async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null, mountStudyIndex = null, waitForRequest = null } = {}) {
   const elements = new Map();
   const element = (selector) => {
     if (!elements.has(selector)) elements.set(selector, new Element());
@@ -284,6 +284,15 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     mountIndex: (options) => mountStudyIndex(options, element("#view")),
   };
   const location = { hash, search, href: `http://localhost/${search}${hash}` };
+  const history = {
+    state: null,
+    replaceState(state, _title, url) {
+      this.state = state;
+      const next = new URL(url, location.href);
+      Object.assign(location, { hash: next.hash, search: next.search, href: next.href });
+    },
+    pushState(state, title, url) { this.replaceState(state, title, url); },
+  };
   const requests = [];
   const clipboard = [];
   const math = Object.create(Math);
@@ -299,9 +308,10 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     clearTimeout(id) { clock?.clear(id); },
     localStorage: { getItem(key) { return storage.get(key) ?? null; }, setItem(key, value) { storage.set(key, value); } },
     navigator: { clipboard: { async writeText(text) { clipboard.push(text); } } },
-    history: { replaceState() {}, pushState() {} },
+    history,
     async fetch(url) {
       requests.push(url);
+      if (waitForRequest) await waitForRequest(url);
       const target = path.resolve(site, url);
       assert.ok(target.startsWith(site + path.sep), `Unexpected fetch path: ${url}`);
       const exists = fs.existsSync(target);
@@ -315,7 +325,11 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   return {
     element, modes, src, document, window, location, requests, jumps, clipboard, timing,
     html: () => element("#view").innerHTML,
-    async navigate(hash) { location.hash = hash; window.events.hashchange(); await settle(); },
+    async navigate(hash) {
+      history.replaceState(null, "", hash);
+      window.events.hashchange();
+      await settle();
+    },
     async search(value) { element("#search").value = value; element("#search").events.input(); await settle(); },
     async key(key, { shiftKey = false, input = false, target = { matches: () => input, closest: () => null } } = {}) {
       await document.events.keydown({ key, shiftKey, target, preventDefault() {} });
@@ -334,9 +348,48 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   };
 }
 
+async function checkSearchBookPriority() {
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  const app = await start({
+    hash: "#/fanhan/1.1",
+    waitForRequest: (url) => url.startsWith("data/search/") && url !== "data/search/fanhan.json" ? pending : undefined,
+  });
+  const resultBooks = () => [...app.html().matchAll(/class="hit" href="#\/([^/]+)\//g)].map((match) => match[1]);
+  await app.search("极限");
+  assert.ok(resultBooks().length > 0 && resultBooks().every((id) => id === "fanhan"));
+  assert.match(app.location.hash, /\?book=fanhan$/);
+  const fanhanSearch = app.location.hash;
+
+  const all = new Element();
+  all.closest = (selector) => selector === "[data-search-all]" || selector === "button" ? all : null;
+  const includingOtherBooks = app.document.events.click({ target: all });
+  release();
+  await includingOtherBooks;
+  await settle();
+  const localCount = resultBooks().filter((id) => id === "fanhan").length;
+  assert.ok(localCount > 0 && localCount < resultBooks().length);
+  assert.ok(resultBooks().slice(0, localCount).every((id) => id === "fanhan"));
+  await app.copySearch();
+  assert.equal(app.clipboard.at(-1).match(/^  #\/([^/]+)\//m)?.[1], "fanhan");
+
+  await app.search("定理");
+  assert.equal(resultBooks().length, 80);
+  assert.ok(resultBooks().every((id) => id === "fanhan"), "The result limit must be applied after prioritizing the book");
+  await app.navigate("#/gailv/2.1");
+  await app.search("极限");
+  assert.equal(resultBooks()[0], "gailv");
+  await app.navigate(fanhanSearch);
+  assert.equal(resultBooks()[0], "fanhan");
+  await app.navigate("#/");
+  await app.search("极限");
+  assert.equal(resultBooks()[0], "loufenxi", "A fresh global search follows the catalog order");
+}
+
 async function main() {
   checkTouchReadingFog();
   await checkReadingScene();
+  await checkSearchBookPriority();
   const appearanceHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
   const bookIds = bookData.books.map((book) => book.id);
   assert.equal(bookIds.indexOf("gailv") + 1, bookIds.indexOf("shibian"));
