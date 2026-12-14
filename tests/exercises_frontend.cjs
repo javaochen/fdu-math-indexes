@@ -226,7 +226,7 @@ async function checkReadingScene() {
   await settle();
   assert.equal(atlasRequests.length, 0, "The atlas waits for an idle callback");
   idle.shift()();
-  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=4", priority: "low" }]);
+  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=5", priority: "low" }]);
   assert.ok(!context.document.documentElement.classList.contains("fog-atlas-ready"));
   resolveAtlas();
   await settle();
@@ -312,7 +312,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     async fetch(url) {
       requests.push(url);
       if (waitForRequest) await waitForRequest(url);
-      const target = path.resolve(site, url);
+      const target = path.resolve(site, url.split("?")[0]);
       assert.ok(target.startsWith(site + path.sep), `Unexpected fetch path: ${url}`);
       const exists = fs.existsSync(target);
       return { ok: exists, json: async () => JSON.parse(fs.readFileSync(target, "utf8")) };
@@ -393,7 +393,7 @@ async function main() {
   const gallery = readJSON("book-figures.json");
   assert.deepEqual(Object.keys(gallery).sort(), bookData.books.map((book) => book.id).sort());
   for (const [id, figures] of Object.entries(gallery)) {
-    assert.equal(figures.length, 2);
+    assert.equal(figures.length, 4);
     for (const [index, pair] of figures.entries()) {
       assert.ok(pair.title.trim() && pair.description.trim());
       assert.ok(fs.statSync(path.join(site, "assets/book-figures", `${id}-${index+1}.webp`)).size < 25000);
@@ -509,6 +509,9 @@ async function main() {
   const figuresHTML = app.element("#bh-figures").innerHTML;
   assert.match(figuresHTML, /assets\/book-figures\/fanhan-1\.webp\?v=1" loading="lazy"/);
   assert.match(figuresHTML, /assets\/book-figures\/fanhan-2\.webp\?v=1" loading="lazy"/);
+  assert.match(figuresHTML, /assets\/book-figures\/fanhan-3\.webp\?v=1" loading="lazy"/);
+  assert.match(figuresHTML, /assets\/book-figures\/fanhan-4\.webp\?v=1" loading="lazy"/);
+  assert.match(figuresHTML, /谱点的累积方向/);
   assert.match(figuresHTML, /Volterra/);
 
   // Regression: the prior card preference must not render a lightweight,
@@ -726,7 +729,7 @@ async function main() {
   const motifs = () => [...readingApp.html().matchAll(/data-fog-fractal="(\d+)"/g)].map((match) => Number(match[1]));
   const variants = motifs();
   assert.ok(variants.some((variant) => variant < 29), "Reading should still draw from the previous shared motifs");
-  assert.ok(variants.some((variant) => variant >= 29) && variants.every((variant) => variant < 71));
+  assert.ok(variants.some((variant) => variant >= 71) && variants.every((variant) => variant < 113));
   assert.ok(variants.length > styles.length / 2 && variants.length < styles.length, "Motifs should outnumber regular spots");
   const heights = styles.map(([, , y]) => parseInt(y, 10));
   assert.ok(heights.some((height) => height <= 30));

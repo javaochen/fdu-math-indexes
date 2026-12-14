@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+from book_deep_figures import DEEP_FIGURES
 from book_home_figures import HOME_FIGURES
 from fog_book_motifs import BOOK_MOTIFS
 
@@ -175,11 +176,14 @@ def main():
                 ((251,210,157), (180,193,254), (141,216,206)))
     catalogue = {}
     home_glyphs = []
+    deep_glyphs = []
+    if HOME_FIGURES.keys() != DEEP_FIGURES.keys():
+        raise ValueError("Both illustration sets must cover the same books")
     for book_index, (book, figures) in enumerate(HOME_FIGURES.items()):
         catalogue[book] = []
-        for number, (title, description, motif) in enumerate(figures, 1):
+        for number, (title, description, motif) in enumerate((*figures, *DEEP_FIGURES[book]), 1):
             strokes = [(tuple(points), width, alpha) for points, width, alpha in motif()]
-            home_glyphs.append(strokes)
+            (home_glyphs if number <= len(figures) else deep_glyphs).append(strokes)
             home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
                 folder/f"{book}-{number}.webp", quality=83, method=5)
             catalogue[book].append({"title":title,"description":description})
@@ -189,7 +193,7 @@ def main():
     motifs = [branches, triangles, cantor_dust, snowflake,
               trefoil, mobius_strip, poincare_disk, saddle_surface]
     motifs.extend(curve_mask(motif()) for _, motif in BOOK_MOTIFS)
-    motifs.extend(curve_mask(strokes) for strokes in home_glyphs)
+    motifs.extend(curve_mask(strokes) for strokes in home_glyphs + deep_glyphs)
     count = len(motifs)
     rows = (count + COLUMNS - 1) // COLUMNS
     atlas = Image.new("RGBA", (TILE_SIZE*COLUMNS, TILE_SIZE*rows))
@@ -198,7 +202,9 @@ def main():
         motifs[index](ImageDraw.Draw(mask))
         glow = mask.filter(ImageFilter.GaussianBlur(2.5 * SCALE)).point(lambda value: value * 0.55)
         tile = Image.new("RGBA", (TILE_SIZE, TILE_SIZE), "white")
-        tile.putalpha(ImageChops.lighter(mask, glow).resize(tile.size, Image.Resampling.LANCZOS))
+        alpha = ImageChops.lighter(mask, glow).resize(tile.size, Image.Resampling.LANCZOS)
+        # A 36-pixel glow still blends smoothly with 32 opacity levels.
+        tile.putalpha(alpha.point(lambda value: ((value * 31 + 127) // 255) * 255 // 31))
         atlas.paste(tile, (index%COLUMNS*TILE_SIZE, index//COLUMNS*TILE_SIZE))
     atlas.save(root/"site/assets/fog-fractals.webp", lossless=True)
 
