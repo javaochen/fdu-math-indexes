@@ -133,9 +133,10 @@ function checkTouchReadingFog() {
 
 async function checkReadingScene() {
   const frames = [], idle = [], requests = [], math = [];
+  const atlasRequests = [];
   const wide = { matches: true };
   const location = { hash: "#/fanhan/1.1" };
-  let resolveFonts, resolveDecode, formulasEntered;
+  let resolveFonts, resolveDecode, resolveAtlas, formulasEntered, motif;
   const image = {
     hidden: true,
     getAttribute: () => requests.at(-1),
@@ -144,15 +145,25 @@ async function checkReadingScene() {
   };
   const cards = Array.from({ length: 7 }, () => new Element());
   const context = {
+    $: () => motif,
     location,
     navigator: { connection: { saveData: false } },
     window: {
-      matchMedia: () => wide,
+      matchMedia: (query) => query === "(forced-colors: active)" ? { matches: false } : wide,
+      CSS: { supports: () => true },
+      Image: class {
+        set src(url) { atlasRequests.push({ url, priority: this.fetchPriority }); }
+        decode() { return new Promise((resolve) => { resolveAtlas = resolve; }); }
+      },
       renderMathInElement() {},
       requestAnimationFrame: (callback) => frames.push(callback),
       requestIdleCallback: (callback) => idle.push(callback),
     },
-    document: { addEventListener() {}, fonts: { ready: new Promise((resolve) => { resolveFonts = resolve; }) } },
+    document: {
+      addEventListener() {},
+      documentElement: new Element(),
+      fonts: { ready: new Promise((resolve) => { resolveFonts = resolve; }) },
+    },
     IntersectionObserver: class {
       constructor(callback) {
         formulasEntered = () => callback([{ target: cards.at(-1), isIntersecting: true }], this);
@@ -165,8 +176,9 @@ async function checkReadingScene() {
     image,
   };
   const body = source.slice(source.indexOf("  function typesetLazy("), source.indexOf("  function copyText("));
-  const { ready, schedule } = vm.runInNewContext(
-    "let mathObserver;" + body + "({ ready: typesetLazy, schedule: createReadingScene(image) });", context);
+  const { ready, schedule, atlas } = vm.runInNewContext(
+    "let mathObserver, fogAtlasRequested = false;" + body +
+    "({ ready: typesetLazy, schedule: createReadingScene(image), atlas: scheduleFogAtlas });", context);
   const first = new Element();
   ready({ querySelectorAll: () => cards }, ".item", () => schedule(first, location.hash));
   assert.equal(math.length, 6);
@@ -205,6 +217,22 @@ async function checkReadingScene() {
   assert.equal(image.hidden, false);
   schedule(new Element(), "#/fanhan/1.2");
   assert.equal(frames.length, 0, "Subsequent sections reuse the decoded image");
+  atlas();
+  assert.equal(frames.length, 0, "A page with only radial highlights skips the atlas");
+  motif = new Element();
+  atlas();
+  frames.shift()();
+  frames.shift()();
+  await settle();
+  assert.equal(atlasRequests.length, 0, "The atlas waits for an idle callback");
+  idle.shift()();
+  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=1", priority: "low" }]);
+  assert.ok(!context.document.documentElement.classList.contains("fog-atlas-ready"));
+  resolveAtlas();
+  await settle();
+  assert.ok(context.document.documentElement.classList.contains("fog-atlas-ready"));
+  atlas();
+  assert.equal(frames.length, 0, "The decoded atlas is reused");
 }
 
 async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = null, storage = new Map(), clock = null, mountStudyIndex = null } = {}) {
@@ -616,19 +644,24 @@ async function main() {
     .map((match) => match[1]);
   assert.deepEqual(coveredTypes, sectionItems.map((item) => item.type));
   assert.ok(coveredTypes.includes("定义"));
-  const fogStyles = () => [...readingApp.html().matchAll(/--fog-hue:(\d+);--fog-center:(\d+% \d+%);--fog-radius:(\d+% \d+px)/g)]
+  const fogStyles = () => [...readingApp.html().matchAll(/--fog-hue:(\d+);--fog-x:(\d+%);--fog-y:(\d+%);--fog-width:(\d+%);--fog-height:(\d+px)/g)]
     .map((match) => match.slice(1));
   const styles = fogStyles();
   assert.equal(styles.length, coveredTypes.length);
-  for (const property of [0, 1, 2]) {
+  for (const property of [0, 1, 2, 3, 4]) {
     assert.ok(new Set(styles.map((style) => style[property])).size >= 3);
   }
-  const heights = styles.map(([, center]) => parseInt(center.split(" ")[1], 10));
+  const motifs = () => [...readingApp.html().matchAll(/data-fog-fractal="([0-3])"/g)].map((match) => match[1]);
+  const variants = motifs();
+  assert.equal(new Set(variants).size, 4, "The reading page should draw from all four motifs");
+  assert.ok(variants.length > 0 && variants.length < styles.length, "Regular spots still appear among motifs");
+  const heights = styles.map(([, , y]) => parseInt(y, 10));
   assert.ok(heights.some((height) => height <= 30));
   assert.ok(heights.some((height) => height >= 40 && height <= 60));
   assert.ok(heights.some((height) => height >= 70), "Highlights should reach the lower part of the entries");
   await readingApp.navigate("#/fanhan/1.1");
   assert.deepEqual(fogStyles(), styles, "Rendering the same items must preserve their highlights");
+  assert.deepEqual(motifs(), variants, "Rendering the same items must preserve their motif selections");
   assert.doesNotMatch(readingApp.html(), /data-foldable|fold-hint/);
   const reveal = readingApp.element("#reveal-reading");
   reveal.closest = (selector) => selector === "button" || selector === "#reveal-reading" ? reveal : null;

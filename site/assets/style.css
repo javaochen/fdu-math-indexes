@@ -762,24 +762,44 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 .stmt p:last-child { margin-bottom: 0; }
 @media screen and (forced-colors: none) {
   .prose[data-reading-fog] { --reading-fog-surface: var(--bg); }
-  [data-reading-fog] > :is(.stmt, .prose-content) { position: relative; isolation: isolate; }
-  [data-reading-fog] > :is(.stmt, .prose-content)::after {
+  [data-reading-fog] > :is(.stmt, .prose-content) {
+    position: relative;
+    isolation: isolate;
     --fog-halo: hsl(var(--fog-hue, 208) 73% var(--fog-halo-light) / .46);
     --fog-glint: hsl(var(--fog-hue, 208) 83% var(--fog-glint-light));
-    --fog-ellipse: ellipse var(--fog-radius, 18% 36px) at var(--fog-center, 70% 50%);
-    content: "";
+    --fog-ellipse: ellipse var(--fog-width, 18%) var(--fog-height, 36px) at var(--fog-x, 70%) var(--fog-y, 50%);
+    --fog-point: radial-gradient(var(--fog-ellipse), var(--fog-glint), transparent 40%);
+    --fog-content: "";
+  }
+  [data-reading-fog] > :is(.stmt, .prose-content)::after {
+    content: var(--fog-content);
     position: absolute; inset: 0; z-index: 1; border-radius: 6px;
     background-color: var(--reading-fog-surface, var(--panel));
-    background-image:
-      radial-gradient(var(--fog-ellipse), var(--fog-glint), transparent 40%),
-      radial-gradient(var(--fog-ellipse), var(--fog-halo), transparent 84%);
+    background-image: var(--fog-point), radial-gradient(var(--fog-ellipse), var(--fog-halo), transparent 84%);
   }
-  [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > :is(.stmt, .prose-content)::after,
-  [data-reading-fog] > .stmt:has(> pre.src)::after,
-  #view.reading-unveiled > [data-reading-fog] > :is(.stmt, .prose-content)::after { content: none; }
+  @supports (mask-image: linear-gradient(#000, #000)) {
+    .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content) { --fog-point: none; }
+    [data-fog-fractal="1"] { --fog-tile-position: 33.3333%; }
+    [data-fog-fractal="2"] { --fog-tile-position: 66.6667%; }
+    [data-fog-fractal="3"] { --fog-tile-position: 100%; }
+    .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content)::before {
+      --fog-half: min(calc(var(--fog-height) / 2), 38%);
+      content: var(--fog-content);
+      position: absolute; z-index: 2;
+      left: var(--fog-x);
+      top: clamp(var(--fog-half), var(--fog-y), calc(100% - var(--fog-half)));
+      transform: translate(-50%, -50%);
+      height: min(var(--fog-height), 76%); aspect-ratio: 1;
+      background: var(--fog-glint); pointer-events: none;
+      mask: url("fog-fractals.webp?v=1") var(--fog-tile-position, 0%) 0 / 400% 100% no-repeat;
+    }
+  }
+  [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > :is(.stmt, .prose-content),
+  [data-reading-fog] > .stmt:has(> pre.src),
+  #view.reading-unveiled > [data-reading-fog] > :is(.stmt, .prose-content) { --fog-content: none; }
 }
 @media (hover: hover) {
-  [data-reading-fog]:hover > :is(.stmt, .prose-content)::after { content: none; }
+  [data-reading-fog]:hover > :is(.stmt, .prose-content) { --fog-content: none; }
 }
 [data-reading-fog]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .katex { font-size: 1.04em; }

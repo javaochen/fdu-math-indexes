@@ -35,6 +35,7 @@
   const readingRevealDuration = 90000;
   let readingReveal = null;
   let readingRevealTimer;
+  let fogAtlasRequested = false;
   let typeFilter = "all";
   let selectMode = false;
   const selectedItems = new Set();
@@ -263,34 +264,34 @@
     if (items.length <= 6) firstPass?.();
   }
 
+  async function afterContentPaint(active, load) {
+    if (!active()) return;
+    // Allow the first layout and its formula fonts to settle before loading decoration.
+    await new Promise((ready) => window.requestAnimationFrame(() => window.requestAnimationFrame(ready)));
+    if (!active()) return;
+    await document.fonts?.ready;
+    if (!active()) return;
+    const run = () => { if (active()) load(); };
+    if (window.requestIdleCallback) window.requestIdleCallback(run);
+    else setTimeout(run, 180);
+  }
+
   function createReadingScene(image) {
     const wide = window.matchMedia?.("screen and (min-width: 861px) and (hover: hover) and (forced-colors: none)");
     if (!image || !wide) return () => {};
     let page;
     let revision = 0;
 
-    async function schedule() {
+    function schedule() {
       const token = ++revision;
       const active = () => token === revision && page?.head?.isConnected
         && page.hash === location.hash && wide.matches && !document.hidden
         && !navigator.connection?.saveData && !image.getAttribute("src");
-      if (!active()) return;
-
-      // Let the first layout and its formula fonts settle before requesting decoration.
-      await new Promise((ready) => window.requestAnimationFrame(() => window.requestAnimationFrame(ready)));
-      if (!active()) return;
-      await document.fonts?.ready;
-      if (!active()) return;
-
-      function load() {
-        if (!active()) return;
+      afterContentPaint(active, () => {
         if (!image.decode) image.addEventListener("load", () => { image.hidden = false; }, { once: true });
         image.src = "assets/bg/library-reading-room.webp";
         image.decode?.().then(() => { image.hidden = false; }).catch(() => {});
-      }
-
-      if (window.requestIdleCallback) window.requestIdleCallback(load);
-      else setTimeout(load, 180);
+      });
     }
 
     wide.addEventListener?.("change", schedule);
@@ -300,6 +301,25 @@
       page = { head, hash };
       schedule();
     };
+  }
+
+  function scheduleFogAtlas() {
+    if (fogAtlasRequested || !window.Image || !window.CSS?.supports("mask-image", "linear-gradient(#000, #000)")
+        || window.matchMedia?.("(forced-colors: active)").matches) return;
+    const card = $("#view [data-fog-fractal]");
+    const hash = location.hash;
+    const active = () => !fogAtlasRequested && card?.isConnected && location.hash === hash
+      && !document.hidden && !navigator.connection?.saveData;
+    afterContentPaint(active, () => {
+      fogAtlasRequested = true;
+      const image = new window.Image();
+      image.fetchPriority = "low";
+      image.decoding = "async";
+      const ready = () => document.documentElement.classList.add("fog-atlas-ready");
+      if (!image.decode) image.addEventListener("load", ready, { once: true });
+      image.src = "assets/fog-fractals.webp?v=1";
+      image.decode?.().then(ready).catch(() => {});
+    });
   }
 
   function copyText(text, btn) {
@@ -692,17 +712,19 @@
     return `<span class="item-starlight" aria-hidden="true" style="${side}:${inset}px;top:${height}%;--star-hue:${hue};--star-duration:${duration}s;--star-delay:${delay}s;--star-peak:${peak}">✦</span>`;
   }
 
-  function fogStyle(seed) {
-    const hue = FOG_HUES[(seed >>> 9) % FOG_HUES.length];
-    const x = 18 + ((seed >>> 3) % 65);
-    const y = 12 + ((seed >>> 17) % 77);
-    const width = 10 + ((seed >>> 23) % 15);
-    const height = 24 + ((seed >>> 12) % 22);
-    return `--fog-hue:${hue};--fog-center:${x}% ${y}%;--fog-radius:${width}% ${height}px`;
-  }
-
   function fogAttributes(seed) {
-    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" style="${fogStyle(seed)}"`;
+    // Mix neighboring anchors before assigning separate bits to each visual choice.
+    let bits = Math.imul(seed ^ (seed >>> 16), 0x7feb352d);
+    bits = Math.imul(bits ^ (bits >>> 15), 0x846ca68b);
+    bits = (bits ^ (bits >>> 16)) >>> 0;
+    const form = bits & 7;
+    const tile = form < 4 ? "" : ` data-fog-fractal="${form - 4}"`;
+    const x = 18 + ((((bits >>> 3) & 127) * 65) >>> 7);
+    const y = 12 + ((((bits >>> 10) & 127) * 77) >>> 7);
+    const width = 10 + ((((bits >>> 17) & 15) * 15) >>> 4);
+    const height = 24 + ((((bits >>> 21) & 31) * 22) >>> 5);
+    const hue = FOG_HUES[((bits >>> 26) * FOG_HUES.length) >>> 6];
+    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space"${tile} style="--fog-hue:${hue};--fog-x:${x}%;--fog-y:${y}%;--fog-width:${width}%;--fog-height:${height}px"`;
   }
 
   function watchStarlight() {
@@ -1117,7 +1139,10 @@
     updatePickBar();
     const head = $("#view > [data-reading-section]");
     const hash = location.hash;
-    typesetLazy(view, blocks ? ".item, .prose, .subhead" : ".item", () => scheduleReadingScene(head, hash));
+    typesetLazy(view, blocks ? ".item, .prose, .subhead" : ".item", () => {
+      scheduleReadingScene(head, hash);
+      scheduleFogAtlas();
+    });
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(s.id)} ${esc(s.title)}`;
     markActive();
     window.scrollTo({ top: 0 });
@@ -1150,7 +1175,7 @@
         ${itemHtml({ ...it, bookId: b.id, secId: current.id }, { fog: true })}
         <p class="card-hint">← → 翻卡 · 空格 固定或取消揭雾 · j / k 翻页 · Esc 回到阅读</p>
       </div>`;
-    typesetLazy($("#view"));
+    typesetLazy($("#view"), ".item", scheduleFogAtlas);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(b.short || b.title)}</b> · ${esc(current.id)} 卡片`;
     markActive();
     window.scrollTo({ top: 0 });
@@ -2214,7 +2239,7 @@
       const [, book, range] = raw.split("/").map(decodeURIComponent);
       await window.StudyMarks.mountIndex({
         book, range, back: indexBack, load: loadStudyCatalogue, card: studyCard,
-        rendered: () => typesetLazy($("#view")),
+        rendered: () => typesetLazy($("#view"), ".item", scheduleFogAtlas),
         onBook: id => {
           if (token === loadToken) updateDataLink(id);
         },
@@ -2748,7 +2773,10 @@
   /* ---------------- 启动 ---------------- */
   watchStarlight();
   const refreshReadingFog = watchReadingFog();
-  document.addEventListener("visibilitychange", syncReadingReveal);
+  document.addEventListener("visibilitychange", () => {
+    syncReadingReveal();
+    if (!document.hidden) scheduleFogAtlas();
+  });
   loadBooks()
     .then(() => {
       const qs = new URLSearchParams(location.search);
