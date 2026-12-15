@@ -443,6 +443,7 @@ async function main() {
   assert.match(app.element('#toc').innerHTML, /class="toc-section-row"><a[\s\S]*?href="#\/fanhan\/1\.1"[\s\S]*?<\/a><a class="sec-link toc-exercises toc-exercises-inline"/,
     'Section exercises must be a sibling link beside the section title');
   assert.match(app.html(), /class="exercise-items"/);
+  assert.match(app.html(), /class="exercise-paper"/);
   assert.match(app.html(), /data-copy-src=/);
   const imgSrcs = [...app.html().matchAll(/<img[^>]+src="([^"]*)"/g)].map((m) => m[1]);
   assert.ok(imgSrcs.every((src) => src.startsWith("assets/authors/")), "Only author avatars may appear on exercise pages");
@@ -903,6 +904,7 @@ async function checkProbabilityChapters() {
 
     await app.navigate(`#/gailv/${info.id}/exercises`);
     assert.match(app.html(), /章习题<\/h1>/);
+    assert.match(app.html(), /class="exercise-paper"/);
     const all = [...chapter.sections.flatMap((sec) => data[sec.id]?.items || []), ...record.items]
       .sort((a, b) => a.page - b.page || parseInt(a.number, 10) - parseInt(b.number, 10));
     assert.deepEqual(itemAnchors(), all.slice(0, 12).map((it) => it.anchor));
@@ -918,6 +920,7 @@ async function checkProbabilityChapters() {
       assert.equal(expected.length, group.count);
       assert.deepEqual(itemAnchors(), expected.map((item) => item.anchor));
       assert.ok(app.html().includes(`第${chapter.no}章 · ${group.title} · 习题`));
+      assert.match(app.html(), /class="exercise-paper"/);
       assert.equal((app.html().match(/class="in-topic"/g) || []).length, group.count);
       for (const item of record.items) assert.ok(app.html().includes(`/exercises/${item.anchor}\"`), "All chapter question numbers remain navigable");
       assert.ok(app.html().includes(`href="#/gailv/${info.id}\">返回本章`));

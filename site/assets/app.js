@@ -2044,6 +2044,11 @@
     return rows;
   }
 
+  function mountExercisePaper(head, body, navigation) {
+    $("#view").innerHTML = searchBackLink() +
+      `<section class="exercise-paper">${head}${body}</section>` + pickBarHtml() + navigation;
+  }
+
   function renderChapterPractice(s, chapter, records, anchor = "", error = "") {
     setExerciseView(true);
     document.body.classList.remove("home-mode", "card-mode");
@@ -2074,10 +2079,10 @@
           <nav class="exercise-question-links" aria-label="全章习题题号">${rows.map((row) =>
             `<a href="${esc(href)}/${encodeURIComponent(row.jump)}" data-chapter-target="${esc(row.id)}"${row.comprehensive ? ' class="comprehensive-link"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav>
         </details>${chapterContent}`;
-    $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + sectionNav(s, true);
+    mountExercisePaper(head, body, sectionNav(s, true));
     if (rows.length) appendChapterRows(rows, (row) =>
       itemHtml({ ...row.it, bookId: s.book.id, secId: `${row.sid}/exercises` },
-        { showStudyTags: true, label: row.title, comprehensive: row.comprehensive }), target?.id);
+        { showStudyTags: true, label: row.title, comprehensive: row.comprehensive, starlight: false }), target?.id);
     updatePickBar();
     setPageCommands(rows.length ? "chapter" : null);
     setChapterCrumbs(s);
@@ -2127,14 +2132,14 @@
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
           `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
-          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true })).join("")}</div>`;
+          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true, starlight: false })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
       title: `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)} · 习题`,
       tabs: sectionTabs(s, true),
     });
-    $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
+    mountExercisePaper(head, body, navigation);
     updatePickBar();
     setPageCommands(items.length ? "exercises" : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · ${esc(s.id)} 习题`;
@@ -2194,14 +2199,14 @@
         </div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(groupNumber(row.it)) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
-          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true })).join("")}</div>`;
+          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true, starlight: false })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
       title: `第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""} · 习题`,
       tabs: sectionTabs(s, true),
     });
-    $("#view").innerHTML = searchBackLink() + head + body + pickBarHtml() + navigation;
+    mountExercisePaper(head, body, navigation);
     updatePickBar();
     setPageCommands(allItems.length ? (mixed ? "mixed" : "chapter") : null);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(s.book.id)}">${esc(s.book.short || s.book.title)}</a> · 第${esc(s.chapter)}章${group ? ` · ${esc(group.title)}` : ""}`;
