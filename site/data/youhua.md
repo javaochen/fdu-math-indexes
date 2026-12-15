@@ -320,6 +320,44 @@ $$\min_{X\in\mathbb{R}^{m\times n}}\ \|X\|_*,\qquad \text{s.t.}\ \ X_{ij}=M_{ij}
 
 设某一算法产生的迭代序列 $\{x^k\}$ 满足$$f(x^k)-f(x^*)\leqslant\frac{c}{\sqrt{k}},\qquad \forall k>0,$$其中 $c>0$ 为常数，$x^*$ 为全局极小点。如果需要计算算法满足精度 $f(x^k)-f(x^*)\leqslant\varepsilon$ 所需的迭代次数，只需令 $\frac{c}{\sqrt{k}}\leqslant\varepsilon$，则得到 $k\geqslant\frac{c^2}{\varepsilon^2}$，因此该优化算法对应的（迭代次数）复杂度为 $N(\varepsilon)=O\left(\frac{1}{\varepsilon^2}\right)$。注意，渐进收敛速度更多的是考虑迭代次数充分大的情形，而复杂度给出了算法迭代有限步之后产生的解与最优解之间的定量关系。
 
+### 第1章 习题（p23）
+
+#### 全部习题
+
+**习题 1 (稀疏优化问题解的几何直观)** @23
+
+考虑稀疏优化问题，我们已经直观地讨论了在 $\ell_0$，$\ell_1$，$\ell_2$ 三种范数下问题的解的可能形式. 针对一般的 $\ell_p$ “范数”：
+
+$$\|x\|_p \overset{\mathrm{def}}{=} \left(\sum_{i=1}^n |x|^p\right)^{1/p}, \quad 0 < p < 2,$$
+
+我们考虑优化问题：
+
+$$\begin{aligned} \min \quad & \|x\|_p, \\ \text{s.t.} \quad & Ax = b. \end{aligned}$$
+
+试着用几何直观的方式（类似于图 1.2）来说明当 $p \in (0,2)$ 取何值时，该优化问题的解可能具有稀疏性.
+
+**习题 2 (方向最优与局部最优的关系)** @23
+
+给定一个函数 $f(x): \mathbb{R}^n \to \mathbb{R}$ 及其一个局部最优点 $x^*$，则该点沿任何方向 $d \in \mathbb{R}^n$ 也是局部最优的，即 $0$ 为函数 $\phi(\alpha) \overset{\mathrm{def}}{=} f(x^* + \alpha d)$ 的一个局部最优解. 反之，如果 $x^*$ 沿任何方向 $d \in \mathbb{R}^n$ 都是局部最优解，则 $x^*$ 是否为 $f(x)$ 的一个局部最优解？若是，请给出证明；若不是，请给出反例.
+
+**习题 3 (计算给定点列的收敛速度)** @23
+
+试给出如下点列的 Q-收敛速度：
+
+(a) $x^k = \dfrac{1}{k!}, k = 1, 2, \cdots$；
+
+(b)
+
+$$x^k = \begin{cases} \left(\dfrac{1}{4}\right)^{2^k}, & k \text{ 为偶数}, \\ \dfrac{x^{k-1}}{k!}, & k \text{ 为奇数}. \end{cases}, \quad k = 1, 2, \cdots$$
+
+**习题 4 (迭代点列及其函数值的收敛性)** @23
+
+考虑函数 $f(x) = x_1^2 + x_2^2$，$x = (x_1, x_2) \in \mathbb{R}^2$，以及迭代点列 $x^k = \left(1 + \dfrac{1}{2^k}\right)(\cos k, \sin k)^\top, k = 1, 2, \cdots$，请说明
+
+(a) $\{f(x^{k+1})\}$ 是否收敛？若收敛，给出 Q-收敛速度；
+
+(b) $\{x^{k+1}\}$ 是否收敛？若收敛，给出 Q-收敛速度.
+
 ## 第2章 基础知识
 
 ### 2.1 范数（p25–28）
@@ -1456,6 +1494,148 @@ $$g=\frac{1}{\lVert\hat{x}-\hat{y}\rVert_{2}}(\hat{x}-\hat{y})=\frac{1}{\lVert\h
 
 满足定理 2.25 的条件，故 $g\in\partial f(\hat{x})$。
 
+### 第2章 习题（p78–80）
+
+#### 全部习题
+
+**习题 1 (说明矩阵弗罗贝尼乌斯范数非算子范数)** @78
+
+说明矩阵 $F$ 范数不是算子范数（即它不可能被任何一种向量范数所诱导）. 提示：算子范数需要满足某些必要条件，只需找到一个 $F$ 范数不满足的必要条件即可.
+
+**习题 2 (矩阵二范数等于最大奇异值)** @78
+
+证明：矩阵 $A$ 的 $2$ 范数等于其最大奇异值，即
+
+$$\sigma_1(A) = \max_{\|x\|_2=1} \|Ax\|_2.$$
+
+**习题 3 (证明矩阵范数的两个不等式)** @78
+
+证明如下有关矩阵范数的不等式：
+
+(a) $\|AB\|_F \leqslant \|A\|_2 \|B\|_F$，
+
+(b) $|\langle A, B\rangle| \leqslant \|A\|_2 \|B\|_*$.
+
+**习题 4 (分块矩阵的可逆性与范数乘积)** @78
+
+设矩阵 $A$ 为
+
+$$A = \begin{bmatrix} I & B \\ B^\top & I \end{bmatrix},$$
+
+其中 $\|B\|_2 < 1$，$I$ 为单位矩阵，证明：$A$ 可逆且
+
+$$\|A\|_2 \|A^{-1}\|_2 = \frac{1 + \|B\|_2}{1 - \|B\|_2}.$$
+
+**习题 5 (半正定矩阵内积的非负性)** @78
+
+假设 $A$ 和 $B$ 均为半正定矩阵，求证：$\langle A, B\rangle \geqslant 0$. 提示：利用对称矩阵的特征值分解.
+
+**习题 6 (计算矩阵变量函数的导数)** @78
+
+计算下列矩阵变量函数的导数.
+
+(a) $f(X) = a^\top X b$，这里 $X \in \mathbb{R}^{m \times n}$，$a \in \mathbb{R}^m$，$b \in \mathbb{R}^n$ 为给定的向量；
+
+(b) $f(X) = \operatorname{Tr}(X^\top A X)$，其中 $X \in \mathbb{R}^{m \times n}$ 是长方形矩阵，$A$ 是方阵（但不一定对称）；
+
+(c) $f(X) = \ln \det(X)$，其中 $X \in \mathbb{R}^{n \times n}$，定义域为 $\{X \mid \det(X) > 0\}$（注意这个习题和例 2.1 的 (3) 的区别）.
+
+**习题 7 (二次不等式解集的凸性)** @78
+
+考虑二次不等式
+
+$$x^\top A x + b^\top x + c \leqslant 0,$$
+
+其中 $A$ 为 $n$ 阶对称矩阵，设 $C$ 为上述不等式的解集.
+
+(a) 证明：当 $A$ 正定时，$C$ 为凸集；
+
+(b) 设 $C'$ 是 $C$ 和超平面 $g^\top x + h = 0$ 的交集（$g \neq 0$），若存在 $\lambda \in \mathbb{R}$，使得 $A + \lambda g g^\top$ 半正定，证明：$C'$ 为凸集.
+
+**习题 8 (凸凹函数的鞍点性质)** @79
+
+（鞍点问题）设函数 $f: \mathbb{R}^n \times \mathbb{R}^m \to \mathbb{R}$ 满足如下性质：当固定 $z \in \mathbb{R}^m$ 时，$f(x,z)$ 关于 $x$ 为凸函数；当固定 $x \in \mathbb{R}^n$ 时，$f(x,z)$ 关于 $z$ 是凹函数，则称 $f$ 为凸–凹函数.
+
+(a) 设 $f$ 二阶可导，试利用海瑟矩阵 $\nabla^2 f$ 给出 $f$ 为凸–凹函数的一个二阶条件；
+
+(b) 设 $f$ 为凸–凹函数且可微，且在点 $(\bar{x}, \bar{z})$ 处满足 $\nabla f(\bar{x}, \bar{z}) = 0$，求证：对任意 $x$ 和 $z$，如下鞍点性质成立：
+
+$$f(\bar{x}, z) \leqslant f(\bar{x}, \bar{z}) \leqslant f(x, \bar{z}).$$
+
+进一步证明 $f$ 满足极小–极大性质：
+
+$$\sup_z \inf_x f(x,z) = \inf_x \sup_z f(x,z).$$
+
+(c) 设 $f$ 可微但不一定是凸–凹函数，且在点 $(\bar{x}, \bar{z})$ 处满足鞍点性质
+
+$$f(\bar{x}, z) \leqslant f(\bar{x}, \bar{z}) \leqslant f(x, \bar{z}), \quad \forall x, z$$
+
+求证：$\nabla f(\bar{x}, \bar{z}) = 0$.
+
+注：这个题目的结论和之后我们要学习的拉格朗日函数有密切联系.
+
+**习题 9 (利用二阶条件证明凸凹性)** @79
+
+利用凸函数二阶条件证明如下结论：
+
+(a) ln-sum-exp 函数：$f(x) = \ln \sum_{k=1}^n \exp x_k$ 是凸函数；
+
+(b) 几何平均：$f(x) = \left(\prod_{k=1}^n x_k\right)^{1/n}$（$x \in \mathbb{R}_{++}^n$）是凹函数；
+
+(c) 设 $f(x) = \left(\sum_{i=1}^n x_i^p\right)^{1/p}$，其中 $p \in (0,1)$，定义域为 $x > 0$，则 $f(x)$ 是凹函数.
+
+**习题 10 (证明定理 2.12)** @79
+
+证明定理 2.12.
+
+**习题 11 (半正定约束优化问题及凸性)** @80
+
+考虑如下带有半正定约束的优化问题：
+
+$$\begin{aligned} \min \quad & \operatorname{Tr}(X), \\ \text{s.t.} \quad & \begin{bmatrix} A & B \\ B^\top & X \end{bmatrix} \succeq 0, \\ & X \in \mathcal{S}^n, \end{aligned}$$
+
+其中 $A$ 是正定矩阵.
+
+(a) 利用附录 B.1.9 中的 Schur 补的结论证明此优化问题的解为 $X = B^\top A^{-1} B$；
+
+(b) 利用定理 2.13 的 (8) 证明：函数 $f(A, B) = \operatorname{Tr}(B^\top A^{-1} B)$ 关于 $(A, B)$ 是凸函数，其中 $f(A, B)$ 的定义域 $\operatorname{dom} f = \mathcal{S}_{++}^m \times \mathbb{R}^{m \times n}$.
+
+**习题 12 (求四个函数的共轭函数)** @80
+
+求下列函数的共轭函数：
+
+(a) 负熵：$\sum_{i=1}^n x_i \ln x_i$；
+
+(b) 矩阵对数：$f(x) = -\ln \det(X)$；
+
+(c) 最大值函数：$f(x) = \max_i x_i$；
+
+(d) 二次锥上的对数函数：$f(x,t) = -\ln(t^2 - x^\top x)$，注意这里 $f$ 的自变量是 $(x,t)$.
+
+**习题 13 (求两个函数的次梯度)** @80
+
+求下列函数的一个次梯度：
+
+(a) $f(x) = \|Ax - b\|_2 + \|x\|_2$；
+
+(b) $f(x) = \inf_y \|Ay - x\|_\infty$，这里可以假设能够取到 $\hat{y}$，使得 $\|A\hat{y} - x\|_\infty = f(x)$.
+
+**习题 14 (最大特征值函数的次微分)** @80
+
+利用定理 2.24 来求出最大特征值函数 $f(x) = \lambda_1(A(x))$ 的次微分 $\partial f(x)$，其中 $A(x)$ 是关于 $x$ 的线性函数
+
+$$A(x) = A_0 + \sum_{i=1}^n x_i A_i, \quad A_i \in \mathcal{S}^m, i = 0, \cdots, n.$$
+
+说明 $f(x)$ 何时是可微函数.
+
+**习题 15 (强凸函数的下界估计)** @80
+
+设 $f(x)$ 为 $m$-强凸函数，求证：对于任意的 $x \in \operatorname{int} \operatorname{dom} f$，
+
+$$f(x) - \inf_{y \in \operatorname{dom} f} f(y) \leqslant \frac{1}{2m} \operatorname{dist}^2(0, \partial f(x)),$$
+
+其中 $\operatorname{dist}(z, S)$ 表示点 $z$ 到集合 $S$ 的欧几里得距离.
+
 ## 第3章 优化建模
 
 ### 3.1 建模技术（p82–88）
@@ -1907,6 +2087,116 @@ $f$ 的选取范围非常重要，它实际决定了需要使用什么类别的�
 **构造 (策略的参数化)** @117
 
 解决实际问题的困难往往在于状态集合或者动作集合中元素的数量非常多，甚至是天文数字。常用的一个方式是将策略用神经网络或者深度神经网络来表达，比如策略的输出是可计算的函数，它依赖于一系列参数，如神经网络的权重。为简单起见，经常将 $\pi$ 写为 $\pi_\theta$（$\theta$ 是神经网络的参数），问题 (3.13.1) 则表达为$$\max_{\theta}\ \mathbb{E}_{\tau\sim\pi_\theta}\left[R(\tau)\right].\tag{3.13.3}$$对于不同的 $\pi$，目标函数的计算往往需要重新抽样，即在智能体–环境中重新交互得到；而随机优化问题 (3.3.5) 中的样本往往是事先全都给定的。
+
+### 第3章 习题（p119–121）
+
+#### 全部习题
+
+**习题 1 (证明方程组解不唯一)** @119
+
+证明：方程组 (3.6.1) 的解不是唯一的.
+
+**习题 2 (将空地改造问题转化为优化模型)** @119
+
+设有一片 $9 \times 9$ 的空地，每一小块空地可以改成池塘或者稻田. 由于稻田需要经常灌溉，因此设计的时候每一块稻田至少要与一块池塘相邻（前、后、左、右四个方向视为相邻）. 我们的最终目标是让稻田的数量达到最大. 试将这个实际问题转化为优化问题，该优化问题中的目标函数和约束是如何设计的？
+
+**习题 3 (比较两类模型在不同右端项下的解)** @119
+
+给定正交矩阵
+
+$$U = \begin{bmatrix} 1 & 0 & 0 \\ 0 & \frac{1}{2} & -\frac{\sqrt{3}}{2} \\ 0 & \frac{\sqrt{3}}{2} & \frac{1}{2} \end{bmatrix}$$
+
+及矩阵 $A = U\operatorname{Diag}(10^{-6}, 2, 3)U^\top$，分别计算 $b = (0, 0, 0)^\top$ 和 $b = (10^{-4}, 0, 0)^\top$ 的情形下模型 (3.2.4) 和 (3.2.6) 的解，其中参数 $\mu$ 待定，并分析得到的结果.
+
+**习题 4 (求向量在一般矩阵列空间上的投影)** @119
+
+在主成分分析中，我们需要计算高维空间中的数据点到低维空间中的投影. 试给出 $a \in \mathbb{R}^n$ 在由一般矩阵 $X \in \mathbb{R}^{n \times p}(p < n)$ 的列向量张成的空间中的投影，这里 $X$ 可能不是列正交矩阵，也可能秩小于 $p$.
+
+**习题 5 (比较两个正则化问题的解)** @119
+
+假设 $A = I$，请分别计算优化问题 (3.2.6) 和 (3.2.7) 的解. 进一步地，当 $\mu$ 和 $\sigma$ 满足何种关系时，两个问题的解是一样的？
+
+**习题 6 (用三种范数求解标量倍逼近问题)** @119
+
+给定向量 $a, b \in \mathbb{R}^n$，分别考虑取 $\ell_1, \ell_2, \ell_\infty$ 范数时，优化问题
+
+$$\min_{x \in \mathbb{R}} \|xa - b\|$$
+
+的解.
+
+**习题 7 (用最大似然估计构造优化问题)** @119
+
+考虑线性观测模型
+
+$$b_i = a_i^\top x + \varepsilon_i, \quad i = 1, 2, \cdots, m,$$
+
+其中 $a_i, b_i$ 为观测数据，$\varepsilon_i$ 为独立同分布的噪声，$x$ 是要估计的参数. 在下面的假设下，请利用最大似然估计方法构造相应的优化问题来估计参数 $x$.
+
+(a) 噪声 $\varepsilon_i \sim \mathcal{N}(0, \sigma^2)$，其密度函数为 $p(z) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left(-\frac{z^2}{2\sigma^2}\right)$；
+
+(b) 噪声 $\varepsilon_i$ 服从拉普拉斯（Laplace）分布，其密度函数为 $p(z) = \frac{1}{2a} \exp\left(-\frac{|z|}{a}\right)$，$a > 0$；
+
+(c) 噪声 $\varepsilon_i$ 为 $[-a, a](a > 0)$ 上的均匀分布，其密度函数为 $p(z) = \frac{1}{2a}$，$z \in [-a, a]$.
+
+**习题 8 (替换激活函数后的逻辑回归建模)** @120
+
+在逻辑回归中，如果把 Sigmoid 函数 (3.3.1) 换成
+
+$$\theta(z) = \frac{1}{2} + \frac{z}{2(1 + |z|)},$$
+
+试利用最大似然估计建立分类模型. 该模型得到的优化问题是否是凸的？
+
+**习题 9 (建立支持向量机并求分割超平面)** @120
+
+给定以下带标签的数据：
+
+| 标签 | 数据点 || --- | --- || $-1$ | $(1, 5, 1), (9, 5, 1)$ || $1$ | $(8, 13, 13), (5, 1, 9)$ |
+
+请建立原始的支持向量机模型并计算分割超平面.
+
+**习题 10 (讨论逻辑回归的线性分类性质与优缺点)** @120
+
+用超平面（如 $a^\top x + b = 0$）来分类的模型称为线性分类模型. 证明逻辑回归是线性分类模型. 与支持向量机相比，逻辑回归的优缺点是什么？
+
+**习题 11 (支持向量机的多分类推广)** @120
+
+请分析如何将支持向量机方法应用到多分类问题中.
+
+**习题 12 (计算联合概率质量函数的参数个数)** @120
+
+考虑三个随机变量 $X, Y, Z$，取值集合均为 $\{1, 2, \cdots, n\}$.
+
+(a) 在没有独立性假设的条件下，为了表示随机向量 $(X, Y, Z)$ 的联合概率质量函数 $p(x, y, z)$，我们至少需要多少个参数？
+
+(b) 如果在给定 $X$ 的情况下，$Y$ 和 $Z$ 独立，为了表示 $p(x, y, z)$，至少需要多少个参数？
+
+**习题 13 (用最大似然方法估计精度矩阵)** @120
+
+给定 $n$ 维高斯随机变量的一组实际取值：$y^1, y^2, \cdots, y^m$. 试利用最大似然方法给出其精度矩阵的估计.
+
+**习题 14 (证明 K-均值聚类的相关结论)** @121
+
+试证明如下和 K-均值聚类相关的结论.
+
+(a) 设 $S_i$ 非空，证明：
+
+$$2n_i \sum_{a \in S_i} \|a - c_i\|^2 = \sum_{a, a' \in S_i} \|a - a'\|^2,$$
+
+其中 $n_i$ 为 $S_i$ 中元素个数，$c_i$ 为 $S_i$ 所有数据点的中心点.
+
+(b) 证明：问题 (3.10.4) 和问题 (3.10.5) 等价.
+
+**习题 15 (求向量在小波框架下的稀疏表示)** @121
+
+在 $\mathbb{R}^2$ 空间中，定义小波框架
+
+$$w_1 = \sqrt{\frac{2}{3}}(0, 1)^\top,$$
+
+$$w_2 = \sqrt{\frac{2}{3}}\left(-\frac{\sqrt{3}}{2}, -\frac{1}{2}\right)^\top,$$
+
+$$w_3 = \sqrt{\frac{2}{3}}\left(\frac{\sqrt{3}}{2}, -\frac{1}{2}\right)^\top.$$
+
+对于向量 $x = (1, 3)^\top$，试给出其在小波框架下的稀疏表示.
 
 ## 第4章 典型优化问题
 
@@ -2571,6 +2861,152 @@ CVX 采用了一种快速构造和识别凸性的准则，服从这个准则的�
 **注 (AMPL)** @152
 
 AMPL（a mathematical programming language）是用来描述高复杂度的大规模优化问题的模型语言。几十个求解器支持 AMPL，包含开源软件和商业软件，例如 CBC，CPLEX，FortMP，Gurobi，MINOS，IPOPT，SNOPT，Knitro 和 LGO 等，因此可以支持一大类问题的求解。它的一个优点是其语法与数学表达式非常类似，因此可对优化问题进行非常简洁并且可读的定义。
+
+### 第4章 习题（p154–157）
+
+#### 全部习题
+
+**习题 1 (将范数优化问题转化为线性规划)** @154
+
+将下面的问题转化为线性规划：给定 $A \in \mathbb{R}^{m \times n}$，$b \in \mathbb{R}^m$，
+
+(a) $\min_{x \in \mathbb{R}^n} \|Ax - b\|_1, \quad \text{s.t.} \quad \|x\|_\infty \leqslant 1$；
+
+(b) $\min_{x \in \mathbb{R}^n} \|x\|_1, \quad \text{s.t.} \quad \|Ax - b\|_\infty \leqslant 1$；
+
+(c) $\min_{x \in \mathbb{R}^n} \|Ax - b\|_1 + \|x\|_\infty$；
+
+(d) $\min_{x \in \mathbb{R}^n} \sum_{i=1}^m \max\{0, a_i^\top x + b_i\}$.
+
+**习题 2 (求解四道线性规划问题)** @154
+
+求解下面的线性规划问题：给定向量 $c \in \mathbb{R}^n$，
+
+(a) $\min_{x \in \mathbb{R}^n} c^\top x, \quad \text{s.t.} \quad 0 \leqslant x \leqslant 1$；
+
+(b) $\min_{x \in \mathbb{R}^n} c^\top x, \quad \text{s.t.} \quad -1 \leqslant x \leqslant 1$；
+
+(c) $\min_{x \in \mathbb{R}^n} c^\top x, \quad \text{s.t.} \quad -1 \leqslant \mathbf{1}^\top x \leqslant 1$；
+
+(d) $\min_{x \in \mathbb{R}^n} c^\top x, \quad \text{s.t.} \quad \mathbf{1}^\top x = 1, \quad x \geqslant 0$.
+
+**习题 3 (计算两层复合模型的导数与最优解)** @155
+
+在数据插值中，考虑一个简单的复合模型（取 $\phi$ 为恒等映射，两层复合模型）：
+
+$$\min_{X_1 \in \mathbb{R}^{q \times p}, X_2 \in \mathbb{R}^{q \times q}} \sum_{i=1}^m \|X_2 X_1 a_i - b_i\|_2^2,$$
+
+其中 $a_i \in \mathbb{R}^p$，$b_i \in \mathbb{R}^q$，$i = 1, 2, \cdots, m$.
+
+(a) 试计算目标函数关于 $X_1, X_2$ 的导数；
+
+(b) 试给出该问题的最优解.
+
+**习题 4 (将二次函数拟合写成凸优化问题)** @155
+
+给定数据点 $a_i \in \mathbb{R}^n, b_i \in \mathbb{R}^n$，$i = 1, 2, \cdots, m$，我们用二次函数拟合，即求 $X \in \mathcal{S}^n, y \in \mathbb{R}^n, z \in \mathbb{R}$ 使得
+
+$$b_i \approx f(a_i) = a_i^\top X a_i + y^\top a_i + z, \quad i = 1, 2, \cdots, m.$$
+
+这里假设数据点 $a_i \in \mathcal{B} = \{a \in \mathbb{R}^n \mid l \leqslant a \leqslant u\}$. 相应的最小二乘模型为
+
+$$\sum_{i=1}^m (f(a_i) - b_i)^2.$$
+
+此外，对函数 $f$ 有三个额外要求：(1) $f$ 是凹函数；(2) $f$ 在集合 $\mathcal{B}$ 上非负的，即 $f(a) \geqslant 0, \forall a \in \mathcal{B}$；(3) $f$ 在 $\mathcal{B}$ 上是单调非减的，即对任意的 $a, \hat{a} \in \mathcal{B}$ 且满足 $a \leqslant \hat{a}$，有 $f(a) \leqslant f(\hat{a})$.
+
+请将上述问题表示成一个凸优化问题，并尽可能地简化.
+
+**习题 5 (求一类复合优化问题的最优解)** @155
+
+考虑下面的复合优化问题：
+
+$$\min_{x \in \mathbb{R}^n} \|x\|_1 + \|Dx - a\|_2^2,$$
+
+其中 $a \in \mathbb{R}^n$，$D = \operatorname{Diag}(d_1, d_2, \cdots, d_n)$ 均已知. 试给出最优解 $x^*$ 的表达式.
+
+**习题 6 (求零范数复合优化问题的最优解)** @155
+
+考虑下面的复合优化问题：
+
+$$\min_{x \in \mathbb{R}^n} \|x\|_0 + \|Dx - a\|_2^2,$$
+
+其中 $a \in \mathbb{R}^n$，$D = \operatorname{Diag}(d_1, d_2, \cdots, d_n)$ 均已知. 试给出最优解 $x^*$ 的表达式.
+
+**习题 7 (将不等式半定规划转为标准形式)** @156
+
+将不等式形式的半定规划问题 (4.5.1) 转化为标准形式 (4.5.2).
+
+**习题 8 (证明半定规划的两个等价结论)** @156
+
+证明如下结论.
+
+(a) 设 $x \in \mathbb{R}^n$，$X \in \mathcal{S}^n$，定义
+
+$$\bar{X} = \begin{bmatrix} X & x \\ x^\top & 1 \end{bmatrix},$$
+
+证明 $X \succeq xx^\top$ 等价于 $\bar{X} \succeq 0$.
+
+(b) 设 $z \in \mathbb{R}^m$，矩阵值映射 $M(z): \mathbb{R}^m \to \mathcal{S}^n$ 定义为
+
+$$M(z) = A_0 + \sum_{i=1}^m z_i A_i, \quad A_i \in \mathcal{S}^n,$$
+
+证明：$\eta \geqslant \lambda_{\max}(M(z))$ 等价于 $\eta I \succeq M(z)$.
+
+**习题 9 (将特征值优化问题转为半定规划)** @156
+
+给定矩阵 $A_i \in \mathcal{S}^m$，$i = 0, 1, \cdots, n$，定义线性映射 $A(x) = A_0 + x_1 A_1 + \cdots + x_n A_n$，令 $\lambda_1(x) \geqslant \lambda_2(x) \geqslant \cdots \geqslant \lambda_m(x)$ 为矩阵 $A(x)$ 的特征值. 将下面的优化问题转化为半定规划问题：
+
+(a) $\min_{x \in \mathbb{R}^n} \lambda_1(x) - \lambda_m(x)$.
+
+(b) $\min_{x \in \mathbb{R}^n} \sum_{i=1}^m |\lambda_i(x)|$.
+
+**习题 10 (将三类优化问题转为半定规划)** @156
+
+将下面的优化问题转化为半定规划问题：
+
+(a) 给定 $(n + 1)$ 个矩阵 $A_i \in \mathbb{R}^{p \times q}$，$i = 0, 1, \cdots, n$，考虑优化问题
+
+$$\min_{x \in \mathbb{R}^n} \|A(x)\|_2,$$
+
+其中 $A(x) = A_0 + x_1 A_1 + \cdots + x_n A_n$ 且 $\|\cdot\|_2$ 为矩阵的谱范数（即最大奇异值）；
+
+(b) 给定 $c \in \mathbb{R}^n$，$A \in \mathbb{R}^{m \times n}$，$b \in \mathbb{R}^m$，$B \in \mathbb{R}^{p \times n}$ 以及 $d \in \mathbb{R}^p$，考虑优化问题
+
+$$\begin{aligned} \min_{x \in \mathbb{R}^n} \quad & c^\top x, \\ \text{s.t.} \quad & \|Ax + b\|_2 \leqslant \mathbf{1}^\top x, \\ & Bx = d; \end{aligned}$$
+
+(c) 给定 $A \in \mathbb{R}^{m \times n}$，$b \in \mathbb{R}^m$，$F_i \in \mathcal{S}^m$，$i = 0, 1, \cdots, n$，考虑优化问题
+
+$$\min_{x \in \mathbb{R}^n} \ (Ax + b)^\top F(x)^{-1}(Ax + b), \quad \text{s.t.} \quad F(x) \succ 0,$$
+
+其中 $F(x) = F_0 + x_1 F_1 + x_2 F_2 + \cdots + x_n F_n$.
+
+**习题 11 (求半定规划问题最优解的表达式)** @157
+
+对于对称矩阵 $C \in \mathcal{S}^n$，记其特征值分解为 $C = \sum_{i=1}^n \lambda_i u_i u_i^\top$，假设
+
+$$\lambda_1 \geqslant \cdots \geqslant \lambda_m > 0 > \lambda_{m+1} \geqslant \cdots \geqslant \lambda_n,$$
+
+考虑如下半定规划问题：
+
+$$\begin{aligned} \min_{X \in \mathcal{S}^n} \quad & \langle C, X \rangle, \\ \text{s.t.} \quad & u_i^\top X u_i = 0, \ i = m+1, m+2, \cdots, n, \\ & X \succeq 0. \end{aligned}$$
+
+试给出该问题最优解的表达式.
+
+**习题 12 (给出最大割变体的半定规划松弛)** @157
+
+如果在最大割问题 (4.5.6) 中，约束 $x_j \in \{-1, 1\}$ 改为 $x_j \in \{0, 1\}$，即对应优化问题
+
+$$\begin{aligned} \max \quad & \frac{1}{2} \sum_{i<j} w_{ij}(1 - x_i x_j), \\ \text{s.t.} \quad & x_j \in \{0, 1\}, \ j = 1, 2, \cdots, n. \end{aligned}$$
+
+试给出其一个半定规划松弛.
+
+**习题 13 (证明非负矩阵分解可写成聚类问题)** @157
+
+对于非负矩阵分解问题
+
+$$\min_{X \in \mathbb{R}^{d \times p}, Y \in \mathbb{R}^{p \times n}} \|A - XY\|_F^2, \quad \text{s.t.} \quad X \geqslant 0, Y \geqslant 0,$$
+
+其中矩阵 $A \in \mathbb{R}^{d \times n}$ 是已知的. 证明：在上面优化问题中添加约束 $YY^\top = I$，其可以写成 K-均值聚类问题.
 
 ## 第5章 最优性理论
 
@@ -3419,6 +3855,164 @@ Slater 约束品性实际上是要求自然定义域 $\mathcal{D}$ 的相对内�
 **命题 (非凸分解模型的二阶条件)** @210
 
 若 $Y$ 为问题 (5.7.7) 的局部最优解，则存在 $\lambda_i$，$i=1,2,\cdots,n$，使得$$\begin{cases}\langle(C-\Lambda)D,D\rangle\geqslant 0,\quad \forall D\ \text{满足}\ \operatorname{diag}(Y^{\mathrm{T}}D)=0,\\ \operatorname{diag}(YY^{\mathrm{T}})=\mathbf{1},\\ (C-\Lambda)Y=0.\end{cases}$$反之，若在可行点 $Y$ 处存在 $\lambda_i$，$i=1,2,\cdots,n$ 使上述条件成立，且第一式中的不等号换成严格不等号，那么 $Y$ 为问题 (5.7.7) 的一个严格局部最优解。
+
+### 第5章 习题（p212–215）
+
+#### 全部习题
+
+**习题 1 (二次目标函数最优解存在条件)** @212
+
+考虑优化问题
+
+$$\min_{x\in\mathbb{R}^n}\ x^{\mathrm T}Ax+2b^{\mathrm T}x,$$
+
+其中 $A\in\mathcal{S}^n$，$b\in\mathbb{R}^n$。为了保证该问题最优解存在，$A,b$ 需要满足什么性质？
+
+**习题 2 (二阶必要与充分条件举例辨析)** @212
+
+试举例说明对无约束光滑优化问题，二阶必要条件不是充分的，二阶充分条件也不是必要的（见定理 5.4）。
+
+**习题 3 (证明半正定锥与二次锥自对偶)** @212
+
+证明下列锥是自对偶锥：
+
+(a) 半正定锥 $\{X\mid X\succeq 0\}$（全空间为 $\mathcal{S}^n$）；
+
+(b) 二次锥 $\{(x,t)\in\mathbb{R}^{n+1}\mid t\geqslant\|x\|_2\}$（全空间为 $\mathbb{R}^{n+1}$）。
+
+**习题 4 (球约束二次优化问题最优解)** @212
+
+考虑优化问题
+
+$$\min_{x\in\mathbb{R}^n}\ x^{\mathrm T}Ax+2b^{\mathrm T}x,\quad \text{s.t.}\quad \|x\|_2\leqslant\Delta,$$
+
+其中 $A\in\mathcal{S}_{++}^n$，$b\in\mathbb{R}^n$，$\Delta>0$。求出该问题的最优解。
+
+**习题 5 (判断四次函数稳定点类型)** @212
+
+考虑函数 $f(x)=2x_1^2+x_2^2-2x_1x_2+2x_1^3+x_1^4$，求出其所有一阶稳定点，并判断它们是否为局部最优点（极小或极大）、鞍点或全局最优点？
+
+**习题 6 (求四类优化问题显式解)** @212
+
+给出下列优化问题的显式解：
+
+(a) $\min_{x\in\mathbb{R}^n}\ c^{\mathrm T}x,\quad \text{s.t.}\quad Ax=b$，其中 $A\in\mathbb{R}^{m\times n}$，$b\in\mathbb{R}^m$；
+
+(b) $\min_{x\in\mathbb{R}^n}\ \|x\|_2,\quad \text{s.t.}\quad Ax=b$；
+
+(c) $\min_{x\in\mathbb{R}^n}\ c^{\mathrm T}x,\quad \text{s.t.}\quad \mathbf{1}^{\mathrm T}x=1,\ x\geqslant 0$；
+
+(d) $\min_{X\in\mathbb{R}^{m\times n}}\ \|X\|_*+\dfrac{1}{2}\|X-Y\|_F^2$，其中 $Y\in\mathbb{R}^{m\times n}$ 是已知的。
+
+**习题 7 (计算四类优化问题对偶问题)** @213
+
+计算下列优化问题的对偶问题。
+
+(a) $\min_{x\in\mathbb{R}^n}\ \|x\|_1,\quad \text{s.t.}\quad Ax=b$；
+
+(b) $\min_{x\in\mathbb{R}^n}\ \|Ax-b\|_1$；
+
+(c) $\min_{x\in\mathbb{R}^n}\ \|Ax-b\|_\infty$；
+
+(d) $\min_{x\in\mathbb{R}^n}\ x^{\mathrm T}Ax+2b^{\mathrm T}x,\quad \text{s.t.}\quad \|x\|_2^2\leqslant 1$，其中 $A$ 为正定矩阵。
+
+**习题 8 (辨析平方等式约束的 KKT 论证)** @213
+
+如下论断正确吗？为什么？
+
+对等式约束优化问题
+
+$$\begin{aligned} &\min\ f(x),\\ &\text{s.t.}\quad c_i(x)=0,\ i\in\mathcal{E}. \end{aligned}$$
+
+考虑与之等价的约束优化问题：
+
+$$\begin{aligned} &\min\ f(x),\\ &\text{s.t.}\quad c_i^2(x)=0,\ i\in\mathcal{E}. \end{aligned}\tag{5.8.1}$$
+
+设 $x^\sharp$ 是上述问题的一个 KKT 点，根据 (5.5.8) 式，$x^\sharp$ 满足
+
+$$0=\nabla f(x^\sharp)+2\sum_{i\in\mathcal{E}}\lambda_i^\sharp c_i(x^\sharp)\nabla c_i(x^\sharp),$$
+
+$$0=c_i(x^\sharp),\quad i\in\mathcal{E},$$
+
+其中 $\lambda_i^\sharp$ 是相应的拉格朗日乘子。整理上式得 $\nabla f(x^\sharp)=0$。这说明对等式约束优化问题，我们依然能给出类似无约束优化问题的最优性条件。
+
+**习题 9 (证明线性约束品性下两锥相等)** @213
+
+证明：若在点 $x$ 处线性约束品性（见定义 5.11）满足，则有 $T_{\mathcal{X}}(x)=\mathcal{F}(x)$。
+
+**习题 10 (求圆盘与圆约束问题的 KKT 点)** @213
+
+考虑优化问题
+
+$$\begin{aligned} \min_{x\in\mathbb{R}^2}\quad & x_1,\\ \text{s.t.}\quad & 16-(x_1-4)^2-x_2^2\geqslant 0,\\ & x_1^2+(x_2-2)^2-4=0. \end{aligned}$$
+
+求出该优化问题的 KKT 点，并判断它们是否是局部极小点、鞍点以及全局极小点？
+
+**习题 11 (对称矩阵特征值问题极值点分析)** @214
+
+考虑对称矩阵的特征值问题
+
+$$\min_{x\in\mathbb{R}^n}\ x^{\mathrm T}Ax,\quad \text{s.t.}\quad \|x\|_2=1,$$
+
+其中 $A\in\mathcal{S}^n$。试分析其所有的局部极小点、鞍点以及全局极小点。
+
+**习题 12 (半定规划强对偶性分析)** @214
+
+类似于线性规划问题，试分析半定规划 (5.4.20) 与其对偶问题 (5.4.21) 的最优值的关系（强对偶性什么时候成立，什么时候失效）。
+
+**习题 13 (证明半定规划互补松弛条件等价)** @214
+
+在介绍半定规划问题的最优性条件时，我们提到互补松弛条件可以是 $\langle X,S\rangle=0$ 或 $XS=0$，证明这两个条件是等价的，即对 $X\succeq 0$ 与 $S\succeq 0$ 有
+
+$$\langle X,S\rangle=0\Leftrightarrow XS=0.$$
+
+提示：证明 $X$ 和 $S$ 可以同时正交对角化且对应的特征值满足互补松弛条件。
+
+**习题 14 (等式约束最小二乘的对偶与显式解)** @214
+
+考虑等式约束的最小二乘问题
+
+$$\min_{x\in\mathbb{R}^n}\ \|Ax-b\|_2^2,\quad \text{s.t.}\quad Gx=h,$$
+
+其中 $A\in\mathbb{R}^{m\times n}$ 且 $\operatorname{rank}(A)=n$，$G\in\mathbb{R}^{p\times n}$ 且 $\operatorname{rank}(G)=p$。
+
+(a) 写出该问题的对偶问题；
+
+(b) 给出原始问题和对偶问题的最优解的显式表达式。
+
+**习题 15 (球约束二次问题对偶及再对偶)** @214
+
+考虑优化问题
+
+$$\min_{x\in\mathbb{R}^n}\ x^{\mathrm T}Ax+2b^{\mathrm T}x,\quad \text{s.t.}\quad \|x\|_2\leqslant 1,$$
+
+其中 $A\in\mathcal{S}^n$，$b\in\mathbb{R}^n$。写出该问题的对偶问题，以及对偶问题的对偶问题。
+
+**习题 16 (支持向量机问题的对偶问题)** @214
+
+考虑支持向量机问题
+
+$$\begin{aligned} \min_{x\in\mathbb{R}^n,\,\xi}\quad & \frac{1}{2}\|x\|_2^2+\mu\sum_{i=1}^{m}\xi_i,\\ \text{s.t.}\quad & b_i a_i^{\mathrm T}x\geqslant 1-\xi_i,\ i=1,2,\cdots,m,\\ & \xi_i\geqslant 0,\ i=1,2,\cdots,m, \end{aligned}$$
+
+其中 $\mu>0$ 为常数且 $b_i\in\mathbb{R}$，$a_i\in\mathbb{R}^n$，$i=1,2,\cdots,m$ 是已知的。写出该问题的对偶问题。
+
+**习题 17 (分式约束凸问题的对偶与间隙)** @215
+
+考虑优化问题
+
+$$\min_{x\in\mathbb{R},\,y>0}\ e^{-x},\quad \text{s.t.}\quad \frac{x^2}{y}\leqslant 0.$$
+
+(a) 证明这是一个凸优化问题，求出最小值并判断 Slater 条件是否成立；
+
+(b) 写出该问题的对偶问题，并求出对偶问题的最优解以及对偶间隙。
+
+**习题 18 (正交与零和约束矩阵分解问题)** @215
+
+考虑优化问题
+
+$$\min_{Z\in\mathbb{R}^{n\times q},\,V\in\mathbb{R}^{q\times p}}\ \|X-ZV\|_F^2,\quad \text{s.t.}\quad V^{\mathrm T}V=I,\ Z^{\mathrm T}\mathbf{1}=0,$$
+
+其中 $X\in\mathbb{R}^{n\times p}$。请给出该优化问题的解。
 
 ## 第6章 无约束优化算法
 
@@ -4830,6 +5424,114 @@ $$b_j=\left|\sum_{t=0}^{n-1}x_t\bar d_l(t)e^{-i2\pi kt/n}\right|^2,\qquad j=(l,k
 
 $$c_1=\begin{cases}+1, & \text{依概率}\ 0.25,\\ -1, & \text{依概率}\ 0.25,\\ +i, & \text{依概率}\ 0.25,\\ -i, & \text{依概率}\ 0.25,\end{cases}\qquad c_2=\begin{cases}\dfrac{\sqrt2}{2}, & \text{依概率}\ 0.8,\\[2mm] \sqrt3, & \text{依概率}\ 0.2.\end{cases}$$
 
+### 第6章 习题（p296–299）
+
+#### 全部习题
+
+**习题 1 (强 Wolfe 准则存在性与反例)** @296
+
+设 $f(x)$ 是连续可微函数，$d^k$ 是一个下降方向，且 $f(x)$ 在射线 $\{x^k+\alpha d^k\mid \alpha>0\}$ 上有下界。求证：当 $0<c_1<c_2<1$ 时，总是存在满足 Wolfe 准则 (6.1.4a)(6.1.4b) 的点。并举一个反例说明当 $0<c_2<c_1<1$ 时，满足 Wolfe 准则的点可能不存在。
+
+**习题 2 (正定二次函数精确线搜索步长)** @296
+
+$f$ 为正定二次函数 $f(x)=\dfrac{1}{2}x^{\mathrm T}Ax+b^{\mathrm T}x$，$d^k$ 为下降方向，$x^k$ 为当前迭代点。试求出精确线搜索步长
+
+$$\alpha_k=\arg\min_{\alpha>0}\ f(x^k+\alpha d^k),$$
+
+并由此推出最速下降法的步长满足 (6.2.2) 式（见定理 6.2）。
+
+**习题 3 (证明最速下降法相关推论)** @297
+
+利用定理 6.5 证明推论 6.2。
+
+**习题 4 (非光滑函数次梯度算法下界)** @297
+
+考虑非光滑函数
+
+$$f(x)=\max_{1\leqslant i\leqslant K}\ x_i+\frac{1}{2}\|x\|^2,$$
+
+其中 $x\in\mathbb{R}^n$，$K\in[1,n]$ 为一个给定的正整数。
+
+(a) 求出 $f(x)$ 的最小值点 $x^*$ 和对应的函数值 $f^*$；
+
+(b) 证明 $f(x)$ 在区域 $\{x\mid \|x\|\leqslant R\overset{\mathrm{def}}{=}1/\sqrt{K}\}$ 上是 $G$-利普希茨连续的，其中 $G=1+\dfrac{1}{\sqrt{K}}$；
+
+(c) 设初值 $x^0=0$，考虑使用次梯度算法 (6.3.1) 对 $\min f(x)$ 进行求解，步长 $\alpha_k$ 可任意选取，证明：存在一种次梯度的取法，在 $k$（$k<K$）次迭代后，
+
+$$\hat f^k-f^*\geqslant\frac{GR}{2(1+\sqrt{K})},$$
+
+其中 $\hat f^k$ 的定义和定理 6.5 相同。并根据此例子推出次梯度算法的收敛速度 $\mathcal{O}\!\left(\dfrac{GR}{\sqrt{K}}\right)$ 是不能改进的。
+
+**习题 5 (非平方正则项优化问题求解)** @297
+
+考虑非平方 $\ell_2$ 正则项优化问题
+
+$$\min\ f(x)=\frac{1}{2}\|Ax-b\|_2^2+\mu\|x\|_2,$$
+
+其中 $A\in\mathbb{R}^{m\times n}$，注意这个问题并不是岭回归问题。
+
+(a) 若 $A$ 为列正交矩阵，即 $A^{\mathrm T}A=I$，利用不可微函数的一阶最优性条件求出该优化问题的显式解；
+
+(b) 对一般的 $A$ 我们可以使用迭代算法来求解这个问题，试设计出不引入次梯度的一种梯度类算法求解该优化问题。提示：$f(x)$ 仅在一点处不可导，若这个点不是最小值点，则次梯度算法和梯度法等价。
+
+**习题 6 (经典牛顿法在范数幂函数上的收敛性)** @298
+
+设函数 $f(x)=\|x\|^\beta$，其中 $\beta>0$ 为给定的常数。考虑使用经典牛顿法 (6.4.2) 对 $f(x)$ 进行极小化，初值 $x^0\neq 0$。证明：
+
+(a) 若 $\beta>1$ 且 $\beta\neq 2$，则 $x^k$ 收敛到 $0$ 的速度为 Q-线性的；
+
+(b) 若 $0<\beta<1$，则牛顿法发散；
+
+(c) 试解释定理 6.6 在 (a) 中不成立的原因。
+
+**习题 7 (对称矩阵半正定性的证明)** @298
+
+设矩阵 $A$ 为 $n$ 阶对称矩阵，$d^k$ 为给定的非零向量。若对任意满足 $\|d\|=\|d^k\|$ 的 $d\in\mathbb{R}^n$，均有 $(d-d^k)^{\mathrm T}A(d-d^k)\geqslant 0$，证明：$A$ 是半正定矩阵。
+
+**习题 8 (SR1 拟牛顿矩阵割线性质证明)** @298
+
+设 $f(x)$ 为正定二次函数，且假定在迭代过程中 $(s^k-H^ky^k)^{\mathrm T}y^k>0$ 对任意的 $k$ 均满足，其中 $H^k$ 由 SR1 公式 (6.5.10) 产生的拟牛顿矩阵。证明：
+
+$$H^ky^j=s^j,\quad j=0,1,\cdots,k-1,$$
+
+其中 $k$ 是任意给定的整数。这个结论说明对于正定二次函数，SR1 公式产生的拟牛顿矩阵在当前点处满足割线方程，且历史迭代产生的 $(s^j,y^j)$ 也满足割线方程。
+
+**习题 9 (待定系数法推导 DFP 公式)** @298
+
+仿照 BFGS 公式的推导过程，试利用待定系数法推导 DFP 公式 (6.5.15)。
+
+**习题 10 (HS 共轭梯度格式的拟牛顿解释)** @298
+
+考虑共轭梯度法中的 Hestenes-Stiefel (HS) 格式
+
+$$d^{k+1}=-\nabla f(x^{k+1})+\frac{\nabla f(x^{k+1})^{\mathrm T}y^k}{(y^k)^{\mathrm T}d^k}d^k,$$
+
+其中 $y^k$ 的定义如 (6.5.13) 式。假设在迭代过程中 $d^k$ 均为下降方向且精确搜索条件 $\nabla f(x^{k+1})^{\mathrm T}d^k=0$ 满足，试说明 HS 格式可看成是某一种特殊的拟牛顿方法。提示：将 $HS$ 格式改写为拟牛顿迭代格式，并根据此格式构造另一个拟牛顿矩阵使其满足割线方程 (6.5.4)，注意拟牛顿矩阵需要满足对称性和正定性。
+
+**习题 11 (证明拟牛顿法相关等式)** @298
+
+证明等式 (6.5.20)。
+
+**习题 12 (二次模型全局极小值条件)** @298
+
+设 $m(d)$ 为具有如下形式的二次函数：
+
+$$m(d)=g^{\mathrm T}d+\frac{1}{2}d^{\mathrm T}Bd,$$
+
+其中 $B$ 为对称矩阵，证明以下结论：
+
+(a) $m(d)$ 存在全局极小值当且仅当 $B$ 半正定且 $g$ 在 $B$ 的值空间中；若 $B$ 半正定，则满足 $Bd=-g$ 的 $d$ 均为 $m(d)$ 的全局极小值点；
+
+(b) $m(d)$ 的全局极小值唯一当且仅当 $B$ 严格正定。
+
+**习题 13 (小样本高斯-牛顿方程最小范数解)** @299
+
+（小样本问题）设 $J(x)\in\mathbb{R}^{m\times n}$ 为最小二乘问题 (6.7.1) 中 $r(x)$ 在点 $x$ 处的雅可比矩阵，其中 $m\ll n$。设 $J(x)$ 行满秩，证明：
+
+$$\hat d=-J(x)^{\mathrm{T}}(J(x)J(x)^{\mathrm{T}})^{-1}r(x)$$
+
+给出了高斯-牛顿方程 (6.7.3) 的一个 $\ell_2$ 范数最小解。
+
 ## 第7章 约束优化算法
 
 ### 7.1 罚函数法（p301–315）
@@ -6025,6 +6727,164 @@ $$ m_{x^k}(0)-m_{x^k}(\xi_k)\geqslant c_1\|\mathrm{grad}\,f(x^k)\|\min\left(\Del
 则
 
 $$ \lim_{k\to\infty}\|\mathrm{grad}\,f(x^k)\|=0. \tag{7.4.45} $$
+
+### 第7章 习题（p374–378）
+
+#### 全部习题
+
+**习题 1 (构造局部极小但二次罚函数无界)** @374
+
+构造一个等式约束优化问题，使得它存在一个局部极小值，但对于任意的 $\sigma>0$，它的二次罚函数是无界的.
+
+**习题 2 (二次罚函数最优解与海瑟矩阵正定性)** @374
+
+考虑等式约束优化问题
+
+$$\begin{aligned} \min\ & -x_1x_2x_3,\\ \text{s.t.}\ & x_1+2x_2+3x_3=60. \end{aligned}$$
+
+使用二次罚函数求解该问题，当固定罚因子 $\sigma_k$ 时，写出二次罚函数的最优解 $x^{k+1}$。当 $\sigma_k\to+\infty$ 时，写出该优化问题的解并求出约束的拉格朗日乘子。此外，当罚因子 $\sigma$ 满足什么条件时，二次罚函数的海瑟矩阵 $\nabla_{xx}^2P_E(x,\sigma)$ 是正定的？
+
+**习题 3 (一般罚函数的乘子与海瑟矩阵)** @374
+
+考虑等式约束优化问题
+
+$$\min\ f(x),\quad \text{s.t.}\quad c_i(x)=0,\ i\in\mathcal{E},$$
+
+定义一般形式的罚函数
+
+$$P_E(x,\sigma)=f(x)+\sigma\sum_{i\in\mathcal{E}}\varphi(c_i(x)),$$
+
+其中 $\varphi(t)$ 是充分光滑的函数，且 $t=0$ 是其 $s$ 阶零点（$s\geqslant 2$），即
+
+$$\varphi(0)=\varphi'(0)=\cdots=\varphi^{(s-1)}(0)=0,\quad \varphi^{(s)}(0)\ne 0.$$
+
+设 $x^k,\sigma_k$ 的选取方式和算法 7.1 的相同，且 $\{x^k\}$ 存在极限 $x^*$，在点 $x^*$ 处 LICQ（见定义 5.9）成立.
+
+(a) 证明：$\sigma_k(c_i(x^k))^{s-1}$，$\forall i\in\mathcal{E}$ 极限存在，其极限 $\lambda_i^*$ 为约束 $c_i(x^*)=0$ 对应的拉格朗日乘子；
+
+(b) 求 $P_E(x,\sigma)$ 关于 $x$ 的海瑟矩阵 $\nabla_{xx}^2P_E(x,\sigma)$；
+
+(c) 设在 (a) 中 $\lambda_i^*\ne 0$，$\forall i\in\mathcal{E}$，证明：当 $\sigma_k\to+\infty$ 时，$\nabla_{xx}^2P_E(x^k,\sigma_k)$ 有 $m$ 个特征值的模长与 $\sigma_k^{1/(s-1)}$ 同阶，其中 $m=|\mathcal{E}|$.
+
+**习题 4 (对数罚函数法的有限终止性)** @375
+
+考虑不等式约束优化问题 (7.1.12)，其中 $f$ 在可行域 $\mathcal{X}$ 上有下界，现使用对数罚函数法进行求解（算法 7.4）。假设在算法 7.4 的每一步子问题能求出罚函数的全局极小值点 $x^{k+1}$，证明：算法 7.4 在有限次迭代后终止，或者
+
+$$\lim_{k\to\infty}c_k\sum_{i\in\mathcal{I}}\ln(-c_i(x^{k+1}))=0,$$
+
+并且
+
+$$\lim_{k\to\infty}f(x^k)=\inf_{x\in\mathbf{int}\,\mathcal{X}}f(x).$$
+
+**习题 5 (混合罚函数法的收敛性证明)** @375
+
+考虑一般约束优化问题 (7.1.15)，现在针对等式约束使用二次罚函数，对不等式约束使用对数罚函数：
+
+$$P(x,\sigma)=f(x)+\frac{\sigma}{2}\sum_{i\in\mathcal{E}}c_i^2(x)-\frac{1}{\sigma}\sum_{i\in\mathcal{I}}\ln(-c_i(x)),$$
+
+其中 $\mathbf{dom}\,P=\{x\mid c_i(x)<0,\ i\in\mathcal{I}\}$。令罚因子 $\sigma_k\to+\infty$，定义
+
+$$x^{k+1}=\arg\min_x P(x,\sigma_k).$$
+
+假定涉及的所有函数都是连续的，$\{x\mid c_i(x)\leqslant 0,\ i\in\mathcal{I}\}$ 是有界闭集，$x^*$ 为问题 (7.1.15) 的解。试证明如下结论：
+
+(a) $\lim_{k\to\infty}P(x^{k+1},\sigma_k)=f(x^*)$；
+
+(b) $\lim_{k\to\infty}\sigma_k\sum_{i\in\mathcal{E}}c_i^2(x^{k+1})=0$；
+
+(c) $\lim_{k\to\infty}\frac{1}{\sigma_k}\sum_{i\in\mathcal{I}}\ln(-c_i(x^{k+1}))=0$.
+
+**习题 6 (Morrison 方法的下界与收敛性)** @376
+
+（Morrison 方法）考虑等式约束优化问题 (7.1.1)，设其最优解为 $x^*$。令 $M$ 是最优函数值 $f(x^*)$ 的一个下界估计（即 $M\leqslant f(x^*)$），构造辅助函数
+
+$$v(M,x)=[f(x)-M]^2+\sum_{i\in\mathcal{E}}c_i^2(x),$$
+
+Morrison 方法的迭代步骤如下：
+
+$$x^k=\arg\min_x v(M_k,x),$$
+
+$$M_{k+1}=M_k+\sqrt{v(M_k,x^k)}.$$
+
+试回答以下问题：
+
+(a) 证明：$f(x^k)\leqslant f(x^*)$；
+
+(b) 若 $M_k\leqslant f(x^*)$，证明：$M_{k+1}\leqslant f(x^*)$；
+
+(c) 证明：$\lim_{k\to\infty}M_k=f(x^*)$；
+
+(d) 求 $v(M,x)$ 关于 $x$ 的海瑟矩阵，并说明 Morrison 方法和算法 7.1 的联系.
+
+**习题 7 (不等式约束的增广拉格朗日函数)** @376
+
+考虑不等式约束优化问题
+
+$$\min\ f(x),\quad \text{s.t.}\quad c_i(x)\leqslant 0,\ i\in\mathcal{I}.$$
+
+(a) 定义函数 $F(x)=\sup_{\lambda_i\geqslant 0}\left\{f(x)+\sum_{i\in\mathcal{I}}\lambda_i c_i(x)\right\}$，证明：原问题等价于无约束优化问题 $\min_x F(x)$；
+
+(b) 定义函数
+
+$$\hat{F}(x,\lambda^k,\sigma_k)=\sup_{\lambda_i\geqslant 0}\left\{f(x)+\sum_{i\in\mathcal{I}}\lambda_i c_i(x)-\frac{\sigma_k}{2}\sum_{i\in\mathcal{I}}(\lambda_i-\lambda_i^k)^2\right\},$$
+
+求 $\hat{F}(x,\lambda^k,\sigma_k)$ 的显式表达式；
+
+(c) 考虑如下优化算法：
+
+$$x^k=\arg\min_x\hat{F}(x,\lambda^k,\sigma_k),$$
+
+$$\lambda^{k+1}=\arg\max_{\lambda\geqslant 0}\left\{\sum_{i\in\mathcal{I}}\lambda_i c_i(x^k)-\frac{\sigma_k}{2}\sum_{i\in\mathcal{I}}(\lambda_i-\lambda_i^k)^2\right\},$$
+
+$$\sigma_{k+1}=\min\{\rho\sigma_k,\bar{\sigma}\},$$
+
+试说明其与算法 7.5 的区别和联系.
+
+**习题 8 (LASSO 问题的增广拉格朗日函数法)** @377
+
+对于 LASSO 问题
+
+$$\min_{x\in\mathbb{R}^n}\ \frac{1}{2}\|Ax-b\|_2^2+\mu\|x\|_1,$$
+
+写出该问题及其对偶问题的增广拉格朗日函数法.
+
+**习题 9 (线性规划的增广拉格朗日函数法)** @377
+
+考虑线性规划问题
+
+$$\min_{x\in\mathbb{R}^n}\ c^{\mathrm T}x,\quad \text{s.t.}\quad Ax=b,\ x\geqslant 0.$$
+
+(a) 写出该问题及其对偶问题的增广拉格朗日函数法；
+
+(b) 分析有限终止性.
+
+**习题 10 (内点法系数矩阵非奇异条件)** @377
+
+证明：方程 (7.3.5) 的系数矩阵非奇异当且仅当 $A$ 是行满秩的.
+
+**习题 11 (求解内点法线性系统子问题)** @377
+
+给出求解方程 (7.3.5)（即内点法线性系统子问题）的详细过程.
+
+**习题 12 (内点罚函数与中心路径方程)** @377
+
+对线性规划问题 (7.3.1) 中的原始问题 (P)，构造带等式约束的内点罚函数子问题
+
+$$\begin{aligned} \min\ & c^{\mathrm T}x-\tau\sum_{i=1}^n\ln x_i,\\ \text{s.t.}\ & Ax=b, \end{aligned}$$
+
+其中 $\tau>0$ 为罚因子。试说明求解该问题等价于求解中心路径方程 (7.3.8)，并且进一步说明当 $\tau\to 0$ 时，该问题的解收敛于满足 KKT 方程 (7.3.2) 的点.
+
+**习题 13 (算法中步长的最大选取方法)** @377
+
+详细说明在算法 7.7 中如何选取最大的 $\alpha$ 使得 $\alpha\in\mathcal{N}_{-\infty}(\gamma)$.
+
+**习题 14 (含自由变量的线性规划原始-对偶算法)** @378
+
+考虑部分变量为自由变量（即无非负约束）的线性规划问题：
+
+$$\begin{aligned} \min_{x,y}\ & c^{\mathrm T}x+d^{\mathrm T}y,\\ \text{s.t.}\ & A_1x+A_2y=b,\\ & x\geqslant 0, \end{aligned}$$
+
+在这里注意变量 $y$ 没有非负约束。试推导求解此问题的原始-对偶算法，给出类似于 (7.3.5) 式的方程组并给出其解的显式表达式.
 
 ## 第8章 复合优化算法
 
@@ -9526,4 +10386,176 @@ $$\|x+d-x^*\|\leqslant\delta\|x-x^*\|.$$
 
 (2) 整个序列 $\{x^k\}$ 收敛到 $x^*$ 且具有超线性收敛性．
 
-> 本书尚未录入习题。
+### 第8章 习题（p556–559）
+
+#### 全部习题
+
+**习题 1 (证明例中两个邻近算子的形式)** @556
+
+证明例 8.1 中的 (3)(4) 的邻近算子的形式.
+
+**习题 2 (证明邻近算子运算法则)** @556
+
+证明例 8.2 中的运算法则成立.
+
+**习题 3 (求三类函数的邻近算子)** @556
+
+求下列函数的邻近算子：
+
+(a) $f(x)=I_C(x)$，其中 $C=\{(x,t)\in\mathbb{R}^{n+1}\mid \|x\|_2\leqslant t\}$；
+
+(b) $f(x)=\inf_{y\in C}\|x-y\|$，其中 $C$ 是闭凸集；
+
+(c) $f(x)=\frac{1}{2}\left(\inf_{y\in C}\|x-y\|\right)^2$，其中 $C$ 是闭凸集.
+
+**习题 4 (矩阵函数的邻近算子表达式)** @556
+
+对矩阵函数我们也可类似地定义邻近算子，只需将向量版本中的 $\ell_2$ 范数替换为 $F$ 范数，即
+
+$$\operatorname{prox}_f(X)=\arg\min_{U\in\mathbf{dom}\,f}f(U)+\frac{1}{2}\|U-X\|_F^2.$$
+
+试求出如下函数的邻近算子表达式：
+
+(a) $f(U)=\|U\|_1$，其中 $\mathbf{dom}\,f=\mathbb{R}^{m\times n}$；
+
+(b) $f(U)=-\ln\det(U)$，其中 $\mathbf{dom}\,f=\{U\mid U\succ 0\}$，这里邻近算子的自变量 $X$ 为对称矩阵（不一定正定）；
+
+(c) $f(U)=I_C(U)$，其中 $C=\{U\in\mathcal{S}^n\mid U\succeq 0\}$；
+
+(d) $f(U)=\|U\|_*$，其中 $\mathbf{dom}\,f=\mathbb{R}^{m\times n}$.
+
+**习题 5 (加速算法与两类算法的等价性)** @556
+
+对一般复合优化问题的加速算法（算法 8.9），试证明：
+
+(a) 当 $t_k=\gamma_k\lambda_k$ 且 $h(x)=0$ 时，算法 8.9 等价于第二类 Nesterov 加速算法；
+
+(b) 当 $t_k=\lambda_k$ 时，算法 8.9 等价于近似点梯度法.
+
+**习题 6 (证明 Moreau 分解)** @557
+
+假设 $f$ 是闭凸函数，证明 Moreau 分解的成立，即
+
+$$x=\operatorname{prox}_f(x)+\operatorname{prox}_{f^*}(x)\quad \forall x.$$
+
+**习题 7 (证明 Moreau 分解的推广)** @557
+
+假设 $f$ 是闭凸函数，证明 Moreau 分解的推广成立，即对任意的 $\lambda>0$ 有
+
+$$x=\operatorname{prox}_{\lambda f}(x)+\lambda\operatorname{prox}_{\lambda^{-1}f^*}\!\left(\frac{x}{\lambda}\right)\quad \forall x.$$
+
+提示：利用 Moreau 分解的结论.
+
+**习题 8 (由前一不等式推导后一不等式)** @557
+
+根据不等式 (8.5.23) 推导不等式 (8.5.24).
+
+**习题 9 (LASSO 鞍点形式与原始-对偶算法)** @557
+
+写出关于 LASSO 问题的鞍点问题形式，并写出原始-对偶混合梯度算法和 Chambolle-Pock 算法.
+
+**习题 10 (分块坐标下降法及收敛性判断)** @557
+
+设函数 $f(x_1,x_2)=|x_1-x_2|-\min\{x_1,x_2\}$，其定义域为 $[0,1]\times[0,1]$。试推导基于格式 (8.4.3) 的分块坐标下降法（$x_1$ 和 $x_2$ 分别看做一个变量块），此算法是否收敛？
+
+**习题 11 (分组 LASSO 的分块坐标下降法)** @557
+
+试对分组 LASSO 问题（即例 8.7）推导出基于格式 (8.4.4) 的分块坐标下降法.
+
+**习题 12 (最大割非凸松弛的分块坐标下降法)** @557
+
+考虑最大割问题的非凸松弛
+
+$$\begin{aligned} \min\ & \langle C,V^{\mathrm T}V\rangle,\\ \text{s.t.}\ & \|v_i\|=1,\ i=1,2,\cdots,n,\\ & V=[v_1,v_2,\cdots,v_n]\in\mathbb{R}^{p\times n}. \end{aligned}$$
+
+仿照算法 8.12 的构造过程，推导出使用格式 (8.4.4) 的分块坐标下降法.
+
+**习题 13 (极小极大问题的松弛与对偶)** @557
+
+考虑约束优化问题
+
+$$\begin{aligned} \min\ & \max\{e^{-x}+y,y^2\},\\ \text{s.t.}\ & y\geqslant 2, \end{aligned}$$
+
+其中 $x,y\in\mathbb{R}$ 为自变量.
+
+(a) 通过引入松弛变量 $z$，试说明该问题等价于
+
+$$\begin{aligned} \min\ & \max\{e^{-x}+y,y^2\}+I_{\mathbb{R}_+}(z),\\ \text{s.t.}\ & y-z=2; \end{aligned}$$
+
+(b) 推导 (a) 中问题的对偶问题，并求出原始问题的最优解；
+
+(c) 对 (a) 中的问题形式，使用 ADMM 求解时可能会遇到什么问题？
+
+**习题 14 (线性规划对偶的 ADMM 与 DRS 格式)** @558
+
+写出对于线性规划对偶问题运用 ADMM 的迭代格式，以及与之等价的对于原始问题的 DRS 格式，并指出 ADMM 和 DRS 算法更新变量之间的关系.
+
+**习题 15 (相关系数矩阵逼近问题的两种算法)** @558
+
+相关系数矩阵逼近问题的定义为
+
+$$\begin{aligned} \min\ & \frac{1}{2}\|X-G\|_F^2,\\ \text{s.t.}\ & X_{ii}=1,\quad i=1,2,\cdots,n,\\ & X\succeq 0. \end{aligned}$$
+
+其中自变量 $X$ 取值于对称矩阵空间 $\mathcal{S}^n$，$G$ 为给定的实对称矩阵。这个问题在金融领域中有重要的应用。由于误差等因素，根据实际观测得到的相关系数矩阵的估计 $G$ 往往不具有相关系数矩阵的性质（如对角线为 1，正定性），我们的最终目标是找到一个和 $G$ 最接近的相关系数矩阵 $X$。试给出满足如下要求的算法：
+
+(a) 对偶近似点梯度法，并给出化简后的迭代公式；
+
+(b) 针对原始问题的 ADMM，并给出每个子问题的显式解.
+
+**习题 16 (鲁棒主成分分析的 ADMM 格式)** @558
+
+鲁棒主成分分析问题是将一个已知矩阵 $M$ 分解成一个低秩部分 $L$ 和一个稀疏部分 $S$ 的和，即求解如下优化问题：
+
+$$\begin{aligned} \min\ & \|L\|_*+\lambda\|S\|_1,\\ \text{s.t.}\ & L+S=M, \end{aligned}$$
+
+其中 $L,S$ 均为自变量。写出求解鲁棒主成分分析问题的 ADMM 格式，并说明如何求解每个子问题。提示：可以利用习题 8.4 的结论.
+
+**习题 17 (零范数罚函数问题的 ADMM 格式)** @558
+
+考虑 $\ell_0$ 范数优化问题的罚函数形式：
+
+$$\min\ \lambda\|x\|_0+\frac{1}{2}\|Ax-b\|^2,$$
+
+其中 $A\in\mathbb{R}^{m\times n},m<n$ 为实矩阵，$\|\cdot\|_0$ 为 $\ell_0$ 范数，即非零元素的个数。试针对 $\ell_0$ 范数优化问题形式化推导具有两个变量块的 ADMM 格式。在算法中每个子问题是如何求解的？
+
+**习题 18 (LASSO 对偶约束与原始变量的对应)** @559
+
+试说明 LASSO 对偶问题中，若在问题 (8.6.27) 中对约束
+
+$$A^{\mathrm T}y+z=0$$
+
+引入乘子 $x$，则 $x$ 恰好对应 LASSO 原始问题 (8.6.26) 中的自变量.
+
+**习题 19 (实现并比较六种 LASSO 求解算法)** @559
+
+实现关于 LASSO 问题使用以下算法的程序，并比较它们的效率
+
+(a) 近似点梯度算法；
+
+(b) Nesterov 加速算法；
+
+(c) 交替方向乘子法；
+
+(d) Chambolle-Pock 算法；
+
+(e) 分块坐标下降法；
+
+(f) 随机近似点梯度算法.
+
+**习题 20 (随机梯度下降的期望不等式证明)** @559
+
+设 $f(x)=\frac{1}{N}\sum_{i=1}^N f_i(x)$，其中每个 $f_i(x)$ 是可微函数，且 $f(x)$ 为梯度 $L$-利普希茨连续的。$\{x^k\}$ 是由随机梯度下降法产生的迭代序列，$s_k$ 为第 $k$ 步随机抽取的下标。证明：
+
+$$\mathbb{E}[\|\nabla f_{s_k}(x^k)\|^2]\leqslant L^2\mathbb{E}[\|x^k-x^*\|^2]+\mathbb{E}[\|\nabla f_{s_k}(x^k)-\nabla f(x^k)\|^2],$$
+
+其中 $x^*$ 是 $f(x)$ 的一个最小值点.
+
+**习题 21 (SAGA 算法下降方向的条件期望)** @559
+
+在 SAGA 算法中，每一步的下降方向取为
+
+$$v^k=\nabla f_{s_k}(x^k)-g_{s_k}^{k-1}+\frac{1}{N}\sum_{i=1}^N g_i^{k-1},$$
+
+假设初值 $g_i^0=0$，$i=1,2,\cdots,N$，证明：
+
+$$\mathbb{E}[v^k\mid s_1,s_2,\cdots,s_{k-1}]=\nabla f(x^k).$$
