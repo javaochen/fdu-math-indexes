@@ -383,7 +383,7 @@ async function checkSearchBookPriority() {
   assert.equal(app.clipboard.at(-1).match(/^  #\/([^/]+)\//m)?.[1], "fanhan");
 
   await app.search("定理");
-  assert.equal(resultBooks().length, 80);
+  assert.equal(resultBooks().length, 40);
   assert.ok(resultBooks().every((id) => id === "fanhan"), "The result limit must be applied after prioritizing the book");
   await app.navigate("#/gailv/2.1");
   await app.search("极限");
@@ -399,6 +399,22 @@ async function main() {
   checkTouchReadingFog();
   await checkReadingScene();
   await checkSearchBookPriority();
+  const paged = await start({ hash: "#/search/习题" });
+  const hitLinks = () => [...paged.html().matchAll(/class="hit" href="([^"]+)"/g)].map(match => match[1]);
+  const firstHits = hitLinks();
+  assert.equal(firstHits.length, 40);
+  const nextHits = new Element();
+  nextHits.dataset.searchPage = "1";
+  nextHits.closest = (selector) => selector === "[data-search-page]" ? nextHits : null;
+  const loaded = paged.requests.length;
+  for (let i = 0; i < 5; i++) await paged.document.events.click({ target: nextHits });
+  assert.equal(hitLinks().length, 40);
+  assert.ok(!hitLinks().some(link => firstHits.includes(link)));
+  assert.match(paged.html(), /201–240 条/);
+  assert.equal(paged.requests.length, loaded);
+  paged.element("#search-page-size").onchange({ target: { value: "20" } });
+  assert.equal(hitLinks().length, 20);
+  assert.match(paged.html(), /201–220 条/);
   const gallery = readJSON("book-figures.json");
   assert.deepEqual(Object.keys(gallery).sort(), bookData.books.map((book) => book.id).sort());
   for (const [id, figures] of Object.entries(gallery)) {

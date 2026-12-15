@@ -48,6 +48,12 @@
   let query = "";
   let lastSearch = "";          // 最近一次搜索词，用于从结果页返回
   let searchState = null;       // 当前搜索结果，供“复制全部”使用
+  const searchPageSizes = [20, 40, 80];
+  let searchPageSize = 40;
+  try {
+    const saved = Number(localStorage.getItem("fduMath.searchPageSize"));
+    if (searchPageSizes.includes(saved)) searchPageSize = saved;
+  } catch (_) { /* The default also works without storage. */ }
   let searchOrigin = "";        // 进入搜索前的页面，清空搜索时恢复
   let searchBook = "";          // 当前搜索优先显示的书
   let mathObserver = null;
@@ -1840,7 +1846,6 @@
 
   function appendSearchHits(hits, entries, terms, skipBook) {
     for (const entry of entries) {
-      if (hits.length >= 200) break;
       if (entry[0] === skipBook) continue;
       const searchable = entry[7] || norm(`${entry[3]} ${entry[4]} ${entry[5]} ${entry[6]}`);
       if (terms.every((term) => searchable.includes(term))) hits.push(entry);
@@ -1853,8 +1858,17 @@
     const hits = [];
     if (!partial && searchBook) appendSearchHits(hits, SEARCH_PARTS.get(searchBook) || [], terms);
     appendSearchHits(hits, entries, terms, partial ? undefined : searchBook);
-    const shown = hits.slice(0, 80);
-    searchState = { q, hits, partial };
+    const page = searchState?.partial && searchState.q === q && searchState.book === searchBook ? searchState.page : 0;
+    searchState = { q, hits, partial, book: searchBook, terms, page };
+    paintSearchPage();
+  }
+
+  function paintSearchPage() {
+    const { q, hits, partial, terms } = searchState;
+    const pages = Math.max(1, Math.ceil(hits.length / searchPageSize));
+    const page = searchState.page = Math.max(0, Math.min(searchState.page, pages - 1));
+    const first = page * searchPageSize;
+    const shown = hits.slice(first, first + searchPageSize);
     const rows = shown.map((e) => {
       const book = BOOKS.find((b) => b.id === e[0]);
       const sourceLocation = searchHitLocation(e, book);
@@ -1870,14 +1884,31 @@
     const scope = originBook ? `《${esc(originBook.short || originBook.title)}》内` : "";
     $("#view").innerHTML = `
       <div class="sec-head"><h1>搜索</h1>
-        <div class="meta"><span>${scope}“${esc(q)}” 命中 ${hits.length} 条${hits.length > shown.length ? `（显示前 ${shown.length} 条）` : ""}${partial ? "，正在搜索全库…" : ""}</span>
+        <div class="meta"><span>${scope}“${esc(q)}” 命中 ${hits.length} 条${partial ? "，正在搜索全库…" : ""}</span>
           ${partial ? `<button class="sec-copy" type="button" data-search-all>搜索全部书</button>` : ""}
           ${hits.length ? `<button class="sec-copy" type="button" data-copy-search title="复制全部命中结果为 Markdown">${partial ? "复制本书" : "复制全部"} ${hits.length} 条</button>` : ""}
         </div>
+        ${hits.length ? `<nav class="meta search-pager" aria-label="搜索结果翻页">
+          <label>每页 <select id="search-page-size">${searchPageSizes.map(size =>
+            `<option value="${size}"${size === searchPageSize ? " selected" : ""}>${size}</option>`).join("")}</select> 条</label>
+          <button class="sec-copy" type="button" data-search-page="-1"${page === 0 ? " disabled" : ""}>上一页</button>
+          <span aria-live="polite">${page + 1} / ${pages} 页 · ${first + 1}–${first + shown.length} 条</span>
+          <button class="sec-copy" type="button" data-search-page="1"${page + 1 === pages ? " disabled" : ""}>下一页</button>
+        </nav>` : ""}
         <p class="page-tagline">${esc(pickPhrase("search"))}</p>
       </div>` + (rows || `<div class="empty">${partial ? "本书没有匹配的条目，可搜索全部书。" : "没有匹配的条目。"}</div>`);
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>搜索</b> “${esc(q)}”`;
     typesetLazy($("#view"), ".hit");
+    if (hits.length) $("#search-page-size").onchange = (event) => {
+      const size = Number(event.target.value);
+      if (!searchPageSizes.includes(size)) return;
+      searchState.page = Math.floor(first / size);
+      searchPageSize = size;
+      try { localStorage.setItem("fduMath.searchPageSize", String(size)); } catch (_) { /* Session only. */ }
+      paintSearchPage();
+      $("#search-page-size").focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    };
     markActive();
   }
 
@@ -2720,6 +2751,13 @@
 
     const copySearch = e.target.closest("[data-copy-search]");
     if (copySearch) { copyText(searchMarkdown(searchState), copySearch); return; }
+    const searchPage = e.target.closest("[data-search-page]");
+    if (searchPage && searchState && !searchPage.disabled) {
+      searchState.page += Number(searchPage.dataset.searchPage);
+      paintSearchPage();
+      window.scrollTo({ top: 0 });
+      return;
+    }
 
     const searchAllBtn = e.target.closest("[data-search-all]");
     if (searchAllBtn) { searchAll = true; renderSearch(lastSearch); return; }

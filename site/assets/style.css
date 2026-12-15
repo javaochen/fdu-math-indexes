@@ -883,6 +883,8 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 
 .empty { color: var(--muted); font-size: 14px; padding: 40px 4px; }
 .result-note { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.search-pager { margin-top: 5px; }
+.search-pager select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
 
 /* ---------- modal ---------- */
 .modal {
