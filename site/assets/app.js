@@ -896,6 +896,7 @@
         <span class="badge">${esc(it.type)}</span>
         ${it.number ? `<span class="num">${esc(it.number)}</span>` : ""}
         ${it.title ? `<span class="title">${esc(it.title)}</span>` : ""}
+        ${opts.sectionHeading ? `<span class="exercise-section-heading" title="${esc(opts.sectionHeading)}">${esc(opts.sectionHeading)}</span>` : ""}
         <span class="head-right">
           <button class="item-pick" type="button" data-pick="${esc(key)}" data-pick-section="${esc(it.secId || "")}"
             aria-pressed="${selectedItems.has(key) ? "true" : "false"}"
@@ -2030,7 +2031,7 @@
         const comprehensive = chapterRecord && (record.mixed || group?.id === "mixed");
         const title = comprehensive ? "综合习题" : chapterRecord ? group?.title || "" : part.id;
         rows.push({
-          it, sid: part.id, comprehensive, title,
+          it, sid: part.id, comprehensive, title, sectionHeading: chapterRecord ? "" : `${part.id} ${part.title}`,
           id: `i-${s.book.id}-${part.id}/exercises-${it.anchor}`,
           jump: `${part.id}~${it.anchor}`,
         });
@@ -2040,6 +2041,11 @@
     const chapterRecord = records[s.id];
     if (chapterRecord?.mixed || chapterRecord?.status === "none") {
       rows.sort((a, b) => a.it.page - b.it.page || parseInt(a.it.number, 10) - parseInt(b.it.number, 10));
+    }
+    const titledSections = new Set();
+    for (const row of rows) {
+      if (titledSections.has(row.sid)) row.sectionHeading = "";
+      else if (row.sectionHeading) titledSections.add(row.sid);
     }
     return rows;
   }
@@ -2082,7 +2088,8 @@
     mountExercisePaper(head, body, sectionNav(s, true));
     if (rows.length) appendChapterRows(rows, (row) =>
       itemHtml({ ...row.it, bookId: s.book.id, secId: `${row.sid}/exercises` },
-        { showStudyTags: true, label: row.title, comprehensive: row.comprehensive, starlight: false }), target?.id);
+        { showStudyTags: true, label: row.sectionHeading ? "" : row.title, sectionHeading: row.sectionHeading,
+          comprehensive: row.comprehensive, starlight: false }), target?.id);
     updatePickBar();
     setPageCommands(rows.length ? "chapter" : null);
     setChapterCrumbs(s);

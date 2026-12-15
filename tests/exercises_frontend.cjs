@@ -910,6 +910,8 @@ async function checkProbabilityChapters() {
     assert.deepEqual(itemAnchors(), all.slice(0, 12).map((it) => it.anchor));
     while (!app.element("#chapter-more").hidden) app.element("#chapter-more").onclick();
     assert.deepEqual(itemAnchors(), all.map((item) => item.anchor));
+    assert.equal((app.html().match(/class="exercise-section-heading"/g) || []).length,
+      chapter.sections.filter((sec) => sec.exercises.status === "ready").length);
     if (info.mixed) assert.match(app.html(), /class="item revealed comprehensive-exercise"/);
     const jumpId = `i-gailv-${info.id}/exercises-${record.items.at(-1).anchor}`;
     await app.navigate(`#/gailv/${info.id}/exercises/${info.id}~${record.items.at(-1).anchor}`);
