@@ -622,9 +622,12 @@ body.select-mode #view { padding-bottom: 96px; }
 .bh-figure-grid figcaption { display: grid; gap: 2px; padding: 9px 11px; line-height: 1.5; }
 .bh-figure-grid figcaption strong { font: 700 1rem/1.35 var(--serif); }
 .bh-figure-grid figcaption span { color: var(--muted); font-size: .8rem; }
+@media (max-width: 1080px) {
+  .bh-figure-grid { grid-template-columns: minmax(0, 720px); }
+}
 @media (max-width: 600px) {
   .bh-contents ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 3px; }
-  .bh-resource-list, .bh-figure-grid { grid-template-columns: 1fr; }
+  .bh-resource-list { grid-template-columns: 1fr; }
 }
 .bh-chap-no { color: var(--accent); }
 .book-card {
@@ -784,29 +787,46 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   [data-reading-fog] > :is(.stmt, .prose-content) {
     position: relative;
     isolation: isolate;
-    --fog-halo: hsl(var(--fog-hue, 208) 73% var(--fog-halo-light) / .46);
+    --fog-halo: var(--fog-hue, 208) 73% var(--fog-halo-light);
     --fog-glint: hsl(var(--fog-hue, 208) 83% var(--fog-glint-light));
-    --fog-ellipse: ellipse var(--fog-width, 18%) var(--fog-height, 36px) at var(--fog-x, 70%) var(--fog-y, 50%);
-    --fog-point: radial-gradient(var(--fog-ellipse), var(--fog-glint), transparent 40%);
+    --fog-depth: min(34px, calc(var(--fog-height, 54px) * .61));
+    --fog-point: radial-gradient(ellipse var(--fog-width) var(--fog-depth) at var(--fog-x) var(--fog-y), var(--fog-glint), transparent 34%);
+    --fog-outline: radial-gradient(ellipse var(--fog-width) var(--fog-depth) at var(--fog-x) var(--fog-y), hsl(var(--fog-halo) / .40), transparent 84%);
     --fog-content: "";
+  }
+  [data-fog-shape="1"] > :is(.stmt, .prose-content) {
+    --fog-outline:
+      radial-gradient(ellipse calc(var(--fog-width) * .65) var(--fog-depth) at calc(var(--fog-x) - 8%) calc(var(--fog-y) - 12%), hsl(var(--fog-halo) / .25), transparent 94%),
+      radial-gradient(ellipse calc(var(--fog-width) * .73) calc(var(--fog-depth) * .72) at calc(var(--fog-x) + 8%) calc(var(--fog-y) + 13%), hsl(var(--fog-halo) / .23), transparent 90%);
+  }
+  [data-fog-shape="2"] > :is(.stmt, .prose-content) {
+    --fog-outline:
+      radial-gradient(ellipse calc(var(--fog-width) * .8) calc(var(--fog-depth) * .44) at calc(var(--fog-x) - 8%) calc(var(--fog-y) + 21%), hsl(var(--fog-halo) / .22), transparent 95%),
+      radial-gradient(ellipse calc(var(--fog-width) * .58) calc(var(--fog-depth) * .44) at var(--fog-x) var(--fog-y), hsl(var(--fog-halo) / .19), transparent 95%),
+      radial-gradient(ellipse calc(var(--fog-width) * .66) calc(var(--fog-depth) * .52) at calc(var(--fog-x) + 8%) calc(var(--fog-y) - 22%), hsl(var(--fog-halo) / .17), transparent 95%);
+  }
+  [data-fog-shape="3"] > :is(.stmt, .prose-content) {
+    --fog-outline:
+      radial-gradient(ellipse calc(var(--fog-width) * .51) calc(var(--fog-depth) * 1.28) at var(--fog-x) calc(var(--fog-y) + 9%), hsl(var(--fog-halo) / .27), transparent 90%),
+      radial-gradient(ellipse calc(var(--fog-width) * 1.22) calc(var(--fog-depth) * .35) at calc(var(--fog-x) + 4%) calc(var(--fog-y) - 12%), hsl(var(--fog-halo) / .19), transparent 96%);
   }
   [data-reading-fog] > :is(.stmt, .prose-content)::after {
     content: var(--fog-content);
     position: absolute; inset: 0; z-index: 1; border-radius: 6px;
     background-color: var(--reading-fog-surface, var(--panel));
-    background-image: var(--fog-point), radial-gradient(var(--fog-ellipse), var(--fog-halo), transparent 84%);
+    background-image: var(--fog-point), var(--fog-outline);
   }
   @supports (mask-image: linear-gradient(#000, #000)) {
     .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content) { --fog-point: none; }
     .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content)::before {
-      --fog-half: min(calc(var(--fog-height) / 2), 38%);
+      --fog-half: min(calc(var(--fog-height) / 2), 50%);
       content: var(--fog-content);
       position: absolute; z-index: 2;
       left: var(--fog-x);
       top: clamp(var(--fog-half), var(--fog-y), calc(100% - var(--fog-half)));
       transform: translate(-50%, -50%);
-      height: min(var(--fog-height), 76%); aspect-ratio: 1;
-      background: var(--fog-glint); pointer-events: none;
+      height: min(var(--fog-height), 100%); aspect-ratio: 1;
+      background: var(--fog-glint); opacity: .78; pointer-events: none;
       mask: url("fog-fractals.webp?v=5") var(--fog-tile-position, 0 0) / 800% 1500% no-repeat;
     }
   }

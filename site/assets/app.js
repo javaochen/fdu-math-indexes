@@ -819,13 +819,14 @@
     bits = (bits ^ (bits >>> 16)) >>> 0;
     const tile = (bits & 7) === 0 ? null : FOG_TILES[(seed >>> 8) % FOG_TILES.length];
     const motif = tile ? ` data-fog-fractal="${tile.index}"` : "";
+    const shape = (seed >>> 29) & 3;
     const x = 18 + ((bits >>> 4) & 63);
     const y = 12 + ((((bits >>> 10) & 127) * 77) >>> 7);
     const width = 10 + ((((bits >>> 17) & 15) * 15) >>> 4);
-    const height = 24 + ((((bits >>> 21) & 31) * 22) >>> 5);
+    const height = 42 + ((((bits >>> 21) & 31) * 34) >>> 5);
     const hue = FOG_HUES[((bits >>> 26) * FOG_HUES.length) >>> 6];
     const tilePosition = tile ? `;--fog-tile-position:${tile.position}` : "";
-    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space"${motif} style="--fog-hue:${hue};--fog-x:${x}%;--fog-y:${y}%;--fog-width:${width}%;--fog-height:${height}px${tilePosition}"`;
+    return ` data-reading-fog tabindex="0" aria-keyshortcuts="Space" data-fog-shape="${shape}"${motif} style="--fog-hue:${hue};--fog-x:${x}%;--fog-y:${y}%;--fog-width:${width}%;--fog-height:${height}px${tilePosition}"`;
   }
 
   function watchStarlight() {

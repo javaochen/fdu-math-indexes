@@ -734,6 +734,10 @@ async function main() {
     .map((match) => match.slice(1));
   const styles = fogStyles();
   assert.equal(styles.length, coveredTypes.length);
+  const shapes = [...readingApp.html().matchAll(/data-fog-shape="([0-3])"/g)].map((match) => match[1]);
+  assert.equal(shapes.length, coveredTypes.length);
+  assert.ok(new Set(shapes).size >= 3, "Neighboring entries vary the glow outline");
+  assert.ok(styles.every((style) => parseInt(style[4], 10) >= 42));
   for (const property of [0, 1, 2, 3, 4]) {
     assert.ok(new Set(styles.map((style) => style[property])).size >= 3);
   }
