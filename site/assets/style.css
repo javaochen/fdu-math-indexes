@@ -1014,18 +1014,33 @@ kbd {
   padding: clamp(11px, 2vw, 24px);
 }
 .exercise-light {
+  --exercise-ink: hsl(var(--exercise-light-hue, 16) 78% 43%);
+  --exercise-ink-tip: hsl(var(--exercise-light-tip, 48) 88% 56%);
   position: absolute;
   z-index: 2;
   inset-block-start: 0;
-  inset-inline-start: -11px;
-  width: 24px;
-  height: 148px;
+  inset-inline-start: -7px;
+  width: 16px;
+  height: 70px;
   transform: translateY(calc(var(--exercise-light-y, 0px) - 50%));
   opacity: var(--exercise-light-strength, 1);
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 22% 33% at 50% 36%, #fffef2 0%, #ffe6a2 46%, transparent 100%),
-    radial-gradient(ellipse 49% 59% at 50% 34%, #ffc76ab0 0%, #f6a74055 43%, transparent 100%);
+  background: radial-gradient(ellipse at 43% 49%, hsl(var(--exercise-light-hue, 16) 91% 67% / .34), transparent 70%);
+}
+.exercise-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(168deg, var(--exercise-ink-tip), var(--exercise-ink) 54%, var(--exercise-ink-tip));
+  clip-path: polygon(97% 2%, 45% 10%, 39% 54%, 48% 89%, 90% 98%, 34% 93%, 26% 54%, 33% 8%);
+}
+.exercise-light::after {
+  content: "";
+  position: absolute;
+  inset: 14% auto 18% 35%;
+  width: 1px;
+  background: linear-gradient(transparent, #fffaf0 40%, transparent 94%);
+  transform: rotate(-.5deg);
 }
 @media (prefers-reduced-motion: no-preference) {
   .exercise-light { transition: transform .95s linear, opacity .95s linear; }

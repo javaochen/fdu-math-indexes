@@ -2099,6 +2099,13 @@
     let elapsed = 0;
     let lastTick = null;
     let timer = null;
+    let hue = Math.floor(Math.random() * 360);
+
+    function paintColor() {
+      const tip = (hue + 25 + Math.floor(Math.random() * 54)) % 360;
+      light.style.setProperty("--exercise-light-hue", String(hue));
+      light.style.setProperty("--exercise-light-tip", String(tip));
+    }
 
     function paint() {
       if (!light.isConnected) { stopExerciseLight?.(); return; }
@@ -2108,6 +2115,8 @@
       if (elapsed >= millisecondsPerQuestion && index + 1 < list.children.length) {
         index++;
         elapsed = 0;
+        hue = (hue + 55 + Math.floor(Math.random() * 251)) % 360;
+        paintColor();
       }
       const item = list.children[index];
       const progress = elapsed / millisecondsPerQuestion;
@@ -2132,6 +2141,7 @@
       stopExerciseLight = null;
     };
     document.addEventListener("visibilitychange", syncVisibility);
+    paintColor();
     syncVisibility();
   }
 

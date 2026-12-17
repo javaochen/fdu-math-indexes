@@ -418,9 +418,12 @@ async function main() {
     setInterval: (callback) => { tick = callback; }, clearInterval: () => { tick = null; },
   });
   assert.equal(lightStyle.get("--exercise-light-y"), "114px");
+  const firstHue = lightStyle.get("--exercise-light-hue");
+  assert.ok(Number(firstHue) >= 0 && Number(firstHue) < 360);
   now = 90000;
   tick();
   assert.equal(lightStyle.get("--exercise-light-y"), "150px");
+  assert.equal(lightStyle.get("--exercise-light-hue"), firstHue);
   document.hidden = true;
   document.visibility();
   assert.equal(tick, null);
@@ -431,6 +434,7 @@ async function main() {
   now += 90000;
   tick();
   assert.equal(lightStyle.get("--exercise-light-y"), "214px");
+  assert.notEqual(lightStyle.get("--exercise-light-hue"), firstHue);
   checkTouchReadingFog();
   await checkReadingScene();
   await checkSearchBookPriority();
