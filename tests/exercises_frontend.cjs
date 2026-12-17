@@ -460,6 +460,12 @@ async function main() {
     'Section exercises must be a sibling link beside the section title');
   assert.match(app.html(), /class="exercise-items"/);
   assert.match(app.html(), /class="exercise-paper"/);
+  const exerciseSearch = app.html().match(/class="exercise-search" href="([^"]+)"/);
+  assert.ok(exerciseSearch);
+  const searchURL = new URL(exerciseSearch[1]);
+  assert.equal(searchURL.origin + searchURL.pathname, "https://www.google.com/search");
+  assert.ok(searchURL.searchParams.get("q").length > 10);
+  assert.doesNotMatch(app.html(), /data-src-toggle/);
   assert.match(app.html(), /data-copy-src=/);
   const imgSrcs = [...app.html().matchAll(/<img[^>]+src="([^"]*)"/g)].map((m) => m[1]);
   assert.ok(imgSrcs.every((src) => src.startsWith("assets/authors/")), "Only author avatars may appear on exercise pages");

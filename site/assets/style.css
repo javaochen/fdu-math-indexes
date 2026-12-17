@@ -451,11 +451,12 @@ body.network-home::before { display: none; }
 .ghost-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .ghost-toggle.active { font-weight: 600; }
 
-.src-toggle {
+.src-toggle, .exercise-search {
   background: none; border: 1px solid var(--line); border-radius: 6px;
   font-size: 11px; color: var(--muted); padding: 1px 6px; cursor: pointer; white-space: nowrap;
 }
-.src-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.src-toggle:hover, .exercise-search:hover { border-color: var(--accent); color: var(--accent); }
+.exercise-search { text-decoration: none; }
 
 .srcwrap { position: relative; margin-top: 4px; }
 pre.src {

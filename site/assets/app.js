@@ -897,6 +897,10 @@
     const hasStarlight = opts.starlight !== false;
     const seed = opts.fog || hasStarlight ? itemSeed(key) : 0;
     const fog = opts.fog ? fogAttributes(seed) : "";
+    const query = opts.searchExercise
+      ? Array.from([it.title, entrySource(key, it)].filter(Boolean).join(" ")
+          .replace(/\*\*|\$/g, "").replace(/\s+/g, " ").trim()).slice(0, 160).join("")
+      : "";
     const head = `
       <div class="item-head">
         <span class="badge">${esc(it.type)}</span>
@@ -913,8 +917,10 @@
           ${window.StudyMarks ? window.StudyMarks.button(key, it, opts.showStudyTags) : ""}
           <button class="src-copy" type="button" data-copy-src="${esc(key)}"
             title="复制该条的 Markdown/LaTeX 源码">复制</button>
-          <button class="src-toggle" type="button" data-src-toggle="${esc(key)}"
-            title="在渲染结果与 Markdown/LaTeX 源码之间切换">${showSrc ? "渲染" : "源码"}</button>
+          ${query ? `<a class="exercise-search" href="https://www.google.com/search?q=${esc(encodeURIComponent(query))}"
+            target="_blank" rel="noopener noreferrer" title="用 Google 搜索本题（新标签页）">搜索</a>`
+            : `<button class="src-toggle" type="button" data-src-toggle="${esc(key)}"
+              title="在渲染结果与 Markdown/LaTeX 源码之间切换">${showSrc ? "渲染" : "源码"}</button>`}
         </span>
       </div>`;
     const inner = showSrc ? srcBlock(key, it) : it.html;
@@ -2120,7 +2126,7 @@
     if (rows.length) appendChapterRows(rows, (row) =>
       itemHtml({ ...row.it, bookId: s.book.id, secId: `${row.sid}/exercises` },
         { showStudyTags: true, label: row.sectionHeading ? "" : row.title, sectionHeading: row.sectionHeading,
-          comprehensive: row.comprehensive, starlight: false }), target?.id);
+          comprehensive: row.comprehensive, starlight: false, searchExercise: true }), target?.id);
     updatePickBar();
     setPageCommands(rows.length ? "chapter" : null);
     setChapterCrumbs(s);
@@ -2170,7 +2176,8 @@
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
           `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
-          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true, starlight: false })).join("")}</div>`;
+          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` },
+            { showStudyTags: true, starlight: false, searchExercise: true })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
@@ -2237,7 +2244,8 @@
         </div>
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(groupNumber(row.it)) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
-          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` }, { showStudyTags: true, starlight: false })).join("")}</div>`;
+          itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` },
+            { showStudyTags: true, starlight: false, searchExercise: true })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
