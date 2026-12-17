@@ -495,7 +495,7 @@ async function main() {
     'Section exercises must be a sibling link beside the section title');
   assert.match(app.html(), /class="exercise-items"/);
   assert.match(app.html(), /class="exercise-paper"/);
-  const exerciseSearch = app.html().match(/class="exercise-search" href="([^"]+)"/);
+  const exerciseSearch = app.html().match(/class="item-search" href="([^"]+)"/);
   assert.ok(exerciseSearch);
   const searchURL = new URL(exerciseSearch[1]);
   assert.equal(searchURL.origin + searchURL.pathname, "https://www.google.com/search");
@@ -782,6 +782,8 @@ async function main() {
   const readingClock = studyClock();
   const readingApp = await start({ hash: "#/fanhan/1.1", clock: readingClock });
   assert.match(readingApp.html(), /data-reading-section/);
+  assert.match(readingApp.html(), /class="item-search" href="https:\/\/www\.google\.com\/search\?q=/);
+  assert.doesNotMatch(readingApp.html(), /data-src-toggle/);
   assert.doesNotMatch(randomApp.html(), /data-reading-section/);
   const sectionItems = readJSON("fanhan.json").chapters[0].sections[0].items;
   const coveredTypes = [...readingApp.html().matchAll(/<article[^>]*data-reading-fog tabindex="0"[^>]*data-type="([^"]+)"/g)]
