@@ -419,6 +419,7 @@ async function main() {
   });
   assert.equal(lightStyle.get("--exercise-light-y"), "114px");
   const firstHue = lightStyle.get("--exercise-light-hue");
+  const firstEdge = Number(lightStyle.get("--exercise-edge-strength"));
   assert.ok(Number(firstHue) >= 0 && Number(firstHue) < 360);
   now = 90000;
   tick();
@@ -431,10 +432,14 @@ async function main() {
   document.hidden = false;
   document.visibility();
   assert.equal(lightStyle.get("--exercise-light-y"), "150px");
-  now += 90000;
+  now += 80000;
+  tick();
+  assert.ok(Number(lightStyle.get("--exercise-edge-strength")) > firstEdge);
+  now += 10000;
   tick();
   assert.equal(lightStyle.get("--exercise-light-y"), "214px");
   assert.notEqual(lightStyle.get("--exercise-light-hue"), firstHue);
+  assert.equal(Number(lightStyle.get("--exercise-edge-strength")), firstEdge);
   checkTouchReadingFog();
   await checkReadingScene();
   await checkSearchBookPriority();

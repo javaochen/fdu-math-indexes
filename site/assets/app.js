@@ -2122,7 +2122,9 @@
       const progress = elapsed / millisecondsPerQuestion;
       const position = reducedMotion?.matches ? .5 : .14 + .72 * progress;
       light.style.setProperty("--exercise-light-y", `${item.offsetTop + item.offsetHeight * position}px`);
-      light.style.setProperty("--exercise-light-strength", String(1 - .14 * progress));
+      const deadline = Math.max(0, (progress - .7) / .3);
+      light.style.setProperty("--exercise-light-strength", String(.88 + .12 * deadline));
+      light.style.setProperty("--exercise-edge-strength", String(.45 + .55 * deadline));
       light.hidden = false;
     }
 
