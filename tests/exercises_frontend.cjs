@@ -396,6 +396,41 @@ async function checkSearchBookPriority() {
 }
 
 async function main() {
+  const lightStyle = new Map();
+  const light = {
+    isConnected: true,
+    parentElement: { querySelector: () => ({ children: [
+      { offsetTop: 100, offsetHeight: 100 },
+      { offsetTop: 200, offsetHeight: 100 },
+    ] }) },
+    style: { setProperty: (name, value) => lightStyle.set(name, value) },
+  };
+  let now = 0;
+  let tick;
+  const document = {
+    hidden: false,
+    addEventListener: (_type, listener) => { document.visibility = listener; },
+    removeEventListener: () => {},
+  };
+  const lightCode = source.slice(source.indexOf("  function startExerciseLight("), source.indexOf("  function renderChapterPractice("));
+  vm.runInNewContext(`let stopExerciseLight; ${lightCode} startExerciseLight();`, {
+    $: () => light, document, window: {}, performance: { now: () => now },
+    setInterval: (callback) => { tick = callback; }, clearInterval: () => { tick = null; },
+  });
+  assert.equal(lightStyle.get("--exercise-light-y"), "114px");
+  now = 90000;
+  tick();
+  assert.equal(lightStyle.get("--exercise-light-y"), "150px");
+  document.hidden = true;
+  document.visibility();
+  assert.equal(tick, null);
+  now += 250000;
+  document.hidden = false;
+  document.visibility();
+  assert.equal(lightStyle.get("--exercise-light-y"), "150px");
+  now += 90000;
+  tick();
+  assert.equal(lightStyle.get("--exercise-light-y"), "214px");
   checkTouchReadingFog();
   await checkReadingScene();
   await checkSearchBookPriority();

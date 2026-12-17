@@ -58,6 +58,7 @@
   let searchBook = "";          // 当前搜索优先显示的书
   let mathObserver = null;
   let stopChapterContent = null;
+  let stopExerciseLight = null;
   let restoreChapterPosition = null;
   let loadToken = 0;
   let stopBookEntries = null;
@@ -563,6 +564,7 @@
   }
 
   function setExerciseView(on) {
+    if (!on) stopExerciseLight?.();
     document.body.classList.remove("network-home");
     exerciseView = on;
     document.body.classList.toggle("exercise-mode", on);
@@ -2088,8 +2090,56 @@
   }
 
   function mountExercisePaper(head, body, navigation) {
+    stopExerciseLight?.();
     $("#view").innerHTML = searchBackLink() +
-      `<section class="exercise-paper">${head}${body}</section>` + pickBarHtml() + navigation;
+      `<section class="exercise-paper"><span class="exercise-light" aria-hidden="true" hidden></span>${head}${body}</section>` + pickBarHtml() + navigation;
+  }
+
+  function startExerciseLight(targetId) {
+    const light = $("#view .exercise-light");
+    if (!light?.style) return;
+    const list = light.parentElement.querySelector(".exercise-items, #chapter-content");
+    if (!list?.children.length) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const millisecondsPerQuestion = 180000;
+    let index = Math.max(0, targetId ? Array.from(list.children).findIndex((item) => item.id === targetId) : 0);
+    let elapsed = 0;
+    let lastTick = null;
+    let timer = null;
+
+    function paint() {
+      if (!light.isConnected) { stopExerciseLight?.(); return; }
+      const now = performance.now();
+      if (lastTick !== null) elapsed = Math.min(millisecondsPerQuestion, elapsed + now - lastTick);
+      lastTick = now;
+      if (elapsed >= millisecondsPerQuestion && index + 1 < list.children.length) {
+        index++;
+        elapsed = 0;
+      }
+      const item = list.children[index];
+      const progress = elapsed / millisecondsPerQuestion;
+      const position = reducedMotion?.matches ? .5 : .14 + .72 * progress;
+      light.style.setProperty("--exercise-light-y", `${item.offsetTop + item.offsetHeight * position}px`);
+      light.style.setProperty("--exercise-light-strength", String(1 - .14 * progress));
+      light.hidden = false;
+    }
+
+    function syncVisibility() {
+      clearInterval(timer);
+      lastTick = null;
+      if (!document.hidden) {
+        paint();
+        if (light.isConnected) timer = setInterval(paint, 1000);
+      }
+    }
+
+    stopExerciseLight = () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", syncVisibility);
+      stopExerciseLight = null;
+    };
+    document.addEventListener("visibilitychange", syncVisibility);
+    syncVisibility();
   }
 
   function renderChapterPractice(s, chapter, records, anchor = "", error = "") {
@@ -2133,6 +2183,7 @@
     markActive();
     if (target) scrollChapterTarget(target.id);
     else window.scrollTo({ top: 0 });
+    if (rows.length) startExerciseLight(target?.id);
     if (rows.length) showStudyTimer(`exercises/${prefix}`);
     else window.StudyTimer?.clear();
   }
@@ -2194,6 +2245,7 @@
     const el = target && document.getElementById(`i-${s.book.id}-${s.id}/exercises-${target.anchor}`);
     if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "start" }); }
     else window.scrollTo({ top: 0 });
+    if (items.length) startExerciseLight(el?.id);
     if (!error && items.length) showStudyTimer(`exercises/${s.book.id}/${s.id}`);
     else window.StudyTimer?.clear();
   }
@@ -2261,6 +2313,7 @@
     const el = target && document.getElementById(`i-${s.book.id}-${s.id}/exercises-${target.anchor}`);
     if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "start" }); }
     else window.scrollTo({ top: 0 });
+    if (items.length) startExerciseLight(el?.id);
     if (!error && items.length) showStudyTimer(`exercises/${s.book.id}/${s.id}/${s.exerciseGroup}`);
     else window.StudyTimer?.clear();
   }
@@ -2532,6 +2585,7 @@
   }
 
   async function renderRoute() {
+    stopExerciseLight?.();
     stopBookEntries?.();
     stopChapterContent?.();
     const token = ++loadToken;
