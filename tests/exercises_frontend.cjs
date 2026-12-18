@@ -460,7 +460,8 @@ async function main() {
   assert.equal(hitLinks().length, 20);
   assert.match(paged.html(), /201–220 条/);
   const gallery = readJSON("book-figures.json");
-  assert.deepEqual(Object.keys(gallery).sort(), bookData.books.map((book) => book.id).sort());
+  const filledBooks = bookData.books.filter((book) => book.count > 0);
+  assert.deepEqual(Object.keys(gallery).sort(), filledBooks.map((book) => book.id).sort());
   for (const [id, figures] of Object.entries(gallery)) {
     assert.equal(figures.length, 4);
     for (const [index, pair] of figures.entries()) {

@@ -312,6 +312,98 @@ $$\boldsymbol{A}_{1}\boldsymbol{u}=\boldsymbol{b},\qquad\text{这里}\ \boldsymb
 
 由于 $0.1$ 不能被精确表示且 $\boldsymbol{A}_{1}^{-1}\boldsymbol{b}$ 的计算也产生舍入误差，加之 $\boldsymbol{A}_{1}$ 极其病态，对大的 $N$，$\boldsymbol{u}$ 不可能算得精确。若改用倒向迭代（已知 $u_{N}$ 和 $u_{N-1}$ 计算 $u_{1}$），舍入误差可被很好控制。
 
+#### 习题（p9–14）
+
+**习题 1.1.2-1 (八个小数的MATLAB表示)** @9
+
+参考 $0.1$ 的表示形式，写出 $0.2$ 到 $0.9$ 等 $8$ 个小数在 MATLAB 的表示。
+
+**习题 1.1.2-2 (舍入误差对计算的影响)** @10
+
+仔细分析舍入误差对 $3\times0.1-2\times0.1-0.1$ 计算结果的影响，并分析其计算结果是否符合上面的四则运算计算模型。
+
+**习题 1.1.2-3 (单精度表示的差值)** @10
+
+计算下面的求和（用 MATLAB）得到的 $x$ 与 $\mathrm{single}(0.1)$ 的差：
+
+$$ x=\begin{aligned} &1\times2^{-4}+1\times2^{-5}+0\times2^{-6}+0\times2^{-7}+1\times2^{-8}+1\times2^{-9}\\ &+0\times2^{-10}+0\times2^{-11}+1\times2^{-12}+1\times2^{-13}+0\times2^{-14}+0\times2^{-15}\\ &+1\times2^{-16}+1\times2^{-17}+0\times2^{-18}+0\times2^{-19}+1\times2^{-20}+1\times2^{-21}\\ &+0\times2^{-22}+0\times2^{-23}+1\times2^{-24}+1\times2^{-25}+0\times2^{-26}+1\times2^{-27}. \end{aligned} $$
+
+**习题 1.1.2-4 (大数吃小数现象)** @10
+
+想一下，为什么在 MATLAB 中 $1+\mathrm{eps}>1$，$1+\mathrm{eps}/2=1$。你能否找出一个大数吃小数的例子，并用程序试验一下。
+
+**习题 1.1.2-5 (观察浮点加法结果)** @10
+
+用程序观察 $1+1.12\times10^{-16}-1$ 和 $1+1.11\times10^{-16}-1$，并分析结果。
+
+**习题 1.1.2-6 (抵消现象与三角恒等式)** @10
+
+（Cancellation）设 $f(x)=\dfrac{1-\cos x}{x^2}$，对 $x=(-4:0.1:4)\times10^{-8}$，画出 $f(x)$ 的图像，并解释你看到的现象。如果利用 $1-\cos x=2\sin^2(x/2)$，重新计算一下 $f(x)$，分析计算的结果。
+
+**习题 1.1.2-7 (Taylor级数计算指数)** @10
+
+用 Taylor 级数展开计算 $\mathrm{e}^x$：
+
+$$\mathrm{e}^x=1+\frac{x}{2!}+\frac{x^3}{3!}+\cdots.$$
+
+对 $x=-25$，画出 $1$ 项展开一直到 $25$ 项展开的值，试分析你得到的结果。
+
+**习题 1.1.2-8 (指数正负值的计算)** @10
+
+同样用 Taylor 级数方法计算 $\mathrm{e}^{25}$，并用 $\mathrm{e}^{-25}=1/\mathrm{e}^{25}$ 计算得到 $\mathrm{e}^{-25}$。
+
+**习题 1.1.2-9 (等分区间三种方式比较)** @10
+
+考虑把区间 $[0,1]$ 按照 $0.1$ 为步长等分，可以有如下几种方式：
+
+(1) $x=0:0.1:1$；
+
+(2) $y=(0:10)\times0.1$；
+
+(3) $z=\mathrm{linspace}(0,1,11)$。
+
+在 MATLAB 中比较这 $3$ 种做法，请问得到的序列相等吗？
+
+**习题 1.1.3-1 (递推公式的系数扰动)** @14
+
+假设在递推公式中，系数有扰动：
+
+$$u_{n+2}=3\left(1+\varepsilon_{n+2}^{(1)}\right)u_{n+1}-2\left(1+\varepsilon_{n+2}^{(2)}\right)u_n+\varepsilon_{n+2}^{(3)},\tag{1.1.33}$$
+
+并假设 $\left|\varepsilon_{n+2}^{(i)}\right|<\delta$，分析迭代可能产生的最坏的结果。
+
+**习题 1.1.3-2 (分析迭代格式的初始扰动)** @14
+
+分析一下迭代格式
+
+$$u_{n+2}=2u_{n+1}-u_n$$
+
+初始扰动对计算的影响。
+
+**习题 1.1.3-3 (倒向计算与初始扰动)** @14
+
+假设 $u_n$ 满足 $u_{n+2}-3u_{n+1}+2u_n=0$，已知 $u_{100}=u_{99}=0.1$，写程序计算 $u_1$。并假设 $u_{100}=u_{99}$ 有 $10^{-5}$ 的扰动，观察 $u_1$ 计算得到的扰动大小。
+
+**习题 1.1.3-4 (单步迭代与条件数)** @14
+
+单步迭代格式
+
+$$y_{n+1}=ay_n\tag{1.1.34}$$
+
+可以写成线性代数方程 $\boldsymbol{A}\boldsymbol{u}=\boldsymbol{b}$，这里
+
+$$\boldsymbol{A}=\begin{pmatrix}1&&&\\-a&1&&\\&\ddots&\ddots&\\&&-a&1\end{pmatrix}_{n\times n},\quad\boldsymbol{u}=\begin{pmatrix}u_1\\u_2\\\vdots\\u_n\end{pmatrix},\quad\boldsymbol{b}=\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}.$$
+
+对不同的 $a$（$a>1$，$a=1$ 和 $a<1$），计算演示矩阵 $\boldsymbol{A}$ 的条件数随 $n$ 变化的情况（在 MATLAB 中，矩阵 $\boldsymbol{A}$ 的条件数可以用 `cond(A)` 命令来得到）。
+
+**习题 1.1.3-5 (非线性迭代的混沌现象)** @14
+
+对于非线性问题的处理，扰动的分析就不是那么简单。一个有趣的例子是
+
+$$x_n=(a+1)x_{n-1}-ax_{n-1}^2,$$
+
+当 $a>2.57$ 时，迭代系统有混沌现象，计算结果对初始值极度敏感，尝试用初始值加不同的扰动来说明这种现象。
+
 ### 1.2 基本迭代格式（p14–26）
 
 **构造 (k步定常迭代)** @14
@@ -621,6 +713,96 @@ Feigenbaum 发现分叉发生时 $\alpha$ 满足
 $$\frac{\alpha_{n+1}-\alpha_n}{\alpha_n-\alpha_{n-1}}=\frac{1}{\delta}=0.214169\cdots,\tag{1.2.41}$$
 
 其中 $\delta\approx4.6692$ 为 Feigenbaum 常数。
+
+#### 习题（p18–27）
+
+**习题 1.2.1-1 (有效数字与迭代次数)** @18
+
+在实际中，常用有效数字来表示精度，如果计算值 $x^*$ 和精确值 $x$ 的相对误差满足
+
+$$\frac{|x-x^*|}{|x|}\leqslant\frac{10^{-n}}{2},\tag{1.2.17}$$
+
+则称计算值至少有 $n$ 位有效数字。假设初始误差为 $\epsilon_0=1$，误差满足方程：
+
+$$\epsilon_{n+1}=\alpha\epsilon_n,\tag{1.2.18}$$
+
+这里系数 $0<\alpha<1$ 为一常数，问迭代多少次可以得到 $4$ 位有效数字？
+
+**习题 1.2.1-2 (阻尼因子的收敛性观察)** @19
+
+观察一下，在例 1.2.2 中取 $\gamma=\dfrac{2}{F'(x^*)}$ 和 $\dfrac{2.5}{F'(x^*)}$ 时，迭代方法是否收敛。
+
+**习题 1.2.1-3 (Richardson迭代的收敛)** @19
+
+如何选取恰当的 $\omega$，使得 Richardson 迭代格式收敛？
+
+**习题 1.2.1-4 (对角阵与随机矩阵情形)** @20
+
+考虑用 Richardson 迭代求解下面的方程：
+
+$$\boldsymbol{D}\boldsymbol{x}=\boldsymbol{b},$$
+
+这里 $\boldsymbol{D}$ 为对角阵，$\boldsymbol{D}=\mathrm{diag}(10^{-1},1,10^1,\cdots,10^5)$。并考虑如果 $\omega$ 也取一个对角阵，能否使得迭代加快。把这个想法用到下面的矩阵
+
+$$\boldsymbol{A}=\boldsymbol{P}^{-1}\boldsymbol{D}\boldsymbol{P},$$
+
+这里 $\boldsymbol{P}$ 是一个随机矩阵：$\boldsymbol{P}=\mathrm{rand}(\mathrm{size}(\boldsymbol{A}))$。
+
+**习题 1.2.1-5 (相似对角矩阵的迭代)** @20
+
+若矩阵 $\boldsymbol{A}$ 相似于对角矩阵，$\boldsymbol{A}$ 的特征值都是实数，且最大特征值小于 $1$，那么可以用
+
+$$\boldsymbol{x}_{n+1}=\omega(\boldsymbol{A}\boldsymbol{x}_n+\boldsymbol{b})+(1-\omega)\boldsymbol{x}_n\tag{1.2.19}$$
+
+来迭代求解 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}$。
+
+**习题 1.2.2-1 (由迭代序列判断收敛阶)** @23
+
+想一下，如果只有计算的序列 $x_n$，如何说明迭代是 $p$ 次收敛的？
+
+**习题 1.2.2-2 (不动点与Newton迭代比较)** @24
+
+取 $G(x)=\mathrm{e}^{-x}$ 和 $F(x)=x-\mathrm{e}^{-x}$，比较不动点迭代和 Newton-Raphson 迭代，观察：不动点迭代要迭代 $24$ 次才达到 Newton-Raphson 迭代 $4$ 次迭代的精度。实现数值例子，并定性说明理由。
+
+**习题 1.2.2-3 (重根问题的迭代格式)** @24
+
+对于 $F(x)=(x-2)^2\mathrm{e}^x$，构造两次收敛的迭代格式，并用数值例子说明。
+
+**习题 1.2.2-4 (Aitken加速的收敛速度)** @24
+
+（Aitken 加速）对于 $p$ 次收敛的迭代序列，证明：
+
+$$\tilde{x}_{n+1}=x_n-\frac{(x_{n+1}-x_n)^2}{x_{n+2}-2x_{n+1}+x_n}\tag{1.2.28}$$
+
+有更快的收敛速度。
+
+**习题 1.2.2-5 (Steffensen迭代的收敛条件)** @24
+
+（Steffensen 迭代）考虑 Aitken 加速技术和不动点迭代的结合：对于不动点问题 $x=G(x)$，构造序列
+
+$$x_{n+1}=x_n-\frac{(G(x_n)-x_n)^2}{G(G(x_n))-2G(x_n)+x_n},$$
+
+产生的序列是二次收敛的，试着给出二次收敛的条件。
+
+**习题 1.2.3-1 (不同初始值的收敛行为)** @27
+
+对离散 Logistic 方程的不动点迭代，取 $\alpha=1$，观察取不同初始值（$x_0<0$，$0<x_0<1$ 和 $x_0>1$），迭代格式的收敛行为。
+
+**习题 1.2.3-2 (Logistic迭代收敛范围)** @27
+
+对上题所述的收敛行为进行理论分析，证明：当 $x_0<0$ 或 $x_0>\dfrac{1+\alpha}{\alpha}$ 时，$x_n\to-\infty$；当 $0<x_0<\dfrac{1+\alpha}{\alpha}$ 时，$x_n\to1$。
+
+**习题 1.2.3-3 (临界参数的证明)** @27
+
+证明当 $x$ 满足 (1.2.37) 时，方程 (1.2.39) 的根为 $\alpha=\pm\sqrt{6}$。
+
+**习题 1.2.3-4 (解释迭代的振荡行为)** @27
+
+前文中的分析说明了当 $\alpha=2.1$ 时，可能会出现两个新的不动点：$\alpha_3\approx1.1286$ 和 $\alpha\approx0.8237$，但不能解释迭代的振荡行为，请解释图 1.9 中图(b)。
+
+**习题 1.2.3-5 (二四八分叉的参数值)** @27
+
+分别计算 Logistic 方程不动点迭代出现 $2$，$4$，$8$ 分叉时 $\alpha$ 的取值。
 
 ### 1.3 离散范数和连续范数（p27–29）
 
@@ -1034,6 +1216,72 @@ $$f[x_0,x_1,\cdots,x_n,x,x]=\frac{f^{(n+2)}(\zeta)}{(n+2)!},\tag{1.4.31}$$
 
 这里 $x_i$ 可以是重的。
 
+#### 习题（p34–41）
+
+**习题 1.4-1 (范数等价关系的证明)** @34
+
+有限维空间的范数都等价的，但是等价系数与空间的维数有关，证明如下范数等价关系：对于 $n$ 维向量 $\boldsymbol{x}$，当 $1\leqslant p\leqslant q$ 时有
+
+$$\|\boldsymbol{x}\|_{\ell_q}\leqslant\|\boldsymbol{x}\|_{\ell_p}\leqslant n^{\frac{1}{p}-\frac{1}{q}}\|\boldsymbol{x}\|_{\ell_q}.\tag{1.4.8}$$
+
+**习题 1.4-2 (Vandermonde矩阵可逆性)** @34
+
+当 $x_0<x_1<\cdots<x_n$ 时候，证明 (1.4.4) 中的矩阵 $\boldsymbol{A}$ 可逆。
+
+**习题 1.4-3 (Taylor展开逼近程度演示)** @34
+
+写一段程序，演示 Taylor 展开对注 1.4.1 中函数的逼近程度。
+
+**习题 1.4-4 (插值与拟合程序比较)** @34
+
+写一个求 Lagrange 插值和拟合的程序，比较你的结果和用 MATLAB 命令 polyfit 与 polyval 得到的结果是否相同，并查看 polyfit 和 polyval 的源代码，想一下数学上有什么差别。
+
+**习题 1.4-5 (多项式次数较大的警告)** @34
+
+在上题所述的代码中，当多项式次数比较大的时候，MATLAB 会发出一些警告信息，请分析一下原因。
+
+**习题 1.4-6 (实验误差分布的影响)** @34
+
+重复上述第二个例子，用数值试验查看不同实验误差水平和误差分布（例如正态分布）对拟合曲线的影响。
+
+**习题 1.4-7 (实验误差对系数的影响)** @34
+
+分析实验误差水平对 (1.4.7) 式中系数 $a_i$ 的影响。
+
+**习题 1.4.2-1 (Hermite插值误差证明)** @41
+
+对于 Hermite 插值多项式，要求节点函数值和一阶导数值，则有 $N=2n-1$，证明其插值误差满足：
+
+$$f(x)-H_N(x)=\frac{f^{(N+1)}(\xi)}{(N+1)!}\prod_{i=1}^{n}(x-x_i)^2.$$
+
+**习题 1.4.2-2 (阅读Runge例子文章)** @41
+
+阅读 Epperson 的文章：“On the Runge Example”，Amer. Math. Monthly，94 (1987)，329–341。
+
+**习题 1.4.2-3 (阅读重心Lagrange插值文章)** @41
+
+阅读 Berrut 和 Trefethen 的文章，“Barycentric Lagrange Interpolation”，SIAM Review，46(3)(2004)，501–517。
+
+**习题 1.4.2-4 (有限维子空间最佳逼近)** @41
+
+证明：如果 $V$ 是一个赋范线性空间，$W$ 是 $V$ 中的一个有限维子空间，那么给定 $v\in V$，存在 $w^*\in W$，使得
+
+$$\|v-w^*\|\leqslant\|v-w\|,\qquad\forall w\in W.\tag{1.4.32}$$
+
+**习题 1.4.2-5 (Chebyshev节点估计)** @41
+
+对于给定 $n$，定义插值点为 $x_i=-\cos\dfrac{(2i-1)\pi}{2n}$（$1\leqslant i\leqslant n$），那么
+
+$$\Lambda_n<\frac{2}{\pi}\ln n+4.\tag{1.4.33}$$
+
+**习题 1.4.2-6 (演示Runge现象)** @41
+
+请写一段代码演示一下 Runge 现象，并说明一下等距节点插值和 Chebyshev 多项式插值逼近的差异。
+
+**习题 1.4.2-7 (归纳法证明误差公式)** @41
+
+用归纳法证明误差公式 (1.4.16)。
+
 ### 1.5 数值积分（p42–54）
 
 **构造 (插值型求积公式)** @42
@@ -1391,6 +1639,28 @@ $$e_N\approx CN^{-p},\qquad \ln e_N\approx\ln C-p\ln N.$$
 设初始误差停机准则为 $e_0$ 时求值次数为 $N_0$，新停机准则为 $te_0$ 时求值次数为 $N_t$，则
 
 $$p\approx\frac{-\ln t}{\ln N_t-\ln N_0}.$$
+
+#### 习题（p53）
+
+**习题 1.5-1 (各种求积公式的精度)** @53
+
+分别用各种求积公式计算 $x^n$ 的积分，看看可以精确计算几次多项式。
+
+**习题 1.5-2 (权重系数与舍入误差)** @53
+
+证明在求积分公式中，权重系数满足 $\sum_{i=1}^{N}w_i=1$，并据此分析舍入误差对积分的影响。
+
+**习题 1.5-3 (复化矩形公式计算积分)** @53
+
+在区间 $[-\pi,\pi]$ 用复化矩形公式计算 $\sin x+1$ 的积分，分析误差与等分个数 $n$ 的关系。
+
+**习题 1.5-4 (复化公式的误差行为比较)** @53
+
+比较不同复化公式的误差行为，并考虑当 $f(x)=\left|x-\dfrac{1}{3}\right|$ 时，在积分区间 $[0,1]$ 用各种复化公式求积的精度。
+
+**习题 1.5-5 (自适应Simpson代码比较)** @53
+
+写一个自适应 Simpson 求积方法的代码，与 MATLAB 的 quad 代码比较。可以参考 Wiki 中的 C 语言代码：http://en.wikipedia.org/wiki/Adaptive_Simpson。
 
 ## 第2章 常微分方程数值方法
 
@@ -5682,6 +5952,16 @@ $$\begin{aligned}a(u,v)&=\int_\Omega(\nabla u\cdot\nabla v+uv)\,\mathrm{d}x\math
 
 设边界 $\partial\Omega=\Gamma_D\cup\Gamma_N$，在 $\Gamma_D$ 上给出第一边值条件，在 $\Gamma_N$ 上给出第二或第三边值条件。此时可分别对 $\Gamma_D$ 和 $\Gamma_N$ 采用以上方法处理，并将 $\Gamma_D$ 和 $\Gamma_N$ 的交点取为剖分节点，且作第一边值点处理。
 
+#### 习题（p238）
+
+**习题 5.1.4-1 (三角形单元矩阵计算)** @238
+
+设三角形 $K$ 的 3 个顶点为 $A_i=(x_i,y_i)$，$i=1,2,3$，计算 $K$ 上的单元刚度矩阵 $\boldsymbol{K}^K$ 和单元质量矩阵 $\boldsymbol{M}^K$。
+
+**习题 5.1.4-2 (第二三类边值有限元方程)** @238
+
+对第二类边值条件 (5.1.23) 和第三类边值条件 (5.1.24)，给出相应的有限元方程。
+
 ### 5.2 Lagrange 型单元（p238–246）
 
 **定义 (Lagrange型单元)** @238
@@ -5864,6 +6144,68 @@ $$\mathcal{N}=\{p(A_i),1\leqslant i\leqslant3;\ p(A_{ij}),1\leqslant i<j\leqslan
 
 $$\mathcal{N}=\{p(A_{ij}),i,j=-1,1\},\quad A_{ij}\text{ 是 }K\text{ 的 4 个顶点}.\tag{5.2.16}$$
 
+#### 习题（p242–246）
+
+**习题 5.2.1-1 (自由度个数证明)** @242
+
+证明：$\#\{P_n\}=\frac{1}{2}(n+1)(n+2)$。
+
+**习题 5.2.1-2 (一般插值基函数推导)** @242
+
+推导 $P_n$ 的插值基函数表达式 (5.2.4)。
+
+**习题 5.2.1-3 (不完全三次元基函数验证)** @242
+
+设 $P_3'$ 为不完全三次三角形元插值多项式空间，其定义如下
+
+$$P_3'=\{p\in P_3,\ \phi(p)=0\},$$
+
+其中约束函数
+
+$$\phi(p)=12p(A_0)+2\sum_{i=1}^3 p(A_i)-3\sum_{i\ne j}p(A_{iij}).$$
+
+对 $P_3'$ 验证其插值基函数的表达式。
+
+**习题 5.2.1-4 (二次多项式空间包含关系)** @242
+
+对于 $p\in P_2$，Taylor 展开精确到二阶项，由此证明：$P_2\subset P_3'$。
+
+**习题 5.2.1-5 (不完全三次元连续性)** @242
+
+证明：不完全三次三角形元也是 $C^0$ 元。
+
+**习题 5.2.2-1 (一维线性基函数推导)** @245
+
+对标准区间 $I=[-1,1]$，用待定系数法推导一维线性元基函数表达式为 (5.2.7) 式。
+
+**习题 5.2.2-2 (一维二次基函数推导)** @245
+
+对标准区间 $I=[-1,1]$，用待定系数法推导一维二次元基函数表达式为 (5.2.10) 式。
+
+**习题 5.2.2-3 (不完全双二次元基函数验证)** @245
+
+设 $Q_2'$ 为不完全双二次矩形元插值多项式空间，其定义如下
+
+$$Q_2'=\{p\in Q_2,\ \phi(p)=0\},$$
+
+其中约束函数
+
+$$\phi(p)=4p(A_{00})+\sum_{i,j=-1,1}p(A_{ij})-2\sum_{\substack{i=0,\,j=\pm1\\ i=\pm1,\,j=0}}p(A_{ij}).$$
+
+对 $Q_2'$ 验证其插值基函数的表达式。
+
+**习题 5.2.2-4 (二次多项式空间包含关系)** @246
+
+利用二次函数 Taylor 展开证明：$P_2\subset Q_2'$。
+
+**习题 5.2.2-5 (不完全双二次基函数推导)** @246
+
+在双二次多项式空间 $Q_2$ 中去掉 $\xi^2\eta^2$ 项，用待定系数法给出 $Q_2'$ 的插值基函数。
+
+**习题 5.2.2-6 (不完全双二次元连续性)** @246
+
+证明：不完全双二次矩形元也是 $C^0$ 元。
+
 ### 5.3 Hermite 型单元（p247–251）
 
 **定义 (Hermite型单元)** @247
@@ -5986,6 +6328,44 @@ $$\begin{aligned}\tilde{\varphi}_{ij}^{(00)}&=\frac{1}{8}(1+i\xi)(1+j\eta)(2+i\x
 
 这种最简形式的矩形 Hermite 元又称为 Adini 元。Adini 元仍保持插值精确到三次多项式，其形函数空间也可看成由三次多项式空间 $P_3(K)$ 和 $\{\xi^3\eta,\xi\eta^3\}$ 张成的。
 
+#### 习题（p249–252）
+
+**习题 5.3.1-1 (三次Hermite插值公式推导)** @249
+
+推导三次 Hermite 元插值公式 (5.3.4)。
+
+**习题 5.3.1-2 (Zienkiewicz元基函数验证)** @249
+
+设 $P_3''$ 为 Zienkiewicz 元插值多项式空间，其定义如下
+
+$$P_3''=\{p\in P_3,\ \phi(p)=0\},$$
+
+其中约束函数
+
+$$\phi(p)=6p(A_0)-2\sum_{i=1}^3 p(A_i)+\sum_{i=1}^3\nabla p(A_i)\cdot(A_i-A_0).$$
+
+对 $P_3''$ 验证其插值基函数的表达式。
+
+**习题 5.3.1-3 (二次空间包含关系证明)** @249
+
+利用二次函数 Taylor 展开证明：$P_2\subset P_3''$。
+
+**习题 5.3.1-4 (Zienkiewicz元连续性)** @249
+
+证明：Zienkiewicz 元是 $C^0$ 元。
+
+**习题 5.3.2-1 (一维三次Hermite基函数推导)** @251
+
+对区间 $I=[-1,1]$，用待定系数法推导一维三次 Hermite 元基函数表达式为 (5.3.7) 式。
+
+**习题 5.3.2-2 (Adini元插值基函数推导)** @252
+
+在 $P_3\oplus\{\xi^3\eta,\xi\eta^3\}$ 中，用待定系数法推导 Adini 元的插值基函数。
+
+**习题 5.3.2-3 (Adini元连续性)** @252
+
+证明：Adini 元是 $C^0$ 元。
+
 ### 5.4 数值算例（p252–257）
 
 #### 5.4.1 一维边值问题 @252
@@ -6105,6 +6485,72 @@ $$\boldsymbol{n}\cdot(c\nabla u)+qu=g.\tag{5.4.16}$$
 **注 (二维误差阶)** @257
 
 对于二维情形，当网格基本均匀时计算自由度 $N\sim O(1/h^2)$。$H^1$-误差随自由度的变化趋势为 $O(N^{-1/2})$，$L^2$-误差随自由度的变化趋势为 $O(N^{-1})$，即 $H^1$-误差为 $O(h)$，$L^2$-误差为 $O(h^2)$。
+
+#### 习题（p253–258）
+
+**习题 5.4.1-1 (一维两点边值问题求解)** @253
+
+在区间 $I=(0,1)$ 上，用线性元求解两点边值问题：
+
+$$-u''=f,\quad \text{在 }I\text{ 内},$$
+
+$$u(0)=u(1)=0.$$
+
+对区间 $I$ 作一致剖分，设单个区间长度为 $h$，计算刚度矩阵 $\boldsymbol{K}$ 的具体表达式，并将其与用三点差分格式所得的矩阵作比较。
+
+**习题 5.4.1-2 (差分格式与修正有限元方程)** @254
+
+对以上两点边值问题，对区间 $I$ 采用剖分 (5.4.4)，并用以下差分格式求解：
+
+$$\frac{-2}{h_i+h_{i+1}}\left(\frac{U_{i+1}-U_i}{h_{i+1}}-\frac{U_i-U_{i-1}}{h_i}\right)=f(x_i).$$
+
+证明：$\tilde{u}_h=\sum_{i=0}^{N}U_i\varphi_i$ 满足修正的线性有限元方程
+
+$$a(\tilde{u}_h,v_h)=Q(fv_h),\quad \forall v_h\in V_h,$$
+
+其中双线性型 $a(\cdot,\cdot)$ 和梯形积分公式 $Q(\cdot)$ 定义如下：
+
+$$a(u,v)=\int_0^1u'v'\,\mathrm{d}x,\qquad Q(v)=\sum_{i=0}^{N}\frac{h_i+h_{i+1}}{2}v(x_i),$$
+
+这里规定 $h_0=h_{N+1}=0$。
+
+**习题 5.4.1-3 (混合边值问题线性元计算)** @254
+
+计算实习：用线性元求解混合边值问题：
+
+$$-u''+u=\left(\frac{\pi^2}{4}+1\right)\cos\frac{\pi x}{2},\quad \text{在 }(0,1)\text{ 内},$$
+
+$$u(0)=1,\quad u'(1)=-\frac{\pi}{2}.$$
+
+(1) 画出计算解 $u_h$ 的图像；
+
+(2) 取剖分尺寸 $h=\frac{1}{2},\frac{1}{2^2},\frac{1}{2^3},\cdots$，将计算解 $u_h$ 与精确解 $u=\cos\frac{\pi x}{2}$ 作比较，画出解的 $H^1$-误差和 $L^2$-误差随 $h$ 的变化趋势。
+
+**习题 5.4.2-1 (二维Poisson问题线性元)** @257
+
+在区域 $\Omega=(0,1)^2$ 上求解 Poisson 方程第一类边值问题：
+
+$$-\Delta u=f,\quad \text{在 }\Omega\text{ 内},$$
+
+$$u=0,\quad \text{在 }\partial\Omega\text{ 上}.$$
+
+对区域 $\Omega$ 作正方形网格一致剖分，设其边长为 $h$，然后将正方形沿 SW-NE 方向对角线划分为两个三角形单元。计算刚度矩阵 $\boldsymbol{K}$ 的具体表达式，并将其与用五点差分格式所得的矩阵作比较。
+
+**习题 5.4.2-2 (双线性元九点格式推导)** @258
+
+对上例中的正方形网格作一致剖分，用双线性矩形元求解，考察内部节点 $A_{ij}$ 与相邻八点的关系，推导离散方程的九点格式。
+
+**习题 5.4.2-3 (Helmholtz方程混合边值计算)** @258
+
+计算实习：在区域 $\Omega=(0,1)^2$ 上，用线性元求解 Helmholtz 方程混合边值问题：
+
+$$\Delta u+k^2u=0,\quad \text{在 }\Omega\text{ 内},$$
+
+$$\begin{aligned}&u(0,y)=1,\qquad \frac{\partial u}{\partial y}(x,\pm1)=0,\\ &\left(\frac{\partial u}{\partial x}-iku\right)(1,y)=0.\end{aligned}$$
+
+(1) 令 $k=\pi$，利用 MATLAB PDE 工具箱求解以上问题，画出计算解 $u_h$ 的实部图像；
+
+(2) 对初始网格一致加密，将计算解 $u_h$ 与精确解 $u=\mathrm{e}^{ikx}$ 作比较，画出解的 $H^1$-误差和 $L^2$-误差随网格自由度 $N$ 的变化趋势。
 
 ### 5.5 时间相关问题的计算（p258–265）
 
@@ -6350,6 +6796,28 @@ $$d\frac{\partial^2 u}{\partial t^2}-\nabla\cdot(c\nabla u)+au=f,\quad \text{在
 
 取 $d=1.0$，$c=1.0$，$a=0.0$，$u_0,u_{t0},f$ 由精确解代入，试求其数值解。
 
+#### 习题（p262–264）
+
+**习题 5.5.1-1 (向后Euler格式无条件稳定)** @262
+
+证明向后 Euler 格式 (5.5.11) 关于初值无条件稳定。
+
+**习题 5.5.1-2 (热传导方程初值问题计算)** @262
+
+计算实习：在热传导方程 (5.5.1) 和 (5.5.3) 中，取区域 $\Omega=(0,1)^2$，右端项 $f=0$，初值
+
+$$u_0(x,y)=\begin{cases}1,&(x-0.5)^2+(y-0.5)^2<0.2^2,\\0,&\text{其他}.\end{cases}$$
+
+设 $T=1.0$，利用 MATLAB PDE 工具箱求解以上问题，观察计算解 $u_h$ 随时间的变化情况。
+
+**习题 5.5.2-1 (波动方程初边值问题计算)** @264
+
+计算实习：在波动方程 (5.5.24)–(5.5.26) 中，取区域 $\Omega=(-1,1)^2\setminus\bar{B}$，其中 $B$ 为以原点为圆心、以 $0.25$ 为半径的圆。初值 $u_0=u_1=0$，右端项
+
+$$f(x,y,t)=\delta(x-0.5)\delta(y)\mathrm{e}^{-\pi^2(10t-1)^2}.$$
+
+在 $\Omega$ 外边界上取第一边值条件 $u=0$，在 $\Omega$ 内边界即 $\partial B$ 上取第二边值条件 $\frac{\partial u}{\partial n}=0$。设 $T=2.0$，利用 MATLAB PDE 工具箱求解以上问题，观察计算解 $u_h$ 随时间的变化情况。
+
 ## 第6章 有限元方法误差分析
 
 ### 6.1 变分问题适定性（p266–273）
@@ -6522,143 +6990,199 @@ $$\int_\Omega f\,\mathrm{d}x+\int_{\partial\Omega}g\,\mathrm{d}s=0.\tag{6.1.25}$
 
 在 $H^*=\{v\in H^1(\Omega),\int_\Omega v\,\mathrm{d}x=0\}$ 上，由 Friedrichs-Poincaré 不等式与 Lax-Milgram 定理知变分问题 (6.1.26) 存在唯一解；相容性条件 (6.1.25) 是可解的必要条件，原问题的解在相差一个常数的意义下存在且唯一。
 
+#### 习题（p269–274）
+
+**习题 6.1.1-1 (分段函数的广义导数)** @269
+
+设 $\Omega=(-1,1)$，给定函数 $f(x)=1-|x|$，证明 $f(x)$ 在 $\Omega$ 上的广义导数存在且
+
+$$ Df(x)=\begin{cases} 1, & \text{如果 }x\leqslant0,\\ -1, & \text{如果 }x>0. \end{cases} $$
+
+**习题 6.1.1-2 (高阶广义导数不存在)** @269
+
+对上例中的函数 $f(x)$，证明其高阶广义导数 $D^j f(x)$，$j>1$ 不存在。
+
+**习题 6.1.1-3 (等价模定理证明不等式)** @269
+
+设 $\{q_j(x)\}_{j=1}^N$ 是 $P_k(\Omega)$ 中的一组基，又已知 $f_i\in(W^{k+1,p}(\Omega))'$，满足 $f_i(q_j)=\delta_{ij}$。试用等价模定理证明以下不等式：
+
+$$ \inf_{q\in P_k(\Omega)}\|v+q\|_{k+1,p,\Omega}\leqslant C_\Omega|v|_{k+1,p,\Omega}. $$
+
+**习题 6.1.3-1 (Robin边值问题的弱解适定性)** @274
+
+证明以下方程 Robin 边值问题在弱解意义下适定：
+
+$$ \begin{cases} -\Delta u+qu=f, & \text{在 }\Omega\text{ 内},\\ \dfrac{\partial u}{\partial\mathbf n}+\alpha u=g, & \text{在 }\partial\Omega\text{ 上}. \end{cases} $$
+
+这里 $f\in L^2(\Omega)$，$g\in H^{-1/2}(\partial\Omega)$，系数 $q,\alpha$ 为 $\Omega$ 上的有界函数且满足以下条件之一：
+
+(1) $q\geqslant q_0>0$，$\alpha\geqslant0$；
+
+(2) $q\geqslant0$，$\alpha\geqslant\alpha_0>0$。
+
+**习题 6.1.3-2 (混合边值问题的弱解适定性)** @274
+
+证明 Possion 方程混合边值问题在弱解意义下适定：
+
+$$ \begin{cases} -\Delta u=f, & \text{在 }\Omega\text{ 内},\\ u=0, & \text{在 }\Gamma_D\text{ 上},\\ \dfrac{\partial u}{\partial\mathbf n}=g, & \text{在 }\Gamma_N\text{ 上}. \end{cases} $$
+
+这里 $f\in L^2(\Omega)$，$g\in H^{-1/2}(\Gamma_N)$，边界 $\partial\Omega=\Gamma_D\cup\Gamma_N$，且 $\operatorname{meas}(\Gamma_D)>0$。
+
 ### 6.2 有限元误差估计（p274–279）
 
-**注 (变分问题与有限元问题)** @274
+#### 6.2.1 有限元逼近 @274
+
+**定义 (变分问题)** @274
 
 考虑变分问题：求解 $u\in V$，使得
 
 $$a(u,v)=\langle f,v\rangle,\quad \forall v\in V,\tag{6.2.1}$$
 
-其中双线性型 $a(u,v)$ 满足连续性条件
+其中 $a(\cdot,\cdot)$ 为 $V$ 上的双线性型，满足连续性条件与 $V$ 椭圆性条件
 
-$$a(u,v)\leqslant M\|u\|\,\|v\|,\quad \forall u,v\in V,$$
-
-以及 $V$ 椭圆性条件
-
-$$a(v,v)\geqslant \alpha\|v\|^2,\quad \forall v\in V,$$
+$$\begin{gathered} a(u,v)\leqslant M\|u\|\|v\|,\quad \forall u,v\in V,\\ a(v,v)\geqslant\alpha\|v\|^2,\quad \forall v\in V, \end{gathered}$$
 
 $\langle f,v\rangle$ 为 $f$ 与 $v$ 在 $\Omega$ 上的对偶积。
+
+**定义 (有限元问题)** @275
 
 设 $V_h\subset V$ 是相应的有限元离散空间，有限元问题为：求解 $u_h\in V_h$，使得
 
 $$a(u_h,v_h)=\langle f,v_h\rangle,\quad \forall v_h\in V_h.\tag{6.2.2}$$
 
-由 Lax-Milgram 定理，此问题也存在唯一解。
+由 Lax-Milgram 定理，此问题存在唯一解。
 
 **定理 6.2.1 (Céa引理)** @275
 
 变分问题 (6.2.1) 和有限元问题 (6.2.2) 均存在唯一解，并存在与 $V_h$ 无关的常数 $C=M/\alpha$，使得
 
-$$\|u-u_h\|\leqslant \frac{M}{\alpha}\inf_{v_h\in V_h}\|u-v_h\|.$$
+$$\|u-u_h\|\leqslant\frac{M}{\alpha}\inf_{v_h\in V_h}\|u-v_h\|.$$
+
+**命题 (Galerkin正交性)** @275
+
+设 $V_h\subset V$ 为协调有限元空间，$u,u_h$ 分别为变分问题 (6.2.1) 和有限元问题 (6.2.2) 的解，则
+
+$$a(u-u_h,v_h)=0,\quad \forall v_h\in V_h.\tag{6.2.3}$$
 
 **注 6.2.2 (对称情形的投影性质)** @275
 
-若进一步假设双线性型 $a(u,v)$ 是对称的，此时 $a(u,v)$ 可以看作空间 $V$ 中的内积。对协调有限元空间 $V_h\subset V$，由变分问题 (6.2.1) 和有限元问题 (6.2.2) 有如下 Galerkin 正交性：
-
-$$a(u-u_h,v_h)=0,\quad \forall v_h\in V_h,\tag{6.2.3}$$
-
-即在此内积下，$u_h$ 是 $u$ 在 $V_h$ 上的正交投影。因此
+若进一步假设双线性型 $a(u,v)$ 对称，则可看作 $V$ 中的内积。由 Galerkin 正交性，$u_h$ 是 $u$ 在 $V_h$ 上的正交投影，因此
 
 $$a(u-u_h,u-u_h)\leqslant a(u-v_h,u-v_h),\quad \forall v_h\in V_h.$$
 
-再利用 $a(u,v)$ 的连续性以及 $V$ 椭圆性，我们有
-
-$$\alpha\|u-u_h\|^2\leqslant M\|u-v_h\|^2,\quad \forall v_h\in V_h,$$
-
-从而可得如下的更精细的估计式：
+结合 $a$ 的连续性与 $V$ 椭圆性，可得更精细的估计
 
 $$\|u-u_h\|\leqslant\left(\frac{M}{\alpha}\right)^{1/2}\|u-v_h\|,\quad \forall v_h\in V_h.$$
 
-**注 (插值误差的归约)** @276
+**命题 (插值误差的归约)** @276
 
-由 Céa 引理，为了估计有限元离散的误差界，我们只需估计如下的插值误差：
+由 Céa 引理，为估计有限元离散的误差界，只需估计插值误差
 
 $$\|u-u_h\|\leqslant C\inf_{v_h\in V_h}\|u-v_h\|\leqslant C\|u-\Pi_h u\|,\tag{6.2.4}$$
 
 其中 $\Pi_h$ 是从 $V$ 到 $V_h$ 的分片多项式插值算子。
 
+#### 6.2.2 $H^1$-模估计 @276
+
 **定义 (正则剖分)** @276
 
-一般地，给定区域 $\Omega$ 上的三角剖分 $\mathcal{M}_h$，对 $K\in\mathcal{M}_h$，设
+设 $\mathcal M_h$ 为区域 $\Omega$ 上的三角剖分。对 $K\in\mathcal M_h$，令 $h_K=\operatorname{diam}(K)$，$\rho_K=\sup\{\operatorname{diam}(S),\,S\text{ 是包含在 }K\text{ 中的球}\}$。若存在常数 $\sigma>0$ 使
 
-$$h_K=\operatorname{diam}(K),\quad \rho_K=\sup\{\operatorname{diam}(S),\,S\ \text{是包含在}\ K\ \text{中的球}\},$$
+$$\frac{h_K}{\rho_K}\leqslant\sigma,\quad \forall K\in\mathcal M_h,\tag{6.2.5}$$
 
-如果存在常数 $\sigma>0$，使得
+则称剖分 $\mathcal M_h$ 是正则的。
 
-$$\frac{h_K}{\rho_K}\leqslant\sigma,\quad \forall K\in\mathcal{M}_h,\tag{6.2.5}$$
+**定义 (分片多项式插值算子)** @276
 
-则称剖分 $\mathcal{M}_h$ 是正则的。
+在参考单元 $\hat K$ 上定义插值算子 $\hat\Pi\in\mathcal L(H^{k+1}(\hat K),H^m(\hat K))$，保持 $k$ 次多项式：
 
-**注 (插值算子)** @276
+$$\hat\Pi\hat p=\hat p,\quad \forall\hat p\in P_k(\hat K).$$
 
-在参考单元 $\hat K$ 上定义插值算子 $\hat\Pi\in\mathcal{L}(H^{k+1}(\hat K),H^m(\hat K))$ 保持 $k$ 次多项式，即
+在单元 $K$ 上定义 $\Pi_K$ 使得 $\widehat{\Pi_Kv}=\hat\Pi\hat v$（其中 $\hat v(\hat x)=v(x)$），$\forall v\in H^{k+1}(K)$。
 
-$$\hat\Pi\hat p=\hat p,\quad \forall \hat p\in P_k(\hat K),$$
+**命题 (插值误差估计)** @277
 
-其中 $P_k(\hat K)$ 为单元 $\hat K$ 上次数不超过 $k$ 的多项式全体。在单元 $K$ 上定义插值算子 $\Pi_K$，使得
+对于正则剖分 $\mathcal M_h$，由仿射变换性质可得单元 $K$ 上的插值误差估计
 
-$$\widehat{\Pi_K v}=\hat\Pi\hat v,\quad \forall v\in H^{k+1}(K),$$
+$$\|v-\Pi_Kv\|_{m,K}\leqslant Ch_K^{k+1-m}|v|_{k+1,K},\quad 0\leqslant m\leqslant k+1.\tag{6.2.6}$$
 
-其中 $\hat v(\hat{\boldsymbol{x}})=v(\boldsymbol{x})$。
+详细证明可参考 Ciarlet [30]。
 
-**注 (插值误差估计)** @277
+**定理 6.2.3 (H^1模误差估计)** @277
 
-对于正则剖分 $\mathcal{M}_h$，由仿射变换性质可以证明单元 $K$ 上的插值误差估计
+设 $\mathcal M_h$ 为区域 $\Omega$ 上的正则剖分，$V_h\subset V$ 为定义在网格 $\mathcal M_h$ 上的有限元空间，$u\in H^{k+1}(\Omega)\cap V$ 为变分问题 (6.2.1) 的解，$u_h$ 为有限元问题 (6.2.2) 的解，则
 
-$$\|v-\Pi_K v\|_{m,K}\leqslant C h_K^{k+1-m}|v|_{k+1,K},\quad 0\leqslant m\leqslant k+1.\tag{6.2.6}$$
+$$\|u-u_h\|_{1,\Omega}\leqslant Ch^k|u|_{k+1,\Omega},\tag{6.2.7}$$
 
-详细证明读者可以参考 Ciarlet [30]。
+其中 $h=\max_{K\in\mathcal M_h}h_K$。
 
-**定理 6.2.3 (H1模误差估计)** @277
-
-设 $\mathcal{M}_h$ 为区域 $\Omega$ 上的正则剖分，$V_h\subset V$ 为定义在网格 $\mathcal{M}_h$ 上的线性有限元空间。设 $u\in H^{k+1}(\Omega)\cap V$ 为变分问题 (6.2.1) 的解，$u_h$ 为有限元问题 (6.2.2) 的解，则
-
-$$\|u-u_h\|_{1,\Omega}\leqslant C h^k|u|_{k+1,\Omega},\tag{6.2.7}$$
-
-其中 $h=\max\limits_{K\in\mathcal{M}_h}h_K$。
-
-**定理 6.2.4 (H1模收敛性)** @277
+**定理 6.2.4 (H^1模收敛性)** @277
 
 设 $u$ 和 $u_h$ 分别为变分问题 (6.2.1) 和有限元问题 (6.2.2) 的解，则
 
 $$\lim_{h\to 0}\|u-u_h\|_{1,\Omega}=0.\tag{6.2.8}$$
 
-**定理 6.2.5 (对偶论证引理)** @278
+#### 6.2.3 $L^2$-模估计 @278
+
+**定理 6.2.5 (Aubin-Nitsche引理)** @278
 
 设 $u,u_h$ 分别为变分问题 (6.2.1) 和有限元问题 (6.2.2) 的解，则存在常数 $C>0$，使得
 
 $$\|u-u_h\|_{0,\Omega}\leqslant C\|u-u_h\|_{1,\Omega}\sup_{g\in L^2(\Omega)}\left\{\frac{1}{\|g\|_{0,\Omega}}\inf_{\varphi_h\in V_h}\|\varphi_g-\varphi_h\|_{1,\Omega}\right\},$$
 
-其中 $\forall g\in L^2(\Omega)$，$\varphi_g\in V$ 定义如下
+其中 $\varphi_g\in V$ 由下式定义，并以 $g$ 为右端项：
 
-$$a(v,\varphi_g)=(g,v),\quad \forall v\in V,\tag{6.2.9}$$
+$$a(v,\varphi_g)=(g,v),\quad \forall v\in V.\tag{6.2.9}$$
 
-即 $\varphi_g$ 是以 $g$ 为右端项的变分问题的共轭问题的解。
+**命题 (解的正则性估计)** @279
 
-**注 (解的正则性估计)** @279
-
-为了得到 $L^2$ 模估计，我们还需以下的正则性估计。对于变分问题 (6.2.1) 以及对偶变分问题 (6.2.9)，若 $f\in L^2(\Omega)$，$g\in L^2(\Omega)$，则相应问题的解 $u_f,\varphi_g\in V\cap H^2(\Omega)$，并且
+对变分问题 (6.2.1) 及对偶变分问题 (6.2.9)，若 $f\in L^2(\Omega)$，$g\in L^2(\Omega)$，则相应问题的解 $u_f,\varphi_g\in V\cap H^2(\Omega)$，并且
 
 $$\|u_f\|_{2,\Omega}\leqslant C\|f\|_{0,\Omega},\quad \|\varphi_g\|_{2,\Omega}\leqslant C\|g\|_{0,\Omega}.\tag{6.2.14}$$
 
-**定理 6.2.6 (L2模误差估计)** @279
+**定理 6.2.6 ($L^2$模误差估计)** @279
 
 设 $u\in H^{k+1}(\Omega)\cap V$ 为变分问题 (6.2.1) 的解，$u_h$ 为有限元问题 (6.2.2) 的解，则
 
-$$\|u-u_h\|_{0,\Omega}\leqslant C h^{k+1}|u|_{k+1,\Omega}.\tag{6.2.15}$$
+$$\|u-u_h\|_{0,\Omega}\leqslant Ch^{k+1}|u|_{k+1,\Omega}.\tag{6.2.15}$$
 
-**注 6.2.7 (L∞模估计)** @279
+**注 6.2.7 ($L^\infty$模估计)** @279
 
-以上我们给出了有限元方法的 $H^1$ 模和 $L^2$ 模估计。对于 $L^\infty$ 模估计，Ciarlet [30] 给出了以下的结果：若变分问题 (6.2.1) 的解 $u\in H_0^1(\Omega)\cap W^{2,\infty}(\Omega)$，则存在与 $h$ 无关的常数 $C>0$，使得
+对 $L^\infty$ 模估计，Ciarlet [30] 给出如下结果：若变分问题 (6.2.1) 的解 $u\in H_0^1(\Omega)\cap W^{2,\infty}(\Omega)$，则存在与 $h$ 无关的常数 $C>0$，使得
 
-$$|u-u_h|_{0,\infty,\Omega}\leqslant C h^2|\ln h|^{3/2}|u|_{2,\infty,\Omega},\tag{6.2.16}$$
+$$|u-u_h|_{0,\infty,\Omega}\leqslant Ch^2|\ln h|^{3/2}|u|_{2,\infty,\Omega},\tag{6.2.16}$$
 
-$$|u-u_h|_{1,\infty,\Omega}\leqslant C h|\ln h||u|_{2,\infty,\Omega}.\tag{6.2.17}$$
+$$|u-u_h|_{1,\infty,\Omega}\leqslant Ch|\ln h||u|_{2,\infty,\Omega}.\tag{6.2.17}$$
 
-### 6.3 其他类型有限元（p280–288）
+#### 习题（p276–278）
 
-**注 (数值积分下的有限元方程)** @280
+**习题 6.2.1-1 (对称双线性型的投影误差)** @276
+
+设双线性型 $a(u,v)$ 是对称的，$u$ 和 $u_h$ 分别为变分问题 (6.2.1) 和有限元问题 (6.2.2) 的解。证明：
+
+$$ \|u-u_h\|_\Omega=\inf_{v_h\in V_h}\|u-v_h\|_\Omega, $$
+
+其中范数 $\|v\|_\Omega=a(v,v)^{1/2}$。
+
+**习题 6.2.1-2 (有限元解的能量极小性)** @276
+
+设双线性型 $a(u,v)$ 是对称的，证明有限元解的能量不大于变分问题解的能量，即
+
+$$ a(u_h,u_h)\leqslant a(u,u). $$
+
+**习题 6.2.2-1 (三次Hermite元的误差阶)** @278
+
+当利用三次 Hermite 三角形元求解变分问题 (6.2.1) 时，说明 $\|u-u_h\|_{1,\Omega}$ 的误差阶，以及解 $u$ 所需满足的正则性。
+
+**习题 6.2.2-2 (Zienkiewicz元的误差阶)** @278
+
+当利用 Zienkiewicz 元求解变分问题 (6.2.1) 时，说明 $\|u-u_h\|_{1,\Omega}$ 的误差阶，以及解 $u$ 所需满足的正则性。
+
+### 6.3 其他类型有限元（p280–289）
+
+#### 6.3.1 数值积分的影响 @280
+
+**定义 (变系数椭圆变分问题)** @280
 
 设变分问题为：求解 $u\in V=H_0^1(\Omega)$，使得
 
@@ -6668,17 +7192,27 @@ $$a(u,v)=\langle f,v\rangle,\quad \forall v\in V,\tag{6.3.1}$$
 
 $$a(u,v)=\int_\Omega\sum_{i,j}a_{ij}\frac{\partial u}{\partial x_i}\frac{\partial v}{\partial x_j}\,\mathrm{d}x,\qquad \langle f,v\rangle=\int_\Omega fv\,\mathrm{d}x,$$
 
-并满足 Lax-Milgram 定理的条件。取 $V_h\subset H_0^1(\Omega)$ 为有限元离散空间，则有限元离散问题为：求解 $u_h\in V_h$，使得
+并满足 Lax-Milgram 定理的条件。
+
+**定义 (精确有限元离散问题)** @280
+
+设 $V_h\subset H_0^1(\Omega)$ 是有限元离散空间，则有限元离散问题为：求解 $u_h\in V_h$，使得
 
 $$a(u_h,v_h)=\langle f,v_h\rangle,\quad \forall v_h\in V_h.\tag{6.3.2}$$
 
-实际计算中 $a(u_h,v_h)$ 与 $\langle f,v_h\rangle$ 极少能精确算出，一般要用数值求积公式。给定
+**定义 (数值求积下的双线性型与载荷)** @280
 
-$$a_h(u_h,v_h)=\sum_K\left\{\sum_{l=1}^{L}w_{l,K}\left(\sum_{i,j}a_{ij}\frac{\partial u_h}{\partial x_i}\frac{\partial v_h}{\partial x_j}\right)(b_{l,K})\right\},\tag{6.3.3}$$
+给定数值求积公式
 
-$$\langle f,v_h\rangle_h=\sum_K\left\{\sum_{l=1}^{L}w_{l,K}(fv_h)(b_{l,K})\right\},\tag{6.3.4}$$
+$$a_h(u_h,v_h)=\sum_K\left\{\sum_{l=1}^Lw_{l,K}\left(\sum_{i,j}a_{ij}\frac{\partial u_h}{\partial x_i}\frac{\partial v_h}{\partial x_j}\right)(b_{l,K})\right\},\tag{6.3.3}$$
 
-则在数值积分下的有限元离散问题为：求解 $u_h\in V_h$，使得
+$$\langle f,v_h\rangle_h=\sum_K\left\{\sum_{l=1}^Lw_{l,K}(fv_h)(b_{l,K})\right\},\tag{6.3.4}$$
+
+其中 $b_{l,K}$ 为求积节点，$w_{l,K}$ 为求积权。
+
+**定义 (数值积分下的有限元离散问题)** @280
+
+在数值积分下的有限元离散问题为：求解 $u_h\in V_h$，使得
 
 $$a_h(u_h,v_h)=\langle f,v_h\rangle_h,\quad \forall v_h\in V_h.\tag{6.3.5}$$
 
@@ -6686,157 +7220,157 @@ $$a_h(u_h,v_h)=\langle f,v_h\rangle_h,\quad \forall v_h\in V_h.\tag{6.3.5}$$
 
 在单元 $K$ 上，若求积公式满足
 
-$$E_K(p)=\int_K p\,\mathrm{d}x-\sum_K w_{l,K}p(b_{l,K})=0,\quad \forall p\in P_k(K),$$
+$$E_K(p)=\int_Kp\,\mathrm{d}x-\sum_{l=1}^Lw_{l,K}p(b_{l,K})=0,\quad \forall p\in P_k(K),$$
 
 则称该求积公式具有 $k$ 次精度。
 
-**注 (三角形单元上的求积公式)** @280
+**命题 (三角形单元上的一次精度求积公式)** @280
 
-设 $A_i\ (i=1,2,3)$ 是 $K$ 的 3 个顶点，$A_0$ 是 $K$ 的重心，则求积公式
+设 $A_i\ (i=1,2,3)$ 是三角形单元 $K$ 的 3 个顶点，$A_0$ 是 $K$ 的重心，则求积公式
 
 $$\int_K\varphi(x)\,\mathrm{d}x\approx |K|\varphi(A_0)\tag{6.3.6}$$
 
-具有一次精度。事实上，设 $\lambda_i\ (i=1,2,3)$ 为单元 $K$ 中的面积坐标，则对任意 $p_1\in P_1(K)$ 有 $p_1(x)=\sum_{i=1}^3 p_1(A_i)\lambda_i(x)$，由上一章的积分公式
+具有一次精度。
 
-$$\int_K p_1(x)\,\mathrm{d}x=\frac{|K|}{3}\sum_{i=1}^3 p_1(A_i)=|K|p_1(A_0).$$
+**命题 (三角形单元上的二次精度求积公式)** @281
 
-设 $A_{ij}$ 是边 $A_iA_j$ 的中点，同理可证
+设 $A_{ij}$ 是单元 $K$ 的边 $A_iA_j$ 的中点，则求积公式
 
-$$\int_K\varphi(x)\,\mathrm{d}x\approx \frac{|K|}{3}\sum_{1\le i<j\le 3}\varphi(A_{ij})\tag{6.3.7}$$
+$$\int_K\varphi(x)\,\mathrm{d}x\approx\frac{|K|}{3}\sum_{1\leqslant i<j\leqslant3}\varphi(A_{ij})\tag{6.3.7}$$
 
-具有二次精度。类似可得更高次精度的公式，不再一一列举。
+具有二次精度。类似可得更高次精度的求积公式。
+
+**定义 (一致 $V_h$ 椭圆性)** @281
+
+设 $a_h(\cdot,\cdot)$ 定义在 $V_h\times V_h$ 上。若存在与 $h$ 无关的常数 $\tilde\alpha>0$，使得
+
+$$a_h(v_h,v_h)\geqslant\tilde\alpha\|v_h\|_V^2,\quad \forall v_h\in V_h,\ h>0,$$
+
+则称 $a_h(\cdot,\cdot)$ 是一致 $V_h$ 椭圆的。
 
 **定理 6.3.1 (Strang引理)** @281
 
-设 $a_h(\cdot,\cdot)$ 是一致 $V_h$ 椭圆的，即存在常数 $\tilde\alpha>0$，使得
+设 $a_h(\cdot,\cdot)$ 是一致 $V_h$ 椭圆的，则存在与 $V_h$ 无关的常数 $C$，使得
 
-$$a_h(v_h,v_h)\ge \tilde\alpha\|v_h\|_V^2,\quad \forall v_h\in V_h,\ h>0,$$
+$$\|u-u_h\|_V\leqslant C\left\{\inf_{v_h\in V_h}\left(\|u-v_h\|_V+\sup_{w_h\in V_h}\frac{|a(v_h,w_h)-a_h(v_h,w_h)|}{\|w_h\|_V}\right)+\sup_{w_h\in V_h}\frac{|\langle f,w_h\rangle-\langle f,w_h\rangle_h|}{\|w_h\|_V}\right\}.$$
 
-则存在与 $V_h$ 无关的常数 $C$，使得
+**命题 (插值逼近阶)** @282
 
-$$\|u-u_h\|_V\le C\left\{\inf_{v_h\in V_h}\left(\|u-v_h\|_V+\sup_{w_h\in V_h}\frac{|a(v_h,w_h)-a_h(v_h,w_h)|}{\|w_h\|_V}\right)+\sup_{w_h\in V_h}\frac{|\langle f,w_h\rangle-\langle f,w_h\rangle_h|}{\|w_h\|_V}\right\}.$$
+在 Strang 引理中，第一项为插值逼近误差，后两项为数值积分引起的相容误差。由插值误差估计，若 $u\in H^{k+1}(\Omega)$，则对 $k$ 次有限元离散有
 
-**注 (相容误差)** @282
+$$\inf_{v_h\in V_h}\|u-v_h\|_{1,\Omega}\leqslant\|u-\Pi_hu\|_{1,\Omega}\leqslant Ch^k|u|_{k+1,\Omega}.$$
 
-Strang 引理中第一项是插值逼近误差，后两项是由数值积分引起的误差，称为相容误差。由插值误差估计，若 $u\in H^{k+1}(\Omega)$，则对 $k$ 次有限元离散有
+**命题 (相容误差的估计)** @282
 
-$$\inf_{v_h\in V_h}\|u-v_h\|_{1,\Omega}\le \|u-\Pi_hu\|_{1,\Omega}\le Ch^k|u|_{k+1,\Omega}.$$
+设 $u\in H_0^1(\Omega)\cap H^{k+1}(\Omega)$，$a_{ij}\in W^{k,\infty}(\Omega)$，且 $f\in W^{k,q}(\Omega)$，$q\geqslant2$，$k>n/q$。对 $k$ 次有限元离散，若数值求积公式具有 $2k-2$ 次精度，则 $a_h$ 满足 $V_h$ 椭圆性条件，且
 
-为不降低精度，自然期望相容误差也能保持 $O(h^k)$ 阶。对正则剖分，若变分问题的解 $u\in H_0^1(\Omega)\cap H^{k+1}(\Omega)$，$a_{ij}\in W^{k,\infty}(\Omega)$，且
-
-$$f\in W^{k,q}(\Omega),\quad q\ge 2,\ k>n/q,$$
-
-则对 $k$ 次有限元离散，当数值积分公式具有 $2k-2$ 次精度时可以证明
-
-$$\|u-u_h\|_{1,\Omega}\le Ch^k\left\{|u|_{k+1,\Omega}+\sum_{i,j}\|a_{ij}\|_{k,\infty}\|u\|_{k+1,\Omega}+\|f\|_{k,q,\Omega}\right\}.\tag{6.3.8}$$
-
-此时还可证明双线性型 $a_h(\cdot,\cdot)$ 一定满足 $V_h$ 椭圆性条件。
+$$\|u-u_h\|_{1,\Omega}\leqslant Ch^k\left\{|u|_{k+1,\Omega}+\sum_{i,j}\|a_{ij}\|_{k,\infty}\|u\|_{k+1,\Omega}+\|f\|_{k,q,\Omega}\right\}.\tag{6.3.8}$$
 
 **注 6.3.2 (求积精度的选取)** @282
 
-对线性元 ($k=1$)，引入数值积分后若要使 $\|u-u_h\|_{1,\Omega}=O(h)$ 仍成立，只需求积公式具有 $2k-2=0$ 次精度，故 1 次精度公式即满足条件。对二次元 ($k=2$)，要保持 $\|u-u_h\|_{1,\Omega}=O(h^2)$ 则要求 $2k-2=2$ 次精度，故 2 次精度公式即满足条件。对三次元 ($k=3$)，要保持 $\|u-u_h\|_{1,\Omega}=O(h^3)$ 则要求 $2k-2=4$ 次精度，故须 4 次精度的公式。
+线性元（$k=1$）保持 $O(h)$ 只需 $2k-2=0$ 次精度，故 1 次精度求积即可；二次元（$k=2$）保持 $O(h^2)$ 需 $2k-2=2$ 次精度；三次元（$k=3$）保持 $O(h^3)$ 需 $2k-2=4$ 次精度。一般地，$k$ 次元保持 $O(h^k)$ 需 $2k-2$ 次精度求积公式。
 
-#### 6.3.2 等参有限元
+#### 6.3.2 等参有限元 @283
 
-**定义 (等参有限元)** @283
+**定义 (二次Lagrange参考元)** @283
 
-多边形区域逼近复杂边界会产生较大误差，故用等参变换构造曲边单元。以三角形单元为例，设 $(\hat K,\hat P,\hat N)$ 是二次 Lagrange 型参考元，其中 $\hat K$ 为参考单元，
+以三角形单元为例，设 $(\hat K,\hat P,\hat N)$ 是二次 Lagrange 型参考元，其中 $\hat K$ 为参考单元，
 
-$$\hat P=P_2(\hat K),\qquad \hat N=\{\hat p(\hat A_i),1\le i\le 3;\ \hat p(\hat A_{ij}),1\le i<j\le 3\}.\tag{6.3.9}$$
+$$\hat P=P_2(\hat K),\qquad \hat N=\{\hat p(\hat A_i),1\leqslant i\leqslant3;\ \hat p(\hat A_{ij}),1\leqslant i<j\leqslant3\}.\tag{6.3.9}$$
 
-给定平面上 6 个点 $A_i\ (1\le i\le3)$ 及 $A_{ij}\ (1\le i<j\le3)$，则存在一个二次映射 $F:\hat K\to\mathbf R^2$，使得
+其二次元基函数为 $\hat\mu_i=\hat\lambda_i(2\hat\lambda_i-1)$，$\hat\mu_{ij}=4\hat\lambda_i\hat\lambda_j$。
 
-$$F(\hat A_i)=A_i,\qquad F(\hat A_{ij})=A_{ij}$$
+**定义 (等参变换与等参有限元)** @283
 
-（图 6.1）。设参考单元 $\hat K$ 上的二次元基函数为
+给定平面上 6 个点 $A_i\ (1\leqslant i\leqslant3)$ 及 $A_{ij}\ (1\leqslant i<j\leqslant3)$，存在二次映射 $F:\hat K\to\mathbf R^2$ 满足 $F(\hat A_i)=A_i$、$F(\hat A_{ij})=A_{ij}$，且
 
-$$\hat\mu_i=\hat\lambda_i(2\hat\lambda_i-1),\qquad \hat\mu_{ij}=4\hat\lambda_i\hat\lambda_j,$$
+$$x=F(\hat x)=\sum_{i=1}^3A_i\hat\mu_i(\hat x)+\sum_{1\leqslant i<j\leqslant3}A_{ij}\hat\mu_{ij}(\hat x).$$
 
-则上述映射可表示为
+记曲边三角形 $K=F(\hat K)$，定义
 
-$$x=F(\hat x)=\sum_{i=1}^3 A_i\hat\mu_i(\hat x)+\sum_{1\le i<j\le 3}A_{ij}\hat\mu_{ij}(\hat x).$$
-
-在映射 $F$ 下参考单元映为曲边三角形 $K=F(\hat K)$，此时定义
-
-$$P=\{p:K\to\mathbf R,\ p=\hat p\circ F^{-1},\ \forall\hat p\in\hat P\},\qquad N=\{p(A_i),1\le i\le 3;\ p(A_{ij}),1\le i<j\le 3\},\tag{6.3.10}$$
+$$P=\{p:K\to\mathbf R,\ p=\hat p\circ F^{-1},\ \forall\hat p\in\hat P\},\qquad N=\{p(A_i)\ (1\leqslant i\leqslant3);\ p(A_{ij})\ (1\leqslant i<j\leqslant3)\},\tag{6.3.10}$$
 
 则称 $(K,P,N)$ 为与 $(\hat K,\hat P,\hat N)$ 等参等价的二次等参有限元，映射 $F$ 称为等参变换。
 
 **定义 (正则等参元)** @284
 
-若令
-
-$$\tilde A_{ij}=\frac{1}{2}(A_i+A_j),\quad 1\le i<j\le 3,$$
-
-则相应的仿射变换可表示为
-
-$$\tilde F(\hat x)=\sum_{i=1}^3A_i\hat\mu_i(\hat x)+\sum_{1\le i<j\le3}\tilde A_{ij}\hat\mu_{ij}(\hat x)=\sum_{i=1}^3A_i\hat\lambda_i(\hat x),$$
-
-它把参考单元映为直边三角形 $\tilde K=\tilde F(\hat K)$。比较 $F$ 与 $\tilde F$ 得
-
-$$F(\hat x)=\tilde F(\hat x)+\sum_{1\le i<j\le3}(A_{ij}-\tilde A_{ij})\hat\mu_{ij}(\hat x).$$
-
-因此当 $A_{ij}$ 与 $\tilde A_{ij}$ 偏差不大时可证 $F^{-1}$ 存在。等参元称为正则的，如果
+令 $\tilde A_{ij}=\frac{1}{2}(A_i+A_j)$，相应仿射变换将 $\hat K$ 映为直边三角形 $\tilde K$。当 $A_{ij}$ 与 $\tilde A_{ij}$ 偏差不大时可证 $F^{-1}$ 存在。称等参元是正则的，如果
 
 (1) 存在常数 $\sigma>0$，使得
 
-$$\frac{h_K}{\rho_K}\le\sigma,\quad \forall K\in\mathcal M_h;\tag{6.3.11}$$
+$$\frac{h_K}{\rho_K}\leqslant\sigma,\quad \forall K\in\mathcal M_h;\tag{6.3.11}$$
 
 (2) $\|A_{ij}-\tilde A_{ij}\|=O(h_K^2)$，
 
-其中 $h_K=\mathrm{diam}\,\tilde K$，$\rho_K$ 为 $\tilde K$ 的内切圆直径。
+其中 $h_K=\operatorname{diam}\tilde K$，$\rho_K$ 为 $\tilde K$ 的内切圆直径。
 
-**定理 6.3.3 (等参元误差估计)** @285
+**定义 (等参有限元逼近问题)** @284
 
-设等参变换后的区域为 $\Omega_h$，一般 $\Omega_h\ne\Omega$（图 6.2），故误差在 $\Omega_h$ 上估计。把变分问题的解 $u\in H^1(\Omega)$ 延拓到 $\tilde u\in H^1(\tilde\Omega)$，其中 $\tilde\Omega\supset\Omega\cup\Omega_h$。设 $\tilde a_{ij}\in L^\infty(\tilde\Omega)$ 为 $a_{ij}$ 在 $\tilde\Omega$ 上的延拓，令
+设等参变换后的区域为 $\Omega_h$，采用二次精度的数值积分公式 (6.3.3)、(6.3.4)，求积节点 $b_{l,K}\in\hat K\cap\bar\Omega$，则等参元逼近问题为：求解 $u_h\in V_h$，使得
+
+$$a_h(u_h,v_h)=\langle f,v_h\rangle_h,\quad \forall v_h\in V_h.$$
+
+**定义 (等参区域上的双线性型)** @285
+
+设 $\tilde\Omega\supset\Omega\cup\Omega_h$，$\tilde a_{ij}\in L^\infty(\tilde\Omega)$ 为 $a_{ij}$ 在 $\tilde\Omega$ 上的延拓。对 $u,v\in H^1(\tilde\Omega)$，定义
 
 $$a_{\Omega_h}(u,v)=\int_{\Omega_h}\sum_{i,j}\tilde a_{ij}(x)\frac{\partial u}{\partial x_i}\frac{\partial v}{\partial x_j}\,\mathrm{d}x.\tag{6.3.12}$$
 
-设 $a_h(\cdot,\cdot)$ 是一致 $V_h$ 椭圆的，原问题的解为 $u$，数值积分下离散问题的解为 $u_h$，则
+**定理 6.3.3 (等参元误差估计)** @285
 
-$$\|\tilde u-u_h\|_{1,\Omega_h}\le C\left\{\inf_{v_h\in V_h}\left(\|\tilde u-v_h\|_{1,\Omega_h}+\sup_{w_h\in V_h}\frac{|a_{\Omega_h}(v_h,w_h)-a_h(v_h,w_h)|}{\|w_h\|_{1,\Omega_h}}\right)+\sup_{w_h\in V_h}\frac{|a_{\Omega_h}(\tilde u,w_h)-\langle f,w_h\rangle_h|}{\|w_h\|_{1,\Omega_h}}\right\}.$$
+设 $a_h$ 一致 $V_h$ 椭圆，$u$ 延拓为 $\tilde u\in H^1(\tilde\Omega)$，数值积分下离散解为 $u_h$，则
 
-其中第一项是插值误差，后两项由等参映射和数值积分引起，称为相容误差。对于正则的等参二次有限元，若采用二次精度的求积公式，则可证 $a_h(\cdot,\cdot)$ 是一致 $V_h$ 椭圆的，且插值误差与相容误差均为 $O(h^2)$。
+$$\|\tilde u-u_h\|_{1,\Omega_h}\leqslant C\left\{\inf_{v_h\in V_h}\left(\|\tilde u-v_h\|_{1,\Omega_h}+\sup_{w_h\in V_h}\frac{|a_{\Omega_h}(v_h,w_h)-a_h(v_h,w_h)|}{\|w_h\|_{1,\Omega_h}}\right)+\sup_{w_h\in V_h}\frac{|a_{\Omega_h}(\tilde u,w_h)-\langle f,w_h\rangle_h|}{\|w_h\|_{1,\Omega_h}}\right\}.$$
 
-#### 6.3.3 非协调有限元
+**命题 (正则等参二次元的收敛阶)** @285
 
-**注 (非协调有限元)** @285
+第一项为插值误差，后两项为等参映射和数值积分引起的相容误差。对正则等参二次有限元，采用二次精度求积公式时，$a_h$ 一致 $V_h$ 椭圆，插值误差与相容误差均为 $O(h^2)$。
+
+#### 6.3.3 非协调有限元 @285
+
+**定义 (非协调有限元)** @285
 
 当有限元离散空间 $V_h$ 不在原变分问题的求解空间 $V$ 内时，称该有限元为非协调有限元。本节主要讨论求解二阶椭圆问题的非协调元。
 
+#### 1 . Crouzeix-Raviart三角形元 @285
+
 **定义 (Crouzeix-Raviart元)** @285
 
-在三角形 $K$ 中，设 $A_i\ (1\le i\le3)$ 为其 3 个顶点，$A_{ij}$ 为边 $A_iA_j$ 的中点（图 6.3），则 Crouzeix-Raviart 元定义为
+在三角形 $K$ 中，设 $A_i$ 为其 3 个顶点，$A_{ij}$ 为边 $A_iA_j$ 的中点，则 Crouzeix-Raviart 元为
 
-$$K\text{ 为三角形单元},\quad P=P_1(K),\quad N=\{p(A_{ij}),1\le i<j\le 3\}.\tag{6.3.13}$$
+$$K\text{ 为三角形单元},\quad P=P_1(K),\quad N=\{p(A_{ij}),1\leqslant i<j\leqslant3\}.\tag{6.3.13}$$
 
-对应的插值算子 $\Pi_K$ 可表示为
+对应插值算子为
 
 $$\Pi_Kv=\sum_{i=1}^3(1-2\lambda_i)v(A_{jk}),\quad \forall v\in C(K),\tag{6.3.14}$$
 
-其中 $(i,j,k)$ 为 $(1,2,3)$ 的轮换。该元又称为非协调线性元，在三角形边中点处连续。在 $\partial\Omega$ 的节点上取值为零的 Crouzeix-Raviart 元空间记为 $V_h$，容易验证 $V_h\not\subset C^0(\bar\Omega)$。
+其中 $(i,j,k)$ 为轮换。它又称非协调线性元，在边中点连续；节点取零的空间 $V_h\not\subset C^0(\bar\Omega)$。
+
+#### 2 . Wilson矩形元 @286
 
 **定义 (Wilson元)** @286
 
-在矩形 $K$ 中，设 $A_i\ (1\le i\le4)$ 为其 4 个顶点（图 6.4），$2h_1,2h_2$ 分别是矩形的两个边长，则 Wilson 元定义为
+在矩形 $K$ 中，设 $A_i\ (1\leqslant i\leqslant4)$ 为其 4 个顶点，$2h_1,2h_2$ 分别是矩形两个边长，则 Wilson 元定义为
 
 $$K\text{ 为矩形单元},\quad P=P_2(K),\tag{6.3.15}$$
 
-$$N=\left\{p(A_i),1\le i\le4;\ \frac{h_j^2}{h_1h_2}\int_K\frac{\partial^2p}{\partial x_j^2}\,\mathrm{d}x,\ j=1,2\right\}.\tag{6.3.16}$$
+$$N=\left\{p(A_i),1\leqslant i\leqslant4;\ \frac{h_j^2}{h_1h_2}\int_K\frac{\partial^2p}{\partial x_j^2}\,\mathrm{d}x,\ j=1,2\right\}.\tag{6.3.16}$$
+
+**定义 (Wilson元的插值算子)** @286
 
 设矩形 $K$ 的中心坐标为 $(c_1,c_2)$，令
 
 $$\xi_1=\frac{x_1-c_1}{h_1},\qquad \xi_2=\frac{x_2-c_2}{h_2},\tag{6.3.17}$$
 
-则对应的插值算子可表示为
+则插值算子可表示为
 
 $$\Pi_Kv=\frac{1}{4}\sum_{i=1}^4(1+\eta_{i1}\xi_1)(1+\eta_{i2}\xi_2)v(A_i)+\frac{1}{8}\sum_{j=1}^2\frac{h_j^2}{h_1h_2}(\xi_j^2-1)\int_K\frac{\partial^2v}{\partial x_j^2}\,\mathrm{d}x,\tag{6.3.18}$$
 
-其中 $\eta_{i1}=(-1,1,1,-1)$，$\eta_{i2}=(-1,-1,1,1)$ 为顶点 $A_i$ 在参考单元中的 $(\xi_1,\xi_2)$ 坐标。
+其中 $\eta_{i1}=(-1,1,1,-1)$，$\eta_{i2}=(-1,-1,1,1)$ 为顶点 $A_i$ 的 $(\xi_1,\xi_2)$ 坐标。前一部分为双线性插值，后一部分为非协调部分；Wilson 元在顶点处连续，节点取零的空间 $V_h\not\subset C^0(\bar\Omega)$。
 
-由 $\Pi_K$ 的表达式，前一部分表示在 4 个顶点上插值的双线性元，后一部分表示非协调部分。Wilson 元在矩形的顶点处连续；在 $\partial\Omega$ 的节点上取值为零的 Wilson 元空间记为 $V_h$，容易验证 $V_h\not\subset C^0(\bar\Omega)$。
+#### 3 . 非协调元误差估计 @287
 
-**注 (非协调格式与网格范数)** @287
+**定义 (非协调格式对应的二阶椭圆问题)** @287
 
 考虑二阶椭圆问题：求解 $u\in H_0^1(\Omega)$，使得
 
@@ -6846,6 +7380,8 @@ $$a(u,v)=\langle f,v\rangle,\quad \forall v\in H_0^1(\Omega),\tag{6.3.19}$$
 
 $$a(u,v)=\int_\Omega\nabla u\cdot\nabla v\,\mathrm{d}x,\quad \forall u,v\in H_0^1(\Omega).\tag{6.3.20}$$
 
+**定义 (非协调离散问题)** @287
+
 相应的非协调元离散问题为：求解 $u_h\in V_h\not\subset H_0^1(\Omega)$，使得
 
 $$a_h(u_h,v_h)=\langle f,v_h\rangle,\quad \forall v_h\in V_h,\tag{6.3.21}$$
@@ -6854,106 +7390,190 @@ $$a_h(u_h,v_h)=\langle f,v_h\rangle,\quad \forall v_h\in V_h,\tag{6.3.21}$$
 
 $$a_h(u_h,v_h)=\sum_{K\in\mathcal M_h}a(u_h|_K,v_h|_K),\quad \forall u_h,v_h\in V_h.\tag{6.3.22}$$
 
-引入与网格有关的范数及半范数
+**定义 (网格范数与半范数)** @287
+
+引入与网格有关的范数和半范数
 
 $$\|v\|_{m,h}=\left(\sum_{K\in\mathcal M_h}\|v\|_{m,K}^2\right)^{1/2},\qquad |v|_{m,h}=\left(\sum_{K\in\mathcal M_h}|v|_{m,K}^2\right)^{1/2}.\tag{6.3.23}$$
 
 **定理 6.3.4 (Strang第二引理)** @287
 
-设双线性型 $a_h(\cdot,\cdot)$ 在 $V_h$ 中连续，且满足 $V_h$ 椭圆性条件，变分问题与有限元离散问题的解分别为 $u$ 和 $u_h$，则存在与 $u,h$ 无关的常数 $C_1,C_2>0$，使得
+设 $a_h$ 在 $V_h$ 中连续且 $V_h$ 椭圆，变分问题与有限元离散问题的解分别为 $u,u_h$，则存在与 $u,h$ 无关的常数 $C_1,C_2>0$，使得
 
-$$C_1\left\{\inf_{v_h\in V_h}\|u-v_h\|_{1,h}+\sup_{w_h\in V_h}\frac{|a_h(u,w_h)-\langle f,w_h\rangle|}{\|w_h\|_{1,h}}\right\}\le \|u-u_h\|_{1,h}$$
+$$\begin{aligned} &C_1\left\{\inf_{v_h\in V_h}\|u-v_h\|_{1,h}+\sup_{w_h\in V_h}\frac{|a_h(u,w_h)-\langle f,w_h\rangle|}{\|w_h\|_{1,h}}\right\}\leqslant\|u-u_h\|_{1,h}\\ &\qquad\leqslant C_2\left\{\inf_{v_h\in V_h}\|u-v_h\|_{1,h}+\sup_{w_h\in V_h}\frac{|a_h(u,w_h)-\langle f,w_h\rangle|}{\|w_h\|_{1,h}}\right\}. \end{aligned}\tag{6.3.24}$$
 
-$$\le C_2\left\{\inf_{v_h\in V_h}\|u-v_h\|_{1,h}+\sup_{w_h\in V_h}\frac{|a_h(u,w_h)-\langle f,w_h\rangle|}{\|w_h\|_{1,h}}\right\}.\tag{6.3.24}$$
+**命题 (非协调元的误差阶)** @289
+
+在定理 6.3.4 中，第一项为逼近项，第二项为由非协调性质产生的相容项。对 Crouzeix-Raviart 元与 Wilson 元，若 $u\in H^2(\Omega)$，均有
+
+$$\|u-u_h\|_{1,h}\leqslant Ch|u|_{2,\Omega}.\tag{6.3.25}$$
+
+对 Wilson 元，逼近项误差为 $O(h^2)$ 阶，但相容项误差为 $O(h)$ 阶，故总体误差仍为 $O(h)$ 阶。
 
 ### 6.4 自适应有限元方法（p289–297）
 
-**注 (自适应方法的循环)** @289
+**算法 (自适应有限元循环)** @289
 
-当解存在局部奇性（如区域的几何奇性或方程的间断系数）时，一致网格上有限元逼近的精度往往达不到理想的误差阶。由于事先并不知道奇性出现在何处，Babuska 和 Rheinboldt 提出的自适应有限元方法利用后验误差估计，根据计算所得的数值解等已知数据给出局部误差信息，进而指导网格的加密或放粗。该方法采用以下循环
+当解存在局部奇性（如区域几何奇性或方程间断系数）时，一致网格的精度常达不到理想误差阶。自适应方法利用后验误差估计调整网格，采用循环
 
 $$\text{求解}\ \rightarrow\ \text{估计}\ \rightarrow\ \text{加密/放粗}\tag{6.4.1}$$
 
-来调整网格，其主要思想是依据后验误差估计子调整网格，使网格上的误差几乎平均分配，从而提高计算效率。后验误差估计是该算法的关键，它由离散解等已知数据给出，并要求能反映离散解的真实误差。有了好的后验误差估计之后，如何进行单元的加密或放粗，将直接影响算法的收敛性和计算效率；Verfürth 详细介绍了残差型的后验误差估计子及其自适应加密策略。
+其思想是使网格上的误差几乎平均分配，以提高计算效率。
 
-**注 (Poisson方程的有限元离散)** @289
+**注 (后验误差估计与加密策略)** @289
+
+后验误差估计是该算法的关键，由离散解等已知数据给出，并应反映真实误差；单元加密或放粗策略直接影响算法的收敛性与效率。Verfürth 详细介绍了残差型后验误差估计子及其自适应加密策略。
+
+#### 6.4.1 后验误差分析 @289
+
+**定义 (Poisson方程)** @289
 
 考虑 Poisson 方程
 
 $$-\Delta u=f,\quad \text{在 }\Omega\text{ 内},\tag{6.4.2}$$
 
+其中 $\partial\Omega=\Gamma_D\cup\Gamma_N$。
+
+**定义 (混合边界条件)** @289
+
+在边界上分别给定 Dirichlet 条件与 Neumann 条件
+
 $$u=0,\quad \text{在 }\Gamma_D\text{ 上},\tag{6.4.3}$$
 
-$$\frac{\partial u}{\partial\mathbf{n}}=g,\quad \text{在 }\Gamma_N\text{ 上},\tag{6.4.4}$$
+$$\frac{\partial u}{\partial\mathbf n}=g,\quad \text{在 }\Gamma_N\text{ 上}.\tag{6.4.4}$$
 
-相应的变分问题为
+**定义 (混合边值问题的变分形式)** @289
+
+相应的变分问题为：求解 $u\in H_{\Gamma_D}^1(\Omega)$，使得
 
 $$a(u,v)=(f,v)+\langle g,v\rangle,\quad \forall v\in H_{\Gamma_D}^1(\Omega),\tag{6.4.5}$$
 
-其中 $H_{\Gamma_D}^1(\Omega)=\{u\in H^1(\Omega),u|_{\Gamma_D}=0\}$，双线性型 $a(\cdot,\cdot)$、内积 $(\cdot,\cdot)$ 和对偶积 $\langle\cdot,\cdot\rangle$ 分别定义为
+其中 $H_{\Gamma_D}^1(\Omega)=\{u\in H^1(\Omega),u|_{\Gamma_D}=0\}$。
+
+**定义 (双线性型、内积与对偶积)** @290
+
+其中
 
 $$a(u,v)=\int_\Omega\nabla u\cdot\nabla v\,\mathrm{d}x,\qquad (f,v)=\int_\Omega fv\,\mathrm{d}x,\qquad \langle g,v\rangle=\int_{\Gamma_N}gv\,\mathrm{d}s.$$
 
-利用有限元方法进行离散：
+**定义 (线性有限元离散)** @290
+
+利用有限元方法离散：求解 $u_h\in V_h$，使得
 
 $$a(u_h,v_h)=(f,v_h)+\langle g,v_h\rangle,\quad \forall v_h\in V_h,\tag{6.4.6}$$
 
 其中 $V_h\subset H_{\Gamma_D}^1(\Omega)$ 为线性有限元空间。
 
-**定理 6.4.1 (上界估计)** @290
+**定义 (后验误差估计子与边跳跃)** @290
 
-给定网格 $\mathcal{M}_h$，存在一个仅依赖于网格最小角的常数 $C_1>0$，使得
-
-$$\|u-u_h\|_\Omega^2\leqslant C_1\sum_{K\in\mathcal{M}_h}\eta_K^2,\tag{6.4.7}$$
-
-其中后验误差估计子 $\eta_K$ 定义为
+对给定网格 $\mathcal M_h$，定义单元后验误差估计子与边跳跃
 
 $$\eta_K^2=\|h_Kf\|_{L^2(K)}^2+\frac{1}{2}\sum_{e\subset\partial K\cap\Omega}\|h_e^{1/2}J_e\|_{L^2(e)}^2+\sum_{e\subset\partial K\cap\Gamma_N}\|h_e^{1/2}J_e\|_{L^2(e)}^2,$$
 
-$$J_e=[\![\nabla u_h\cdot\mathbf{n}]\!]=\begin{cases}(\nabla u_h|_{K_1}-\nabla u_h|_{K_2})\cdot\mathbf{n},&e=K_1\cap K_2,\\ (\nabla u_h|_K\cdot\mathbf{n}-g),&e=\partial K\cap\Gamma_N,\end{cases}$$
+$$J_e=[\![\nabla u_h\cdot\mathbf n]\!]=\begin{cases}(\nabla u_h|_{K_1}-\nabla u_h|_{K_2})\cdot\mathbf n,&e=K_1\cap K_2,\\[2pt](\nabla u_h|_K\cdot\mathbf n-g),&e=\partial K\cap\Gamma_N.\end{cases}$$
 
-范数 $\|v\|_\Omega=a(v,v)^{1/2}$。常数 $C_1$ 只依赖于网格最小角，与网格尺寸无关。
+**定理 6.4.1 (上界估计)** @290
+
+给定网格 $\mathcal M_h$，存在仅依赖于网格最小角的常数 $C_1>0$，使得
+
+$$\|u-u_h\|_\Omega^2\leqslant C_1\sum_{K\in\mathcal M_h}\eta_K^2,\tag{6.4.7}$$
+
+其中范数 $\|v\|_\Omega=a(v,v)^{1/2}$，常数 $C_1$ 与网格尺寸无关。
+
+**命题 (Galerkin正交性)** @290
+
+由 (6.4.5) 和 (6.4.6) 可得
+
+$$a(u-u_h,v_h)=0,\quad \forall v_h\in V_h.\tag{6.4.8}$$
+
+**引理 (Clément插值误差估计)** @291
+
+对非光滑函数 $v$，取 $\Pi_h$ 为 Clément 插值，则
+
+$$\|v-\Pi_hv\|_{L^2(K)}\leqslant Ch_K\|\nabla v\|_{L^2(\omega_K)},\tag{6.4.11}$$
+
+$$\|v-\Pi_hv\|_{L^2(e)}\leqslant Ch_e^{1/2}\|\nabla v\|_{L^2(\omega_e)},\tag{6.4.12}$$
+
+其中 $\omega_K$ 是与 $K$ 相交的所有单元的并集，$\omega_e=\omega_{K_1}\cup\omega_{K_2}$，$e=K_1\cap K_2$。
+
+**构造 (单元bubble函数)** @291
+
+在单元 $K$ 上引入 bubble 函数
+
+$$\mathrm b_K=\begin{cases}27\lambda_{K,1}\lambda_{K,2}\lambda_{K,3},&\text{在 }K\text{ 上},\\0,&\text{在 }\Omega\setminus K\text{ 上}.\end{cases}\tag{6.4.15}$$
+
+令 $v_K=f_K\mathrm b_K$，则
+
+$$\int_Kf_Kv_K\,\mathrm{d}x=\frac{9}{20}|K||f_K|^2=\frac{9}{20}\|f_K\|_{L^2(K)}^2.\tag{6.4.16}$$
 
 **定理 6.4.2 (下界估计)** @291
 
-给定网格 $\mathcal{M}_h$，存在一个仅依赖于网格最小角的常数 $C_2>0$，使得对任意 $K\in\mathcal{M}_h$，有
+给定网格 $\mathcal M_h$，存在仅依赖于网格最小角的常数 $C_2>0$，使得对任意 $K\in\mathcal M_h$ 有
 
-$$\eta_K^2\leqslant C_2\|u-u_h\|_K^2+C_2\sum_{K\subset K^*}\|h_K(f-f_K)\|_{L^2(K)}^2,\tag{6.4.14}$$
+$$\eta_K^2\leqslant C_2\|u-u_h\|_K^2+C_2\sum_{K\in K^*}\|h_K(f-f_K)\|_{L^2(K)}^2,\tag{6.4.14}$$
 
-其中
+其中 $f_K=|K|^{-1}\int_Kf\,\mathrm{d}x$，$K^*$ 是与 $K$ 至少有一条公共边的所有单元的并集。
 
-$$f_K=\frac{1}{|K|}\int_Kf\,\mathrm{d}x,$$
+**构造 (边bubble函数)** @292
 
-$K^*$ 是与 $K$ 至少有一条公共边的所有单元的并集。
+对 $e=K_1\cap K_2$ 引入边 bubble 函数
+
+$$\mathrm b_e=\begin{cases}4\lambda_{K_i,1}\lambda_{K_i,2},&\text{在 }K_i\text{ 上},\ i=1,2,\\0,&\text{在 }\Omega\setminus\Omega_e\text{ 上},\end{cases}\tag{6.4.19}$$
+
+其中 $\Omega_e=K_1\cup K_2$。令 $v_e=J_eb_e$，则
+
+$$\int_eJ_ev_e\,\mathrm{d}s=\frac{2}{3}h_e|J_e|^2=\frac{2}{3}\|J_e\|_{L^2(e)}^2.\tag{6.4.20}$$
 
 **注 6.4.3 (自适应方法的类型)** @294
 
-以上给出的称为残量型自适应有限元方法，它基于后验误差估计对网格进行自动加密，又称为 $h$-自适应方法。
+残量型自适应方法基于后验误差估计自动加密网格，又称 $h$-自适应方法。网格不变而调节单元插值多项式次数的方法称 $p$-自适应方法；同时加密网格与增加次数者称 $hp$-自适应方法；不加密网格而移动已有网格者称 $r$-自适应方法。
 
-若计算过程中网格不变，而是自动调节单元上插值多项式的次数，则称为 $p$-自适应方法；若既加密网格又增加单元上插值多项式的次数，则称为 $hp$-自适应方法；若计算过程中不加密网格，而是自动移动已有的网格，则称为 $r$-自适应方法。
+**注 (其他自适应方法)** @294
 
-此外，自适应有限元方法还包括基于局部解误差估计的方法，以及基于梯度重构的方法等。
+此外，自适应有限元方法还包括基于局部解误差估计的方法以及基于梯度重构的方法等，详见 Verfürth [132]。
+
+#### 6.4.2 自适应算法 @294
 
 **算法 6.4.4 (自适应加密算法)** @294
 
 给定 $\mathrm{TOL}>0$，$\theta\in(0,1)$。
 
-- 在计算区域 $\Omega$ 内进行三角剖分，生成初始网格 $\mathcal{M}_h$；- 在网格 $\mathcal{M}_h$ 上求解离散问题，计算每个单元上的后验误差估计子 $\eta_K$；- 当 $\eta_{\mathrm{FEM}}=\left(\sum_{K\in\mathcal{M}_h}\eta_K^2\right)^{1/2}>\mathrm{TOL}$ 时，循环执行：- 标记加密单元 $\eta_K>\theta\max_{K\in\mathcal{M}_h}\eta_K$；- 加密网格 $\mathcal{M}_h$ 中被标记的单元得到新网格，仍记为 $\mathcal{M}_h$；- 在网格 $\mathcal{M}_h$ 上求解离散问题，计算每个单元上的后验误差估计子 $\eta_K$。
+- 在 $\Omega$ 内三角剖分生成初始网格 $\mathcal M_h$；- 在 $\mathcal M_h$ 上求解离散问题，计算各单元后验误差估计子 $\eta_K$；- 当 $\eta_{\mathrm{FEM}}=\left(\sum_{K\in\mathcal M_h}\eta_K^2\right)^{1/2}>\mathrm{TOL}$ 时循环执行：- 标记加密单元 $\eta_K>\theta\max_{K\in\mathcal M_h}\eta_K$；- 加密 $\mathcal M_h$ 中被标记的单元得到新网格，仍记为 $\mathcal M_h$；- 在 $\mathcal M_h$ 上求解离散问题，计算各单元后验误差估计子 $\eta_K$。
 
-**例 (L形区域算例)** @295
+**例 (L形区域上的Laplace方程)** @295
 
-考虑 Laplace 方程在 L 形区域上的混合边值问题
+作为算例，考虑 Laplace 方程在 L 形区域 $\Omega=(-1,1)^2\setminus[0,1]\times[-1,0]$ 上的混合边值问题
 
 $$-\Delta u=0,\quad \text{在 }\Omega\text{ 内},\tag{6.4.28}$$
 
-$$u=g_1,\quad \text{在 }\Gamma_D\text{ 上},\tag{6.4.29}$$
-
-$$\frac{\partial u}{\partial\mathbf{n}}=g_2,\quad \text{在 }\Gamma_N\text{ 上},\tag{6.4.30}$$
-
-其中 $\Omega=(-1,1)^2\setminus[0,1]\times[-1,0]$ 为 L 形区域，精确解在极坐标下表示为
+其中 $u=g_1$ 于 $\Gamma_D$，$\partial u/\partial\mathbf n=g_2$ 于 $\Gamma_N$（原书式 (6.4.29)、(6.4.30)）；精确解在极坐标下为
 
 $$u(r,\theta)=r^{2/3}\sin\left(\frac{2}{3}\theta\right).\tag{6.4.31}$$
 
-容易验证 $u\notin H^2(\Omega)$，因此在一致加密网格下不能达到最优下降阶 $O(h)$，事实上仅能达到 $O(h^{2/3})$，在二维情形下即为 $O(N^{-1/3})$，其中 $N$ 为自由度。
+试讨论其正则性及一致网格与自适应网格下的收敛阶。
 
-采用自适应算法求解时，网格在 L 形区域的凹角处被自动加密，凹角附近单元尺寸明显小于远离凹角处。数值结果表明，计算解的 $H^1$-误差 $\|\nabla u-\nabla u_h\|_{L^2(\Omega)}$ 与后验误差 $\eta_{\mathrm{FEM}}$ 随自由度 $N$ 的下降趋势均为 $O(N^{-1/2})$，即自适应方法在有奇性的情况下仍然达到了误差的最优下降阶。
+**命题 (L形区域解的正则性与一致网格收敛阶)** @295
+
+容易验证上述解 $u\notin H^2(\Omega)$，因此在一致加密网格下不能达到最优下降阶 $O(h)$，事实上仅能达到 $O(h^{2/3})$，在二维情形下即为 $O(N^{-1/3})$，其中 $N$ 为自由度。
+
+**命题 (自适应网格的局部加密)** @296
+
+采用自适应算法求解时，网格在 L 形区域的凹角处被自动加密，凹角附近单元尺寸明显小于远离凹角处。
+
+**命题 (自适应解的误差下降阶)** @297
+
+计算解的 $H^1$-误差 $\|\nabla u-\nabla u_h\|_{L^2(\Omega)}$ 与后验误差 $\eta_{\mathrm{FEM}}$ 随自由度 $N$ 的下降趋势均为 $O(N^{-1/2})$，即自适应方法在有奇性的情况下仍达到误差的最优下降阶。
+
+#### 习题（p297）
+
+**习题 6.4.2-1 (验证给定函数为方程解)** @297
+
+证明：(6.4.31) 中定义的 $u(r,\theta)$ 是 Laplace 方程的解。
+
+**习题 6.4.2-2 (证明解不属于二阶空间)** @297
+
+设 $\Omega$ 为算例中的 L 形计算区域，对于 (6.4.31) 式中定义的 $u(r,\theta)$，证明：$u\notin H^2(\Omega)$。
+
+**习题 6.4.2-3 (一致网格误差下降阶观察)** @297
+
+用一致加密网格求解本小节算例，画出计算解的 $H^1$-误差曲线，观察 $H^1$-误差随自由度 $N$ 的下降阶。
