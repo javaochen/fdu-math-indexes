@@ -1,7 +1,7 @@
 ---
 id: NumericalDE
 title: 微分方程数值解
-short: 数值解
+short: 微分方程数值解
 author: 陈文斌
 author_img: assets/authors/chen-wenbin.jpg
 source: 微分方程数值解 (陈文斌).pdf
