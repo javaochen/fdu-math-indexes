@@ -4390,6 +4390,22 @@ $$R_i^n=\Bigl(\frac{1}{2}-\theta\Bigr)\tau\frac{\partial^2u(t_n,x_i)}{\partial t
 
 由 (4.2.14)，$\theta=1/2$（Crank-Nicolson）格式为时间、空间二阶精度；$\theta\neq1/2$ 时时间一阶、空间二阶。显式 Euler 与隐式 Euler 格式均为时间一阶、空间二阶。
 
+#### 习题（p195）
+
+**习题 4.2-1 (抛物型方程多格式收敛观察)** @195
+
+用 $\theta$ 格式（$\theta=0,1,1/2$）和 Richardson 格式求解如下抛物型方程：
+
+$$ \begin{cases} \dfrac{\partial u}{\partial t}=\dfrac{\partial^2u}{\partial x^2}+f, & x\in(0,1),\\[1mm] u(t,0)=u(t,1)=0,\\ u(0,x)=u_0(x), \end{cases} $$
+
+观察差分格式收敛的情况。特别地，考虑初始情况为
+
+(1) $u_0(x)=\mathrm{rand}(x)$，$f=\sin\pi x\,\mathrm{e}^{-t^2}$；
+
+(2) $u_0(x)=0$，$f=\sin\pi x+\sin2\pi x$。
+
+构造解析解，并问：当 $t\to\infty$ 时，计算得到的解与两点边值问题的解是否一致？
+
 ### 4.3 稳定性分析（p195–212）
 
 **构造 (齐次 θ 格式)** @195
@@ -4998,6 +5014,36 @@ $$\left(1-\frac{1}{2}\left(\tau-\frac{\Delta y^2}{6}\right)\delta_y^2\right)u^{n
 
 其截断误差为 $O(\tau^2+\Delta x^4+\Delta y^4)$。
 
+#### 习题（p212）
+
+**习题 4.3-1 (二维格式稳定性)** @212
+
+说明二维的 Peaceman-Rachford 格式是稳定的，并用数值例子说明其效果。
+
+**习题 4.3-2 (三维推进格式的非无条件稳定)** @212
+
+考虑简单地把 Peaceman-Rachford 格式推广到三维：
+
+$$ \frac{u^{n+\frac{1}{3}}-u^n}{\tau}=\frac{1}{3}\left(\delta_x^2u^{n+\frac{1}{3}}+\delta_y^2u^n+\delta_z^2u^n\right),\tag{4.3.121} $$
+
+$$ \frac{u^{n+\frac{2}{3}}-u^{n+\frac{1}{3}}}{\tau}=\frac{1}{3}\left(\delta_x^2u^{n+\frac{1}{3}}+\delta_y^2u^{n+\frac{2}{3}}+\delta_z^2u^{n+\frac{1}{3}}\right),\tag{4.3.122} $$
+
+$$ \frac{u^{n+1}-u^{n+\frac{2}{3}}}{\tau}=\frac{1}{3}\left(\delta_x^2u^{n+\frac{2}{3}}+\delta_y^2u^{n+\frac{2}{3}}+\delta_z^2u^{n+1}\right).\tag{4.3.123} $$
+
+证明这个格式不是无条件稳定的。
+
+**习题 4.3-3 (三维 Douglas 方法分析)** @212
+
+考虑如下求解三维抛物型方程的 Douglas 方法：
+
+$$ \frac{u^{n+\frac{1}{3}}-u^n}{\tau}=\frac{1}{2}\delta_x^2\left(u^{n+\frac{1}{3}}+u^n\right)+\left(\delta_y^2+\delta_z^2\right)u^n, $$
+
+$$ \frac{u^{n+\frac{2}{3}}-u^{n+\frac{1}{3}}}{\tau}=\frac{1}{2}\delta_y^2\left(u^{n+\frac{2}{3}}-u^n\right), $$
+
+$$ \frac{u^{n+1}-u^{n+\frac{2}{3}}}{\tau}=\frac{1}{2}\delta_z^2\left(u^{n+1}-u^n\right), $$
+
+分析此格式的稳定性和精度。
+
 ### 4.4 对流方程（p213–221）
 
 **定义 (一维对流方程)** @213
@@ -5178,231 +5224,207 @@ $$\frac{\partial u}{\partial t}+c\frac{\partial u}{\partial x}-\epsilon\frac{\pa
 
 解充分光滑时，左偏格式对 $\ell^1$、$\ell^2$、$\ell^\infty$ 三种离散范数均一阶收敛；解的一阶导数不连续（有角点）时，只有 $\ell^1$ 相对误差一阶收敛，相对均方误差与最大模误差达不到一阶。
 
+#### 习题（p221–222）
+
+**习题 4.4-1 (迎风格式的稳定性条件)** @221
+
+用 von Neumann 分析来得到迎风格式的稳定性条件。
+
+**习题 4.4-2 (跳蛙格式的误差与稳定性)** @222
+
+对流方程的“跳蛙”（Leap-frog）格式为
+
+$$ \frac{u_i^{n+1}-u_i^{n-1}}{2\tau}+c\frac{u_{i+1}^n-u_{i-1}^n}{2h}=f_i^n,\tag{4.4.20} $$
+
+分析“跳蛙”格式的截断误差和数值稳定性。
+
+**习题 4.4-3 (Lax-Wendroff格式分析)** @222
+
+当 $f=0$ 时，为了改进 Lax 格式的精度，可以使用如下 Lax-Wendroff 格式：
+
+$$ \frac{u_i^{n+1}-u_i^n}{\tau}+c\frac{u_{i+1}^n-u_{i-1}^n}{2h}-\frac{c^2\tau}{2}\frac{u_{i+1}^n-2u_i^n+u_{i-1}^n}{h^2}=0.\tag{4.4.21} $$
+
+说明此格式关于时间和空间是两阶精度的，且当 $|r|\leqslant1$ 时数值稳定。
+
+**习题 4.4-4 (Beam-Warming 格式分析)** @222
+
+另一个两阶格式是 Beam-Warming 格式（$c>0$）：
+
+$$ \frac{u_i^{n+1}-u_i^n}{\tau}+\frac{c}{2h}\left(3u_i^n-4u_{i-1}^n+u_{i-2}^n\right)-\frac{c^2\tau}{2h^2}\left(u_i^n-2u_{i-1}^n+u_{i-2}^n\right)=0,\tag{4.4.22} $$
+
+请分析这个格式的精度和稳定性。
+
+**习题 4.4-5 (三种格式的波形比较)** @222
+
+选取 $f=0$，$c=1$，初始波形为三角波或方波：
+
+$$ u^0(x)=\begin{cases}4\left(x-\dfrac{1}{4}\right),&x\in\left(\dfrac{1}{4},\dfrac{1}{2}\right),\\[2mm]4\left(\dfrac{3}{4}-x\right),&x\in\left(\dfrac{1}{2},\dfrac{3}{4}\right),\\[2mm]0,&x\in\mathbf{R}\backslash\left(\dfrac{1}{4},\dfrac{3}{4}\right),\end{cases} \qquad\text{或}\qquad u^0(x)=\begin{cases}1,&x\in\left(\dfrac{1}{4},\dfrac{3}{4}\right),\\0,&x\in\mathbf{R}\backslash\left(\dfrac{1}{4},\dfrac{3}{4}\right),\end{cases} $$
+
+观察当 $|r|=1$ 和 $|r|=\dfrac{1}{2}$ 时，迎风格式、Lax 格式和 Lax-Wendroff 格式的图像，并给予说明。
+
+**习题 4.4-6 (非齐次边界对流方程计算)** @222
+
+假设 $f=0$，$c=1$，并且 $u^0(x)=0$，在端点 $u(t,x=0)=\sin t$，分别用迎风格式、Lax 格式和 Lax-Wendroff 格式计算对流方程。
+
 ### 4.5 波动方程（p222–231）
 
-本节考虑一维标量波动方程的齐次问题
+**定义 (一维波动方程)** @222
 
-$$\frac{\partial^2 u}{\partial t^2}=c^2\frac{\partial^2 u}{\partial x^2},\tag{4.5.1}$$
+本节考虑一维标量波动方程的齐次问题：$$\frac{\partial^2u}{\partial t^2}=c^2\frac{\partial^2u}{\partial x^2}.\tag{4.5.1}$$
 
-并讨论它的差分格式、精度与稳定性。
+**构造 (行波解)** @222
 
-**注 (行波解与 d'Alembert 公式)** @222
+对 Cauchy 问题，方程 (4.5.1) 的通解形如$$u(t,x)=F(x-ct)+G(x+ct),\tag{4.5.2}$$其中 $F,G$ 为充分光滑的任意函数。这样的解称为行波解，$F(x-ct)$ 称为右行波解，$G(x+ct)$ 称为左行波解。
 
-对 Cauchy 问题，方程 (4.5.1) 的通解形如
+**构造 (由初始条件定行波)** @223
 
-$$u(t,x)=F(x-ct)+G(x+ct),\tag{4.5.2}$$
+若给定初始条件$$u=\phi(x),\qquad \frac{\partial u}{\partial t}=\psi(x),\tag{4.5.3}$$则可定出 $F(x)$ 与 $G(x)$。
 
-其中 $F$、$G$ 为充分光滑的任意函数。这样的解称为**行波解**，$F(x-ct)$ 称为**右行波解**，$G(x+ct)$ 称为**左行波解**。
+**命题 (行波分解系数)** @223
 
-若再给定初始条件
+$$F(x)=\frac{1}{2}\phi(x)-\frac{1}{2c}\int_{x_0}^{x}\psi(s)\,\mathrm{d}s+\frac{C}{2c},\tag{4.5.4}$$$$G(x)=\frac{1}{2}\phi(x)+\frac{1}{2c}\int_{x_0}^{x}\psi(s)\,\mathrm{d}s-\frac{C}{2c},\tag{4.5.5}$$其中 $C$ 为常数，$x_0$ 为任意一点。
 
-$$u=\phi(x),\qquad \frac{\partial u}{\partial t}=\psi(x),\tag{4.5.3}$$
+**命题 (d'Alembert 公式)** @223
 
-则可定出
-
-$$F(x)=\frac{1}{2}\phi(x)-\frac{1}{2c}\int_{x_0}^{x}\psi(s)\,\mathrm{d}s+\frac{C}{2c},\tag{4.5.4}$$
-
-$$G(x)=\frac{1}{2}\phi(x)+\frac{1}{2c}\int_{x_0}^{x}\psi(s)\,\mathrm{d}s-\frac{C}{2c},\tag{4.5.5}$$
-
-其中 $C$ 为常数，$x_0$ 为任意一点。于是齐次 Cauchy 问题的解由 **d'Alembert 公式**给出：
-
-$$u(t,x)=\frac{\phi(x-ct)+\phi(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}\psi(s)\,\mathrm{d}s.\tag{4.5.6}$$
+齐次 Cauchy 问题的解为$$u(t,x)=\frac{\phi(x-ct)+\phi(x+ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}\psi(s)\,\mathrm{d}s.\tag{4.5.6}$$
 
 **注 4.5.1 (解可随时间线性增长)** @223
 
-若初始值 $\phi=0$、$\psi=1$，则 $u(t,x)=t$。即一维波动方程的解可能不随时间衰减，而呈线性增长；因此收敛的数值格式得到的解也应是线性增长，在稳定性分析中应当允许误差随时间（或迭代步数）线性增长。这一点与抛物型方程和对流方程不同。
+若初始值 $\phi=0$、$\psi=1$，则 $u(t,x)=t$。一维波动方程的解可能不随时间衰减而呈线性增长；收敛的数值格式得到的解也应是线性增长，故稳定性分析中应允许误差随时间（或迭代步数）线性增长，这与抛物型方程和对流方程不同。
 
 **例 4.5.2 (分片线性初值的级数解)** @223
 
-考虑 $u(t,x)$ 在 $x\in[0,1]$ 上满足方程 (4.5.1) 且 $c=1$，其中 $h(x)$ 为分片线性连续函数
+考虑 $u(t,x)$ 在 $x\in[0,1]$ 上满足方程 (4.5.1) 且 $c=1$。设 $h(x)$ 为分片线性连续函数：
 
-$$h(x)=\begin{cases}1+12\left(x-\dfrac{1}{3}\right), & \dfrac{1}{4}\leqslant x\leqslant\dfrac{1}{3},\\[2mm] 1-6\left(x-\dfrac{1}{3}\right), & \dfrac{1}{3}<x\leqslant\dfrac{1}{2},\\[2mm] 0, & \text{其他}.\end{cases}$$
+$$h(x)=\begin{cases}1+12\left(x-\dfrac{1}{3}\right),&\dfrac{1}{4}\leqslant x\leqslant\dfrac{1}{3},\\[2mm] 1-6\left(x-\dfrac{1}{3}\right),&\dfrac{1}{3}<x\leqslant\dfrac{1}{2},\\[2mm] 0,&\text{其他}.\end{cases}$$
 
-求 $\phi(x)=h(x)$、$\psi(x)=0$ 时 $u(t,x)$ 的级数解并作图。
+请给出 $\phi(x)=h(x)$、$\psi(x)=0$ 时 $u(t,x)$ 的级数解，并画出在 $t=0.5,1,1.5$ 和 $2$ 时的图像。
 
-对于 Dirichlet 零边界条件，当 $c=1$ 时问题 (4.5.1) 的级数解为
+**命题 (Dirichlet 零边界波动方程的级数解)** @223
 
-$$u(t,x)=\sum_{k=1}^{\infty}\left(\hat\phi_k\cos k\pi t+\frac{\hat\psi_k}{k\pi}\sin k\pi t\right)\sin k\pi x,$$
+当 $c=1$ 且具 Dirichlet 零边界条件时，$$u(t,x)=\sum_{k=1}^{\infty}\left(\hat{\phi}_k\cos k\pi t+\frac{\hat{\psi}_k}{k\pi}\sin k\pi t\right)\sin k\pi x,$$其中 $\hat{\phi}_k,\hat{\psi}_k$ 为 $\phi,\psi$ 的正弦 Fourier 系数：$$\hat{\phi}_k=2\int_0^1\phi(x)\sin k\pi x\,\mathrm{d}x,\qquad \hat{\psi}_k=2\int_0^1\psi(x)\sin k\pi x\,\mathrm{d}x.$$
 
-其中 $\hat\phi_k$、$\hat\psi_k$ 为 $\phi$、$\psi$ 的正弦 Fourier 系数，$\hat\phi_k=2\int_0^1\phi(x)\sin k\pi x\,\mathrm{d}x$。取 $\phi=h$ 时
+**命题 (初值为 h 时的级数解)** @224
 
-$$\hat\phi_k=\frac{12}{\pi^2k^2}\left(3\sin\frac{k\pi}{3}-\sin\frac{k\pi}{2}-2\sin\frac{k\pi}{4}\right),\qquad \hat\psi_k=0,$$
+当 $\phi=h$、$\psi=0$ 时，$\hat{\psi}_k=0$，且$$\hat{\phi}_k=\frac{12}{\pi^2k^2}\left(3\sin\frac{k\pi}{3}-\sin\frac{k\pi}{2}-2\sin\frac{k\pi}{4}\right),$$$$u(t,x)=\sum_{k=1}^{+\infty}\hat{\phi}_k\cos k\pi t\sin k\pi x=\sum_{k=1}^{+\infty}\frac{\hat{\phi}_k}{2}\bigl(\sin k\pi(x-t)+\sin k\pi(x+t)\bigr).\tag{4.5.7}$$
 
-于是
+**注 (波的反射与演化)** @225
 
-$$u(t,x)=\sum_{k=1}^{+\infty}\hat\phi_k\cos k\pi t\sin k\pi x=\sum_{k=1}^{+\infty}\frac{\hat\phi_k}{2}\bigl(\sin k\pi(x-t)+\sin k\pi(x+t)\bigr).\tag{4.5.7}$$
-
-用有限级数 $N=400$ 模拟的结果（图 4.9）表明：$u(t,x)$ 是 $\frac{h(x-t)}{2}+\frac{h(t+x)}{2}$ 的叠加，初始波形的一半分别以速度 $1$ 向两侧运动，到达边界 $x=0$、$x=1$ 时发生反射，两波反向运行，在 $t=1$ 时重新重合后再分离，在 $t=2$ 时恢复为 $h(x)$。若初始位移为 $0$、初始速度为 $h(x)$，则因初始速度不为零而产生非零位移的波，但每个整数时刻（如 $t=1,2$）的位移都为零。
+$u(t,x)$ 是 $\frac{h(x-t)}{2}+\frac{h(t+x)}{2}$ 的叠加：半个初始波形分别以速度 $1$ 向两侧运动，到边界 $x=0,1$ 时反射，$t=1$ 时重新重合后再分离，$t=2$ 时恢复为 $h(x)$。若初始位移为 $0$、初始速度为 $h(x)$，则产生非零位移的波，但每个整数时刻（如 $t=1,2$）的位移都为 $0$。
 
 **注 (与抛物型方程的区别)** @225
 
-对波动方程，初始解的不光滑性不会随时间的演化而变得光滑，这一点与抛物型方程有很大不同；波的反射等特性常被用来反演地下结构。与抛物型、椭圆型方程的另一不同之处是，这里极值原理一般情形下不成立，因此差分格式不可能用离散极值原理来说明最大模意义下的稳定性。但波动方程有重要的能量守恒关系。
+波动方程初始解的不光滑性不会随演化变光滑；反射等特性可用于反演地下结构；极值原理一般情形下不成立，故不能用离散极值原理说明最大模稳定性；但存在能量守恒关系。
 
-**注 (连续能量守恒)** @225
+**定义 (连续能量)** @225
 
-当 $u(t,x)$ 满足 Dirichlet 零边界条件时，定义能量
+当 $u(t,x)$ 满足 Dirichlet 零边界条件时，定义能量$$E(t)=\left\|\frac{\partial u}{\partial t}\right\|_{L^2(0,1)}^2+\left\|\frac{\partial u}{\partial x}\right\|_{L^2(0,1)}^2=\int_0^1\left(\frac{\partial u}{\partial t}\right)^2+\left(\frac{\partial u}{\partial x}\right)^2\,\mathrm{d}x,\tag{4.5.8}$$则问题 (4.5.1) 的解在任意时刻 $t$ 的能量与初始能量相等，即$$E(t)=E(0).\tag{4.5.9}$$这意味着关于初值的连续依赖性。
 
-$$E(t)=\left\|\frac{\partial u}{\partial t}\right\|_{L^2(0,1)}^2+\left\|\frac{\partial u}{\partial x}\right\|_{L^2(0,1)}^2=\int_0^1\left(\frac{\partial u}{\partial t}\right)^2+\left(\frac{\partial u}{\partial x}\right)^2\mathrm{d}x,\tag{4.5.8}$$
+**构造 (三层 θ 格式)** @225
 
-则问题 (4.5.1) 的解在任意时刻 $t$ 的能量与初始能量相等，即
+在时间方向与空间方向分别用三点差分格式逼近两阶导数，得三层格式$$\begin{aligned}\frac{u_i^{n+1}-2u_i^n+u_i^{n-1}}{\tau^2}={}&c^2\Bigl(\theta\frac{u_{i+1}^{n+1}-2u_i^{n+1}+u_{i-1}^{n+1}}{h^2}\\&+(1-2\theta)\frac{u_{i+1}^n-2u_i^n+u_{i-1}^n}{h^2}+\theta\frac{u_{i+1}^{n-1}-2u_i^{n-1}+u_{i-1}^{n-1}}{h^2}\Bigr),\end{aligned}\tag{4.5.10}$$其中要求 $0\leqslant\theta\leqslant\frac{1}{2}$；右端 $f$ 不为零时可类似地作 $\theta$ 的加权组合。
 
-$$E(t)=E(0).\tag{4.5.9}$$
+**命题 (θ 格式的截断误差与精度)** @225
 
-这意味着关于初值的连续依赖性。对离散格式也可构造类似关系，从而得到离散格式的稳定性估计。
+通过 Taylor 展开，θ 格式的截断误差为$$R_i^n(\theta)=\left(\frac{\tau^2c^4-c^2h^2}{12}-\theta\tau^2c^4\right)\frac{\partial^4u}{\partial x^4}(t_n,x_i)+O(\tau^4+\tau^2h^2+h^4).\tag{4.5.11}$$因此 θ 格式在时间和空间方向都是二阶精度的。特别地，令 $r=\frac{c\tau}{h}$，当 $\theta=\frac{1}{12}\left(1-\frac{1}{r^2}\right)$ 时为四阶精度（整体是否达到四阶还与边界条件及初始条件的处理有关）。
 
-**注 (三层 θ 格式)** @225
+**构造 (古典显格式)** @226
 
-在时间方向和空间方向分别用三点差分格式逼近两阶导数，得到三层格式
+在 θ 格式中取 $\theta=0$，得古典显格式：$$u_i^{n+1}=r^2u_{i+1}^n+(2-2r^2)u_i^n+r^2u_{i-1}^n-u_i^{n-1}.$$
 
-$$\begin{aligned}\frac{u_i^{n+1}-2u_i^n+u_i^{n-1}}{\tau^2}={}&c^2\Bigl(\theta\frac{u_{i+1}^{n+1}-2u_i^{n+1}+u_{i-1}^{n+1}}{h^2}\\&+(1-2\theta)\frac{u_{i+1}^{n}-2u_i^{n}+u_{i-1}^{n}}{h^2}+\theta\frac{u_{i+1}^{n-1}-2u_i^{n-1}+u_{i-1}^{n-1}}{h^2}\Bigr),\end{aligned}\tag{4.5.10}$$
+**构造 (古典隐格式)** @226
 
-其中要求 $0\leqslant\theta\leqslant\frac{1}{2}$。右端 $f$ 不为零时，也可类似地作 $\theta$ 的加权组合。
+取 $\theta=\frac{1}{2}$，得古典隐格式：$$-\frac{r^2}{2}u_{i+1}^{n+1}+(1+r^2)u_i^{n+1}-\frac{r^2}{2}u_{i-1}^{n+1}=2u_i^n+\frac{r^2}{2}u_{i+1}^{n-1}-(1+r^2)u_i^{n-1}+\frac{r^2}{2}u_{i-1}^{n-1}.$$
 
-**注 (θ 格式的截断误差)** @225
+**构造 (Von Neumann 格式)** @226
 
-通过 Taylor 展开，$\theta$ 格式的截断误差为
+取 $\theta=\frac{1}{4}$，对应的格式称为 Von Neumann 格式。
 
-$$R_i^n(\theta)=\left(\frac{\tau^2c^4-c^2h^2}{12}-\theta\tau^2c^4\right)\frac{\partial^4u}{\partial x^4}(t_n,x_i)+O(\tau^4+\tau^2h^2+h^4).\tag{4.5.11}$$
+**命题 (古典显格式的增长矩阵与特征值)** @226
 
-因此 $\theta$ 格式在时间和空间方向都是二阶精度的。特别地，令 $r=\frac{c\tau}{h}$，当 $\theta=\frac{1}{12}\left(1-\frac{1}{r^2}\right)$ 时格式为四阶精度（整体上是否达到四阶精度还与边界条件和初始条件的处理有关）。
+古典显格式的增长矩阵为$$\boldsymbol{G}=\begin{pmatrix}2-4r^2\sin^2\dfrac{\omega h}{2}&-1\\[1mm]1&0\end{pmatrix},\tag{4.5.12}$$其特征值为$$\lambda_{\pm}(\boldsymbol{G})=\beta\pm\sqrt{\beta^2-1},\qquad \beta=1-2r^2\sin^2\frac{\omega h}{2}.\tag{4.5.13}$$
 
-**注 (古典显格式、古典隐格式与 Von Neumann 格式)** @226
+**命题 (C.F.L. 条件)** @226
 
-在 $\theta$ 格式中取 $\theta=0$，得**古典显格式**
+当 $|r|\leqslant1$ 时 $\beta^2\leqslant1$，此时$$|\lambda_{\pm}(\boldsymbol{G})|=1.\tag{4.5.14}$$而当 $|r|>1$ 时存在 $\omega$ 使 $\boldsymbol{G}$ 的一个特征值模长大于 $1$，故古典显格式只有在$$|r|=\left|c\frac{\tau}{h}\right|\leqslant1\tag{4.5.15}$$时才有可能稳定。这一条件即 C.F.L. 条件（Courant–Friedrichs–Lewy，1927）。
 
-$$u_i^{n+1}=r^2u_{i+1}^n+(2-2r^2)u_i^n+r^2u_{i-1}^n-u_i^{n-1}.$$
+**命题 (一般 θ 格式的稳定条件)** @226
 
-取 $\theta=\frac{1}{2}$，得**古典隐格式**
-
-$$-\frac{r^2}{2}u_{i+1}^{n+1}+(1+r^2)u_i^{n+1}-\frac{r^2}{2}u_{i-1}^{n+1}=2u_i^n+\frac{r^2}{2}u_{i+1}^{n-1}-(1+r^2)u_i^{n-1}+\frac{r^2}{2}u_{i-1}^{n-1}.$$
-
-取 $\theta=\frac{1}{4}$，对应的格式称为 **Von Neumann 格式**。
-
-**注 (古典显格式的稳定性)** @226
-
-对古典显格式，增长矩阵为
-
-$$\boldsymbol{G}=\begin{pmatrix}2-4r^2\sin^2\dfrac{\omega h}{2} & -1\\[1mm] 1 & 0\end{pmatrix},\tag{4.5.12}$$
-
-其特征值为
-
-$$\lambda_{\pm}(\boldsymbol{G})=\beta\pm\sqrt{\beta^2-1},\qquad \beta=1-2r^2\sin^2\frac{\omega h}{2}.\tag{4.5.13}$$
-
-当 $|r|\leqslant 1$ 时 $\beta^2\leqslant 1$，此时
-
-$$|\lambda_{\pm}(\boldsymbol{G})|=1.\tag{4.5.14}$$
-
-而当 $|r|>1$ 时存在 $\omega$，使 $\boldsymbol{G}$ 的一个特征值模长大于 $1$，故古典显格式只有在
-
-$$|r|=\left|c\frac{\tau}{h}\right|\leqslant 1\tag{4.5.15}$$
-
-时才有可能稳定。这一条件即 **C.F.L. 条件**（Courant–Friedrichs–Lewy，1927）。
-
-**注 (一般 θ 格式的稳定性条件)** @226
-
-对一般的 $0\leqslant\theta\leqslant\frac{1}{2}$，特征方程为
-
-$$\lambda^2-\alpha\lambda+1=0,\qquad \alpha=\frac{2-4(1-2\theta)r^2\sin^2\dfrac{\omega h}{2}}{1+4\theta r^2\sin^2\dfrac{\omega h}{2}}.$$
-
-可得当 $\theta<\frac{1}{4}$ 时需要稳定性条件
-
-$$r^2\leqslant\frac{1}{1-4\theta};\tag{4.5.16}$$
-
-当 $\frac{1}{4}\leqslant\theta\leqslant\frac{1}{2}$ 时格式无条件稳定。
+对一般的 $0\leqslant\theta\leqslant\frac{1}{2}$，特征方程为 $\lambda^2-\alpha\lambda+1=0$，其中$$\alpha=\frac{2-4(1-2\theta)r^2\sin^2\dfrac{\omega h}{2}}{1+4\theta r^2\sin^2\dfrac{\omega h}{2}}.$$当 $\theta<\frac{1}{4}$ 时需要稳定性条件$$r^2\leqslant\frac{1}{1-4\theta};\tag{4.5.16}$$当 $\frac{1}{4}\leqslant\theta\leqslant\frac{1}{2}$ 时格式无条件稳定。
 
 **定理 4.5.3 (古典显格式的稳定性)** @227
 
 当 C.F.L. 条件 (4.5.15) 满足时，用古典显格式求解齐次初边值波动方程是稳定的。
 
-**注 (离散能量守恒与误差估计)** @227
+**定义 (离散量 S1 与 S2)** @227
 
-对古典显格式可建立离散能量守恒关系。设对 $[0,1]$ 作 $I$ 等分并取零边界条件，记
+设对 $[0,1]$ 作 $I$ 等分并取零边界条件，记$$S_1^{n+1}=\sum_{i=1}^{I-1}(u_i^{n+1}-u_i^n)^2,\qquad S_2^{n+1}=\sum_{i=0}^{I-1}(u_{i+1}^{n+1}-u_i^{n+1})^2+\sum_{i=1}^{I}(u_i^{n+1}-u_{i-1}^n)^2.$$
 
-$$S_1^{n+1}=\sum_{i=1}^{I-1}(u_i^{n+1}-u_i^n)^2,\qquad S_2^{n+1}=\sum_{i=0}^{I-1}(u_{i+1}^{n+1}-u_i^{n+1})^2+\sum_{i=1}^{I}(u_i^{n+1}-u_{i-1}^{n})^2,$$
+**命题 (古典显格式的离散能量守恒)** @227
 
-则有
+$$(1-r^2)S_1^{n+1}+\frac{r^2}{2}S_2^{n+1}\equiv C\tau,\tag{4.5.19}$$常数 $C$ 由 $n=0$ 最初两层的值确定；当 $u(t,x)$ 两阶导数连续可微时，$C$ 可界定为$$C=\frac{r+r^3}{c}\|\psi\|_{C(0,1)}^2+2cr\left\|\frac{\mathrm{d}\phi}{\mathrm{d}x}\right\|_{C(0,1)}^2+O(\tau).\tag{4.5.20}$$
 
-$$(1-r^2)S_1^{n+1}+\frac{r^2}{2}S_2^{n+1}\equiv C\tau,\tag{4.5.19}$$
+**命题 (古典显格式的稳定性估计)** @228
 
-其中常数 $C$ 由 $n=0$ 最初两层的值确定；当 $u(t,x)$ 两阶导数连续可微时，$C$ 可被界定为
+利用 (4.5.19) 得$$\|\boldsymbol{u}^{n+1}-\boldsymbol{u}^n\|_{\ell^2}=\Bigl(\sum_{i=1}^{I-1}(u_i^{n+1}-u_i^n)^2\Bigr)^{\frac{1}{2}}\leqslant\sqrt{\frac{\tau C}{1-r^2}}\qquad (0<r^2<1),\tag{4.5.21}$$或$$\sqrt{\sum_{i=0}^{I-1}(u_i^{n+1}-u_{i+1}^n)^2}\leqslant\sqrt{\frac{2\tau C}{r^2}}\qquad (0<r^2\leqslant1).\tag{4.5.22}$$
 
-$$C=\frac{r+r^3}{c}\|\psi\|_{C(0,1)}^2+2cr\left\|\frac{\mathrm{d}\phi}{\mathrm{d}x}\right\|_{C(0,1)}^2+O(\tau).\tag{4.5.20}$$
+**注 (初值误差的线性增长)** @228
 
-由此得到
+令 $\bar C=\min\left\{\sqrt{\frac{C}{1-r^2}},\sqrt{\frac{2C}{r^2}}\right\}$，则 $\sqrt{h}\|\boldsymbol{u}^{n+1}\|_{\ell^2}\leqslant\bar C\sqrt{h\tau}+\sqrt{h}\|\boldsymbol{u}^n\|_{\ell^2}\leqslant\bar C\sqrt{\frac{|c|}{|r|}}T+\sqrt{h}\|\boldsymbol{u}^0\|_{\ell^2}$；初值误差只随时间 $t$ 线性增长。
 
-$$\|\boldsymbol{u}^{n+1}-\boldsymbol{u}^n\|_{\ell^2}=\Bigl(\sum_{i=1}^{I-1}(u_i^{n+1}-u_i^n)^2\Bigr)^{\frac{1}{2}}\leqslant\sqrt{\frac{\tau C}{1-r^2}}\qquad (0<r^2<1),\tag{4.5.21}$$
+**定义 (一般 θ 格式的离散能量)** @228
 
-进而 $\sqrt{h}\|\boldsymbol{u}^{n+1}\|_{\ell^2}\leqslant \bar C\sqrt{h\tau}+\sqrt{h}\|\boldsymbol{u}^n\|_{\ell^2}\leqslant \bar C\sqrt{\frac{|c|}{|r|}}T+\sqrt{h}\|\boldsymbol{u}^0\|_{\ell^2}$。由于 $C$ 只依赖初值 $\boldsymbol{u}^0$ 和 $\boldsymbol{u}^1$，初值的误差在迭代过程中只随时间 $t$ 线性增长。
+对一般的 $0\leqslant\theta\leqslant\frac{1}{2}$，定义 $n+1$ 步离散能量$$E^{n+1}\equiv(1-(1-2\theta)r^2)S_1^{n+1}+\frac{(1-2\theta)r^2}{2}S_2^{n+1}+\theta r^2S_3^{n+1},\tag{4.5.23}$$其中$$S_3^{n+1}=\sum_{i=0}^{I-1}\bigl((u_{i+1}^{n+1}-u_i^{n+1})^2+(u_{i+1}^n-u_i^n)^2\bigr).$$
 
-**注 (一般 θ 格式的离散能量)** @228
+**命题 (一般 θ 格式的稳定性)** @229
 
-对一般的 $0\leqslant\theta\leqslant\frac{1}{2}$ 有类似结论。定义 $n+1$ 步离散能量
+离散能量守恒式为 $E^{n+1}=E^1=\tilde C\tau$，其中 $\tilde C$ 连续依赖于初始值 $\boldsymbol{u}^0$ 和 $\boldsymbol{u}^1$。由 $S_1^{n+1}\leqslant S_2^{n+1}+S_3^{n+1}$，当 $\frac{1}{2}\geqslant\theta\geqslant\frac{1}{4}$ 时 $E^{n+1}\geqslant S_1^{n+1}$，于是$$\|\boldsymbol{u}^{n+1}\|_{\ell^2}\leqslant\sqrt{\tilde C\tau}+\|\boldsymbol{u}^n\|_{\ell^2}\leqslant(n+1)\sqrt{\tilde C\tau}+\|\boldsymbol{u}^0\|_{\ell^2},$$从而得到稳定性。
 
-$$E^{n+1}\equiv(1-(1-2\theta)r^2)S_1^{n+1}+\frac{(1-2\theta)r^2}{2}S_2^{n+1}+\theta r^2S_3^{n+1},\tag{4.5.23}$$
+**命题 (依赖区域与 C.F.L. 条件的几何含义)** @229
 
-其中
+由 d'Alembert 公式，$u(t,x)$ 依赖初值区间 $[x-ct,x+ct]$ 中 $\phi,\psi$ 的值；古典显格式的 $u_i^{n+1}$ 只依赖相邻的 $u_i^n,u_i^{n-1},u_{i+1}^n,u_{i-1}^n$，其值依赖离散点 $[x_i-(n+1)h,x_i+(n+1)h]$ 上的初始值。若 $|r|\leqslant1$，离散区间包含 $[x_i-ct_{n+1},x_i+ct_{n+1}]$，即差分格式的依赖区域包含微分方程的依赖区域。
 
-$$S_3^{n+1}=\sum_{i=0}^{I-1}\bigl((u_{i+1}^{n+1}-u_i^{n+1})^2+(u_{i+1}^n-u_i^n)^2\bigr),$$
+**构造 (一阶双曲系统)** @229
 
-则可得离散能量守恒式 $E^{n+1}=E^1=\tilde C\tau$，其中 $\tilde C$ 连续依赖于初始值 $\boldsymbol{u}^0$ 和 $\boldsymbol{u}^1$。利用 $S_1^{n+1}\leqslant S_2^{n+1}+S_3^{n+1}$，当 $\frac{1}{2}\geqslant\theta\geqslant\frac{1}{4}$ 时有 $E^{n+1}\geqslant S_1^{n+1}$，于是
+通过变量代换$$v=\frac{\partial u}{\partial t},\qquad w=c\frac{\partial u}{\partial x},\tag{4.5.24}$$波动方程转化为一阶系统$$\frac{\partial}{\partial t}\begin{pmatrix}v\\w\end{pmatrix}-\begin{pmatrix}0&c\\c&0\end{pmatrix}\frac{\partial}{\partial x}\begin{pmatrix}v\\w\end{pmatrix}=0.\tag{4.5.25}$$它是一阶线性双曲型方程组的一个特例。
 
-$$\|\boldsymbol{u}^{n+1}\|_{\ell^2}\leqslant\sqrt{\tilde C\tau}+\|\boldsymbol{u}^n\|_{\ell^2}\leqslant(n+1)\sqrt{\tilde C\tau}+\|\boldsymbol{u}^0\|_{\ell^2},$$
+**构造 (一阶系统的显格式)** @229
 
-从而得到稳定性。
+引入半整数点 $x_{i+\frac{1}{2}}$，取$$\frac{v_i^{n+1}-v_i^n}{\tau}=c\frac{w_{i+\frac{1}{2}}^n-w_{i-\frac{1}{2}}^n}{h},\tag{4.5.26}$$$$\frac{w_{i-\frac{1}{2}}^{n+1}-w_{i-\frac{1}{2}}^n}{\tau}=c\frac{v_i^{n+1}-v_{i-1}^{n+1}}{h},\tag{4.5.27}$$其中 $w_{i+\frac{1}{2}}^n$ 定义在点 $(t_n,x_{i+\frac{1}{2}})$ 上。
 
-**注 (依赖区域与 CFL 条件)** @229
+**命题 (一阶系统显格式的稳定性)** @230
 
-由连续解的 d'Alembert 公式，$u(t,x)$ 在时刻 $t$ 的值依赖于初值时刻区间 $[x-ct,x+ct]$ 中 $\phi$ 与 $\psi$ 的值。而对古典显格式，$u_i^{n+1}$ 只依赖于相邻的 $u_i^n$、$u_i^{n-1}$、$u_{i+1}^n$ 和 $u_{i-1}^n$，故其值依赖于离散点 $[x_i-(n+1)h,\,x_i+(n+1)h]$ 上的初始值。当 $|r|\leqslant 1$ 时，离散区间包含区间 $[x_i-ct_{n+1},\,x_i+ct_{n+1}]$，即差分格式的依赖区域包含微分方程的依赖区域。这是 C.F.L. 条件的几何含义。
+该格式的稳定条件为 $|r|\leqslant1$，且当 $|r|=1$ 时舍入误差呈线性增长。
 
-**注 (波动方程化为一阶双曲系统)** @229
+**构造 (一阶系统的隐格式)** @230
 
-通过变量代换
+在显格式中利用 $n$ 与 $n+1$ 两层的平均值，得$$\frac{v_i^{n+1}-v_i^n}{\tau}=c\,\frac{(w_{i+\frac{1}{2}}^{n+1}+w_{i+\frac{1}{2}}^n)-(w_{i-\frac{1}{2}}^{n+1}+w_{i-\frac{1}{2}}^n)}{2h},\tag{4.5.28}$$$$\frac{w_{i-\frac{1}{2}}^{n+1}-w_{i-\frac{1}{2}}^n}{\tau}=c\,\frac{(v_i^{n+1}+v_i^n)-(v_{i-1}^{n+1}+v_{i-1}^n)}{2h}.\tag{4.5.29}$$
 
-$$v=\frac{\partial u}{\partial t},\qquad w=c\frac{\partial u}{\partial x},\tag{4.5.24}$$
+**命题 (一阶系统隐格式的性质)** @230
 
-波动方程转化为一阶系统
+该格式绝对稳定；上述显格式和隐格式可分别转化成波动方程的古典显格式和 Von Neumann 格式。
 
-$$\frac{\partial}{\partial t}\begin{pmatrix}v\\ w\end{pmatrix}-\begin{pmatrix}0 & c\\ c & 0\end{pmatrix}\frac{\partial}{\partial x}\begin{pmatrix}v\\ w\end{pmatrix}=0,\tag{4.5.25}$$
+**构造 (Friedrichs-Lax 格式)** @230
 
-它是一阶线性双曲型方程组的一个特例。
+对流方程中的格式可推广到一般双曲系统，例如下述格式在 $|r|\leqslant1$ 时稳定：$$\frac{v_i^{n+1}-\frac{1}{2}(v_{i+1}^n+v_{i-1}^n)}{\tau}=c\,\frac{w_{i+1}^n-w_{i-1}^n}{2h},\tag{4.5.30}$$$$\frac{w_i^{n+1}-\frac{1}{2}(w_{i+1}^n+w_{i-1}^n)}{\tau}=c\,\frac{v_{i+1}^n-v_{i-1}^n}{2h}.\tag{4.5.31}$$
 
-**注 (一阶系统的显格式)** @229
+**构造 (Lax-Wendroff 格式)** @230
 
-在显格式中引入半整数点 $x_{i+\frac{1}{2}}$，取
+类似地有$$v_i^{n+1}=v_i^n+\frac{r}{2}(w_{i+1}^n-w_{i-1}^n)+\frac{r^2}{2}(v_{i+1}^n-2v_i^n+v_{i-1}^n),\tag{4.5.32}$$$$w_i^{n+1}=w_i^n+\frac{r}{2}(v_{i+1}^n-v_{i-1}^n)+\frac{r^2}{2}(w_{i+1}^n-2w_i^n+w_{i-1}^n),\tag{4.5.33}$$其稳定性条件与 Friedrichs-Lax 格式相同。
 
-$$\frac{v_i^{n+1}-v_i^n}{\tau}=c\frac{w_{i+\frac{1}{2}}^n-w_{i-\frac{1}{2}}^n}{h},\tag{4.5.26}$$
+#### 习题（p230）
 
-$$\frac{w_{i-\frac{1}{2}}^{n+1}-w_{i-\frac{1}{2}}^n}{\tau}=c\frac{v_i^{n+1}-v_{i-1}^{n+1}}{h},\tag{4.5.27}$$
+**习题 4.5-1 (波动方程三种格式比较)** @230
 
-其中 $w_{i+\frac{1}{2}}^n$ 定义在点 $(t_n,x_{i+\frac{1}{2}})$ 上。该格式的稳定条件为 $|r|\leqslant 1$，且当 $|r|=1$ 时舍入误差呈线性增长。
+用数值例子比较一维波动方程的显格式、Von Neumann 格式和隐格式。
 
-**注 (一阶系统的隐格式)** @230
+**习题 4.5-2 (θ格式稳定性分析)** @230
 
-在显格式中利用 $n$ 和 $n+1$ 两层的平均值，得到
+考虑用 $\theta$ 格式求解一维波动方程，对 $0<\theta<1/4$ 给出稳定性分析。
 
-$$\frac{v_i^{n+1}-v_i^n}{\tau}=c\,\frac{(w_{i+\frac{1}{2}}^{n+1}+w_{i+\frac{1}{2}}^n)-(w_{i-\frac{1}{2}}^{n+1}+w_{i-\frac{1}{2}}^n)}{2h},\tag{4.5.28}$$
+**习题 4.5-3 (θ格式收敛性分析)** @230
 
-$$\frac{w_{i-\frac{1}{2}}^{n+1}-w_{i-\frac{1}{2}}^n}{\tau}=c\,\frac{(v_i^{n+1}+v_i^n)-(v_{i-1}^{n+1}+v_{i-1}^n)}{2h}.\tag{4.5.29}$$
-
-该格式绝对稳定。上述显格式和隐格式可分别转化成波动方程的古典显格式和 Von Neumann 格式。
-
-**注 (Friedrichs-Lax 格式)** @230
-
-对流方程中的格式很容易推广到一般双曲系统。例如下述格式在 $|r|\leqslant 1$ 时稳定：
-
-$$\frac{v_i^{n+1}-\frac{1}{2}(v_{i+1}^n+v_{i-1}^n)}{\tau}=c\,\frac{w_{i+1}^n-w_{i-1}^n}{2h},\tag{4.5.30}$$
-
-$$\frac{w_i^{n+1}-\frac{1}{2}(w_{i+1}^n+w_{i-1}^n)}{\tau}=c\,\frac{v_{i+1}^n-v_{i-1}^n}{2h}.\tag{4.5.31}$$
-
-**注 (Lax-Wendroff 格式)** @230
-
-类似地有
-
-$$v_i^{n+1}=v_i^n+\frac{r}{2}(w_{i+1}^n-w_{i-1}^n)+\frac{r^2}{2}(v_{i+1}^n-2v_i^n+v_{i-1}^n),\tag{4.5.32}$$
-
-$$w_i^{n+1}=w_i^n+\frac{r}{2}(v_{i+1}^n-v_{i-1}^n)+\frac{r^2}{2}(w_{i+1}^n-2w_i^n+w_{i-1}^n),\tag{4.5.33}$$
-
-其稳定性条件与 Friedrichs-Lax 格式相同。
+对用 $\theta$ 格式求解一维波动方程，给出收敛性分析。
 
 ## 第5章 有限元方法简介
 
