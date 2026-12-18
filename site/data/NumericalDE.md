@@ -2940,1269 +2940,1213 @@ Hamilton 力学体系是二阶系统中的重要特殊问题。冯康先生开�
 
 ### 3.1 两点边值问题的差分方法（p129–154）
 
-**注 (两点边值问题)** @129
+**注 (本章内容)** @129
 
-本章讨论椭圆型方程差分格式的建立、第二类和第三类边界条件的处理、离散矩阵的特征值分析以及求解器的初步介绍。本节考虑如下两点边值问题：
+本章讨论椭圆型方程差分格式的建立、第二类和第三类边界条件的处理、离散矩阵的特征值分析以及求解器的初步介绍。
 
-$$Lu\equiv-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+c(x)u=f,\quad x\in(0,1),\tag{3.1.1}$$
+#### 3.1.1 两点边值问题 @129
 
-边界条件是
-
-$$u(0)=u_0,\quad u(1)=u_1.\tag{3.1.2}$$
-
-当 $c(x)=0$ 且 $u_0=u_1=0$ 时容易得到：若 $f=1$，则 $u=\frac{x(1-x)}{2}$；若 $f=\sin\pi x$，则 $u(x)=\frac{1}{\pi^2}\sin\pi x$。
-
-**例 3.1.1 (常系数方程的精确解)** @129
-
-设 $a,b,c$ 为常数且 $a>0$，$c\geqslant 0$，$u(x)$ 在 $(0,1)$ 上满足
-
-$$-a\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+b\frac{\mathrm{d}u}{\mathrm{d}x}+cu=1,\tag{3.1.3}$$
-
-且 $u(0)=u(1)=0$，求 $u(x)$ 的表达式。
-
-当 $b=c=0$ 时，$u(x)=\frac{x(1-x)}{2a}$。当 $c=0$ 且 $b\neq 0$ 时，注意到 $\frac{x}{b}$ 是方程的一个特解，特征方程 $-a\lambda^2+b\lambda=0$ 的根为 $\lambda_1=\frac{b}{a}$ 和 $\lambda_2=0$，利用边界条件得
-
-$$u(x)=\frac{\mathrm{e}^{\frac{bx}{a}}-1}{b\bigl(1-\mathrm{e}^{\frac{b}{a}}\bigr)}+\frac{x}{b}.\tag{3.1.4}$$
-
-当 $c\neq 0$ 时，$\frac{1}{c}$ 是一个特解，特征方程 $-a\lambda^2+b\lambda+c=0$ 的根为 $\lambda_{1,2}=\frac{b\pm\sqrt{b^2+4ac}}{2a}$，同样利用边界条件得
-
-$$u(x)=\frac{\mathrm{e}^{\lambda_2}-1}{c(\mathrm{e}^{\lambda_1}-\mathrm{e}^{\lambda_2})}\mathrm{e}^{\lambda_1x}-\frac{\mathrm{e}^{\lambda_1}-1}{c(\mathrm{e}^{\lambda_1}-\mathrm{e}^{\lambda_2})}\mathrm{e}^{\lambda_2x}+\frac{1}{c}.\tag{3.1.5}$$
-
-**注 (边界层与振荡解)** @130
-
-由精确解可以观察解对系数的依赖：随着 $c>1$ 的增加，解下降；当 $b>0$ 时解往右偏，当 $b<0$ 时解往左偏。有两种特殊的极端情形。
-
-- 当 $\left|\frac{b}{a}\right|\gg 1$ 时，例如 $c=0$、$b=1$、$a\ll 1$，解在靠近 $x=1$ 处急剧变化，在非常短的区间内从接近 1 变化到 0，这就是边界层现象。- 当 $b^2+4ac<0$，特别是 $b=0$、$ac<0$ 时，解是振荡的，其通解为 $\sin kx$ 和 $\cos kx$，这里 $k^2=\left|\frac{c}{a}\right|$。此时 (3.1.3) 的解为
-
-$$u(x)=\frac{1}{c}\left(\frac{\cos k-1}{\sin k}\sin kx-\cos kx+1\right).$$
-
-**定理 (极值原理)** @131
-
-设 $u(x)$ 在区间 $\Omega$ 上属于 $C^2(\Omega)\cap C(\bar\Omega)$ 且不为常数，$b(x)$ 和 $c(x)$ 连续，定义
-
-$$Lu=-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+b(x)\frac{\mathrm{d}u}{\mathrm{d}x}+c(x)u.\tag{3.1.6}$$
-
-若 $c(x)=0$，则 $Lu\leqslant 0$ 时 $u(x)$ 的最大值只能在边界 $\partial\Omega$ 达到，$Lu\geqslant 0$ 时 $u(x)$ 的最小值只能在边界 $\partial\Omega$ 达到。若 $c(x)\geqslant 0$，则 $Lu\leqslant 0$ 时 $u(x)$ 正的最大值只能在边界 $\partial\Omega$ 达到，$Lu\geqslant 0$ 时 $u(x)$ 负的最小值只能在边界 $\partial\Omega$ 达到。特别地，若 $Lu=0$，则 $\max_{\bar\Omega}|u|=\max_{\partial\Omega}|u|$。
-
-上述为弱极值原理。在求解椭圆型方程时，极值原理可用于定性判断数值结果是否正确，也可构造特殊解来界定解的范围，这一技术在差分方法的收敛性分析中也要用到。
-
-**引理 (比较引理)** @131
-
-设 $\bar u(x)$ 和 $u(x)$ 满足 $L\bar u\geqslant f$ 和 $Lu=f$，这里 $Lu=-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+b(x)\frac{\mathrm{d}u}{\mathrm{d}x}$，且在端点有 $\bar u(0)\geqslant u(0)$，$\bar u(1)\geqslant u(1)$，则 $\bar u(x)\geqslant u(x)$。$\bar u(x)$ 常称为上解。类似地，满足 $L\underline{u}\leqslant f$、$\underline{u}(0)\leqslant u(0)$、$\underline{u}(1)\leqslant u(1)$ 的 $\underline{u}(x)$ 称为下解，且有 $\underline{u}(x)\leqslant u(x)$。
-
-**例 3.1.2 (右端扰动估计)** @131
-
-设 $u_\epsilon(x)$ 和 $u(x)$ 在两端点 $x=0$ 和 $x=1$ 上相等，且分别满足 $-\frac{\mathrm{d}^2u_\epsilon}{\mathrm{d}x^2}=f_\epsilon(x)$ 和 $-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}=f(x)$，$x\in(0,1)$，则
-
-$$\|u(x)-u_\epsilon(x)\|_{C[0,1]}\leqslant\frac{1}{8}\|f(x)-f_\epsilon(x)\|_{C[0,1]}.$$
-
-这一估计说明了两点边值问题在最大模意义下的稳定性：当 $f(x)$ 有小扰动时，$u(x)$ 也只有小扰动；取 $f=f_\epsilon$ 即得解的唯一性。
-
-**注 (函数空间)** @132
-
-在 3.1.2 节中于能量意义下讨论稳定性。取 $\Omega=(0,1)$，$L^2(\Omega)$ 定义为平方可积函数的全体：
-
-$$L^2(\Omega)=\left\{v(x)\ \Big|\ \int_\Omega|v(x)|^2\,\mathrm{d}x<\infty\right\},$$
-
-$H^1(\Omega)$ 定义为函数和导数都平方可积的全体：
-
-$$H^1(\Omega)=\left\{v(x)\ \Big|\ \int_\Omega\bigl(|v(x)|^2+|v'(x)|^2\bigr)\mathrm{d}x<\infty\right\}.$$
-
-相应的范数为
-
-$$\|v\|_{L^2(\Omega)}=\left(\int_\Omega|v(x)|^2\,\mathrm{d}x\right)^{\frac12},\quad \|v\|_{H^1(\Omega)}=\left(\int_\Omega\bigl(|v(x)|^2+|v'(x)|^2\bigr)\mathrm{d}x\right)^{\frac12}.$$
-
-**注 3.1.3 (光滑函数稠密)** @133
-
-考虑到边界条件，定义 $H^1(\Omega)$ 的子空间
-
-$$H_0^1(\Omega)=\{v(x)\mid v(x)\in H^1(\Omega),\ \text{且}\ v(0)=v(1)=0\}.$$
-
-$L^2(\Omega)$ 和 $H^1(\Omega)$ 为 Hilbert 空间，$L^2(\Omega)$ 上的内积记为 $(v,w)=\int_\Omega v(x)w(x)\,\mathrm{d}x$，并有 Schwarz 不等式
-
-$$(v(x),w(x))\leqslant\|v\|_{L^2(\Omega)}\|w\|_{L^2(\Omega)}.\tag{3.1.7}$$
-
-定义 $C_0^\infty(\Omega)$ 为无穷次可微且紧支在 $\Omega$ 上的函数全体，则 $C_0^\infty(\Omega)$ 在 $L^2(\Omega)$ 和 $H_0^1(\Omega)$ 上稠密。
-
-**引理 3.1.4 (能量估计)** @133
-
-若 $u(x)\in H_0^1(\Omega)\cap C^2(\Omega)$，并满足
-
-$$-\frac{\mathrm{d}}{\mathrm{d}x}\left(a(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)+b(x)\frac{\mathrm{d}u}{\mathrm{d}x}+c(x)u(x)=f,$$
-
-且假设 $a(x)\geqslant a_0>0$，$c(x)-\frac{1}{2}b'(x)\geqslant c_0>0$，则
-
-$$\|u(x)\|_{H^1(\Omega)}\leqslant\frac{1}{\alpha}\|f\|_{L^2(\Omega)},\tag{3.1.8}$$
-
-这里 $\alpha=\min\{a_0,c_0\}$。
-
-**注 3.1.5 (对偶范数)** @134
-
-若定义 $H_0^1(\Omega)$ 上的线性泛函全体为 $(H_0^1(\Omega))'$，则 (3.1.13) 式可以改为
-
-$$(f,u)\leqslant\|f\|_{(H_0^1(\Omega))'}\|u\|_{H^1(\Omega)},\tag{3.1.14}$$
-
-从而得到
-
-$$\|u\|_{H^1(\Omega)}\leqslant\frac{1}{\alpha}\|f\|_{(H_0^1(\Omega))'}.\tag{3.1.15}$$
-
-若另有解 $u_\epsilon$ 对应 $f_\epsilon$，则有稳定性估计 $\|u-u_\epsilon\|_{H^1(\Omega)}\leqslant\frac{1}{\alpha}\|f-f_\epsilon\|_{(H_0^1(\Omega))'}$。
-
-**引理 3.1.6 (庞加莱不等式)** @134
-
-若 $u(x)\in H_0^1(\Omega)$，则
-
-$$\|u(x)\|_{L^2(\Omega)}\leqslant C_P\|u'(x)\|_{L^2(\Omega)},\tag{3.1.16}$$
-
-这里 $C_P$ 为大于 $0$ 的常数，一维情形下可取 $C_P=\frac{1}{\sqrt2}$。
-
-**推论 3.1.7 (退化情形的估计)** @135
-
-若 $u(x)\in H_0^1(\Omega)\cap C^2(\Omega)$，并满足
-
-$$-\frac{\mathrm{d}}{\mathrm{d}x}\left(a(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)+b(x)\frac{\mathrm{d}u}{\mathrm{d}x}+c(x)u(x)=f,$$
-
-且假设 $a(x)\geqslant a_0>0$，$c(x)-\frac{1}{2}b'(x)\geqslant 0$，则
-
-$$\|u(x)\|_{H^1(\Omega)}\leqslant\frac{1}{\alpha}\|f\|_{(H_0^1(\Omega))'},\tag{3.1.18}$$
-
-这里 $\alpha=\frac{a_0}{C_P+1}$。
-
-由庞加莱不等式还可得到范数等价性 $\frac{1}{C_P+1}\|u\|_{H^1(\Omega)}\leqslant\|u'\|_{L^2(\Omega)}\leqslant\|u\|_{H^1(\Omega)}$。$H^1$ 范数在力学中常对应系统的能量（势能），所以把相应的稳定性估计称为能量估计方法。这里 $f$ 与 $u$ 所用的范数并不相同，$f$ 的范数弱一些，$u$ 的范数强一些。
-
-**注 (格林函数)** @136
-
-考虑特殊问题：找 $G(x)\in H_0^1(\Omega)$，使得在 $\Omega$ 上
-
-$$-\frac{\mathrm{d}^2G}{\mathrm{d}x^2}=\delta(x-x_0),\quad \text{其中}\ x_0\in(0,1).$$
-
-$\delta(x-x_0)$ 不是平方可积的，也不是古典意义下的函数，而是作用在 $H_0^1(\Omega)$ 上的线性泛函，定义为 $(\delta(x-x_0),v(x))=v(x_0)$。对应右端为 $\delta(x-x_0)$ 的解为分段线性函数
-
-$$G(x)=\begin{cases}(1-x_0)x, & 0<x<x_0,\\ x_0(1-x), & x_0<x<1.\end{cases}\tag{3.1.19}$$
-
-$G(x)$ 连续但一阶导数不连续，为分片常数，故 $G(x)\in H_0^1(\Omega)$ 而不属于 $C^1(\Omega)$。也可不用 $\delta$ 函数描述：$G(0)=G(1)=0$，$-\frac{\mathrm{d}^2G}{\mathrm{d}x^2}=0$ 在 $(0,x_0)\cup(x_0,1)$ 上成立，$G$ 在 $x_0$ 连续且左右导数满足 $G'_-(x_0)-G'_+(x_0)=1$。此 $G(x)$ 通常写作 $G(x;x_0)$，称为两点边值问题的格林函数。
-
-**注 (三点差分格式)** @137
-
-对区间 $[0,1]$ 作 $N$ 等分，步长 $h=1/N$，节点 $x_i=ih$。对二阶导数用三点差分逼近
-
-$$u''(x_i)=\frac{u(x_{i+1})-2u(x_i)+u(x_{i-1})}{h^2}-\frac{h^2}{12}u^{(4)}(\xi_i),$$
-
-其中 $\xi_i\in[x_{i-1},x_{i+1}]$。于是在内部节点得到计算格式
-
-$$-\frac{u_{i+1}-2u_i+u_{i-1}}{h^2}+c_iu_i=f_i,\quad i=1,\cdots,N-1.\tag{3.1.21}$$
-
-引入列向量 $\boldsymbol{u}=(u_1,u_2,\cdots,u_{N-1})^{\mathrm{T}}$，离散格式化为线性代数方程组 $\boldsymbol{A}\boldsymbol{u}+\boldsymbol{C}\boldsymbol{u}=\boldsymbol{f}$，其中 $\boldsymbol{C}$ 是以 $\{c_i\}$ 为对角元素的对角矩阵，$\boldsymbol{A}$ 和 $\boldsymbol{f}$ 为
-
-$$\boldsymbol{A}=\frac{1}{h^2}\begin{pmatrix}2&-1&&\\-1&2&\ddots&\\&\ddots&\ddots&-1\\&&-1&2\end{pmatrix},\quad \boldsymbol{f}=\begin{pmatrix}f_1\\f_2\\\vdots\\f_{N-2}\\f_{N-1}\end{pmatrix}+\begin{pmatrix}\frac{1}{h^2}u_0\\0\\\vdots\\0\\\frac{1}{h^2}u_N\end{pmatrix}.\tag{3.1.22}$$
-
-记 $\boldsymbol{A}=h^{-2}\mathrm{tridiag}(-1,2,-1)$，其中 $\mathrm{tridiag}(-1,2,-1)$ 表示主对角元全为 2、下对角元全为 $-1$、上对角元全为 $-1$ 的三对角矩阵。于是
-
-$$\boldsymbol{u}=(\boldsymbol{A}+\boldsymbol{C})^{-1}\boldsymbol{f}.\tag{3.1.23}$$
-
-**注 (一阶导数的离散)** @138
-
-考虑加入一阶导数项
-
-$$-u''+bu'+u=f.\tag{3.1.24}$$
-
-当 $b\neq 0$ 时，可用向前差商、向后差商或中心差商离散一阶导数。向前、向后差商是一阶逼近，中心差商高一阶。无论用哪种逼近，最后都导出线性代数方程组
-
-$$(\boldsymbol{A}+b\boldsymbol{B}+\boldsymbol{I})\boldsymbol{u}=\boldsymbol{f}.\tag{3.1.25}$$
-
-例如一阶导数用中心差商离散时，矩阵 $\boldsymbol{B}$ 为
-
-$$\boldsymbol{B}=\frac{1}{2h}\begin{pmatrix}0&1&&\\-1&0&1&\\&\ddots&\ddots&\ddots\\&&-1&0&1\\&&&-1&0\end{pmatrix}=\frac{1}{2h}\mathrm{tridiag}(-1,0,1).$$
-
-数值实验（取 $c=1$、精确解 $\sin\pi x$）表明：中心差商方法的相对误差随步长以二阶下降，向前、向后差商方法只以一阶下降，即中心差商有更高的精度。
-
-**注 (迎风格式)** @139
-
-中心差分精度虽高，但单边差分格式在某些情况下更合适，重要例子是对流扩散问题：方程 (3.1.3) 中 $a$ 非常小时出现边界层。此时若用中心差分格式，数值解可能发生振荡；用单边差分格式（迎风格式）则有可能保证解的单调性。取 $a=0.01$、$b=1$、$c=0$ 的数值实验显示：精确解在 $x=1$ 附近出现边界层，中心差分的数值解出现振荡，而向后差分的数值解保持与精确解相同的形状。
-
-**例 3.1.8 (第三类边界条件)** @139
+**定义 (两点边值问题)** @129
 
 考虑两点边值问题
 
-$$-u''+u=f,\quad x\in(0,1),\tag{3.1.26}$$
+$$Lu\equiv-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+c(x)u=f,\quad x\in(0,1),\tag{3.1.1}$$
 
-边界条件为 $u(0)=0$，另一端为第二类（Neumann）边界条件
+$$u(0)=u_0,\quad u(1)=u_1.\tag{3.1.2}$$
 
-$$u'(1)=g,\tag{3.1.27}$$
+**例 3.1.1 (常系数方程的精确解)** @129
 
-或第三类（Robin）边界条件
+设 $a,b,c$ 为常数，$a>0$，$c\geqslant0$，$u(x)$ 满足
 
-$$u'(1)+\alpha u(1)=g.\tag{3.1.28}$$
+$$-a\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+b\frac{\mathrm{d}u}{\mathrm{d}x}+cu=1,\tag{3.1.3}$$
 
-因为 $\alpha=0$ 时第三类条件即为第二类条件，故只需考虑第三类条件。处理边界条件中的导数 $u'(1)$ 常见有三种方式。
+且 $u(0)=u(1)=0$，试求 $u(x)$ 的表达式。
 
-1. 用向后差商：$u'(1)=\frac{u(x_N)-u(x_{N-1})}{h}+O(h)$，即
+**注 (解对系数的依赖)** @130
 
-$$\frac{1}{h}(u_N-u_{N-1})+\alpha u_N=g.\tag{3.1.29}$$
+由例 3.1.1 的精确解可见：$c>1$ 增大时解下降；$b>0$ 时解向右偏，$b<0$ 时解向左偏。
 
-2. 类似 Gear 公式的推导，用多点组合得到导数更高的逼近：
+**注 (边界层现象)** @130
 
-$$u'(x_N)=\frac{1}{2h}\bigl(3u(x_N)-4u(x_{N-1})+u(x_{N-2})\bigr)+O(h^2),\tag{3.1.30}$$
+当 $|b/a|\gg1$ 时（如 $c=0$、$b=1$、$a\ll1$），解在 $x=1$ 附近很短的区间内从接近 $1$ 急剧降到 $0$，称为边界层现象。
 
-从而有更精确的格式
+**注 (振荡解)** @130
 
-$$\frac{1}{2h}(3u_N-4u_{N-1}+u_{N-2})+\alpha u_N=g.\tag{3.1.31}$$
+当 $b^2+4ac<0$，特别 $b=0$、$ac<0$ 时，解振荡；令 $k^2=|c/a|$，则
 
-3. 镜像法（虚拟点法）：在 $x_{N+1}=1+h$ 引入虚拟点 $u_{N+1}$，用中心差商逼近端点导数，并利用在 $x_N$ 建立的微分方程消去 $u_{N+1}$，得到
+$$u(x)=\frac{1}{c}\left(\frac{\cos k-1}{\sin k}\sin kx-\cos kx+1\right).$$
+
+**定理 (弱极值原理)** @131
+
+设 $u\in C^2(\Omega)\cap C(\bar\Omega)$ 不为常数，$b,c$ 连续，
+
+$$Lu=-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+b(x)\frac{\mathrm{d}u}{\mathrm{d}x}+c(x)u.\tag{3.1.6}$$
+
+若 $c=0$：$Lu\leqslant0$ 时最大值只能在 $\partial\Omega$ 达到，$Lu\geqslant0$ 时最小值只能在 $\partial\Omega$ 达到。若 $c\geqslant0$：$Lu\leqslant0$ 时正的最大值、$Lu\geqslant0$ 时负的最小值只能在 $\partial\Omega$ 达到。特别 $Lu=0$ 时 $\max_{\bar\Omega}|u|=\max_{\partial\Omega}|u|$。
+
+**注 (极值原理的用途)** @131
+
+弱极值原理可用于定性判断数值结果、构造特殊解界定解的范围，也用于差分方法的收敛性分析。
+
+**引理 (比较引理)** @131
+
+设 $Lu=-u''+bu'$，$\bar u,u$ 满足 $L\bar u\geqslant f$、$Lu=f$，且 $\bar u(0)\geqslant u(0)$、$\bar u(1)\geqslant u(1)$，则 $\bar u\geqslant u$，称 $\bar u$ 为上解。类似地，满足 $L\underline u\leqslant f$ 且 $\underline u(0)\leqslant u(0)$、$\underline u(1)\leqslant u(1)$ 的 $\underline u$ 称为下解，且 $\underline u\leqslant u$。
+
+**例 3.1.2 (右端扰动估计)** @131
+
+设 $u_\epsilon,u$ 在 $x=0,1$ 上相等，且分别满足 $-u_\epsilon''=f_\epsilon$、$-u''=f$（$x\in(0,1)$），试证
+
+$$\|u-u_\epsilon\|_{C[0,1]}\leqslant\frac18\|f-f_\epsilon\|_{C[0,1]}.$$
+
+#### 3.1.2 能量意义下的稳定性 @132
+
+**定义 ($L^2$ 与 $H^1$ 空间)** @132
+
+取 $\Omega=(0,1)$，定义
+
+$$L^2(\Omega)=\left\{v\ \middle|\ \int_\Omega|v|^2\,\mathrm{d}x<\infty\right\},\quad H^1(\Omega)=\left\{v\ \middle|\ \int_\Omega(|v|^2+|v'|^2)\,\mathrm{d}x<\infty\right\},$$
+
+相应范数为 $\|v\|_{L^2}=(\int_\Omega|v|^2\,\mathrm{d}x)^{1/2}$，$\|v\|_{H^1}=(\int_\Omega(|v|^2+|v'|^2)\,\mathrm{d}x)^{1/2}$。
+
+**定义 ($H_0^1$ 空间)** @133
+
+$$H_0^1(\Omega)=\{v\in H^1(\Omega)\mid v(0)=v(1)=0\}.$$
+
+**注 (内积与 Schwarz 不等式)** @133
+
+$L^2(\Omega)$ 与 $H^1(\Omega)$ 是 Hilbert 空间，$L^2$ 内积为 $(v,w)=\int_\Omega vw\,\mathrm{d}x$，且
+
+$$(v,w)\leqslant\|v\|_{L^2(\Omega)}\|w\|_{L^2(\Omega)}.\tag{3.1.7}$$
+
+**注 3.1.3 (光滑函数稠密)** @133
+
+定义 $C_0^\infty(\Omega)$ 为无穷次可微且紧支在 $\Omega$ 内的函数全体，则 $C_0^\infty(\Omega)$ 在 $L^2(\Omega)$ 和 $H_0^1(\Omega)$ 中稠密。
+
+**引理 3.1.4 (能量估计)** @133
+
+若 $u\in H_0^1(\Omega)\cap C^2(\Omega)$ 满足
+
+$$-\frac{\mathrm{d}}{\mathrm{d}x}\left(a(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)+b(x)\frac{\mathrm{d}u}{\mathrm{d}x}+c(x)u=f,$$
+
+且 $a\geqslant a_0>0$、$c-\frac12b'\geqslant c_0>0$，则
+
+$$\|u\|_{H^1(\Omega)}\leqslant\frac1\alpha\|f\|_{L^2(\Omega)},\tag{3.1.8}$$
+
+其中 $\alpha=\min\{a_0,c_0\}$。
+
+**命题 (分部积分恒等式)** @133
+
+记 $Lu=-(au')'+bu'+cu$，对 $v\in H_0^1(\Omega)$ 有
+
+$$(-(au')',v)=(au',v').\tag{3.1.10}$$
+
+**命题 (能量恒等式与下界)** @134
+
+对 $u\in H_0^1(\Omega)$，有 $(Lu,u)=(au',u')+((c-\frac12b')u,u)$，从而
+
+$$(Lu,u)\geqslant a_0(u',u')+c_0(u,u)\geqslant\alpha\|u\|_{H^1(\Omega)}^2.\tag{3.1.12}$$
+
+结合 Schwarz 不等式得 $(f,u)\leqslant\|f\|_{L^2}\|u\|_{H^1}$。
+
+**注 3.1.5 (对偶范数)** @134
+
+记 $(H_0^1(\Omega))'$ 为 $H_0^1(\Omega)$ 上线性泛函全体，则
+
+$$(f,u)\leqslant\|f\|_{(H_0^1(\Omega))'}\|u\|_{H^1(\Omega)},\tag{3.1.14}$$
+
+$$\|u\|_{H^1(\Omega)}\leqslant\frac1\alpha\|f\|_{(H_0^1(\Omega))'}.\tag{3.1.15}$$
+
+若 $u_\epsilon$ 对应 $f_\epsilon$，则 $\|u-u_\epsilon\|_{H^1}\leqslant\alpha^{-1}\|f-f_\epsilon\|_{(H_0^1)'}$。
+
+**引理 3.1.6 (庞加莱不等式)** @134
+
+若 $u\in H_0^1(\Omega)$，则
+
+$$\|u\|_{L^2(\Omega)}\leqslant C_P\|u'\|_{L^2(\Omega)},\tag{3.1.16}$$
+
+其中 $C_P>0$，一维情形可取 $C_P=1/\sqrt2$。
+
+**推论 3.1.7 (退化情形的估计)** @135
+
+若引理 3.1.4 中条件改为 $a\geqslant a_0>0$、$c-\frac12b'\geqslant0$，则
+
+$$\|u\|_{H^1(\Omega)}\leqslant\frac1\alpha\|f\|_{(H_0^1(\Omega))'},\tag{3.1.18}$$
+
+其中 $\alpha=a_0/(C_P+1)$。
+
+**命题 (范数等价性)** @135
+
+对 $u\in H_0^1(\Omega)$，有
+
+$$\frac{1}{C_P+1}\|u\|_{H^1(\Omega)}\leqslant\|u'\|_{L^2(\Omega)}\leqslant\|u\|_{H^1(\Omega)}.$$
+
+**注 (能量估计方法)** @135
+
+$H^1$ 范数对应系统的能量（势能），故称能量估计方法；$f$ 用较弱的对偶范数，$u$ 用较强的 $H^1$ 范数。
+
+**定义 (狄拉克 $\delta$ 泛函)** @135
+
+$\delta(x-x_0)$ 不是平方可积函数，而是 $H_0^1(\Omega)$ 上的线性泛函，定义为 $(\delta(x-x_0),v)=v(x_0)$。
+
+**定义 (格林函数)** @136
+
+满足 $-G''=\delta(x-x_0)$、$G(0)=G(1)=0$ 的解为
+
+$$G(x;x_0)=\begin{cases}(1-x_0)x,&0<x<x_0,\\ x_0(1-x),&x_0<x<1.\end{cases}\tag{3.1.19}$$
+
+它连续，$G'_--G'_+=1$，属于 $H_0^1(\Omega)$ 但不属于 $C^1(\Omega)$。
+
+#### 3.1.3 三点差分格式 @136
+
+**构造 (二阶导数的三点差分)** @137
+
+对 $N$ 等分网格 $x_i=ih$、$h=1/N$，有
+
+$$u''(x_i)=\frac{u(x_{i+1})-2u(x_i)+u(x_{i-1})}{h^2}-\frac{h^2}{12}u^{(4)}(\xi_i),$$
+
+其中 $\xi_i\in[x_{i-1},x_{i+1}]$。
+
+**构造 (三点差分格式)** @137
+
+在内部节点 $i=1,\cdots,N-1$ 上建立
+
+$$-\frac{u_{i+1}-2u_i+u_{i-1}}{h^2}+c_iu_i=f_i.\tag{3.1.21}$$
+
+**命题 (系数矩阵与右端向量)** @137
+
+令 $\boldsymbol{u}=(u_1,\cdots,u_{N-1})^{\mathrm{T}}$，$\boldsymbol{C}=\mathrm{diag}(c_1,\cdots,c_{N-1})$，则 (3.1.21) 为 $(\boldsymbol{A}+\boldsymbol{C})\boldsymbol{u}=\boldsymbol{f}$，其中
+
+$$\boldsymbol{A}=\frac1{h^2}\mathrm{tridiag}(-1,2,-1),\quad \boldsymbol{f}=\begin{pmatrix}f_1\\\vdots\\f_{N-1}\end{pmatrix}+\begin{pmatrix}u_0/h^2\\0\\\vdots\\0\\u_N/h^2\end{pmatrix}.\tag{3.1.22}$$
+
+**推论 (离散解表示)** @137
+
+当 $\boldsymbol{A}+\boldsymbol{C}$ 可逆时，
+
+$$\boldsymbol{u}=(\boldsymbol{A}+\boldsymbol{C})^{-1}\boldsymbol{f}.\tag{3.1.23}$$
+
+**构造 (含一阶导数项的格式)** @137
+
+考虑
+
+$$-u''+bu'+u=f.\tag{3.1.24}$$
+
+$b\neq0$ 时一阶导数可用向前、向后或中心差商离散，均导出
+
+$$(\boldsymbol{A}+b\boldsymbol{B}+\boldsymbol{I})\boldsymbol{u}=\boldsymbol{f}.\tag{3.1.25}$$
+
+**命题 (中心差商矩阵与精度)** @138
+
+中心差商对应
+
+$$\boldsymbol{B}=\frac1{2h}\mathrm{tridiag}(-1,0,1).$$
+
+向前、向后差商为一阶逼近，中心差商为二阶逼近。
+
+**注 (差商格式的数值比较)** @138
+
+数值实验表明：中心差商的相对误差按 $O(h^2)$ 下降，向前、向后差商只按 $O(h)$ 下降。
+
+**注 (迎风格式)** @139
+
+对流扩散问题中 $a$ 很小时出现边界层；中心差分可能振荡，单边差分（迎风格式）可能保持解的单调性。取 $a=0.01,b=1,c=0$ 时，向后差分保持解的形状而中心差分振荡。
+
+**例 3.1.8 (第三类边界条件)** @139
+
+考虑 $-u''+u=f$（$x\in(0,1)$），$u(0)=0$，另一端满足 $u'(1)=g$ 或 $u'(1)+\alpha u(1)=g$。试给出处理 $u'(1)$ 的差分格式并比较其精度。
+
+**构造 (向后差商处理)** @139
+
+用 $u'(1)=(u_N-u_{N-1})/h+O(h)$，得
+
+$$\frac1h(u_N-u_{N-1})+\alpha u_N=g.\tag{3.1.29}$$
+
+**构造 (二阶 Gear 公式处理)** @139
+
+由 $u'(x_N)=\frac1{2h}(3u_N-4u_{N-1}+u_{N-2})+O(h^2)$，得
+
+$$\frac1{2h}(3u_N-4u_{N-1}+u_{N-2})+\alpha u_N=g.\tag{3.1.31}$$
+
+**构造 (镜像法/虚拟点法)** @139
+
+在 $x_{N+1}=1+h$ 引入虚拟点，用中心差商逼近端点导数，并结合 $x_N$ 处的方程消去 $u_{N+1}$，得
 
 $$(2+h^2+2\alpha h)u_N-2u_{N-1}=2hg+h^2f_N.\tag{3.1.32}$$
 
-三种方法都只需修改矩阵和右端向量的最后一行。数值实验表明：第二种和第三种处理保持两阶收敛，而简单的向后差商处理只能得到一阶收敛。
+**注 (三种端点处理的收敛阶)** @139
+
+三种方法都只修改矩阵和右端向量的最后一行；Gear 公式与镜像法保持二阶收敛，简单向后差商只有一阶收敛。
 
 **注 3.1.9 (左端边界条件)** @140
 
-若第二类或第三类边界条件设在左边，即
+若左端条件为 $-u'(0)+\alpha u(0)=g$，则二阶 Gear 格式给出
 
-$$-u'(0)+\alpha u(0)=g,\tag{3.1.33}$$
+$$\frac1{2h}(3u_0-4u_1+u_2)+\alpha u_0=g.\tag{3.1.34}$$
 
-则两阶 Gear 格式得到的离散为
+**构造 (变系数方程的差分格式)** @141
 
-$$\frac{1}{2h}(3u_0-4u_1+u_2)+\alpha u_0=g.\tag{3.1.34}$$
+对
 
-**注 (变系数方程)** @141
+$$-\frac{\mathrm{d}}{\mathrm{d}x}\left(p(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)+\frac{\mathrm{d}}{\mathrm{d}x}(c(x)u)+r(x)u=f,\tag{3.1.35}$$
 
-稍微一般地，考虑变系数方程
+用
 
-$$-\frac{\mathrm{d}}{\mathrm{d}x}\left(p(x)\frac{\mathrm{d}}{\mathrm{d}x}u(x)\right)+\frac{\mathrm{d}}{\mathrm{d}x}\bigl(c(x)u(x)\bigr)+r(x)u(x)=f(x).\tag{3.1.35}$$
+$$\frac{\mathrm{d}}{\mathrm{d}x}\left(p\frac{\mathrm{d}u}{\mathrm{d}x}\right)\approx\frac1h\left(p_{i+\frac12}\frac{u_{i+1}-u_i}{h}-p_{i-\frac12}\frac{u_i-u_{i-1}}{h}\right)$$
 
-对变系数情形，可用
+和 $\frac{\mathrm{d}}{\mathrm{d}x}(cu)\approx\frac{c_{i+1}u_{i+1}-c_{i-1}u_{i-1}}{2h}$，得二阶格式。
 
-$$\frac{\mathrm{d}}{\mathrm{d}x}\left(p(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)\approx\frac{1}{h}\left(p(x_{i+\frac12})\frac{u_{i+1}-u_i}{h}-p(x_{i-\frac12})\frac{u_i-u_{i-1}}{h}\right),$$
+**构造 (有限体积格式)** @141
 
-其中 $p(x_{i+\frac12})$ 可用 $\frac{1}{2}\bigl(p(x_i)+p(x_{i+1})\bigr)$ 逼近；一阶导数项用中心差商 $\frac{\mathrm{d}}{\mathrm{d}x}(c u)\approx\frac{c_{i+1}u_{i+1}-c_{i-1}u_{i-1}}{2h}$。这样得到 (3.1.35) 的两阶格式。
+在 $[x_{i-\frac12},x_{i+\frac12}]$ 上积分：
 
-当 $f(x)$ 不光滑时，用积分形式得到格式可能更恰当：在 $[x_{i-\frac12},x_{i+\frac12}]$ 上积分得
+$$\left(-p u'+cu\right)\Big|_{x_{i-\frac12}}^{x_{i+\frac12}}+\int_{x_{i-\frac12}}^{x_{i+\frac12}}ru\,\mathrm{d}x=\int_{x_{i-\frac12}}^{x_{i+\frac12}}f\,\mathrm{d}x.\tag{3.1.36}$$
 
-$$\left(-p(x)\frac{\mathrm{d}u}{\mathrm{d}x}+c(x)u(x)\right)\Big|_{x_{i-\frac12}}^{x_{i+\frac12}}+\int_{x_{i-\frac12}}^{x_{i+\frac12}}r(x)u(x)\,\mathrm{d}x=\int_{x_{i-\frac12}}^{x_{i+\frac12}}f(x)\,\mathrm{d}x.\tag{3.1.36}$$
-
-对左端导数用中心差商、对 $c(x)u(x)$ 在半节点上用平均值近似、对积分用中点公式，即得计算格式
-
-$$-p_{i+\frac12}\frac{u_{i+1}-u_i}{x_{i+1}-x_i}+p_{i-\frac12}\frac{u_i-u_{i-1}}{x_i-x_{i-1}}+\frac{1}{2}(c_{i+1}u_{i+1}-c_{i-1}u_{i-1})+r_iu_i=\int_{x_{i-\frac12}}^{x_{i+\frac12}}f(x)\,\mathrm{d}x.$$
-
-这种方法是一种特殊的有限体积法。
+导数用中心差商、半节点取平均、积分用中点公式，得有限体积格式。
 
 **算法 (三对角追赶法)** @142
 
-上述三点差分格式在 Dirichlet 边界条件下导致如下问题：求 $\boldsymbol{x}=(x_i)$ 满足差分方程
+求解 $a_ix_{i-1}+b_ix_i+c_ix_{i+1}=d_i$（$a_1=c_n=0$），作 LU 分解 $\boldsymbol{A}=\boldsymbol{L}\boldsymbol{U}$，依次解 $\boldsymbol{L}\boldsymbol{y}=\boldsymbol{f}$ 与 $\boldsymbol{U}\boldsymbol{x}=\boldsymbol{y}$，计算量为 $O(n)$。
 
-$$a_ix_{i-1}+b_ix_i+c_ix_{i+1}=d_i,\quad i=1,\cdots,n,$$
+**注 (追赶法的稳定性与周期边界)** @142
 
-其中 $a_1=c_n=0$。写成矩阵向量形式即求解 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{f}$，$\boldsymbol{A}$ 为三对角矩阵。三对角矩阵有 LU 分解 $\boldsymbol{A}=\boldsymbol{L}\boldsymbol{U}$，$\boldsymbol{L}$ 为单位下双对角矩阵，$\boldsymbol{U}$ 为上双对角矩阵。Thomas 算法就是用追赶法求解：先解 $\boldsymbol{L}\boldsymbol{y}=\boldsymbol{f}$，再解 $\boldsymbol{U}\boldsymbol{x}=\boldsymbol{y}$。由于 $\boldsymbol{L}$、$\boldsymbol{U}$ 均为双对角矩阵，追赶法计算很快，总计算量为 $O(n)$。
-
-需要注意 LU 分解并不总是数值稳定的；但对两点边值问题得到的三点差分格式，代数矩阵 $\boldsymbol{A}$ 常是正定的或对角占优的，此时 Thomas 算法数值稳定。对于周期边界条件（此时用 $u_0=u_N$ 和 $u_{-1}=u_{N-1}$ 或 $u_1=u_{N+1}$ 处理），利用 Sherman-Morrison 公式仍可得到快速算法。
+LU 分解未必稳定；但两点边值问题的三点格式矩阵常正定或对角占优，Thomas 算法稳定。周期边界条件可借助 Sherman-Morrison 公式得到快速算法。
 
 **注 3.1.10 (低秩修正求逆)** @142
 
-设 $\boldsymbol{A}$ 是 $n\times n$ 矩阵，$\boldsymbol{u},\boldsymbol{v}$ 是 $n\times 1$ 列向量，$\boldsymbol{U},\boldsymbol{V}$ 是 $n\times k$ 矩阵，$\boldsymbol{C}$ 是 $k\times k$ 矩阵。边界条件的处理会带来这样的代数问题：若 $\boldsymbol{A}$ 的逆比较容易得到，能否得到秩 1 修正 $\boldsymbol{A}+\boldsymbol{u}\boldsymbol{v}^{\mathrm{T}}$ 或秩 $k$ 修正 $\boldsymbol{A}+\boldsymbol{U}\boldsymbol{C}\boldsymbol{V}^{\mathrm{T}}$ 的逆？此时有 Sherman-Morrison 公式
+对秩 1 与秩 $k$ 修正，分别有
 
-$$(\boldsymbol{A}+\boldsymbol{u}\boldsymbol{v}^{\mathrm{T}})^{-1}=\boldsymbol{A}^{-1}-\frac{\boldsymbol{A}^{-1}\boldsymbol{u}\boldsymbol{v}^{\mathrm{T}}\boldsymbol{A}^{-1}}{1+\boldsymbol{v}^{\mathrm{T}}\boldsymbol{A}^{-1}\boldsymbol{u}}$$
+$$(\boldsymbol{A}+\boldsymbol{u}\boldsymbol{v}^{\mathrm{T}})^{-1}=\boldsymbol{A}^{-1}-\frac{\boldsymbol{A}^{-1}\boldsymbol{u}\boldsymbol{v}^{\mathrm{T}}\boldsymbol{A}^{-1}}{1+\boldsymbol{v}^{\mathrm{T}}\boldsymbol{A}^{-1}\boldsymbol{u}},$$
 
-和 Sherman-Morrison-Woodbury 公式
+$$(\boldsymbol{A}+\boldsymbol{U}\boldsymbol{C}\boldsymbol{V}^{\mathrm{T}})^{-1}=\boldsymbol{A}^{-1}-\boldsymbol{A}^{-1}\boldsymbol{U}(\boldsymbol{C}^{-1}+\boldsymbol{V}^{\mathrm{T}}\boldsymbol{A}^{-1}\boldsymbol{U})^{-1}\boldsymbol{V}^{\mathrm{T}}\boldsymbol{A}^{-1}.$$
 
-$$(\boldsymbol{A}+\boldsymbol{U}\boldsymbol{C}\boldsymbol{V}^{\mathrm{T}})^{-1}=\boldsymbol{A}^{-1}-\boldsymbol{A}^{-1}\boldsymbol{U}(\boldsymbol{C}^{-1}+\boldsymbol{V}^{\mathrm{T}}\boldsymbol{A}^{-1}\boldsymbol{U})^{-1}\boldsymbol{V}^{\mathrm{T}}\boldsymbol{A}^{-1},$$
+**构造 (打靶法)** @143
 
-它们在分析和计算中都有用。
+令 $v=-u'$，将两点边值问题写成一阶系统
 
-**注 (打靶法)** @143
+$$\begin{cases}\dfrac{\mathrm{d}u}{\mathrm{d}x}+v=0,\\[1mm]\dfrac{\mathrm{d}v}{\mathrm{d}x}+c(x)u=f.\end{cases}\tag{3.1.37}$$
 
-两点边值问题在形式上也可化成一阶系统。例如令 $v=-\frac{\mathrm{d}u}{\mathrm{d}x}$，则方程 (3.1.1) 可写成
+打靶法猜测 $v(0)=-u'(0)$，积分到 $x=1$ 后与 $u(1)$ 比较并调整初值。
 
-$$\begin{cases}\dfrac{\mathrm{d}u}{\mathrm{d}x}+v=0,\\[2mm]\dfrac{\mathrm{d}v}{\mathrm{d}x}+c(x)u=f,\end{cases}\tag{3.1.37}$$
+#### 3.1.4 紧致差分格式 @144
 
-或向量形式
+**构造 (五点四阶差分)** @144
 
-$$\frac{\mathrm{d}}{\mathrm{d}x}\begin{pmatrix}u\\v\end{pmatrix}+\begin{pmatrix}&1\\c(x)&\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=\begin{pmatrix}0\\f\end{pmatrix}.\tag{3.1.38}$$
+用 $u_{i-2},\cdots,u_{i+2}$ 得
 
-形式虽与初值问题一样，但初值问题给的是一端点的值 $u(0)$ 和 $v(0)=-u'(0)$，后续值由初始值确定。打靶法就是猜测 $v(0)=-u'(0)$ 的值，计算到 $u(1)$，与给定条件 $u(1)$ 比较，再反过来调整初始猜测，使误差越来越小。
+$$\frac{\mathrm{d}^2u(x_i)}{\mathrm{d}x^2}=\frac1{h^2}\left(-\frac1{12}u_{i-2}+\frac43u_{i-1}-\frac52u_i+\frac43u_{i+1}-\frac1{12}u_{i+2}\right)+O(h^4).$$
 
-**注 (高阶差分格式)** @144
+**构造 (七点六阶差分)** @144
 
-三点差分格式只能得到两阶格式 $e_h=O(h^2)$。如需高阶格式，就要用更多的点逼近二阶导数。例如用五点 $u_{i-2},u_{i-1},u_i,u_{i+1},u_{i+2}$ 得到四阶近似
+用 $u_{i-3},\cdots,u_{i+3}$ 得
 
-$$\frac{\mathrm{d}^2u(x_i)}{\mathrm{d}x^2}=\frac{1}{h^2}\left(-\frac{1}{12}u_{i-2}+\frac{4}{3}u_{i-1}-\frac{5}{2}u_i+\frac{4}{3}u_{i+1}-\frac{1}{12}u_{i+2}\right)+O(h^4).$$
+$$\frac{\mathrm{d}^2u(x_i)}{\mathrm{d}x^2}=\frac1{h^2}\left(\frac1{90}u_{i-3}-\frac3{20}u_{i-2}+\frac32u_{i-1}-\frac{49}{18}u_i+\frac32u_{i+1}-\frac3{20}u_{i+2}+\frac1{90}u_{i+3}\right)+O(h^6).$$
 
-结合更多的点甚至可得六阶格式
+**注 (高阶格式的带宽代价)** @144
 
-$$\frac{\mathrm{d}^2u(x_i)}{\mathrm{d}x^2}=\frac{1}{h^2}\left(\frac{1}{90}u_{i-3}-\frac{3}{20}u_{i-2}+\frac{3}{2}u_{i-1}-\frac{49}{18}u_i+\frac{3}{2}u_{i+1}-\frac{3}{20}u_{i+2}+\frac{1}{90}u_{i+3}\right)+O(h^6).$$
+结合边界条件与边界附近节点的处理可得整体高阶格式，但矩阵带宽随之增加。
 
-再结合边界条件和边界附近节点的仔细处理，可得到整体高阶的格式，但这不可避免地带来求解矩阵带宽的增加。
+**构造 (中心差分与紧致算子)** @144
 
-**注 (紧致差分格式)** @144
+对
 
-另一类做法是构造紧致差分格式，通常也称为 HOC 格式（高阶紧致格式）。设 $u(x)$ 满足
+$$-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+c\frac{\mathrm{d}u}{\mathrm{d}x}+u=f,\tag{3.1.39}$$
 
-$$-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+c\frac{\mathrm{d}u}{\mathrm{d}x}+u=f.\tag{3.1.39}$$
-
-若用如下格式离散：
-
-$$-\frac{u_{i+1}-2u_i+u_{i-1}}{h^2}+c\frac{u_{i+1}-u_{i-1}}{2h}+u_i=f_i,\tag{3.1.40}$$
-
-记 $\delta_x$ 为中心差商、$\delta_x^2$ 为三点差分，则上式可写为
+建立
 
 $$-\delta_x^2u_i+c\delta_xu_i+u_i=f_i,\tag{3.1.41}$$
 
-其截断误差为
+其中 $\delta_x$ 为中心差商，$\delta_x^2$ 为三点差分。
+
+**命题 (中心差分截断误差)** @144
+
+上述格式的截断误差为
 
 $$R_i=\frac{h^2}{12}\left(2c\frac{\mathrm{d}^3u}{\mathrm{d}x^3}-\frac{\mathrm{d}^4u}{\mathrm{d}x^4}\right)\Big|_{x_i}+O(h^4),\tag{3.1.42}$$
 
-因此截断误差是两阶的。注意到原方程可写成
+且原方程可写为
 
 $$\frac{\mathrm{d}^2u}{\mathrm{d}x^2}=c\frac{\mathrm{d}u}{\mathrm{d}x}+u-f.\tag{3.1.43}$$
 
-**注 (四阶紧致格式)** @145
+**构造 (四阶紧致格式)** @145
 
-利用 (3.1.43) 可把三阶、四阶导数用低阶导数表示，进而用 $\delta_x^2u$ 和 $\delta_xu$ 逼近，误差为 $O(h^2)$。把截断误差的主项加入原计算格式，得到四阶截断误差的格式
+利用 (3.1.43) 消去高阶导数，得四阶紧致（HOC）格式
 
 $$-\left(1+\frac{(c^2-1)h^2}{12}\right)\delta_x^2u_i+c\left(1-\frac{h^2}{12}\right)\delta_xu_i+u_i=f_i-\frac{h^2c}{12}\delta_xf_i+\frac{h^2}{12}\delta_x^2f_i.$$
 
-此格式只用到相邻 3 点的值（对 $f$ 也一样），故最终矩阵仍是三对角矩阵。
+**注 (四阶紧致格式的性质)** @145
 
-数值实验（$c=1$，精确解 $\sin\pi x$，网格从 $2^{-4}$ 递减到 $2^{-12}$）表明：网格加倍时三点差分格式误差缩小 4 倍，四阶 HOC 格式误差缩小 16 倍，即分别为两阶和四阶收敛。当 $h$ 很小时四阶格式误差下降很快，但到一定区域后随 $h$ 减小误差反而上升，这是舍入误差在起作用。编程时 $\delta_xf_i$ 和 $\delta_x^2f_i$ 在靠近边界 $x=0$ 和 $x=1$ 处要仔细处理。
+该格式只涉及相邻三点（$f$ 同），矩阵仍三对角。数值上三点格式为二阶、HOC 为四阶；$h$ 很小时舍入误差会使误差回升，边界附近 $\delta_xf_i$、$\delta_x^2f_i$ 需仔细处理。
 
-**注 (误差方程)** @146
+#### 3.1.5 收敛性分析 @145
 
-3.1.5 节讨论收敛性。考虑两点边值问题
+**定义 (模型问题)** @146
 
-$$-\frac{\mathrm{d}^2u(x)}{\mathrm{d}x^2}+u(x)=f(x),\quad x\in(0,1),\tag{3.1.44}$$
+考虑
 
-边界条件为
+$$-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+u=f,\quad x\in(0,1),\tag{3.1.44}$$
 
 $$u(0)=u(1)=0.\tag{3.1.45}$$
 
-把区间 $N$ 等分，在内部节点 $x_i=\frac{i}{N}$ 上用三点差分格式离散：
+**构造 (模型问题的三点格式)** @146
 
-$$-\delta_x^2u_i+u_i=f_i,\quad i=1,2,\cdots,N-1,\tag{3.1.46}$$
+在 $x_i=i/N$ 上离散得
 
-写成代数系统即
+$$-\delta_x^2u_i+u_i=f_i,\quad i=1,\cdots,N-1,\tag{3.1.46}$$
 
-$$(\boldsymbol{A}+\boldsymbol{I})\boldsymbol{u}=\boldsymbol{f}.\tag{3.1.47}$$
+即 $(\boldsymbol{A}+\boldsymbol{I})\boldsymbol{u}=\boldsymbol{f}$。
 
-截断误差为
+**定义 (截断误差与误差方程)** @146
 
-$$R_i=-\delta_x^2u(x_i)+u(x_i)-f(x_i)=-\frac{h^2}{12}u^{(4)}(x_i)+O(h^4).$$
+截断误差为 $R_i=-\frac{h^2}{12}u^{(4)}(x_i)+O(h^4)$。令 $e_i=u(x_i)-u_i$，则
 
-定义 $e_i=u(x_i)-u_i$，则 $e_i$ 满足误差方程
+$$-\delta_x^2e_i+e_i=R_i,\quad i=1,\cdots,N-1,\tag{3.1.48}$$
 
-$$-\delta_x^2e_i+e_i=R_i,\quad i=1,2,\cdots,N-1,\tag{3.1.48}$$
+且 $e_0=e_N=0$。
 
-且在边界节点上 $e_0=e_N=0$。下面要证明 $e_i$ 也是 $O(h^2)$，即收敛速度为两阶。为此考虑 $\boldsymbol{e}=(e_1,e_2,\cdots,e_{N-1})^{\mathrm{T}}$ 的 $\ell^2$-范数和 $\ell^\infty$-范数：
+**定义 (离散 $\ell^2$ 与 $\ell^\infty$ 范数)** @146
 
-$$\|\boldsymbol{e}\|_{\ell^2}=\left(\sum_{i=1}^{N-1}e_i^2\right)^{\frac12},\quad \|\boldsymbol{e}\|_{\ell^\infty}=\max_{1\leqslant i\leqslant N-1}|e_i|.$$
+$$\|\boldsymbol{e}\|_{\ell^2}=\left(\sum_{i=1}^{N-1}e_i^2\right)^{1/2},\qquad \|\boldsymbol{e}\|_{\ell^\infty}=\max_{1\leqslant i\leqslant N-1}|e_i|.$$
 
-前者称为 Euclid 范数，后者称为最大模范数。
+**命题 (分部求和恒等式)** @147
 
-**注 3.1.11 (无低阶项的估计)** @147
+记 $\delta_x^+e_i=(e_{i+1}-e_i)/h$，利用 $e_0=e_N=0$ 得
 
-先作 $\ell^2$-范数下的误差估计。记 $\delta_x^+e$ 为向前差商，即 $\delta_x^+e_i=(e_{i+1}-e_i)/h$，利用边界条件 $e_0=e_N=0$ 有
+$$-\sum_{i=1}^{N-1}e_i\delta_x^2e_i=\sum_{i=0}^{N-1}(\delta_x^+e_i)^2=\|\delta_x^+\boldsymbol{e}\|_{\ell^2}^2\geqslant0.\tag{3.1.49}$$
 
-$$-\sum_{i=1}^{N-1}e_i\delta_x^2e_i=\sum_{i=0}^{N-1}\frac{(e_{i+1}-e_i)^2}{h^2}=\sum_{i=0}^{N-1}(\delta_x^+e_i)^2=\|\delta_x^+\boldsymbol{e}\|_{\ell^2}^2.\tag{3.1.49}$$
+**命题 (能量模误差估计)** @147
 
-该和是非负的，且 $-\sum_{i=1}^{N-1}e_i\delta_x^2e_i=\boldsymbol{e}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{e}\geqslant 0$，说明矩阵 $\boldsymbol{A}$ 至少是半正定的。在误差方程两边乘以 $e_i$ 并对 $i$ 求和，得
+在误差方程两边乘 $e_i$ 并对 $i$ 求和，得
+
+$$-\sum_{i=1}^{N-1}e_i\delta_x^2e_i+\sum_{i=1}^{N-1}e_i^2=\sum_{i=1}^{N-1}R_ie_i,\tag{3.1.50}$$
+
+从而
 
 $$\|\boldsymbol{e}\|_{\ell^2}\leqslant\|\boldsymbol{R}\|_{\ell^2}.\tag{3.1.52}$$
 
-如果没有低阶项，误差方程改为 $\|\delta_x^+\boldsymbol{e}\|_{\ell^2}^2\leqslant\|\boldsymbol{R}\|_{\ell^2}\|\boldsymbol{e}\|_{\ell^2}$；由 $e_0=e_N=0$ 有 $\|\boldsymbol{e}\|_{\ell^2}\leqslant\|\delta_x^+\boldsymbol{e}\|_{\ell^2}$，此即庞加莱不等式的离散形式，于是
+**注 3.1.11 (无低阶项的估计)** @147
+
+若无低阶项，误差方程满足
+
+$$\|\delta_x^+\boldsymbol{e}\|_{\ell^2}^2\leqslant\|\boldsymbol{R}\|_{\ell^2}\|\boldsymbol{e}\|_{\ell^2}.\tag{3.1.53}$$
+
+结合下面离散庞加莱不等式可得
 
 $$\|\boldsymbol{e}\|_{\ell^2}\leqslant\|\delta_x^+\boldsymbol{e}\|_{\ell^2}\leqslant\|\boldsymbol{R}\|_{\ell^2}.\tag{3.1.55}$$
 
-**注 (特征值方法)** @148
+**命题 (离散庞加莱不等式)** @147
 
-若能获得离散矩阵 $\boldsymbol{A}$ 的特征值信息，可用另一种方法做收敛性分析。三点差分算子 $\delta_x^2$ 对应的对称正定矩阵 $\boldsymbol{A}$ 满足
+当 $e_0=e_N=0$ 时，
+
+$$\|\boldsymbol{e}\|_{\ell^2}\leqslant\|\delta_x^+\boldsymbol{e}\|_{\ell^2}.\tag{3.1.54}$$
+
+**命题 (特征值的 Rayleigh 商界)** @148
+
+对对称正定矩阵 $\boldsymbol{A}$ 及任意向量 $\boldsymbol{e}$，
 
 $$\lambda_{\min}(\boldsymbol{A})\boldsymbol{e}^{\mathrm{T}}\boldsymbol{e}\leqslant\boldsymbol{e}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{e}\leqslant\lambda_{\max}(\boldsymbol{A})\boldsymbol{e}^{\mathrm{T}}\boldsymbol{e}.\tag{3.1.56}$$
 
-误差方程写成向量形式为
+**命题 (特征值法误差估计)** @148
 
-$$\boldsymbol{A}\boldsymbol{e}+\boldsymbol{e}=\boldsymbol{R}.\tag{3.1.57}$$
+误差方程写成 $\boldsymbol{A}\boldsymbol{e}+\boldsymbol{e}=\boldsymbol{R}$，左乘 $\boldsymbol{e}^{\mathrm{T}}$ 得
 
-左乘 $\boldsymbol{e}^{\mathrm{T}}$ 并利用 $\boldsymbol{A}$ 的正定性，得
+$$\|\boldsymbol{e}\|_{\ell^2}\leqslant\frac1{\lambda_{\min}(\boldsymbol{A})+1}\|\boldsymbol{R}\|_{\ell^2}.\tag{3.1.58}$$
 
-$$\|\boldsymbol{e}\|_{\ell^2}\leqslant\frac{1}{\lambda_{\min}(\boldsymbol{A})+1}\|\boldsymbol{R}\|_{\ell^2}.\tag{3.1.58}$$
+**注 (误差度量)** @148
 
-当 $h$ 趋于 0 时 $\boldsymbol{A}$ 的最小特征值收敛到一个固定的正常数，故此估计对没有低阶项的情形也适用。理论分析表明，三点差分格式的解与真解的误差和截断误差是同一数量级的；其他边界条件也有类似估计。数值算例中应当用 $h^{\frac12}\|\boldsymbol{e}\|_{\ell^2}$ 或相对误差来衡量，即
-
-$$h^{\frac12}\|\boldsymbol{e}\|_{\ell^2}=O(h^2),\quad \text{或}\quad \frac{\|\boldsymbol{e}\|_{\ell^2}}{\sqrt{\sum_{i=1}^{N-1}|u(x_i)|^2}}=O(h^2),$$
-
-注意 $h^{\frac12}$ 与 $\|u\|_{L^2}$ 是同阶的。
+理论上误差与截断误差同阶；数值上应考察 $h^{1/2}\|\boldsymbol{e}\|_{\ell^2}=O(h^2)$ 或相对误差，其中 $h^{1/2}$ 与 $L^2$ 范数同阶。
 
 **引理 3.1.12 (离散极值原理)** @148
 
-如果 $f_i\geqslant 0$ 且在内部至少有一点 $f_i>0$，那么差分方程
+若 $f_i\geqslant0$ 且内部至少有一点 $f_i>0$，则
 
 $$-\delta_x^2u_i=f_i,\quad 1\leqslant i\leqslant N-1,\tag{3.1.60}$$
 
-在 $u_0=u_N=0$ 下，解 $u_i$ 的最小值只能在端点达到，即 $u_i>0$（$i=1,\cdots,N-1$）。
+在 $u_0=u_N=0$ 下的解满足 $u_i>0$（$i=1,\cdots,N-1$），最小值只在端点达到。
 
 **注 3.1.13 (带零阶项的情形)** @149
 
-如果考虑的是
+对
 
 $$-\delta_x^2u_i+u_i=f_i,\quad 1\leqslant i\leqslant N-1,\tag{3.1.62}$$
 
-则当 $f_i\geqslant 0$ 且在内部至少有一点 $f_i>0$ 时，解 $u_i$ 不可能在内部节点达到负的最小值。
+若 $f_i\geqslant0$ 且内部至少一点严格为正，则解不可能在内部达到负的最小值。
 
 **推论 3.1.14 (逆矩阵非负性)** @149
 
-矩阵 $\boldsymbol{A}$ 的逆的每个元素都是非负的：$(\boldsymbol{A}^{-1})_{ij}\geqslant 0$。
+矩阵 $\boldsymbol{A}=h^{-2}\mathrm{tridiag}(-1,2,-1)$ 的逆非负：$(\boldsymbol{A}^{-1})_{ij}\geqslant0$。
 
 **注 3.1.15 (逆矩阵的显式表示)** @149
 
-类似于一维格林函数的表达式 (3.1.19)，可以证明：若 $N\times N$ 三对角矩阵 $\boldsymbol{A}=\mathrm{tridiag}(-1,2,-1)$，则 $\boldsymbol{A}^{-1}$ 有表达式
+对 $N\times N$ 三对角矩阵 $\boldsymbol{A}=\mathrm{tridiag}(-1,2,-1)$，
 
-$$A_{i,j}^{-1}=\begin{cases}i\left(1-\dfrac{j}{N+1}\right), & i\leqslant j,\\[2mm] j\left(1-\dfrac{i}{N+1}\right), & i>j.\end{cases}$$
+$$A_{i,j}^{-1}=\begin{cases}i\left(1-\dfrac{j}{N+1}\right),&i\leqslant j,\\ j\left(1-\dfrac{i}{N+1}\right),&i>j.\end{cases}$$
 
 **引理 3.1.16 (离散比较原理)** @149
 
-设 $u_i,v_i$ 在内部节点 $1\leqslant i\leqslant N-1$ 满足
+设 $u_i,v_i$ 在内部节点满足
 
 $$|\delta_x^2v_i|\leqslant-\delta_x^2u_i,\tag{3.1.63}$$
 
-且在两端点 $|v_0|\leqslant u_0$，$|v_N|\leqslant u_N$，则在内部节点有
-
-$$|v_i|\leqslant u_i,\quad 1\leqslant i\leqslant N-1.$$
+且 $|v_0|\leqslant u_0$、$|v_N|\leqslant u_N$，则 $|v_i|\leqslant u_i$（$1\leqslant i\leqslant N-1$）。
 
 **例 3.1.17 (最大模误差估计)** @150
 
-设 $e_0=e_N=0$，且 $e_i$ 满足误差方程
+设 $e_0=e_N=0$ 且
 
-$$-\delta_x^2e_i=R_i,\quad 1\leqslant i\leqslant N-1,\tag{3.1.66}$$
+$$-\delta_x^2e_i=R_i,\quad 1\leqslant i\leqslant N-1.\tag{3.1.66}$$
 
-若 $u(x)$ 的四阶导数一致有界，界为 $M_4$，则差分方程解与真解的误差有如下最大模估计：
+若 $|u^{(4)}|\leqslant M_4$，试证
 
-$$\|\boldsymbol{e}\|_{\ell^\infty}\leqslant\frac{\|\boldsymbol{R}\|_{\ell^\infty}}{8}\leqslant\frac{M_4}{96}h^2.$$
+$$\|\boldsymbol{e}\|_{\ell^\infty}\leqslant\frac{\|\boldsymbol{R}\|_{\ell^\infty}}8\leqslant\frac{M_4}{96}h^2.$$
 
-其做法是构造辅助问题 $v_0=v_N=0$、$-\delta_x^2v_i=\|\boldsymbol{R}\|_{\ell^\infty}$，得 $v_i=\frac{1}{2}\frac{i}{N}\left(1-\frac{i}{N}\right)\|\boldsymbol{R}\|_{\ell^\infty}$，再由比较原理得到 $|e_i|\leqslant v_i\leqslant\frac{1}{8}\|\boldsymbol{R}\|_{\ell^\infty}$；代入 $R_i=-\frac{h^2}{12}u^{(4)}(\xi_i)$ 即得结论。
+#### 3.1.6 特征值问题 @151
 
 **例 3.1.18 (连续特征值问题)** @151
 
-求两点边值问题相应的特征值问题：找特征值 $\lambda$ 和特征向量 $u(x)$，满足
+求 $u\not\equiv0$ 及 $\lambda$ 使 $-u''=\lambda u$（$x\in(0,1)$），$u(0)=u(1)=0$；并讨论 $u'(0)=u'(1)=0$、周期边界条件及无边界约束时的特征值与特征向量。
 
-$$-\frac{\mathrm{d}^2u(x)}{\mathrm{d}x^2}=\lambda u(x),\quad x\in(0,1),$$
+**注 (特征值问题的基本结论)** @151
 
-且 $u(0)=u(1)=0$。该问题的特征值是可列的，$\lambda_k=k^2\pi^2$（$k=1,2,\cdots$），相应的特征向量为 $u^{(k)}(x)=\sin k\pi x$。特征值 $\lambda_k$ 有正的下界，故算子 $\mathcal{L}=-\frac{\mathrm{d}^2}{\mathrm{d}x^2}$ 是正定算子；$k$ 增加时 $\lambda_k$ 趋于无穷大，反映二阶微分算子是无界算子。
-
-算子的特征值问题与边界密切相关，不同边界条件下的特征值与特征向量为：
-
-- 若 $u'(0)=u'(1)=0$，则 $\lambda_k=k^2\pi^2$，$u^{(k)}(x)=\cos k\pi x$，$k=0,1,2,\cdots$，其中有一个特征值为 0，对应的特征向量为 $u^{(0)}(x)\equiv 1$。- 若 $u(0)=u(1)$、$u'(0)=u'(1)$（周期边界条件），则 $\lambda_k=k^2\pi^2$，$u^{(k)}(x)=\mathrm{e}^{\mathrm{i}k\pi x}$，$k=0,\pm 1,\pm 2,\cdots$。- 特别地，若不加边界条件约束，则任意形如 $\mathrm{e}^{ax}$ 的函数都可作为特征向量，对应的特征值为 $\lambda=-a^2$；此时特征值不可列，因为 $a$ 可取所有复数。
+对 Dirichlet 边界，$\lambda_k=k^2\pi^2$，$u^{(k)}=\sin k\pi x$；Neumann 时 $u^{(k)}=\cos k\pi x$（含 $\lambda_0=0$）；周期时 $u^{(k)}=\mathrm{e}^{\mathrm{i}k\pi x}$；无边界约束时任意 $\mathrm{e}^{ax}$ 对应 $\lambda=-a^2$。
 
 **注 (特征向量归一化)** @152
 
-通常特征向量需要归一化。若按 $L^2$-范数归一化，即要求 $\int_0^1\bigl(u^{(k)}(x)\bigr)^2\mathrm{d}x=1$，则特征向量应写为 $u^{(k)}(x)=\sqrt2\sin k\pi x$。此时有正交归一性质 $\|u^{(k)}(x)\|_{L^2(0,1)}=1$，且
+按 $L^2$ 范数归一化后 $u^{(k)}=\sqrt2\sin k\pi x$，且
 
-$$(u^{(i)}(x),u^{(j)}(x))=\int_0^1u^{(i)}(x)u^{(j)}(x)\,\mathrm{d}x=0,\quad \text{若}\ i\neq j.\tag{3.1.70}$$
-
-若在复空间，内积要做相应修改。
+$$(u^{(i)},u^{(j)})=0,\quad i\neq j.\tag{3.1.70}$$
 
 **例 3.1.19 (离散特征值)** @152
 
-对区间 $N$ 等分，步长 $h=\frac{1}{N}$，用三点差分格式离散微分算子，得到
+以三点格式离散 $-u''=\lambda u$ 得
 
-$$-\frac{u_{i+1}-2u_i+u_{i-1}}{h^2}=\lambda_hu_i,\quad i=1,2,\cdots,N-1,\tag{3.1.71}$$
+$$-\frac{u_{i+1}-2u_i+u_{i-1}}{h^2}=\lambda_hu_i,\quad i=1,\cdots,N-1.\tag{3.1.71}$$
 
-即离散特征值问题
+试求 $\boldsymbol{L}_h\boldsymbol{u}_h=\lambda_h\boldsymbol{u}_h$ 的特征值与特征向量。
 
-$$\boldsymbol{L}_h\boldsymbol{u}_h=\lambda_h\boldsymbol{u}_h.\tag{3.1.72}$$
+**注 (离散特征值的结果)** @152
 
-该问题有如下特征值 $\lambda_{h,k}$：
-
-$$\lambda_{h,k}=\frac{2}{h^2}(1-\cos k\pi h)=\frac{4}{h^2}\sin^2\frac{k\pi h}{2},\quad k=1,\cdots,N-1,\tag{3.1.73}$$
-
-对应的特征向量为
-
-$$\boldsymbol{u}_{h,k}=\sqrt{\frac{2}{N}}\bigl(\sin k\pi x_1,\sin k\pi x_2,\cdots,\sin k\pi x_{N-1}\bigr)^{\mathrm{T}},\tag{3.1.74}$$
-
-这里节点 $x_i=ih=i/N$。
+特征值为 $\lambda_{h,k}=\frac4{h^2}\sin^2\frac{k\pi h}{2}$，特征向量为 $\boldsymbol{u}_{h,k}=\sqrt{2/N}(\sin k\pi x_1,\cdots,\sin k\pi x_{N-1})^{\mathrm{T}}$（$k=1,\cdots,N-1$）。
 
 **注 (三对角对称矩阵)** @153
 
-上述两点边值问题三点差分离散得到的矩阵 $\boldsymbol{L}_h$ 有特殊结构：沿对角线的元素是常数，这种矩阵称为 Toeplitz 矩阵；矩阵是对称的，$\boldsymbol{L}_h^{\mathrm{T}}=\boldsymbol{L}_h$；矩阵是三对角的，即只有主对角元素和两个次对角元素非零。这样的矩阵称为 TST 矩阵（Toeplitz、symmetric、tridiagonal）。若 $\boldsymbol{S}$ 是一个 TST 矩阵，则
+称对角元常数、对称三对角的矩阵为 TST 矩阵：
 
-$$\boldsymbol{S}=\begin{pmatrix}\alpha&\beta&&\\ \beta&\ddots&\ddots&\\&\ddots&\ddots&\beta\\&&\beta&\alpha\end{pmatrix}_{(N-1)\times(N-1)}.\tag{3.1.76}$$
+$$\boldsymbol{S}=\begin{pmatrix}\alpha&\beta&&\\\beta&\ddots&\ddots&\\&\ddots&\ddots&\beta\\&&\beta&\alpha\end{pmatrix}_{(N-1)\times(N-1)}.\tag{3.1.76}$$
 
 **引理 3.1.20 (对称三对角矩阵的特征值)** @153
 
-若 $\boldsymbol{S}$ 如 (3.1.76) 所示，则 $\boldsymbol{S}$ 的特征值是
+若 $\boldsymbol{S}$ 如 (3.1.76)，则其特征值为
 
 $$\lambda_k=\alpha+2\beta\cos k\pi h,\quad k=1,\cdots,N-1,$$
 
-且相应的特征向量 $\boldsymbol{q}^{(k)}$ 是
+特征向量为 $\boldsymbol{q}^{(k)}=\sqrt{2/N}(\sin k\pi x_1,\cdots,\sin k\pi x_{N-1})^{\mathrm{T}}$，其中 $h=1/N$、$x_i=i/N$。
 
-$$\boldsymbol{q}^{(k)}=\sqrt{\frac{2}{N}}\bigl(\sin k\pi x_1,\sin k\pi x_2,\cdots,\sin k\pi x_{N-1}\bigr)^{\mathrm{T}},\quad k=1,\cdots,N-1,$$
+**命题 (离散特征值的渐近性质与条件数)** @154
 
-这里 $h=1/N$，$x_i=i/N$。
+$\lambda_{h,1}=\pi^2-\frac{\pi^4h^2}{12}+O(h^4)$，$\lambda_{h,N-1}=\frac4{h^2}-\pi^2+O(h^2)$，故 $\operatorname{cond}(\boldsymbol{A})=\lambda_{h,N-1}/\lambda_{h,1}\approx4/(\pi^2h^2)$；$h\to0$ 时矩阵趋于病态。
+
+#### 习题（p136–151）
+
+**习题 3.1.2-1 (负系数极值原理反例)** @136
+
+说明极值原理中的 $c(x)$ 为负时，极值原理可能不成立。考虑一维 Helmholtz 方程，找 $u$ 满足
+
+$$\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+k^2u=1,\qquad u(0)=u(1)=0.\tag{3.1.20}$$
+
+**习题 3.1.2-2 (解的比较)** @136
+
+设 $u(x)$ 满足 $-u''=f(x)$，$v(x)$ 满足 $-u''+c(x)u(x)=f(x)$。假设 $u(x)$ 和 $v(x)$ 在端点 $x=0$ 和 $x=1$ 都为 $0$，且 $c(x)$ 和 $f(x)$ 都非负。证明 $u(x)\geqslant v(x)$。
+
+**习题 3.1.2-3 (格林函数积分表示)** @136
+
+设 $u(0)=u(1)=0$ 且满足 $-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}=f(x)$。利用 Green 函数表达式 (3.1.19)，证明
+
+$$u(x)=\int_0^1 G(x;x_0)f(x_0)\,\mathrm{d}x_0.$$
+
+**习题 3.1.3-1 (三点格式误差与网格)** @143
+
+对方程 (3.1.3)，取不同的系数，用三点差分格式来实现图 3.1，并分析误差与网格的关系。
+
+**习题 3.1.3-2 (中心差分与数值行为)** @143
+
+重复计算得到图 3.3，并思考如果导数依然用中心差分格式，其两阶精度是否还存在？并对不同 $a$ 观察数值解的行为。
+
+**习题 3.1.3-3 (混合边界条件精确解)** @143
+
+对方程 (3.1.3)，如果边界条件改为 $u(0)=0$、$\frac{\mathrm{d}u}{\mathrm{d}x}(1)+u(1)=0$，求其精确解；并用三点差分格式离散求解，同时分析差分格式的精度。
+
+**习题 3.1.5-1 (分片常数系数问题)** @150
+
+假设 $u(x)$ 在区间 $x\in(0,1)$ 满足
+
+$$\frac{\mathrm{d}}{\mathrm{d}x}\left(a(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)=1,$$
+
+且在端点 $u(0)=u(1)=0$，这里 $a(x)$ 为分片常数：
+
+$$a(x)=\begin{cases}1,&x\in(0,\frac12),\\2,&x\in(\frac12,1).\end{cases}$$
+
+如果 $u(x)$ 函数值和 $a(x)\frac{\mathrm{d}u}{\mathrm{d}x}$ 在点 $x=\frac12$ 连续，则证明
+
+$$u(x)=\begin{cases}\frac12x^2-\frac5{12}x,&x\in(0,\frac12),\\\frac14x^2-\frac5{24}x-\frac1{24},&x\in(\frac12,1).\end{cases}$$
+
+并请用三点差分格式求解这个问题：考虑 $h=2^{-n}$ 和 $h=3^{-n}$ 的情况，说明差分格式误差和网格的关系。
+
+**习题 3.1.5-2 (离散不等式与收敛性)** @151
+
+证明不等式 (3.1.54)，并用它来证明当 $c(x)=0$ 时，下述方程三点差分格式的收敛性：
+
+$$-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}=f(x),\qquad u(0)=u(1)=0,\tag{3.1.68}$$
+
+且三点差分格式函数值和导数值都是两阶收敛的。
+
+**习题 3.1.5-3 (变系数极值原理)** @151
+
+证明当 $a(x)\geqslant\alpha>0$ 不是常数时，对应问题
+
+$$-\frac{\mathrm{d}}{\mathrm{d}x}\left(a(x)\frac{\mathrm{d}u}{\mathrm{d}x}\right)=f,\tag{3.1.69}$$
+
+三点差分格式的极值原理仍然成立，并给出三点差分格式的最大模误差估计。
 
 ### 3.2 高维情况（p155–164）
 
-**注 (高维椭圆型方程)** @155
+**定义 (高维椭圆型方程)** @155
 
-高维的椭圆型方程可以写为
+高维椭圆型方程可写为
 
-$$-\nabla\cdot(a(x)\nabla u)+b(x)\cdot\nabla u+cu=f,\quad x\in\Omega,\tag{3.2.1}$$
+$$-\nabla\cdot(a(x)\nabla u)+\boldsymbol{b}(x)\cdot\nabla u+cu=f,\quad x\in\Omega,\tag{3.2.1}$$
 
-这里 $a(x)\geqslant a_0>0$，也可以是满足一致椭圆条件的矩阵形式 $\boldsymbol{A}(x)$。相应地，常见的有如下 3 类边界条件：
+其中 $a(x)\geqslant a_0>0$，也可为满足一致椭圆条件的矩阵 $\boldsymbol{A}(x)$。
 
-- Dirichlet 边界条件：
+**定义 (Dirichlet 与 Neumann 边界条件)** @156
 
-$$u(x)=g(x),\quad x\in\Gamma_D;\tag{3.2.2}$$
+设 $\boldsymbol{n}$ 为 $\Omega$ 的单位外法向量，$\frac{\partial u}{\partial n}=\nabla u\cdot\boldsymbol{n}$。边界条件可为
 
-- Neumann 边界条件：
+$$u(x)=g(x),\quad x\in\Gamma_D,\tag{3.2.2}$$
 
-$$\frac{\partial u}{\partial n}=g(x),\quad x\in\Gamma_N;\tag{3.2.3}$$
+$$\frac{\partial u}{\partial n}=g(x),\quad x\in\Gamma_N.\tag{3.2.3}$$
 
-- Robin 边界条件：
+**定义 (Robin 边界条件与混合边界)** @156
 
-$$\frac{\partial u}{\partial n}+\alpha u=g(x),\quad x\in\Gamma_R.\tag{3.2.4}$$
+$$\frac{\partial u}{\partial n}+\alpha u=g(x),\quad x\in\Gamma_R,\quad \alpha>0.\tag{3.2.4}$$
 
-这里 $\boldsymbol{n}$ 是区域 $\Omega$ 的单位外法向量，$\frac{\partial u}{\partial n}=\nabla u\cdot\boldsymbol{n}$，同时要求 $\alpha>0$。区域 $\Omega$ 的边界 $\partial\Omega=\Gamma_D\cup\Gamma_N\cup\Gamma_R$，这里 $\Gamma_D$、$\Gamma_N$ 或 $\Gamma_R$ 可以是空集；如果同时有两种边界条件存在，则称为混合边界条件。
+其中 $\partial\Omega=\Gamma_D\cup\Gamma_N\cup\Gamma_R$，各子集可为空；同时有两种边界条件时称混合边界条件。
 
 **注 3.2.1 (Neumann 边界条件)** @156
 
-对于 Neumann 边界条件 (3.2.3)，例如考虑
-
-$$-\Delta u=f,$$
-
-则此时解不唯一，某个解 $u$ 加上常数还是问题的解，所以此时需要给出定解条件。通常给定某点 $x_0\in\Omega$ 的值，或者给定区域 $\Omega$ 上的积分值。另外要注意到，并不是对所有的 $f$ 和 $g$ 都有解，若要解存在，则 $f$ 和 $g$ 需要满足
+对 $-\Delta u=f$ 配 Neumann 条件，解不唯一（可加常数），需补充定解条件；解存在还须满足
 
 $$\int_\Omega f(x)\,\mathrm{d}x+\int_{\partial\Omega}g(s)\,\mathrm{d}s=0.$$
 
-**注 (五点差分格式)** @156
+**定义 (Poisson 方程与 Laplace 方程)** @156
 
-特殊情况下考虑 $a(x)=1$，$\boldsymbol{b}(x)=0$，$c(x)=0$：
+取 $a=1$、$\boldsymbol{b}=0$、$c=0$ 得
 
-$$-\Delta u=f,\quad x\in\Omega,\tag{3.2.5}$$
+$$-\Delta u=f,\quad x\in\Omega.\tag{3.2.5}$$
 
-也就是 Poisson 方程。如果同时 $f=0$，则称为 Laplace 方程，Laplace 方程的解是调和函数。注意到此时 $\Delta u=\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}$，分别在 $x$ 方向和 $y$ 方向用三点差分格式离散，从而得到五点差分格式。
+此即 Poisson 方程；若 $f=0$ 则称 Laplace 方程，其解为调和函数。
 
-假设 $\Omega=[0,1]^2$，$a(x)=c(x)=1$。把 $x,y$ 方向 $N$ 等分，步长为 $h=1/N$，在节点 $(x_i,y_j)=(ih,jh)$ 上分别在 $x$ 和 $y$ 方向用三点差分格式离散相应的偏导数，则二维的 Laplace 算子可以通过五点差分格式来离散：
+**构造 (五点差分格式)** @156
 
-$$\Delta_h u_{i,j}=\frac{1}{h^2}\bigl(u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}-4u_{i,j}\bigr).\tag{3.2.6}$$
+设 $\Omega=[0,1]^2$，$x,y$ 方向均 $N$ 等分，$h=1/N$，节点 $(x_i,y_j)=(ih,jh)$。分别在两方向用三点差分，得
 
-**注 (截断误差与矩阵表示)** @157
+$$\Delta_hu_{i,j}=\frac1{h^2}(u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}-4u_{i,j}).\tag{3.2.6}$$
 
-容易知道，上述离散对应的截断误差是
+**命题 (五点格式截断误差)** @157
 
-$$R_{i,j}=\Delta u(x_i,y_j)-\Delta_h u_{i,j}=-\frac{h^2}{12}\left(\frac{\partial^4 u}{\partial x^4}+\frac{\partial^4 u}{\partial y^4}\right)(x_i,y_j)+O(h^4).\tag{3.2.7}$$
+$$R_{i,j}=\Delta u(x_i,y_j)-\Delta_hu_{i,j}=-\frac{h^2}{12}\left(\frac{\partial^4u}{\partial x^4}+\frac{\partial^4u}{\partial y^4}\right)_{i,j}+O(h^4).\tag{3.2.7}$$
 
-原来的方程可以在 $(i,j)$ 上建立五点差分格式：
+**构造 (五点差分方程与离散算子)** @157
 
-$$-\Delta_h u_{i,j}=f_{i,j}.\tag{3.2.8}$$
+在内部节点建立
 
-这里离散算子 $-\Delta_h$ 对应两阶微分算子 $-\Delta$ 的离散。加上边界条件处理，引入 $\boldsymbol{u}_h$ 来表示内部的值，可以得到矩阵表示：
+$$-\Delta_hu_{i,j}=f_{i,j},\tag{3.2.8}$$
+
+引入内部值向量 $\boldsymbol{u}_h$ 后写成
 
 $$-\boldsymbol{\Delta}_h\boldsymbol{u}_h=\boldsymbol{f}_h.\tag{3.2.9}$$
 
-对于一般的椭圆方程
+**注 (一般椭圆方程的离散表示)** @157
 
-$$Lu=f,$$
-
-对应也有离散算子方程
+对 $Lu=f$，相应有离散算子方程与矩阵表示
 
 $$L_hu_h=f_h,\tag{3.2.10}$$
 
-和相应的矩阵表示：
+$$\boldsymbol{L}_h\boldsymbol{u}_h=\boldsymbol{f}_h,\tag{3.2.11}$$
 
-$$\boldsymbol{L}_h\boldsymbol{u}_h=\boldsymbol{f}_h.\tag{3.2.11}$$
+其中均已包含边界条件。
 
-注意到在上述 3 种表示中，都包含了相应的边界条件。
+**构造 (口字差分格式)** @157
 
-**注 (口字与九点格式)** @157
+$$\Delta_h^{(*)}u=\frac1{2h^2}(u_{i-1,j+1}+u_{i+1,j-1}+u_{i-1,j-1}+u_{i+1,j+1}-4u_{i,j}),\tag{3.2.12}$$
 
-除了五点差分格式，也可以通过其他相邻点的组合来得到 Laplace 算子 $\Delta$ 的逼近，常用的有
+其截断误差为 $-\frac{h^2}{12}(\partial_x^4u+6\partial_x^2\partial_y^2u+\partial_y^4u)_{i,j}+O(h^4)$。
 
-- “口”字差分格式：
+**构造 (九点格式)** @157
 
-$$\Delta_h^{(*)}u=\frac{1}{2h^2}\bigl(u_{i-1,j+1}+u_{i+1,j-1}+u_{i-1,j-1}+u_{i+1,j+1}-4u_{i,j}\bigr),\tag{3.2.12}$$
+田字九点格式为
 
-其截断误差为 $R_{i,j}^{*}=-\frac{h^2}{12}\Bigl(\frac{\partial^4 u}{\partial x^4}+6\frac{\partial^4 u}{\partial x^2\partial y^2}+\frac{\partial^4 u}{\partial y^4}\Bigr)_{i,j}+O(h^4)$。
+$$\Delta_h^{(**)}u=\frac1{6h^2}\bigl(u_{i+1,j+1}+u_{i+1,j-1}+u_{i-1,j+1}+u_{i-1,j-1}+4(u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1})-20u_{i,j}\bigr).\tag{3.2.13}$$
 
-- 九点格式（“田”字格式）：
+它可写成 $\Delta_h^{(**)}=\frac23\Delta_h+\frac13\Delta_h^{(*)}$，截断误差为 $O(h^2)$ 主项加 $O(h^6)$ 高阶项。
 
-$$\begin{aligned}\Delta_h^{(**)}u={}&\frac{1}{6h^2}\bigl(u_{i+1,j+1}+u_{i+1,j-1}+u_{i-1,j+1}+u_{i-1,j-1}\\ &+4(u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1})-20u_{i,j}\bigr).\end{aligned}\tag{3.2.13}$$
+**构造 (三维七点格式)** @158
 
-其截断误差为 $R_{i,j}^{**}=-h^2\Bigl(\frac{2}{4!}\Delta^2u+\frac{2h^2}{6!}\bigl(\Delta^3u+2\frac{\partial^4}{\partial x^2\partial y^2}(\Delta u)\bigr)\Bigr)_{i,j}+O(h^6)$。九点格式可以看成是两个五点格式的线性组合：
+$$\Delta_hu=\frac1{h^2}(u_{i+1,j,k}+u_{i-1,j,k}+u_{i,j+1,k}+u_{i,j-1,k}+u_{i,j,k+1}+u_{i,j,k-1}-6u_{i,j,k}).$$
 
-$$\Delta_h^{(**)}u=\frac{2}{3}\Delta_h u+\frac{1}{3}\Delta_h^{(*)}u.$$
+**构造 (四阶九点紧致格式)** @158
 
-**注 (三维七点格式)** @158
+对 Poisson 方程，可用九点格式并修改右端构造四阶格式：
 
-三维情况，常用的是如下七点差分格式：
+$$-\Delta_h^{(**)}u_{i,j}=f_{i,j}+\frac{h^2}{12}(\Delta_hf)_{i,j}.\tag{3.2.14}$$
 
-$$\Delta_h u=\frac{1}{h^2}\bigl(u_{i+1,j,k}+u_{i-1,j,k}+u_{i,j+1,k}+u_{i,j-1,k}+u_{i,j,k+1}+u_{i,j,k-1}-6u_{i,j,k}\bigr).$$
+**构造 (五点格式的矩阵方程)** @158
 
-**注 (矩阵方程与张量积)** @158
-
-类似于三点差分格式对应的三对角矩阵，五点差分格式对应的矩阵形式如下。注意到五点差分格式就是分别对 $x$ 方向和 $y$ 方向做三点差分得到，定义未知变量 $u_{ij}$ 对应的矩阵为 $\boldsymbol{U}=(u_{i,j})$，那么五点差分格式会导致矩阵方程：
+令 $\boldsymbol{U}=(u_{i,j})$、$\boldsymbol{F}=(f_{i,j})$，则五点格式等价于
 
 $$\boldsymbol{A}_y\boldsymbol{U}+\boldsymbol{U}\boldsymbol{A}_x=\boldsymbol{F},\tag{3.2.15}$$
 
-这里 $\boldsymbol{F}=(f_{i,j})$ 是右端 $f(x,y)$ 在网格点离散得到的矩阵，$\boldsymbol{A}_x,\boldsymbol{A}_y=h^{-2}\mathrm{tridiag}(-1,2,-1)$ 就是三点差分格式对应的离散矩阵。$\boldsymbol{A}_x\boldsymbol{U}$ 表示 $x$ 方向的三点差分，$\boldsymbol{U}\boldsymbol{A}_y$ 表示 $y$ 方向的三点差分。方程 (3.2.15) 是一个矩阵方程，可以被写成矩阵向量的代数方程。
+其中 $\boldsymbol{A}_x,\boldsymbol{A}_y=h^{-2}\mathrm{tridiag}(-1,2,-1)$。
 
-记 $\boldsymbol{u}$ 是矩阵 $\boldsymbol{U}$ 的某种向量化形式，特别地，定义 $\boldsymbol{u}=(u_{11},\cdots,u_{n1},u_{12},\cdots,u_{nn})^{\mathrm{T}}$，可以得到
+**命题 (Kronecker 和表示)** @158
 
-$$-\boldsymbol{\Delta}_h=\boldsymbol{A}_x\otimes \boldsymbol{I}_y+\boldsymbol{I}_x\otimes \boldsymbol{A}_y.\tag{3.2.16}$$
+按 $x$ 方向优先排列 $\boldsymbol{u}=(u_{11},\cdots,u_{n1},u_{12},\cdots,u_{nn})^{\mathrm{T}}$，则
 
-这里 $\boldsymbol{I}_x,\boldsymbol{I}_y$ 为对应 $x$ 方向和 $y$ 方向的单位矩阵，当 $x$ 和 $y$ 相同等分的时候，$\boldsymbol{I}_x=\boldsymbol{I}_y=\boldsymbol{I}$。这里借用 Kronecker 记号 $\otimes$，定义任意两矩阵 $\boldsymbol{A}\otimes\boldsymbol{B}$ 的运算为 $\boldsymbol{A}\otimes\boldsymbol{B}=(a_{ij}\boldsymbol{B})$。
+$$-\boldsymbol{\Delta}_h=\boldsymbol{A}_x\otimes\boldsymbol{I}_y+\boldsymbol{I}_x\otimes\boldsymbol{A}_y,\tag{3.2.16}$$
 
-假设对 $x$ 方向和 $y$ 方向都是 4 等分，$-\boldsymbol{\Delta}_h$ 具体的形状为
+其中 $(\boldsymbol{A}\otimes\boldsymbol{B})=(a_{ij}\boldsymbol{B})$。
 
-$$-\boldsymbol{\Delta}_h=\frac{1}{h^2}\begin{pmatrix}4&-1&0&-1&&&\\ -1&4&-1&0&-1&&\\ 0&-1&4&0&0&-1&\\ -1&0&0&4&-1&0&-1\\ &-1&0&-1&4&-1&0&-1\\ &&-1&0&-1&4&0&0&-1\\ &&&-1&0&0&4&-1&0\\ &&&&-1&0&-1&4&-1\\ &&&&&-1&0&-1&4\end{pmatrix}.$$
+**注 (节点编号与矩阵结构)** @159
 
-由此可以看出，$-\boldsymbol{\Delta}_h$ 的表示非常有规律。
+按先列后行编号或红黑排序会得到不同矩阵形式。五点格式矩阵对称正定、稀疏、块三对角、带宽 $O(n)$ 且不可约。
 
-**注 (离散矩阵的性质)** @159
+**命题 (离散矩阵的对角占优性)** @159
 
-一般地，对应于 $Lu=-\nabla\cdot(a\nabla u)+cu$ 算子五点差分离散得到的矩阵 $\boldsymbol{L}_h$ 有如下特点：
+五点差分离散矩阵 $\boldsymbol{L}_h$ 对角元为正、非对角元非正，且弱对角占优：
 
-- 对称，正定的；- 只在五条对角线上的元素不为 0，对应每个节点只有五点进行运算；- 稀疏的，块对角，可以看成块三对角矩阵；- 带宽为 $O(n)$；- 不可约的：不存在排列阵 $\boldsymbol{P}$，使得其合同变换 $\boldsymbol{P}^{\mathrm{T}}\boldsymbol{L}_h\boldsymbol{P}$ 为分块上三角阵，也就是说每两个节点总可以通过其他节点来构建一个连通路径连接。
+$$a_{ii}-\sum_{j\neq i}|a_{ij}|\geqslant0,\tag{3.2.17}$$
 
-与一维问题不同的是，这里涉及一个网格节点编号的问题：$u_{i,j}$ 对应向量 $\boldsymbol{u}_h$ 的元素 $u_{h,\ell}$，也就是如何把二维的编号 $(i,j)$ 映射到一维全局编号 $\ell$。一种自然的做法是按照先列后行的次序把未知量的节点排序，另外一种在迭代法中常用的是红-黑排序。对应于不同的编号方式，导致的矩阵形式是不同的。
-
-通常对于椭圆方程差分格式得到的离散矩阵 $\boldsymbol{L}_h$ 的对角元素是正的，次对角元素是负的，且对角占优：
-
-$$a_{ii}-\sum_{j\neq i}|a_{i,j}|\geqslant 0.\tag{3.2.17}$$
-
-同时在某些行（对应某些网格点）严格对角占优。
+并在某些行严格对角占优。
 
 **定理 3.2.2 (离散极值原理)** @160
 
-如果离散算子 $L_h$ 对应的离散矩阵对角元素是正的，非对角元素小于等于 0，而且对角占优，如果 $u_h$ 不等于常数，且在内部网格点上有 $L_hu_{h,i}\leqslant 0$（$L_hu_{h,i}\geqslant 0$），则 $u_h$ 不可能在内部节点取到正的最大值（负的最小值）。
+若 $L_h$ 的矩阵对角元为正、非对角元非正且对角占优，$u_h$ 不为常数；若内部节点 $L_hu_{h,i}\leqslant0$（或 $\geqslant0$），则 $u_h$ 不可能在内部取到正的最大值（或负的最小值）。
 
 **注 3.2.3 (M-阵)** @160
 
-如果矩阵 $\boldsymbol{A}$ 是一个实的不可约对角占优矩阵，且对角元素大于 0，非对角元素小于等于 0，那么 $\boldsymbol{A}^{-1}$ 的每个元素大于 0。在矩阵理论中，对一个非奇异实矩阵 $\boldsymbol{A}$，如果其非对角元素小于等于 0，且 $\boldsymbol{A}^{-1}$ 的每个元素大于等于 0，则称 $\boldsymbol{A}$ 为 $M$-阵。因此，上面五点差分离散得到的系数矩阵是 $M$-阵。
+若实矩阵 $\boldsymbol{A}$ 不可约对角占优，对角元为正、非对角元非正，则 $\boldsymbol{A}^{-1}$ 的元素全为正。非对角元非正且逆非负的非奇异实矩阵称为 M-阵；五点格式矩阵是 M-阵。
 
 **引理 3.2.4 (比较定理)** @160
 
-设 $V_i$ 和 $v_i$ 是定义在 $\Omega_h$ 上的两个网格函数，$L_h$ 满足上述极值原理的条件，且在内部节点上，有
+设 $V_i,v_i$ 为 $\Omega_h$ 上网格函数，$L_h$ 满足极值原理条件，内部节点满足
 
 $$|L_hv_i|\leqslant L_hV_i,\tag{3.2.19}$$
 
-在边界节点上，有
-
-$$|v_i|\leqslant V_i.\tag{3.2.20}$$
-
-则在每个节点上，有
+边界节点满足 $|v_i|\leqslant V_i$，则所有节点上
 
 $$|v_i|\leqslant V_i.\tag{3.2.21}$$
 
-特别地，取 $v_i=0$，有正解 $V_i\geqslant 0$。
+特别取 $v_i=0$ 得正解 $V_i\geqslant0$。
 
 **引理 3.2.5 (最大模稳定性估计)** @160
 
-设 $\Omega=[0,1]^2$，网格函数 $c_h\geqslant 0$，且
+设 $\Omega=[0,1]^2$，$c_h\geqslant0$，$u_h$ 满足
 
 $$-\Delta_hu_h+c_hu_h=f_h,\tag{3.2.22}$$
 
-则有如下稳定性估计：
+则
 
-$$|u_h|_{\overline{\Omega}_h}\leqslant |u_h|_{\partial\Omega_h}+C|f|_{\Omega_h}.\tag{3.2.23}$$
+$$|u_h|_{\overline{\Omega}_h}\leqslant|u_h|_{\partial\Omega_h}+C|f|_{\Omega_h}.\tag{3.2.23}$$
 
-这里对于离散网格函数 $v_h$，记 $|v_h|_D$ 为 $v_h$ 在 $D$ 上节点集合函数值的最大绝对值。
+**命题 (最大模估计的显式常数)** @161
+
+取 $w=x+y-x^2-y^2$ 及 $w_h$，可证
+
+$$|u_h|_{\overline{\Omega}_h}\leqslant|u_h|_{\partial\Omega_h}+\frac18|f_h|_{\Omega_h}.\tag{3.2.27}$$
 
 **定理 3.2.6 (最大模误差估计)** @161
 
-设 $\Omega=[0,1]^2$，$u\in C^4(\overline{\Omega})$，在边界 $\partial\Omega$ 为零，且在内部满足：
+设 $\Omega=[0,1]^2$，$u\in C^4(\overline\Omega)$ 在边界为零，内部满足
 
-$$-\Delta u+c(x)u=f,\tag{3.2.28}$$
+$$-\Delta u+c(x)u=f,\quad c\geqslant0,\tag{3.2.28}$$
 
-这里 $c(x)\geqslant 0$。网格函数 $u_h$ 在边界节点上等于 0，且在内部为五点差分格式的解：
+$u_h$ 在边界为零且内部满足 $-\Delta_hu_h+c_hu_h=f_h$，则
 
-$$-\Delta_hu_h+c_hu_h=f_h,\tag{3.2.29}$$
-
-则有误差估计
-
-$$\|u_h-u\|_{\ell_\infty}\leqslant Ch^2.\tag{3.2.30}$$
+$$\|u_h-u\|_{\ell^\infty}\leqslant Ch^2.\tag{3.2.30}$$
 
 **注 3.2.7 (不规则边界)** @162
 
-如果边界是不规则的，则对边界的离散需要特殊的处理，同时误差估计要考虑因边界离散引起的误差。
+边界不规则时需特殊离散边界，并在误差估计中计入边界离散误差。
 
 **定理 3.2.8 (特征值与特征向量)** @162
 
-二维情况下的 $\boldsymbol{L}_h=-\boldsymbol{\Delta}_h$ 五点差分离散矩阵可以写成块 TST（Toeplitz, symmetric, tridiagonal）矩阵形式：
+对 $\boldsymbol{L}_h=-\boldsymbol{\Delta}_h$，$n$ 等分网格，$h=1/n$，特征值为
 
-$$\boldsymbol{L}_h=\begin{pmatrix}\boldsymbol{S}&\boldsymbol{T}&&\\ \boldsymbol{T}&\ddots&\ddots&\\ &\ddots&\ddots&\boldsymbol{T}\\ &&\boldsymbol{T}&\boldsymbol{S}\end{pmatrix},\quad\text{其中}\quad \boldsymbol{S}=\begin{pmatrix}d&b&&\\ b&\ddots&\ddots&\\ &\ddots&\ddots&b\\ &&b&d\end{pmatrix}.$$
+$$\lambda_{j,k}=\frac4{h^2}\sin^2\frac{j\pi}{2n}+\frac4{h^2}\sin^2\frac{k\pi}{2n},\quad j,k=1,\cdots,n-1,$$
 
-如果 $\boldsymbol{T}=-h^{-2}\boldsymbol{I}$，且 $d=4h^{-2}$，$b=-h^{-2}$，则 $\boldsymbol{L}_h$ 的特征值 $\lambda_{j,k}$（$j,k=1,\cdots,n-1$）是
+对应特征向量为 $\boldsymbol{u}^{(j,k)}_{m,\ell}=\frac2n\sin\frac{mj\pi}{n}\sin\frac{\ell k\pi}{n}$（$1\leqslant m,\ell\leqslant n-1$）。
 
-$$\lambda_{j,k}=\frac{4}{h^2}\sin^2\left(\frac{j\pi}{2n}\right)+\frac{4}{h^2}\sin^2\left(\frac{k\pi}{2n}\right),$$
+**注 (块 TST 结构)** @162
 
-对应的特征向量是
+$\boldsymbol{L}_h$ 可写成块三对角对称 Toeplitz 矩阵
 
-$$\boldsymbol{u}^{(j,k)}_{m,\ell}=\frac{2}{n}\sin\left(\frac{mj\pi}{n}\right)\sin\left(\frac{\ell k\pi}{n}\right),\quad 1\leqslant m,\ell\leqslant n-1.$$
+$$\boldsymbol{L}_h=\begin{pmatrix}\boldsymbol{S}&\boldsymbol{T}&&\\\boldsymbol{T}&\ddots&\ddots&\\&\ddots&\ddots&\boldsymbol{T}\\&&\boldsymbol{T}&\boldsymbol{S}\end{pmatrix},\quad \boldsymbol{S}=\mathrm{tridiag}(-h^{-2},4h^{-2},-h^{-2}),\quad \boldsymbol{T}=-h^{-2}\boldsymbol{I}.$$
 
-**注 (张量积与特征分解)** @163
+**命题 (Kronecker 积的特征分解)** @163
 
-注意到利用 Kronecker 乘积运算，如果 $\boldsymbol{A},\boldsymbol{B}$ 分别有特征分解
+若 $\boldsymbol{A},\boldsymbol{B}$ 有特征分解，则
 
-$$\boldsymbol{A}=\boldsymbol{Q}_A\boldsymbol{\Lambda}_A\boldsymbol{Q}_A^{\mathrm{T}},\quad \boldsymbol{B}=\boldsymbol{Q}_B\boldsymbol{\Lambda}_B\boldsymbol{Q}_B^{\mathrm{T}},$$
+$$\boldsymbol{A}\otimes\boldsymbol{B}=(\boldsymbol{Q}_A\otimes\boldsymbol{Q}_B)(\boldsymbol{\Lambda}_A\otimes\boldsymbol{\Lambda}_B)(\boldsymbol{Q}_A\otimes\boldsymbol{Q}_B)^{\mathrm{T}}.\tag{3.2.34}$$
 
-那么
+于是 $\boldsymbol{L}_h$ 的特征向量为 $\boldsymbol{Q}_x\otimes\boldsymbol{Q}_y$，特征值为
 
-$$\boldsymbol{A}\otimes\boldsymbol{B}=(\boldsymbol{Q}_A\boldsymbol{\Lambda}_A\boldsymbol{Q}_A^{\mathrm{T}})\otimes\boldsymbol{Q}_B\boldsymbol{\Lambda}_B\boldsymbol{Q}_B^{\mathrm{T}}=(\boldsymbol{Q}_A\otimes\boldsymbol{Q}_B)(\boldsymbol{\Lambda}_A\otimes\boldsymbol{\Lambda}_B)(\boldsymbol{Q}_A\otimes\boldsymbol{Q}_B)^{\mathrm{T}}.\tag{3.2.34}$$
+$$\boldsymbol{\Lambda}(\boldsymbol{L}_h)=\boldsymbol{\Lambda}(\boldsymbol{A}_x)\otimes\boldsymbol{I}_y+\boldsymbol{I}_x\otimes\boldsymbol{\Lambda}(\boldsymbol{A}_y).\tag{3.2.36}$$
 
-这样如果知道了三对角矩阵的特征分解 $\boldsymbol{A}=\boldsymbol{Q}\boldsymbol{\Lambda}(\boldsymbol{A})\boldsymbol{Q}^{\mathrm{T}}$，则
+**命题 (矩阵函数的特征值)** @163
 
-$$\begin{aligned}\boldsymbol{L}_h&=(\boldsymbol{Q}_x\boldsymbol{\Lambda}(\boldsymbol{A}_x)\boldsymbol{Q}_x^{\mathrm{T}})\otimes(\boldsymbol{Q}_y\boldsymbol{Q}_y^{\mathrm{T}})+(\boldsymbol{Q}_x\boldsymbol{Q}_x^{\mathrm{T}})\otimes(\boldsymbol{Q}_y\boldsymbol{\Lambda}(\boldsymbol{A}_y)\boldsymbol{Q}_y^{\mathrm{T}})\\&=(\boldsymbol{Q}_x\otimes\boldsymbol{Q}_y)(\boldsymbol{\Lambda}(\boldsymbol{A}_x)\otimes\boldsymbol{I}_y+\boldsymbol{I}_x\otimes\boldsymbol{\Lambda}(\boldsymbol{A}_y))(\boldsymbol{Q}_x\otimes\boldsymbol{Q}_y)^{\mathrm{T}}.\end{aligned}\tag{3.2.35}$$
+设 $\boldsymbol{A}$ 为 $M\times M$ 对称矩阵，$f_{ij}$ 为多项式或有理函数且 $f_{ij}=f_{ji}$，定义
 
-也就得到 $\boldsymbol{L}_h$ 的特征分解：特征值为
+$$\boldsymbol{F}(x)=\begin{pmatrix}f_{11}(x)&\cdots&f_{1N}(x)\\\vdots&&\vdots\\f_{N1}(x)&\cdots&f_{NN}(x)\end{pmatrix},\tag{3.2.37}$$
 
-$$\boldsymbol{\Lambda}(\boldsymbol{L}_h)=\boldsymbol{\Lambda}(\boldsymbol{A}_x)\otimes\boldsymbol{I}_y+\boldsymbol{I}_x\otimes\boldsymbol{\Lambda}(\boldsymbol{A}_y),\tag{3.2.36}$$
-
-特征向量为 $\boldsymbol{Q}_x\otimes\boldsymbol{Q}_y$，这就是定理 3.2.8。
-
-一般地，下面的结论会在分析中比较有用：设 $\boldsymbol{A}$ 为 $M\times M$ 对称矩阵，$f_{ij}(x)$（$1\leqslant i,j\leqslant N$）是关于 $x$ 的多项式或有理多项式且 $f_{ij}=f_{ji}$，定义矩阵函数 $\boldsymbol{F}(x)$ 为
-
-$$\boldsymbol{F}(x)=\begin{pmatrix}f_{11}(x)&f_{12}(x)&\cdots&f_{1N}(x)\\ f_{21}(x)&f_{22}(x)&\cdots&f_{2N}(x)\\ \vdots&\vdots&&\vdots\\ f_{N1}(x)&f_{N2}(x)&\cdots&f_{NN}(x)\end{pmatrix},\tag{3.2.37}$$
-
-则矩阵 $\boldsymbol{F}(\boldsymbol{A})$ 的 $M\times N$ 特征值为 $\boldsymbol{F}(\boldsymbol{\lambda}(\boldsymbol{A}))$ 的特征值全体。
+则 $\boldsymbol{F}(\boldsymbol{A})$ 的特征值为 $\boldsymbol{F}(\boldsymbol{\lambda}(\boldsymbol{A}))$ 的特征值全体。
 
 **注 (最小特征值)** @163
 
-由 $\boldsymbol{L}_h$ 的特征值表达式，可以知道 $\boldsymbol{L}_h$ 的最小特征值为
+$$\lambda_{\min}(\boldsymbol{L}_h)=\lambda_{1,1}=\frac8{h^2}\sin^2\frac{\pi}{2n},\qquad 2\pi^2\left(1-\frac{\pi^2h^2}{12}\right)\leqslant\lambda_{\min}\leqslant2\pi^2.\tag{3.2.38}$$
 
-$$2\pi^2\left(1-\frac{\pi^2h^2}{12}\right)\leqslant\lambda_{\min}(\boldsymbol{L}_h)=\lambda_{1,1}=\frac{8}{h^2}\sin^2\frac{\pi}{2n}\leqslant 2\pi^2.\tag{3.2.38}$$
+故 $\boldsymbol{v}_h^{\mathrm{T}}\boldsymbol{L}_h\boldsymbol{v}_h\geqslant\lambda_{\min}\boldsymbol{v}_h^{\mathrm{T}}\boldsymbol{v}_h$。
 
-因此，有
+**定理 3.2.9 ($\ell^2$ 范数误差估计)** @164
 
-$$\boldsymbol{v}_h^{\mathrm{T}}\boldsymbol{L}_h\boldsymbol{v}_h\geqslant\lambda_{\min}(\boldsymbol{L}_h)\boldsymbol{v}_h^{\mathrm{T}}\boldsymbol{v}_h.\tag{3.2.39}$$
+设 $\Omega=[0,1]^2$，$u\in C^4(\overline\Omega)$ 在边界为零，内部满足
 
-**定理 3.2.9 (ℓ²范数误差估计)** @164
+$$-\Delta u+c(x)u=f,\quad c\geqslant0,\tag{3.2.40}$$
 
-设 $\Omega=[0,1]^2$，$u\in C^4(\overline{\Omega})$ 在边界 $\partial\Omega$ 为零，且在内部满足：
+$u_h$ 为对应五点格式解，则
 
-$$-\Delta u+c(x)u=f,\tag{3.2.40}$$
+$$\frac{\|u_h-u\|_{\ell^2}}{\|u\|_{\ell^2}}\leqslant Ch^2.\tag{3.2.42}$$
 
-这里 $c(x)\geqslant 0$。网格函数 $u_h$ 在边界节点上等于 0，且在内部为五点差分格式的解：
+**注 (一般椭圆方程的 $\ell^2$ 估计)** @164
 
-$$-\Delta_hu_h+c_hu_h=f_h,\tag{3.2.41}$$
+一般椭圆方程也可在有限元或有限体积框架下得到相应的 $\ell^2$ 或 $L^2$ 误差估计。
 
-则有误差估计
+#### 习题（p164–165）
 
-$$\frac{\|u_h-u\|_{\ell_2}}{\|u\|_{\ell_2}}\leqslant Ch^2.\tag{3.2.42}$$
+**习题 3.2-1 (五点格式矩阵性质)** @164
 
-对于一般的椭圆方程，也可以有相应的 $\ell^2$（或 $L^2$）误差估计，其分析可以用在有限元方法或有限体积法框架下进行，也可以得到相应的收敛性结果。
+在区域 $\Omega=[0,1]^2$ 用五点差分格式求解如下问题
+
+$$-\Delta u+u=f,\qquad u|_{\partial\Omega}=1.$$
+
+设 $\boldsymbol{A}$ 为对应 $-\Delta$ 算子的离散矩阵，说明：
+
+（1）观察矩阵 $\boldsymbol{A}+\boldsymbol{I}$ 性质；
+
+（2）格式是否两阶收敛？
+
+（3）求矩阵 $\boldsymbol{A}$ 的特征值、特征向量。
+
+**习题 3.2-2 (二维特征值与特征向量)** @164
+
+在二维问题的特征值分析中，如果 $\boldsymbol{T}=(-h_y^{-2})\boldsymbol{I}$，且 $d=2h_x^{-2}+2h_y^{-2}$，$b=-h_x^{-1}$，那么 $\boldsymbol{A}$ 的特征值 $\lambda_{j,k}$（$j=1,\cdots,n_x-1$，$k=1,\cdots,n_y-1$）是：
+
+$$\lambda_{j,k}=\frac4{h_x^2}\sin^2\left(\frac{j\pi}{2n_x}\right)+\frac4{h_y^2}\sin^2\left(\frac{k\pi}{2n_y}\right),$$
+
+对应的特征向量是
+
+$$u_{m,\ell}^{(j,k)}=\frac2{\sqrt{n_xn_y}}\sin\left(\frac{mj\pi}{n_x}\right)\sin\left(\frac{\ell k\pi}{n_y}\right).$$
+
+**习题 3.2-3 (矩阵函数的特征分解)** @165
+
+设 $\boldsymbol{F}(x)$ 如 (3.2.37) 式定义，对于对称矩阵 $\boldsymbol{A}$，给出 $\boldsymbol{F}(\boldsymbol{A})$ 的特征值和特征向量表示。
 
 ### 3.3 求解器（p165–186）
 
-**注 (求解Poisson方程的计算量)** @165
+**注 (内存需求)** @165
 
-Poisson 方程离散后最终归结为求解代数方程组
+Poisson 方程离散后归结为
 
-$$\boldsymbol{L}_h\boldsymbol{u}_h=\boldsymbol{f}_h,\tag{3.3.1}$$
+$$\boldsymbol{L}_h\boldsymbol{u}_h=\boldsymbol{f}_h.\tag{3.3.1}$$
 
-但该方程本身的求解并不容易，困难主要有两方面。
+三维 $256^3$ 网格有 $N=2^{24}$ 个未知量，双精度存储约 $128$ MB，而矩阵为 $2^{24}\times2^{24}$，存储和求解均困难。
 
-**内存需求**：以三维问题为例，若 $x,y,z$ 各方向 256 等分，则未知量共有 $N=256^3=2^{24}$（一千多万）个，双精度存储需 $8\times2^{24}\,\text{Byte}=128\,\text{M}$；而相应矩阵 $\boldsymbol{L}_h$ 是 $2^{24}\times2^{24}$ 的，存储矩阵本身已很困难。精度提高时未知量按立方增长，求解过程所需内存更大。
+**命题 (求解算法复杂度)** @165
 
-**快速求解**：即使矩阵存得下，或改用只需存储 $5\sim7$ 个向量的迭代法，快速求解仍是问题。已有的算法及计算量为：
+常用算法及其计算量为：直接 Gauss 消去或 Cholesky 分解 $O(N^3)$；Jacobi、Gauss-Seidel 迭代 $O(N^2)$；利用带状或稀疏性 $O(N^{3/2})$；FFT $O(N\log N)$；多重网格 $O(N)$。
 
-- 直接的 Gauss 消去法（或 Cholesky 分解），$O(N^3)$；- Jacobi 或 Gauss-Seidel 迭代，$O(N^2)$：主要运算为矩阵向量乘，利用稀疏性每次为 $O(N)$，一般需 $O(N)$ 次迭代；- 利用矩阵带状性或稀疏性，$O(N^{3/2})$；- 利用快速 Fourier 变换（FFT），$O(N\log N)$；- 利用多重网格算法，$O(N)$。
+**注 (计算量对比)** @165
 
-改进的幅度可由算例说明：设机器每秒 $1\text{G}=2^{30}$ 次运算且访存不计时，$O(N^3)$ 算法 1 秒可解 $8\times8\times8$ 的三维问题或 $32\times32$ 的二维问题；$O(N^2)$ 算法可解 $32^3$ 或 $180\times180$；$O(N)$ 算法可解 $1024^3$ 或 $32768\times32768$。因此只有 $O(N)$ 或 $O(N\log N)$ 的算法才真正能解决三维问题。
+每秒 $2^{30}$ 次运算时，$O(N^3)$ 算法 1 秒可解 $8^3$ 三维或 $32^2$ 二维问题；$O(N^2)$ 可解 $32^3$ 或 $180^2$；$O(N)$ 可解 $1024^3$ 或 $32768^2$。只有 $O(N)$ 或 $O(N\log N)$ 才真正适合三维问题。
 
-在 MATLAB 中用 `sparse` 稀疏化后调用 `L_h\f_h`，实际是稀疏矩阵求逆，计算量接近 $O(N^{3/2})$，速度已较快（UMFPack）。需注意：多重网格理论上最优，但 $O(N)$ 估计中的系数不同，且具体实现中代码优化作用很大，故不能说多重网格程序一定快于 FFT 程序。
+**注 (稀疏求解与多重网格)** @165
 
-**注 (迭代格式与收敛条件)** @166
+MATLAB 中 `sparse` 后求解约 $O(N^{3/2})$；多重网格理论最优，但常数与实现优化影响大，不能断言总快于 FFT。
 
-考虑线性系统
+#### 3.3.1 迭代方法 @166
 
-$$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}.\tag{3.3.2}$$
+**构造 (定常迭代格式)** @166
 
-把矩阵分裂为 $\boldsymbol{A}=\boldsymbol{P}+\boldsymbol{M}$，则
+对
 
-$$\boldsymbol{P}\boldsymbol{x}=\boldsymbol{b}-\boldsymbol{M}\boldsymbol{x}=\boldsymbol{b}-(\boldsymbol{A}-\boldsymbol{P})\boldsymbol{x}.\tag{3.3.3}$$
+$$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}\tag{3.3.2}$$
 
-设 $\boldsymbol{P}$ 可逆，有
-
-$$\boldsymbol{x}=\boldsymbol{R}\boldsymbol{x}+\boldsymbol{P}^{-1}\boldsymbol{b},\qquad \boldsymbol{R}=-\boldsymbol{P}^{-1}(\boldsymbol{A}-\boldsymbol{P})=\boldsymbol{I}-\boldsymbol{P}^{-1}\boldsymbol{A},\tag{3.3.4}$$
-
-或
-
-$$\boldsymbol{x}=\boldsymbol{x}+\boldsymbol{P}^{-1}(\boldsymbol{b}-\boldsymbol{A}\boldsymbol{x}).\tag{3.3.5}$$
-
-于是 $\boldsymbol{x}$ 是新系统的不动点，得到不动点迭代
+作分裂 $\boldsymbol{A}=\boldsymbol{P}+\boldsymbol{M}$，$\boldsymbol{P}$ 可逆，令 $\boldsymbol{R}=\boldsymbol{I}-\boldsymbol{P}^{-1}\boldsymbol{A}$，得不动点迭代
 
 $$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\boldsymbol{P}^{-1}(\boldsymbol{b}-\boldsymbol{A}\boldsymbol{x}_k).\tag{3.3.6}$$
 
-记 $\boldsymbol{e}_k=\boldsymbol{x}-\boldsymbol{x}_k$，注意 $\boldsymbol{b}=\boldsymbol{A}\boldsymbol{x}$，则
+**命题 (迭代收敛条件)** @166
 
-$$\boldsymbol{e}_{k+1}=\boldsymbol{R}\boldsymbol{e}_k=\boldsymbol{R}^{k+1}\boldsymbol{e}_0.\tag{3.3.7}$$
+误差满足 $\boldsymbol{e}_{k+1}=\boldsymbol{R}\boldsymbol{e}_k$，迭代收敛当且仅当
 
-当 $\|\boldsymbol{R}\|<1$ 时迭代收敛，$\|\boldsymbol{e}_k\|\leqslant\|\boldsymbol{R}\|^k\|\boldsymbol{e}_0\|\to0$。更一般地，
+$$\lim_{k\to\infty}\boldsymbol{R}^k=0\iff\rho(\boldsymbol{R})<1\iff\rho(\boldsymbol{P}^{-1}\boldsymbol{A})<2.\tag{3.3.9}$$
 
-$$\lim_{k\to\infty}\boldsymbol{R}^k=0\quad\text{当且仅当}\quad \rho(\boldsymbol{R})<1,\tag{3.3.8}$$
+**构造 (松弛迭代)** @166
 
-其中谱半径 $\rho(\boldsymbol{R})=\max_i|\lambda_i(\boldsymbol{R})|$。因此迭代收敛的充分必要条件是 $\boldsymbol{P}^{-1}\boldsymbol{A}$ 的谱半径满足
-
-$$\rho(\boldsymbol{P}^{-1}\boldsymbol{A})<2.\tag{3.3.9}$$
-
-上述格式也可看成用不动点迭代求解
-
-$$\boldsymbol{P}^{-1}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{P}^{-1}\boldsymbol{b}.\tag{3.3.10}$$
-
-当谱半径条件不满足时，可引入松弛参数 $0<\omega<2/\rho(\boldsymbol{P}^{-1}\boldsymbol{A})$ 调节：
+引入松弛参数，取 $0<\omega<2/\rho(\boldsymbol{P}^{-1}\boldsymbol{A})$，则
 
 $$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\omega\boldsymbol{P}^{-1}(\boldsymbol{b}-\boldsymbol{A}\boldsymbol{x}_k).\tag{3.3.11}$$
 
 **注 3.3.1 (预条件子)** @167
 
-$\boldsymbol{P}$ 通常称为预条件子或预处理子（preconditioner），高效预条件子的构造是现代计算的重要研究课题。代数上常用不完全 LU 分解或不全 Cholesky 分解构造。本节的多重网格算法也是一种预处理方法，某些情况下可证明其预条件子具有最优计算复杂度。选定 $\boldsymbol{P}$ 后，更常用 Krylov 子空间方法作外迭代，例如对称正定矩阵常用 CG 方法（共轭梯度法），其收敛性依赖于 $\boldsymbol{P}^{-1}\boldsymbol{A}$ 的条件数。
+$\boldsymbol{P}$ 称为预条件子，常用不完全 LU 或 Cholesky 分解构造；多重网格也是一种预处理。选定 $\boldsymbol{P}$ 后常以 CG 等 Krylov 方法作外迭代。
 
-**注 (Jacobi迭代)** @167
+**构造 (Jacobi 迭代)** @167
 
-取 $\boldsymbol{P}$ 为 $\boldsymbol{A}$ 的对角阵 $\boldsymbol{D}$，即得 Jacobi 迭代：
+取 $\boldsymbol{P}=\boldsymbol{D}$（$\boldsymbol{A}$ 的对角阵），得
 
 $$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\omega\boldsymbol{D}^{-1}(\boldsymbol{b}-\boldsymbol{A}\boldsymbol{x}_k).\tag{3.3.12}$$
 
-对五点差分格式
+**构造 (五点格式的 Jacobi 迭代)** @167
+
+对
 
 $$-\frac{u_{i+1,j}+u_{i-1,j}+u_{i,j+1}+u_{i,j-1}-4u_{i,j}}{h^2}=f_{i,j},\tag{3.3.13}$$
 
-取 $\omega=1$ 时 Jacobi 迭代为
+取 $\omega=1$ 得
 
 $$u_{i,j}^{k+1}=\frac{h^2}{4}f_{i,j}+\frac{u_{i+1,j}^k+u_{i-1,j}^k+u_{i,j+1}^k+u_{i,j-1}^k}{4}.\tag{3.3.14}$$
 
-可见 $u_{i,j}$ 只被"最近邻"的值更新，每步计算量与节点数 $N$ 成线性，且非常容易并行实现。
+每步只涉及最近邻，计算量 $O(N)$，易于并行。
 
-**注 (Gauss-Seidel与松弛)** @168
+**构造 (Gauss-Seidel 与超松弛迭代)** @168
 
-若在 $\boldsymbol{P}$ 中加入更多 $\boldsymbol{A}$ 的成分，例如 $\boldsymbol{A}$ 的下三角部分，则得到 Gauss-Seidel 迭代（$\omega=1$）或超松弛迭代（取适当 $\omega$ 加速）。对 Poisson 方程，Gauss-Seidel 比 Jacobi 快得多，但数据更新需更多点参与运算，并行实现并不容易。
+在 $\boldsymbol{P}$ 中加入 $\boldsymbol{A}$ 的下三角部分得 Gauss-Seidel 迭代（$\omega=1$）；取适当 $\omega>1$ 得超松弛（SOR）迭代。对 Poisson 方程 GS 比 Jacobi 快，但并行较难。
 
-**注 (红黑排序)** @168
+**构造 (红黑交替更新)** @168
 
-对应不同的节点编号方式可得不同的矩阵分裂，如红-黑排序得到矩阵的红黑分解。红节点总被最近的 4 个黑节点包围，黑节点亦然，故可交替更新：
+将节点染成红黑两色，红点由相邻黑点更新，再用更新后的红点更新黑点：
 
 $$u_{i,j,R}^{k+1}=\frac{h^2}{4}f_{i,j,R}+\frac{u_{i+1,j,B}^k+u_{i-1,j,B}^k+u_{i,j+1,B}^k+u_{i,j-1,B}^k}{4},\tag{3.3.15}$$
 
 $$u_{i,j,B}^{k+1}=\frac{h^2}{4}f_{i,j,B}+\frac{u_{i+1,j,R}^{k+1}+u_{i-1,j,R}^{k+1}+u_{i,j+1,R}^{k+1}+u_{i,j-1,R}^{k+1}}{4}.\tag{3.3.16}$$
 
-这可看成块 Gauss-Seidel 迭代。把 $-\Delta$ 的五点差分离散矩阵按红黑排序重新编号，则
+**构造 (红黑块形式)** @168
 
-$$\boldsymbol{A}=\begin{pmatrix}\boldsymbol{A}_{RR}&\boldsymbol{A}_{RB}\\ \boldsymbol{A}_{BR}&\boldsymbol{A}_{BB}\end{pmatrix},\tag{3.3.17}$$
+按红黑排序后
 
-其中 $\boldsymbol{A}_{RR}$、$\boldsymbol{A}_{BB}$ 为对角阵，对角元为 4，$\boldsymbol{A}_{RB}$、$\boldsymbol{A}_{BR}$ 为红黑关联，更新算法即
+$$\boldsymbol{A}=\begin{pmatrix}\boldsymbol{A}_{RR}&\boldsymbol{A}_{RB}\\\boldsymbol{A}_{BR}&\boldsymbol{A}_{BB}\end{pmatrix},\tag{3.3.17}$$
 
-$$\boldsymbol{u}_R^{k+1}=\boldsymbol{A}_{RR}^{-1}\boldsymbol{f}_R-\boldsymbol{A}_{RR}^{-1}\boldsymbol{A}_{RB}\boldsymbol{u}_B^k,\tag{3.3.18}$$
+其中 $\boldsymbol{A}_{RR},\boldsymbol{A}_{BB}$ 为对角阵，对角元为 $4$，更新即块 Gauss-Seidel：
 
-$$\boldsymbol{u}_B^{k+1}=\boldsymbol{A}_{BB}^{-1}\boldsymbol{f}_B-\boldsymbol{A}_{BB}^{-1}\boldsymbol{A}_{BR}\boldsymbol{u}_R^{k+1}.\tag{3.3.19}$$
+$$\boldsymbol{u}_R^{k+1}=\boldsymbol{A}_{RR}^{-1}\boldsymbol{f}_R-\boldsymbol{A}_{RR}^{-1}\boldsymbol{A}_{RB}\boldsymbol{u}_B^k,\quad \boldsymbol{u}_B^{k+1}=\boldsymbol{A}_{BB}^{-1}\boldsymbol{f}_B-\boldsymbol{A}_{BB}^{-1}\boldsymbol{A}_{BR}\boldsymbol{u}_R^{k+1}.\tag{3.3.18}$$
 
-**注 (Jacobi误差的谱表示)** @168
+**命题 (五点矩阵的特征值)** @168
 
-对矩形区域五点差分离散得到的矩阵 $\boldsymbol{A}$ 有分解
+矩形区域五点格式矩阵可分解为
 
 $$\boldsymbol{A}=\boldsymbol{Q}\boldsymbol{\Lambda}\boldsymbol{Q}^{\mathrm{T}},\tag{3.3.20}$$
 
-对角阵 $\boldsymbol{\Lambda}$ 的对角元为特征值
+其特征值为 $\lambda_{j,\ell}=\frac4{h^2}(\sin^2\frac{j\pi}{2n}+\sin^2\frac{\ell\pi}{2n})$，最大、最小特征值分别为 $\lambda_{\max}=\frac8{h^2}\cos^2\frac{\pi}{2n}$、$\lambda_{\min}=\frac8{h^2}\sin^2\frac{\pi}{2n}\approx2\pi^2$。
 
-$$\lambda_{j,\ell}=\frac{4}{h^2}\Bigl(\sin^2\frac{j\pi}{2n}+\sin^2\frac{\ell\pi}{2n}\Bigr),$$
+**命题 (Jacobi 误差的对角化)** @168
 
-最大值为 $\lambda_{\max}=\frac{8}{h^2}\cos^2\frac{\pi}{2n}\approx\frac{8}{h^2}\bigl(1-\frac{\pi^2h^2}{4}\bigr)$，最小值为 $\lambda_{\min}=\frac{8}{h^2}\sin^2\frac{\pi}{2n}$，近似为 $2\pi^2$。此时 $\boldsymbol{D}=4h^{-2}\boldsymbol{I}$，误差方程
+因 $\boldsymbol{D}=4h^{-2}\boldsymbol{I}$，误差方程
 
 $$\boldsymbol{e}_{k+1}=(\boldsymbol{I}-\omega\boldsymbol{D}^{-1}\boldsymbol{A})\boldsymbol{e}_k\tag{3.3.21}$$
 
-可写为
+可化为
 
-$$\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{e}_{k+1}=\Bigl(\boldsymbol{I}-\omega\frac{h^2}{4}\boldsymbol{\Lambda}\Bigr)\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{e}_k.\tag{3.3.22}$$
+$$\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{e}_{k+1}=\left(\boldsymbol{I}-\omega\frac{h^2}{4}\boldsymbol{\Lambda}\right)\boldsymbol{Q}^{\mathrm{T}}\boldsymbol{e}_k.\tag{3.3.22}$$
 
 **注 (高频与低频分量)** @169
 
-对应 $\lambda_{j,\ell}$ 的特征向量为
+特征向量 $\boldsymbol{q}_{j,\ell}=\frac2n\sin j\pi x\sin\ell\pi y$；$j,\ell$ 小则光滑，称低频分量，大则振荡剧烈，称高频分量。若 $\boldsymbol{e}_0=\boldsymbol{q}_{j,\ell}$，则
 
-$$\boldsymbol{q}_{j,\ell}=\frac{2}{n}\sin j\pi x\sin \ell\pi y,\qquad x,y\in\frac{(1:n-1)}{n}.$$
+$$\boldsymbol{e}_{k+1}=\left(1-\omega\left(\sin^2\frac{j\pi}{2n}+\sin^2\frac{\ell\pi}{2n}\right)\right)^{k+1}\boldsymbol{q}_{j,\ell}.\tag{3.3.23}$$
 
-$\lambda_{j,\ell}$ 由 $x$、$y$ 方向分量直积而成。$j,\ell$ 较小时特征向量相对光滑，称为低频分量；$j,\ell$ 较大时振荡剧烈，称为高频分量。
+取 $\omega=2/3$ 时高频分量每步至少衰减到 $1/3$。
 
-若初始误差 $\boldsymbol{e}_0$ 就是 $\boldsymbol{q}_{j,\ell}$，则
+**命题 (最低频衰减因子)** @170
 
-$$\boldsymbol{e}_{k+1}=\Bigl(1-\omega\frac{h^2}{4}\lambda_{j,\ell}\Bigr)^{k+1}\boldsymbol{q}_{j,\ell}=\Bigl(1-\omega\Bigl(\sin^2\frac{j\pi}{2n}+\sin^2\frac{\ell\pi}{2n}\Bigr)\Bigr)^{k+1}\boldsymbol{q}_{j,\ell}.\tag{3.3.23}$$
-
-当 $0<\omega\leqslant1$ 时 $|1-\omega\frac{h^2}{4}\lambda_{j,\ell}|<1$，各分量都衰减但速度不同。取 $\omega=2/3$，则对 $n/2\leqslant j,\ell\leqslant n-1$ 有
-
-$$\Bigl|1-\frac{2}{3}\Bigl(\sin^2\frac{j\pi}{2n}+\sin^2\frac{\ell\pi}{2n}\Bigr)\Bigr|\leqslant2\Bigl|\frac{1}{2}-\frac{2}{3}\sin^2\frac{\pi}{4}\Bigr|\leqslant\frac{1}{3},\tag{3.3.24}$$
-
-即高频分量每迭代一次至少衰减 $1/3$。
-
-**注 (低频分量的慢衰减)** @170
-
-对光滑的低频成分，例如 $j=\ell=1$，每步衰减为
+对最光滑分量 $j=\ell=1$，
 
 $$1-\omega\frac{h^2}{4}\lambda_{1,1}=1-2\omega\sin^2\frac{\pi}{2n}\approx1-\frac{\omega\pi^2}{2n^2}.\tag{3.3.25}$$
 
-可见最光滑的分量衰减最慢，且当 $h=1/n\to0$ 时该因子趋于 1。
+$h\to0$ 时该因子趋于 $1$。
 
-对任意初始误差，在特征向量上展开：
+**命题 (误差的谱展开)** @170
+
+任意初始误差可展开为
 
 $$\boldsymbol{e}_0=\sum_{1\leqslant j,\ell\leqslant n-1}c_{j,\ell}\boldsymbol{q}_{j,\ell},\tag{3.3.26}$$
 
-则 $k$ 步 Jacobi 迭代的误差为
+$k$ 步后
 
-$$\boldsymbol{e}_k=\sum_{1\leqslant j,\ell\leqslant n-1}\Bigl(1-\omega\frac{h^2}{4}\lambda_{j,\ell}\Bigr)^k c_{j,\ell}\boldsymbol{q}_{j,\ell},\tag{3.3.27}$$
+$$\boldsymbol{e}_k=\sum_{1\leqslant j,\ell\leqslant n-1}\left(1-\omega\frac{h^2}{4}\lambda_{j,\ell}\right)^kc_{j,\ell}\boldsymbol{q}_{j,\ell}.\tag{3.3.27}$$
 
-简单估计为
+**推论 (误差衰减估计)** @170
 
-$$\|\boldsymbol{e}_k\|\leqslant\Bigl(1-\omega\frac{h^2}{4}\lambda_{1,1}\Bigr)^k\|\boldsymbol{e}_0\|.\tag{3.3.28}$$
+$$\|\boldsymbol{e}_k\|\leqslant\left(1-\omega\frac{h^2}{4}\lambda_{1,1}\right)^k\|\boldsymbol{e}_0\|.\tag{3.3.28}$$
 
-随着 $k$ 增加，$\boldsymbol{e}_k$ 越来越光滑，$\|\boldsymbol{e}_k\|/\|\boldsymbol{e}_0\|$ 最终由最光滑分量（对应 $\lambda_{1,1}$）的衰减决定。
+随 $k$ 增大误差越来越光滑，最终由最光滑分量决定衰减速度。
 
 **注 (细网格上的慢收敛)** @171
 
-取零右端 $\boldsymbol{b}=\boldsymbol{0}$、随机初值，$N_x=80$、$\omega=2/3$ 时，初始高频成分随迭代迅速滤掉，解越来越光滑；$k$ 较大（如 $k=1000$）时最低频成分最明显，解的最大值约 $0.45$，趋于 0 的速度非常慢。数值上 $\|\boldsymbol{e}_k\|/\|\boldsymbol{e}_{k-1}\|$ 与 $1-\omega\frac{h^2}{4}\lambda_{1,1}$ 符合：$N_x=10,20,40$ 时分别约为 $0.9671$、$0.9918$、$0.9979$。因此 $N_x$ 较大或 $h$ 较小时 Jacobi 迭代收敛极慢，预处理技术十分必要。
+$N_x=10,20,40$ 时相邻误差比约为 $0.9671,0.9918,0.9979$；$N_x=80,\omega=2/3$ 迭代 1000 步后解仍很光滑，趋零极慢。细网格上 Jacobi 收敛很慢，预处理十分必要。
+
+#### 3.3.2 多重网格 @171
 
 **注 (两重网格的思想)** @172
 
-Jacobi 迭代中，适当选取阻尼因子可使高频成分迅速衰减，但低频成分以 $O(1-h^2)$ 的速度衰减，故对细网格不适用；而为达到足够精度又必须用细网格。需要求解的是
+细网格上光滑的函数在粗网格上变粗糙。先在细网格迭代几步消去高频，再把残量投影到粗网格解误差方程：
 
-$$\boldsymbol{A}_h\boldsymbol{u}_h=\boldsymbol{f}_h.\tag{3.3.29}$$
+$$\boldsymbol{A}_h\boldsymbol{u}_h=\boldsymbol{f}_h,\qquad \boldsymbol{r}_{2h}=\boldsymbol{I}_h^{2h}(\boldsymbol{b}_h-\boldsymbol{A}\boldsymbol{v}_h),\qquad \boldsymbol{A}_{2h}\boldsymbol{e}_{2h}=\boldsymbol{r}_{2h},\tag{3.3.30}$$
 
-关键观察是：在细网格上显得光滑的函数，在粗网格上会变得粗糙（例如 $\sin2\pi x$ 在 5 等分网格上比在 10 等分网格上更粗糙）。于是：在细网格上用经典迭代法迭代几步得到近似解 $\boldsymbol{v}_h$，其高频成分很快衰减；再把残量投影到粗网格，
-
-$$\boldsymbol{r}_h=\boldsymbol{b}_h-\boldsymbol{A}\boldsymbol{v}_h,\qquad \boldsymbol{r}_{2h}=\boldsymbol{I}_h^{2h}\boldsymbol{r}_h,$$
-
-在粗网格上求解误差方程
-
-$$\boldsymbol{A}_{2h}\boldsymbol{e}_{2h}=\boldsymbol{r}_{2h},\tag{3.3.30}$$
-
-把粗网格误差插值回细网格 $\boldsymbol{e}_h=\boldsymbol{I}_{2h}^h\boldsymbol{e}_{2h}$，修正 $\boldsymbol{v}_h\leftarrow\boldsymbol{v}_h+\boldsymbol{e}_h$，再迭代几次消除插值带来的高频误差。
+插值修正 $\boldsymbol{v}_h\leftarrow\boldsymbol{v}_h+\boldsymbol{I}_{2h}^h\boldsymbol{e}_{2h}$ 后再迭代几次。
 
 **算法 (两重网格)** @173
 
-给定初始猜想 $\boldsymbol{v}_h$，用下述两网格算法得到新的 $\boldsymbol{v}_h$：$\boldsymbol{v}_h\leftarrow MG_2(\boldsymbol{v}_h,\boldsymbol{f}_h)$。
+给定 $\boldsymbol{v}_h$，计算 $\boldsymbol{v}_h\leftarrow MG_2(\boldsymbol{v}_h,\boldsymbol{f}_h)$：
 
-- （前光滑）以 $\boldsymbol{v}_h$ 为初值，对方程 $\boldsymbol{A}_h\boldsymbol{u}_h=\boldsymbol{f}_h$ 作 $m$ 次 Jacobi 迭代；- （投影）计算残量 $\boldsymbol{r}_h=\boldsymbol{f}_h-\boldsymbol{A}_h\boldsymbol{v}_h$，限制到粗网格 $\boldsymbol{r}_{2h}=\boldsymbol{I}_h^{2h}\boldsymbol{r}_h$；- （粗网格求解）在 $2h$ 网格上求解 $\boldsymbol{A}_{2h}\boldsymbol{e}_{2h}=\boldsymbol{r}_{2h}$；- （插值）$\boldsymbol{e}_h=\boldsymbol{I}_{2h}^h\boldsymbol{e}_{2h}$，并修正 $\boldsymbol{v}_h\leftarrow\boldsymbol{v}_h+\boldsymbol{e}_h$；- （后光滑）以新 $\boldsymbol{v}_h$ 为初值，再作 $m$ 次 Jacobi 迭代。
+1. 前光滑：对 $\boldsymbol{A}_h\boldsymbol{u}_h=\boldsymbol{f}_h$ 作 $m$ 次 Jacobi 迭代；2. 投影：$\boldsymbol{r}_h=\boldsymbol{f}_h-\boldsymbol{A}_h\boldsymbol{v}_h$，$\boldsymbol{r}_{2h}=\boldsymbol{I}_h^{2h}\boldsymbol{r}_h$；3. 粗网格求解：解 $\boldsymbol{A}_{2h}\boldsymbol{e}_{2h}=\boldsymbol{r}_{2h}$；4. 插值：$\boldsymbol{e}_h=\boldsymbol{I}_{2h}^h\boldsymbol{e}_{2h}$，$\boldsymbol{v}_h\leftarrow\boldsymbol{v}_h+\boldsymbol{e}_h$；5. 后光滑：再作 $m$ 次 Jacobi 迭代。
 
-实现中需构造粗到细的插值算子 $\boldsymbol{I}_{2h}^h$ 与细到粗的限制算子 $\boldsymbol{I}_h^{2h}$。插值通常取线性（一维）或双线性（二维）插值，即粗细网格共有节点上值不变：
+**构造 (一维插值算子)** @173
+
+粗细网格共有节点上值不变，新节点取相邻粗网格值的平均：
 
 $$v_{2j}^h=v_j^{2h},\tag{3.3.31}$$
 
-细网格新节点取相邻粗网格值的平均：
+$$v_{2j+1}^h=\frac12(v_j^{2h}+v_{j+1}^{2h}).\tag{3.3.32}$$
 
-$$v_{2j+1}^h=\frac{1}{2}\bigl(v_j^{2h}+v_{j+1}^{2h}\bigr).\tag{3.3.32}$$
+**构造 (二维双线性插值)** @174
 
-**注 (网格转移算子)** @174
+共有节点上 $v_{2i,2j}^h=v_{ij}^{2h}$；新节点取平均：
 
-二维情形类似，共有节点上
+$$v_{2i+1,2j}^h=\frac12(v_{ij}^{2h}+v_{i+1,j}^{2h}),\quad v_{2i,2j+1}^h=\frac12(v_{ij}^{2h}+v_{i,j+1}^{2h}),\tag{3.3.34}$$
 
-$$v_{2i,2j}^h=v_{ij}^{2h},\tag{3.3.33}$$
+$$v_{2i+1,2j+1}^h=\frac14(v_{ij}^{2h}+v_{i+1,j}^{2h}+v_{i,j+1}^{2h}+v_{i+1,j+1}^{2h}).\tag{3.3.35}$$
 
-新节点取平均：
+**构造 (限制算子)** @174
 
-$$v_{2i+1,2j}^h=\frac{1}{2}\bigl(v_{ij}^{2h}+v_{i+1,j}^{2h}\bigr),\qquad v_{2i,2j+1}^h=\frac{1}{2}\bigl(v_{ij}^{2h}+v_{i,j+1}^{2h}\bigr),\tag{3.3.34}$$
+一维加权限制为
 
-$$v_{2i+1,2j+1}^h=\frac{1}{4}\bigl(v_{ij}^{2h}+v_{i+1,j}^{2h}+v_{i,j+1}^{2h}+v_{i+1,j+1}^{2h}\bigr).\tag{3.3.35}$$
+$$v_j^{2h}=\frac14(v_{2j-1}^h+2v_{2j}^h+v_{2j+1}^h),\tag{3.3.36}$$
 
-限制算子 $\boldsymbol{I}_h^{2h}\boldsymbol{v}_h=\boldsymbol{v}_{2h}$ 常用加权，一维为
+二维可取九点加权平均
 
-$$v_j^{2h}=\frac{1}{4}\bigl(v_{2j-1}^h+2v_{2j}^h+v_{2j+1}^h\bigr),\tag{3.3.36}$$
+$$v_{ij}^{2h}=\frac1{16}\sum_{\substack{\varepsilon,\delta=\pm1}}v_{2i+\varepsilon,2j+\delta}^h+\frac18\sum_{\substack{\varepsilon=\pm1\\ \delta=0\text{或}\varepsilon=0,\delta=\pm1}}v_{2i+\varepsilon,2j+\delta}^h+\frac14v_{2i,2j}^h.\tag{3.3.37}$$
 
-二维可取
+**算法 (多重网格 V-cycle)** @174
 
-$$v_{ij}^{2h}=\frac{1}{16}\bigl(v_{2i-1,2j-1}^h+v_{2i-1,2j+1}^h+v_{2i+1,2j-1}^h+v_{2i+1,2j+1}^h\bigr)+\frac{1}{8}\bigl(v_{2i,2j-1}^h+v_{2i,2j+1}^h+v_{2i-1,2j}^h+v_{2i+1,2j}^h\bigr)+\frac{1}{4}v_{2i,2j}^h.\tag{3.3.37}$$
+给定 $\boldsymbol{v}_h$，计算 $\boldsymbol{v}_h\leftarrow MG(\boldsymbol{v}_h,\boldsymbol{f}_h)$：前光滑 $m$ 步；投影残量；若已是最粗网格则直接解 $\boldsymbol{A}_H\boldsymbol{e}_H=\boldsymbol{r}_H$，否则以零初值递归调用多重网格；插值修正；后光滑 $m$ 步。
 
-**算法 (多重网格)** @174
+**注 (V-cycle 的线性复杂度)** @175
 
-两网格算法中，若 $2h$ 网格仍较细，可对 $\boldsymbol{A}_{2h}\boldsymbol{e}_{2h}=\boldsymbol{r}_{2h}$ 递归使用两网格算法，直至很粗的网格；最粗网格上未知量很少、矩阵很小，可用直接法（如选主元 Gauss 消去或 Cholesky 分解）求解。
+最细层 $x,y$ 各 $2^L$ 等分，一步多重网格（$m=3$）耗时随 $L$ 增大，$L\ge8$ 后时间与未知量 $N=4^L$ 同步约 4 倍增长，故渐近复杂度为 $O(N)$。一次迭代相对误差约降 $1/3$，需多次执行。
 
-多重网格算法：给定 $\boldsymbol{v}_h$，得 $\boldsymbol{v}_h\leftarrow MG(\boldsymbol{v}_h,\boldsymbol{f}_h)$。
+**命题 (多重网格预条件)** @175
 
-- （前光滑）对 $\boldsymbol{A}_h\boldsymbol{u}_h=\boldsymbol{f}_h$ 作 $m$ 次 Jacobi 迭代；- （投影）$\boldsymbol{r}_h=\boldsymbol{f}_h-\boldsymbol{A}_h\boldsymbol{v}_h$，限制 $\boldsymbol{r}_{2h}=\boldsymbol{I}_h^{2h}\boldsymbol{r}_h$；- （粗网格递归求解）若已是最粗网格 $H$，直接解 $\boldsymbol{A}_H\boldsymbol{e}_H=\boldsymbol{r}_H$；否则以零初值在粗网格上递归调用多重网格求解 $\boldsymbol{A}_{2h}\boldsymbol{e}_{2h}=\boldsymbol{r}_{2h}$；- （插值）$\boldsymbol{e}_h=\boldsymbol{I}_{2h}^h\boldsymbol{e}_{2h}$，修正 $\boldsymbol{v}_h\leftarrow\boldsymbol{v}_h+\boldsymbol{e}_h$；- （后光滑）以新值为初值，再作 $m$ 次 Jacobi 迭代。
-
-**注 (V-cycle的计算复杂度)** @175
-
-上述算法称为多重网格的 V-cycle 算法，名字来源于实现过程从细到粗、再从粗到细。设最细一层网格为 $L$，$x,y$ 方向各 $2^L$ 等分。实测一步多重网格（光滑次数 $m=3$）所需时间如下：
-
-| $L$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 ||---|---|---|---|---|---|---|---|---|---|---|| 时间/s | 2.1e-3 | 3.4e-3 | 5.5e-3 | 2.4e-2 | 2.98e-2 | 4.6e-2 | 1.6e-1 | 8.3e-1 | 3.7 | 15.7 |
-
-当最细层从 $L=8$ 起，时间约以 4 倍增长，而未知量 $N=4^L$ 也以 4 倍增长，表明渐近的多重网格是线性算法，计算复杂度与变量个数成线性。
-
-取精确解 $u=\sin\pi x\sin\pi y$、$\omega=2/3$ 时，不论 $L$ 为何值，执行一次多重网格后解与插值的相对误差约下降 $1/3$；要使解达到差分方法的精度 $O(h^2)$，需多次执行，停机条件可设为迭代解相对变化小于 $O(h^2)$ 或 $O(h^3)$。
-
-一般把多重网格看作求解差分方程的预处理方法：
+多重网格可看作预处理：
 
 $$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{b}\Longrightarrow\boldsymbol{P}_{\mathrm{MG}}^{-1}\boldsymbol{A}\boldsymbol{x}=\boldsymbol{P}_{\mathrm{MG}}^{-1}\boldsymbol{b}.\tag{3.3.38}$$
 
-理论上可证，对椭圆型方程 $\boldsymbol{P}_{\mathrm{MG}}^{-1}\boldsymbol{A}$ 的条件数当 $h\to0$ 时仍落在固定区间，故可用迭代法或共轭梯度法在有限步（不随 $h$ 变化）内达到要求的精度；再结合时间上的线性复杂度，多重网格方法得到广泛研究。
+对椭圆型方程，$\boldsymbol{P}_{\mathrm{MG}}^{-1}\boldsymbol{A}$ 的条件数在 $h\to0$ 时保持有界，故迭代法或 CG 可在不随 $h$ 增多的步数内达到精度。
 
-**注 (FFT算法的框架)** @175
+#### 3.3.3 FFT算法 @175
 
-与多重网格不同，FFT 算法本质上不是迭代算法（也可作为预处理），而是直接方法。当求解区域是矩形或立方体时，可构造 FFT 算法快速求解 Poisson 方程。五点差分格式下最终仍是五对角线性系统：
+**注 (FFT 算法框架)** @175
 
-$$\boldsymbol{L}_h\boldsymbol{u}_h=\boldsymbol{f}_h,\tag{3.3.39}$$
+FFT 本质上是直接方法（也可作预处理），适用于矩形或立方体区域。五点格式系统
 
-它也可写成矩阵方程
+$$\boldsymbol{L}_h\boldsymbol{u}_h=\boldsymbol{f}_h\tag{3.3.39}$$
 
-$$\boldsymbol{A}_y\boldsymbol{U}+\boldsymbol{U}\boldsymbol{A}_x=\boldsymbol{F},\tag{3.3.40}$$
+可写成矩阵方程
 
-其中 $\boldsymbol{A}_x$、$\boldsymbol{A}_y$ 为三对角矩阵 $h^{-2}\,\mathrm{tridiag}(-1,2,-1)$，特征分解已知。
+$$\boldsymbol{A}_y\boldsymbol{U}+\boldsymbol{U}\boldsymbol{A}_x=\boldsymbol{F}.\tag{3.3.40}$$
 
-**注 (特征分解求解)** @176
+**命题 (矩阵方程的对角化)** @176
 
-利用 $\boldsymbol{A}_y=\boldsymbol{Q}_y\boldsymbol{\Lambda}(\boldsymbol{A}_y)\boldsymbol{Q}_y^{\mathrm{T}}$、$\boldsymbol{A}_x=\boldsymbol{Q}_x\boldsymbol{\Lambda}(\boldsymbol{A}_x)\boldsymbol{Q}_x^{\mathrm{T}}$，得
+由 $\boldsymbol{A}_x,\boldsymbol{A}_y$ 的特征分解，
 
 $$\boldsymbol{Q}_y\boldsymbol{\Lambda}(\boldsymbol{A}_y)\boldsymbol{Q}_y^{\mathrm{T}}\boldsymbol{U}+\boldsymbol{U}\boldsymbol{Q}_x\boldsymbol{\Lambda}(\boldsymbol{A}_x)\boldsymbol{Q}_x^{\mathrm{T}}=\boldsymbol{F}.\tag{3.3.41}$$
 
-记 $\boldsymbol{X}=\boldsymbol{Q}_y^{\mathrm{T}}\boldsymbol{U}\boldsymbol{Q}_x$、$\boldsymbol{G}=\boldsymbol{Q}_y^{\mathrm{T}}\boldsymbol{F}\boldsymbol{Q}_x$，左乘 $\boldsymbol{Q}_y^{\mathrm{T}}$、右乘 $\boldsymbol{Q}_x$，则
+**推论 (对角化后的矩阵方程)** @176
+
+令 $\boldsymbol{X}=\boldsymbol{Q}_y^{\mathrm{T}}\boldsymbol{U}\boldsymbol{Q}_x$、$\boldsymbol{G}=\boldsymbol{Q}_y^{\mathrm{T}}\boldsymbol{F}\boldsymbol{Q}_x$，得
 
 $$\boldsymbol{\Lambda}(\boldsymbol{A}_y)\boldsymbol{X}+\boldsymbol{X}\boldsymbol{\Lambda}(\boldsymbol{A}_x)=\boldsymbol{G}.\tag{3.3.42}$$
 
-因两个特征矩阵均为对角阵，逐元素得
+**推论 (逐元素求解与计算量)** @176
 
 $$X_{ij}=\frac{G_{ij}}{\lambda_i(\boldsymbol{A}_y)+\lambda_j(\boldsymbol{A}_x)},\tag{3.3.43}$$
 
-再由 $\boldsymbol{U}=\boldsymbol{Q}_y\boldsymbol{X}\boldsymbol{Q}_x^{\mathrm{T}}$ 得解。计算量集中在矩阵乘法上，为 $O(N_x^2N_y+N_y^2N_x)$；取 $N_x=N_y=n$，未知量 $N=(n-1)^2$，则计算量为 $O(N^{3/2})$。
+再由 $\boldsymbol{U}=\boldsymbol{Q}_y\boldsymbol{X}\boldsymbol{Q}_x^{\mathrm{T}}$ 得解。计算量为 $O(N_x^2N_y+N_y^2N_x)$，当 $N_x=N_y=n$、$N=(n-1)^2$ 时为 $O(N^{3/2})$。
 
-**注 (离散正弦变换)** @176
+**定义 (离散正弦变换矩阵)** @176
 
-采用 FFT 可把上述计算量降到 $O(N\log N)$。令 $\boldsymbol{Q}=\boldsymbol{Q}_x=\boldsymbol{Q}_y$，
+令 $\boldsymbol{Q}=\boldsymbol{Q}_x=\boldsymbol{Q}_y$，
 
-$$\boldsymbol{S}=\frac{\sqrt{n}}{\sqrt{2}}\boldsymbol{Q}=\begin{pmatrix}\sin\pi x_1&\sin2\pi x_1&\cdots&\sin(n-1)\pi x_1\\ \sin\pi x_2&\sin2\pi x_2&\cdots&\sin(n-1)\pi x_2\\ \vdots&\vdots&&\vdots\\ \sin\pi x_{n-1}&\sin2\pi x_{n-1}&\cdots&\sin(n-1)\pi x_{n-1}\end{pmatrix},\tag{3.3.44}$$
+$$\boldsymbol{S}=\frac{\sqrt n}{\sqrt2}\boldsymbol{Q}=\bigl(\sin j\pi x_i\bigr)_{i,j=1}^{n-1}.\tag{3.3.44}$$
 
-其元素 $S_{ij}=\sin j\pi x_i=\sin ij\pi x_1=\sin i\pi x_j=S_{ji}$，故 $\boldsymbol{S}^{\mathrm{T}}=\boldsymbol{S}$。计算量主要在对任意向量 $\boldsymbol{v}=(v_1,\dots,v_{n-1})^{\mathrm{T}}$ 与 $\boldsymbol{S}$ 的第 $k$ 列的点积上：
+$\boldsymbol{S}$ 对称，$S_{ij}=\sin ij\pi h$。
 
-$$w_k=\boldsymbol{v}\cdot\boldsymbol{q}_k=\sum_{j=1}^{n-1}v_j\sin k\pi x_j,\qquad k=1,2,\dots,n-1,\tag{3.3.45}$$
+**定义 (离散正弦变换)** @176
 
-即 $\boldsymbol{w}=\boldsymbol{S}\boldsymbol{v}$，这就是 $\boldsymbol{v}$ 的离散正弦变换（DST）。于是 $\boldsymbol{G}=\boldsymbol{S}^{\mathrm{T}}\boldsymbol{F}\boldsymbol{S}=(\boldsymbol{S}\boldsymbol{F})\boldsymbol{S}$：先对 $\boldsymbol{F}$ 的每一列作 DST 得 $\boldsymbol{W}=\boldsymbol{S}\boldsymbol{F}$，再对 $\boldsymbol{W}$ 的每一行作 DST 得 $\boldsymbol{G}=\boldsymbol{W}\boldsymbol{S}=\boldsymbol{W}\boldsymbol{S}^{\mathrm{T}}=(\boldsymbol{S}\boldsymbol{W}^{\mathrm{T}})^{\mathrm{T}}$，最后计算 $\boldsymbol{S}\boldsymbol{X}\boldsymbol{S}^{\mathrm{T}}$，共需 4 次矩阵的 DST。
+对 $\boldsymbol{v}=(v_1,\cdots,v_{n-1})^{\mathrm{T}}$，其离散正弦变换（DST）为
 
-**算法 (矩形区域Poisson方程)** @177
+$$w_k=\boldsymbol{v}\cdot\boldsymbol{q}_k=\sum_{j=1}^{n-1}v_j\sin k\pi x_j,\quad k=1,\cdots,n-1,\tag{3.3.45}$$
 
-设 $x$、$y$ 方向都是 $n$ 等分，$1\leqslant k,j\leqslant n-1$。
+即 $\boldsymbol{w}=\boldsymbol{S}\boldsymbol{v}$。
 
-1. 计算步长 $h=1/n$，计算 $f$ 在网格点的值 $F_{k,j}=f(kh,jh)$，形成 $(n-1)\times(n-1)$ 矩阵 $\boldsymbol{F}$；2. 计算 $(n-1)\times(n-1)$ 变换矩阵 $\boldsymbol{S}$：$S_{k,j}=\sin(kj\pi h)$，及 $n-1$ 维向量 $\lambda=(\sin^2(k\pi h/2))$；3. 计算离散正弦变换 $\boldsymbol{G}=\boldsymbol{S}\boldsymbol{F}\boldsymbol{S}$；4. 计算 $(n-1)\times(n-1)$ 矩阵 $\boldsymbol{X}$：$X_{k,j}=\dfrac{h^4G_{k,j}}{\lambda_k+\lambda_j}$；5. 计算解 $\boldsymbol{U}=\boldsymbol{S}\boldsymbol{X}\boldsymbol{S}$。
+**命题 (矩阵方程的四次 DST)** @176
 
-关键一步是 DST 可用 FFT 实现。设 $\boldsymbol{W}_{2n}=(\omega^{(k-1)(j-1)})_{k,j=1}^{2n}$ 为 $2n\times2n$ 矩阵，对 $2n$ 维列向量 $\boldsymbol{y}$，其离散 Fourier 变换为 $\boldsymbol{z}=\boldsymbol{W}_{2n}\boldsymbol{y}$，其中 $\omega=\mathrm{e}^{-\frac{2\pi\mathrm{i}}{2n}}=\mathrm{e}^{-\frac{\pi\mathrm{i}}{n}}=\mathrm{e}^{-\mathrm{i}\pi h}$，即
+$\boldsymbol{G}=\boldsymbol{S}^{\mathrm{T}}\boldsymbol{F}\boldsymbol{S}=(\boldsymbol{S}\boldsymbol{F})\boldsymbol{S}$：先对 $\boldsymbol{F}$ 各列作 DST，再对各行作 DST，最后计算 $\boldsymbol{S}\boldsymbol{X}\boldsymbol{S}^{\mathrm{T}}$，共需 4 次矩阵 DST。
 
-$$z_k=\sum_{j=1}^{2n}\mathrm{e}^{-(k-1)(j-1)\frac{2\pi\mathrm{i}}{2n}}y_j=\sum_{j=1}^{2n}\omega^{(k-1)(j-1)}y_j,\qquad k=1,2,\dots,2n.\tag{3.3.46}$$
+**算法 (单位区域 Poisson 方程：特征分解)** @176
 
-注意到 $\omega^{kj}=\mathrm{e}^{-\mathrm{i}kj\pi h}=\cos(kj\pi h)-\mathrm{i}\sin(kj\pi h)$，令 $j'=2n-j$，则
+设 $x,y$ 方向均为 $n$ 等分，$1\leqslant k,j\leqslant n-1$：
 
-$$\sin k\pi x_j=\sin kj\pi h=\frac{1}{2\mathrm{i}}\bigl(\mathrm{e}^{\mathrm{i}kj\pi h}-\mathrm{e}^{-\mathrm{i}kj\pi h}\bigr)=\frac{\mathrm{i}}{2}\bigl(\omega^{kj}-\omega^{kj'}\bigr).\tag{3.3.47}$$
+1. 计算 $h=1/n$，$F_{k,j}=f(kh,jh)$；2. 计算 $S_{k,j}=\sin(kj\pi h)$ 与 $\lambda=(\sin^2(k\pi h/2))$；3. 计算 DST：$\boldsymbol{G}=\boldsymbol{S}\boldsymbol{F}\boldsymbol{S}$；4. 计算 $X_{k,j}=\dfrac{h^4G_{k,j}}{\lambda_k+\lambda_j}$；5. 计算解 $\boldsymbol{U}=\boldsymbol{S}\boldsymbol{X}\boldsymbol{S}$。
 
-于是 $\boldsymbol{w}=\boldsymbol{S}\boldsymbol{v}$ 的第 $k$ 个元素为
+**定义 (离散 Fourier 变换)** @177
 
-$$w_k=\frac{\mathrm{i}}{2}\sum_{j=1}^{n-1}\bigl(\omega^{kj}-\omega^{kj'}\bigr)v_j=\frac{\mathrm{i}}{2}\Bigl(\sum_{j=1}^{n-1}\omega^{kj}v_j-\sum_{j=n+1}^{2n-1}\omega^{kj}v_{2n-j}\Bigr).\tag{3.3.48}$$
+设 $\boldsymbol{W}_{2n}=(\omega^{(k-1)(j-1)})_{k,j=1}^{2n}$，$\omega=\mathrm{e}^{-\mathrm{i}\pi h}$，则
 
-故对 $\boldsymbol{v}=(v_1,\dots,v_{n-1})^{\mathrm{T}}$，构造 $\boldsymbol{y}=(0,v_1,v_2,\dots,v_{n-1},0,-v_{n-1},\dots,-v_1)^{\mathrm{T}}$，计算 $\boldsymbol{z}=\boldsymbol{W}_{2n}\boldsymbol{y}$，则
+$$z_k=\sum_{j=1}^{2n}\omega^{(k-1)(j-1)}y_j,\quad k=1,\cdots,2n.\tag{3.3.46}$$
 
-$$w_k=(\boldsymbol{S}\boldsymbol{v})_k=\frac{\mathrm{i}}{2}(\boldsymbol{W}_{2n}\boldsymbol{y})_{k+1}=\frac{\mathrm{i}}{2}z_{k+1}.$$
+**命题 (DST 与 DFT 的关系)** @177
 
-这样以 $O(N\log N)$ 计算离散 Fourier 变换，就把特征分解算法的计算量从 $O(N^{3/2})$ 降到 $O(N\log N)$。
+由 $\sin k\pi x_j=\frac{\mathrm{i}}2(\omega^{kj}-\omega^{kj'})$（$j'=2n-j$）得
+
+$$w_k=\frac{\mathrm{i}}2\left(\sum_{j=1}^{n-1}\omega^{kj}v_j-\sum_{j=n+1}^{2n-1}\omega^{kj}v_{2n-j}\right).\tag{3.3.48}$$
+
+构造 $\boldsymbol{y}=(0,v_1,\cdots,v_{n-1},0,-v_{n-1},\cdots,-v_1)^{\mathrm{T}}$，则 $w_k=\frac{\mathrm{i}}2(\boldsymbol{W}_{2n}\boldsymbol{y})_{k+1}$，故用 FFT 可以 $O(N\log N)$ 计算 DST。
 
 **注 (三种算法的比较)** @178
 
-数值结果（横坐标为未知量个数）表明：$N$ 较大时 FFT 算法比特征分解算法快得多；多重网格单步时间虽不占优（表中只执行一次，而一般要执行 10 到 20 次），但与 FFT 类似随未知量个数线性增长。还要指出，FFT 算法不需多次迭代，执行一次即可解出方程。
+FFT 比特征分解快得多；多重网格单步不一定占优但复杂度为 $O(N)$，FFT 为 $O(N\log N)$。$N$ 不大时 $C_{\mathrm{MG}}\gg C_{\mathrm{FFT}}$；一般区域和一般有限元网格上 FFT 难实现，多重网格仍有效。
 
-理论上多重网格最优：$O(N)=C_{\mathrm{MG}}N$，FFT 为 $O(N\log N)=C_{\mathrm{FFT}}N\log N$；但 $N$ 不太大时 $C_{\mathrm{MG}}$ 远大于 $C_{\mathrm{FFT}}$，故 FFT 在某种意义上最快。对一般区域和一般有限元网格，FFT 实现非常困难，此时多重网格仍然有效。
+#### 3.3.4 区域分解 @178
 
 **注 (区域分解的思想)** @178
 
-三维中若每个方向划分成 1000 等分，未知量约 $10^9$，双精度存储约 8G；即使用迭代法（如共轭梯度法）也至少需存储 6 个以上同长度向量，最少需 48G 内存，常规台式机无法承受。区域分解方法作为"分而治之"的策略：把大问题（区域）分解成小问题（子区域），求解各子问题后通过耦合得到原问题的解。
+三维 $1000^3$ 网格有约 $10^9$ 个未知量，双精度存储约 8 GB，迭代法至少需 6 个以上同长向量（约 48 GB）。区域分解把大区域分成子区域，求解子问题后通过耦合得到原问题解。Schwarz 于 1870 年提出交替迭代：在 $\Omega=\Omega_1\cup\Omega_2$ 上解
 
-H. A. Schwarz 早在 1870 年证明解的存在唯一性时就提出了交替迭代的想法：在 $\Omega=\Omega_1\cup\Omega_2$ 上求解
+$$Lu=f\ \text{在 }\Omega\text{ 内},\qquad u=0\ \text{在 }\partial\Omega\text{ 上}.\tag{3.3.50}$$
 
-$$Lu=f,\quad\text{在 }\Omega\text{ 内},\tag{3.3.49}$$
+交界面为 $\Gamma_1=\partial\Omega_1\cap\Omega_2$、$\Gamma_2=\partial\Omega_2\cap\Omega_1$。
 
-$$u=0,\quad\text{在 }\partial\Omega\text{ 上}.\tag{3.3.50}$$
+**算法 (交替 Schwarz 方法)** @179
 
-记 $\Gamma_1=\partial\Omega_1\cap\Omega_2$、$\Gamma_2=\partial\Omega_2\cap\Omega_1$ 为内部人工交界面。$u$ 在 $\Gamma_1$、$\Gamma_2$ 上的值未知，但一旦知道这些值便可分开独立求解，Schwarz 提出用交替迭代求解整个问题。
+在 $\Gamma_1$ 上给初值 $u_2^0$，对 $n=1,2,\cdots$：
 
-**算法 (交替Schwarz方法)** @179
+1. 在 $\Omega_1$ 解 $L_1u_1^n=f_1$，$u_1^n=0$ 于 $\partial\Omega_1\setminus\Gamma_1$，$u_1^n=u_2^{n-1}|_{\Gamma_1}$ 于 $\Gamma_1$；2. 在 $\Omega_2$ 解 $L_2u_2^n=f_2$，$u_2^n=0$ 于 $\partial\Omega_2\setminus\Gamma_2$，$u_2^n=u_1^n|_{\Gamma_2}$ 于 $\Gamma_2$；3. 若两交界面相邻迭代差之和不超过 $\epsilon$，则停机。
 
-在 $\Gamma_1$ 上给出初始猜想 $u_2^0$，对 $n=1,2,\dots$ 交替求解子问题：
+**构造 (离散块形式)** @179
 
-1. 若 $u_2^{n-1}$ 在 $\Gamma_1$ 上已知，在 $\Omega_1$ 上求解
+将内部节点与边界节点分别编号为 $\boldsymbol{u}_I,\boldsymbol{u}_B$，则
 
-$$L_1u_1^n=f_1,\quad\text{在 }\Omega_1\text{ 内},\tag{3.3.51}$$
+$$\begin{pmatrix}\boldsymbol{A}_{II}&\boldsymbol{A}_{IB}\\\boldsymbol{A}_{BI}&\boldsymbol{A}_{BB}\end{pmatrix}\begin{pmatrix}\boldsymbol{u}_I\\\boldsymbol{u}_B\end{pmatrix}=\begin{pmatrix}\boldsymbol{f}_I\\\boldsymbol{f}_B\end{pmatrix}.\tag{3.3.57}$$
 
-$$u_1^n=0,\quad\text{在 }\partial\Omega_1\setminus\Gamma_1\text{ 上},\tag{3.3.52}$$
+**命题 (子区域离散方程)** @180
 
-$$u_1^n=u_2^{n-1}\big|_{\Gamma_1},\quad\text{在 }\Gamma_1\text{ 上};\tag{3.3.53}$$
-
-2. 若 $u_1^n$ 在 $\Gamma_2$ 上已知，在 $\Omega_2$ 上求解
-
-$$L_2u_2^n=f_2,\quad\text{在 }\Omega_2\text{ 内},\tag{3.3.54}$$
-
-$$u_2^n=0,\quad\text{在 }\partial\Omega_2\setminus\Gamma_2\text{ 上},\tag{3.3.55}$$
-
-$$u_2^n=u_1^n\big|_{\Gamma_2},\quad\text{在 }\Gamma_2\text{ 上};\tag{3.3.56}$$
-
-3. 停机准则：若 $\|u^{n+1}|_{\Gamma_1}-u^n|_{\Gamma_1}\|+\|u^{n+1}|_{\Gamma_2}-u^n|_{\Gamma_2}\|\leqslant\epsilon$，则终止。
-
-用离散方法求解时，把内部节点和边界节点分别编号为 $\boldsymbol{u}_I$、$\boldsymbol{u}_B$，总可写成
-
-$$\begin{pmatrix}\boldsymbol{A}_{II}&\boldsymbol{A}_{IB}\\ \boldsymbol{A}_{BI}&\boldsymbol{A}_{BB}\end{pmatrix}\begin{pmatrix}\boldsymbol{u}_I\\ \boldsymbol{u}_B\end{pmatrix}=\begin{pmatrix}\boldsymbol{f}_I\\ \boldsymbol{f}_B\end{pmatrix}.\tag{3.3.57}$$
-
-**注 (Schwarz迭代的块形式)** @180
-
-若边界节点已知，内部节点满足
-
-$$\boldsymbol{A}_{II}\boldsymbol{u}_I=\boldsymbol{f}_I-\boldsymbol{A}_{IB}\boldsymbol{u}_B.\tag{3.3.58}$$
-
-对两个子系统，$u_1^n$ 在 $\Omega_1$ 上分为内部未知量 $\boldsymbol{u}_{\Omega_1}^n$ 与边界已知量，后者中 $\boldsymbol{u}_{\partial\Omega_1\setminus\Gamma_1}^n=\boldsymbol{0}$、$\boldsymbol{u}_{\Gamma_1}^n=\boldsymbol{I}_{\Omega_2\to\Gamma_1}\boldsymbol{u}_{\Omega_2}^{n-1}$，其中 $\boldsymbol{I}_{\Omega_2\to\Gamma_1}$ 表示把 $\Omega_2$ 上的解插值或投影到 $\Gamma_1$。于是第一个子问题等价于
+边界已知时 $\boldsymbol{A}_{II}\boldsymbol{u}_I=\boldsymbol{f}_I-\boldsymbol{A}_{IB}\boldsymbol{u}_B$。两个子问题离散为
 
 $$\boldsymbol{A}_{\Omega_1}\boldsymbol{u}_{\Omega_1}^n=\boldsymbol{f}_1-\boldsymbol{A}_{\Gamma_1}\boldsymbol{I}_{\Omega_2\to\Gamma_1}\boldsymbol{u}_{\Omega_2}^{n-1},\tag{3.3.59}$$
 
-其中 $\boldsymbol{A}_{\Omega_1}$ 为内部变量对应的离散矩阵，$\boldsymbol{A}_{\Gamma_1}$ 是内部变量与边界变量的关联矩阵。第二个子问题离散为
-
 $$\boldsymbol{A}_{\Omega_2}\boldsymbol{u}_{\Omega_2}^n=\boldsymbol{f}_2-\boldsymbol{A}_{\Gamma_2}\boldsymbol{I}_{\Omega_1\to\Gamma_2}\boldsymbol{u}_{\Omega_1}^n.\tag{3.3.60}$$
 
-这两式可看成耦合问题的块 Gauss-Seidel 迭代：
+**命题 (乘性 Schwarz 的块形式)** @180
 
-$$\begin{pmatrix}\boldsymbol{A}_{\Omega_1}&\boldsymbol{A}_{\Gamma_1}\boldsymbol{I}_{\Omega_2\to\Gamma_1}\\ \boldsymbol{A}_{\Gamma_2}\boldsymbol{I}_{\Omega_1\to\Gamma_2}&\boldsymbol{A}_{\Omega_2}\end{pmatrix}\begin{pmatrix}\boldsymbol{u}_{\Omega_1}\\ \boldsymbol{u}_{\Omega_2}\end{pmatrix}=\begin{pmatrix}\boldsymbol{f}_1\\ \boldsymbol{f}_2\end{pmatrix}.\tag{3.3.61}$$
+上述格式等价于块 Gauss-Seidel 迭代：
 
-上述交替算法也称乘性算法。若同时给定 $\Gamma_1$、$\Gamma_2$ 上的初始猜想，可得加性算法：
+$$\begin{pmatrix}\boldsymbol{A}_{\Omega_1}&\boldsymbol{A}_{\Gamma_1}\boldsymbol{I}_{\Omega_2\to\Gamma_1}\\\boldsymbol{A}_{\Gamma_2}\boldsymbol{I}_{\Omega_1\to\Gamma_2}&\boldsymbol{A}_{\Omega_2}\end{pmatrix}\begin{pmatrix}\boldsymbol{u}_{\Omega_1}\\\boldsymbol{u}_{\Omega_2}\end{pmatrix}=\begin{pmatrix}\boldsymbol{f}_1\\\boldsymbol{f}_2\end{pmatrix}.\tag{3.3.61}$$
 
-$$\boldsymbol{A}_{\Omega_1}\boldsymbol{u}_{\Omega_1}^n=\boldsymbol{f}_1-\boldsymbol{A}_{\Gamma_1}\boldsymbol{I}_{\Omega_2\to\Gamma_1}\boldsymbol{u}_{\Omega_2}^{n-1},\tag{3.3.62}$$
+**注 (加性 Schwarz 的块 Jacobi 形式)** @180
 
-$$\boldsymbol{A}_{\Omega_2}\boldsymbol{u}_{\Omega_2}^n=\boldsymbol{f}_2-\boldsymbol{A}_{\Gamma_2}\boldsymbol{I}_{\Omega_1\to\Gamma_2}\boldsymbol{u}_{\Omega_1}^{n-1},\tag{3.3.63}$$
+同时给定 $\Gamma_1,\Gamma_2$ 上的初值，两子问题同时用旧值更新：
 
-这实际是耦合问题的块 Jacobi 迭代。
+$$\boldsymbol{A}_{\Omega_1}\boldsymbol{u}_{\Omega_1}^n=\boldsymbol{f}_1-\boldsymbol{A}_{\Gamma_1}\boldsymbol{I}_{\Omega_2\to\Gamma_1}\boldsymbol{u}_{\Omega_2}^{n-1},\quad \boldsymbol{A}_{\Omega_2}\boldsymbol{u}_{\Omega_2}^n=\boldsymbol{f}_2-\boldsymbol{A}_{\Gamma_2}\boldsymbol{I}_{\Omega_1\to\Gamma_2}\boldsymbol{u}_{\Omega_1}^{n-1}.\tag{3.3.63}$$
 
-**例 3.3.2 (一维Schwarz迭代)** @180
+此即块 Jacobi 迭代。
 
-设 $\Omega=(0,1)$，$u(x)$ 满足
+**例 3.3.2 (一维 Schwarz 迭代)** @180
 
-$$-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}=1\quad\text{在 }(0,1)\text{ 内},\tag{3.3.64}$$
+设 $\Omega=(0,1)$，$u$ 满足 $-u''=1$（$(0,1)$ 内），$u(0)=u(1)=0$。取 $\Omega_1=(0,2/3)$、$\Omega_2=(1/3,1)$，初值 $u_2^0(2/3)=0$，试分别用乘性与加性 Schwarz 交替法求解并讨论收敛性。
 
-$$u(0)=u(1)=0.\tag{3.3.65}$$
+**注 (重叠型 Schwarz 的收敛性)** @182
 
-取 $\Omega_1=(0,2/3)$、$\Omega_2=(1/3,1)$，初始猜想 $u_2(2/3)=0$，用 Schwarz 交替法求解。
+乘性格式化为 $u_2^n(b)=\beta+\alpha u_2^{n-1}(b)$，其中 $\beta=\frac{(1-b)(b-a)}{2(1-a)}$、$\alpha=\frac{(1-b)a}{b(1-a)}$，不动点为精确值 $b(1-b)/2$。当且仅当 $b-a>0$ 时收敛；误差按 $\alpha^n$ 衰减，重叠固定时收敛速度与 $h$ 无关，$b-a=h$ 时每步最多减少 $1-4h$。
 
-原问题有精确解 $u(x)=\frac{x(1-x)}{2}$。在 $\Omega_1$ 中若已知 $u_1(b)$（$b=2/3$），则
+**命题 (加性 Schwarz 的迭代格式)** @182
 
-$$u_1(x)=\frac{x\bigl(\frac{2}{b}u_1(b)+b-x\bigr)}{2}.\tag{3.3.66}$$
+加性格式为
 
-类似地，在 $\Omega_2$ 中若已知 $u_2(a)$（$a=1/3$），则
+$$\begin{pmatrix}u_1^n(a)\\u_2^n(b)\end{pmatrix}=\begin{pmatrix}0&\frac ab\\\frac{1-b}{1-a}&0\end{pmatrix}\begin{pmatrix}u_1^{n-1}(a)\\u_2^{n-1}(b)\end{pmatrix}+\begin{pmatrix}\frac{a(b-a)}2\\\frac{(1-b)(b-a)}2\end{pmatrix}.\tag{3.3.76}$$
 
-$$u_2(x)=\frac{(1-x)\bigl(x-a+\frac{2}{1-a}u_2(a)\bigr)}{2}.\tag{3.3.67}$$
+**命题 (加性 Schwarz 的收敛速度)** @182
 
-乘性格式：由 $u_1^n(b)=u_2^{n-1}(b)$ 得
+迭代矩阵特征方程为 $\lambda^2-\alpha=0$，$\alpha<1$ 时收敛，收敛解为 $(a(1-a)/2,\ b(1-b)/2)^{\mathrm{T}}$；每步误差下降 $\sqrt\alpha$ 倍，比乘性（每步 $\alpha$ 倍）慢。
 
-$$u_1^n(a)=\frac{a\bigl(\frac{2}{b}u_2^{n-1}(b)+b-a\bigr)}{2},\tag{3.3.68}$$
+**注 (重叠型区域分解的特性)** @182
 
-再取 $u_2^n(a)=u_1^n(a)$，得
+重叠越多收敛越快，代价是计算更多未知量；重叠量与 $h$ 无关时几何收敛且速度与 $h$ 无关；重叠 $O(h)$ 时变慢且与 $h$ 有关。这类方法称重叠型区域分解。
 
-$$u_2^n(b)=\frac{(1-b)\bigl(b-a+\frac{2}{1-a}u_1^n(a)\bigr)}{2}.\tag{3.3.69}$$
+**构造 (D-N 方法的基本思想)** @183
 
-回代得递归公式
+非重叠时取 $a=b$，仅连续不够，还需一阶导数连续。高维椭圆方程在交界面 $\Gamma=\bar\Omega_1\cap\bar\Omega_2$ 上要求
 
-$$u_2^n(b)=\frac{(1-b)\bigl(b-a+\frac{a}{1-a}\bigl(\frac{2}{b}u_2^{n-1}(b)+b-a\bigr)\bigr)}{2},\tag{3.3.70}$$
+$$u_1=u_2,\qquad \frac{\partial u_1}{\partial n_1}+\frac{\partial u_2}{\partial n_2}=0,\quad x\in\Gamma.\tag{3.3.78}$$
 
-即
+先给 $\Gamma$ 上的 $u_2$ 值，解 $\Omega_1$ 的 Dirichlet 问题，再由法向导数连续性解 $\Omega_2$ 的 Neumann 问题，即 Dirichlet-Neumann（D-N）方法。
 
-$$u_2^n(b)=\frac{(1-b)(b-a)}{2(1-a)}+\frac{(1-b)a}{b(1-a)}u_2^{n-1}(b).\tag{3.3.71}$$
+**例 3.3.3 (一维 D-N 迭代)** @183
 
-记 $\beta=\frac{(1-b)(b-a)}{2(1-a)}$、$\alpha=\frac{(1-b)a}{b(1-a)}$，其不动点为
+设 $\Omega=(0,1)$，$u(0)=u(1)=0$，$-u''=1$。取 $\Omega_1=(0,a)$、$\Omega_2=(a,1)$，初值 $u_2^0(a)=0$，试用 D-N 方法求解并讨论收敛性。
 
-$$u_2^\infty(b)=\frac{\beta}{1-\alpha}=\frac{b(1-b)}{2},\tag{3.3.72}$$
+**命题 (D-N 迭代格式与收敛性)** @184
 
-恰是精确解在 $x=b$ 的值。取 $u_2^0(b)=0$，由 (3.3.71)
+一维 D-N 交替格式化为
 
-$$u_2^n(b)=\beta\sum_{k=0}^{n-1}\alpha^k=\frac{\beta}{1-\alpha}(1-\alpha^n),\tag{3.3.73}$$
+$$u_2^n(a)=\frac{1-a}{2}-\frac{1-a}{a}u_2^{n-1}(a).\tag{3.3.84}$$
 
-于是
+若收敛，极限为精确值 $a(1-a)/2$；但 $0<a\leqslant\frac12$ 时 $\frac{1-a}{a}\geqslant1$，格式不收敛。
 
-$$u(b)-u_2^n(b)=\alpha^n\bigl(u(b)-u_2^0(b)\bigr)=\Bigl(1-\frac{b-a}{b(1-a)}\Bigr)^n\bigl(u(b)-u_2^0(b)\bigr)\leqslant\frac{1}{(1+4(b-a))^n}\bigl(u(b)-u_2^0(b)\bigr).$$
+**构造 (D-N 松弛)** @185
 
-**注 (重叠型方法的收敛)** @182
+将 (3.3.84) 右端记为预估值 $\tilde u_2^n(a)$，取
 
-$\alpha>0$，只要 $\alpha<1$ 即 $b-a>0$，迭代就收敛；只要重叠部分 $b-a$ 固定，迭代几何收敛且与网格剖分粗细无关；$b-a$ 越大收敛越快。若 $b-a$ 很小，特别当 $b-a=h$（只差一个网格），收敛速度与 $h$ 有关，每步误差最多减少 $1-4h$。
+$$u_2^n(a)=\omega\tilde u_2^n(a)+(1-\omega)u_2^{n-1}(a),\tag{3.3.85}$$
 
-加性 Schwarz 迭代格式为
+则
 
-$$u_1^n(a)=\frac{a\bigl(\frac{2}{b}u_2^{n-1}(b)+b-a\bigr)}{2},\tag{3.3.74}$$
+$$u_2^n(a)=\frac{(1-a)\omega}{2}+\left(1-\frac{\omega}{a}\right)u_2^{n-1}(a).\tag{3.3.86}$$
 
-$$u_2^n(b)=\frac{(1-b)\bigl(b-a+\frac{2}{1-a}u_1^{n-1}(a)\bigr)}{2},\tag{3.3.75}$$
+只要 $0<\omega<2a$ 就收敛，$\omega=a$ 时一步收敛；松弛参数是必需的。
 
-矩阵形式为
+**算法 (Dirichlet-Neumann 方法)** @185
 
-$$\begin{pmatrix}u_1^n(a)\\ u_2^n(b)\end{pmatrix}=\begin{pmatrix}0&\frac{a}{b}\\ \frac{1-b}{1-a}&0\end{pmatrix}\begin{pmatrix}u_1^{n-1}(a)\\ u_2^{n-1}(b)\end{pmatrix}+\begin{pmatrix}\frac{a(b-a)}{2}\\ \frac{(1-b)(b-a)}{2}\end{pmatrix}.\tag{3.3.76}$$
+给定 $\Gamma$ 上初值 $g^0$，对 $k=1,2,\cdots$：
 
-迭代矩阵的特征方程是 $\lambda^2-\alpha=0$，故 $\alpha<1$ 时一定收敛，收敛解为
+1. 在 $\Omega_1$ 解 Dirichlet 问题 $-\Delta u_1^k=f$，$u_1^k=0$ 于 $\partial\Omega_1\cap\partial\Omega$，$u_1^k=g^{k-1}$ 于 $\Gamma$；2. 在 $\Omega_2$ 解 Neumann 问题 $-\Delta u_2^k=f$，$u_2^k=0$ 于 $\partial\Omega_2\cap\partial\Omega$，
 
-$$\begin{pmatrix}u_1^\infty(a)\\ u_2^\infty(b)\end{pmatrix}=\begin{pmatrix}1&-\frac{a}{b}\\ -\frac{1-b}{1-a}&1\end{pmatrix}^{-1}\begin{pmatrix}\frac{a(b-a)}{2}\\ \frac{(1-b)(b-a)}{2}\end{pmatrix}=\begin{pmatrix}\frac{a(1-a)}{2}\\ \frac{b(1-b)}{2}\end{pmatrix}.\tag{3.3.77}$$
+$$\frac{\partial u_2^k}{\partial n_2}=-\frac{\partial u_1^k}{\partial n_1}\quad\text{于 }\Gamma;\tag{3.3.92}$$
 
-加性 Schwarz 每步误差下降 $\sqrt{\alpha}$ 倍，比乘性（每步 $\alpha$ 倍）慢一倍。
+3. 更新
 
-该例反映了 Schwarz 交替方法的特性：重叠部分越多收敛越快，代价是计算更多未知量；重叠部分与 $h$ 无关时迭代几何收敛且速度与 $h$ 无关；小重叠（$O(h)$）时迭代变慢、速度与 $h$ 有关。由于需要区域重叠，这类方法称为重叠型区域分解。
+$$g^k=\theta u_2^k|_\Gamma+(1-\theta)g^{k-1}.\tag{3.3.93}$$
 
-**例 3.3.3 (一维D-N迭代)** @183
+**注 (其他非重叠方法)** @185
 
-非重叠情形取 $a=b$ 为 $(0,1)$ 中一点。此时 $u_1(a)=u_2(a)$ 只保证连续，还要求二阶导数有意义，至少意味着一阶导数连续：
-
-$$\frac{\mathrm{d}u_-}{\mathrm{d}x}\Big|_{x=a}=\frac{\mathrm{d}u_+}{\mathrm{d}x}\Big|_{x=a}.$$
-
-对高维椭圆方程 $-\nabla\cdot(a(x)\nabla u(x))=f(x)$，交界面上要求
-
-$$u_1(x)=u_2(x),\qquad \frac{\partial u_1(x)}{\partial n_1}+\frac{\partial u_2(x)}{\partial n_2}=0,\quad x\in\Gamma,\tag{3.3.78}$$
-
-其中 $n_1$ 是 $\Omega_1$ 到 $\Omega_2$ 的单位外法向，$n_2$ 反之。自然的想法是：先给定 $u_2$ 在 $\Gamma$ 上的值 $u_2^{n-1}(\Gamma)$，由连续性得 $u_1^n(\Gamma)=u_2^{n-1}(\Gamma)$，解出 $\Omega_1$ 上的 $u_1$，再求其法向导数并由连续性得到 $u_2^n$ 的法向导数，进而求 $u_2$ 的边界值，反复迭代——这就是 Dirichlet-Neumann 区域分解方法（D-N 方法）。
-
-考虑一维问题：$\Omega=(0,1)$，$u(0)=u(1)=0$ 且
-
-$$-\frac{\mathrm{d}^2u}{\mathrm{d}x^2}=1,\tag{3.3.79}$$
-
-取 $\Omega_1=(0,a)$、$\Omega_2=(a,1)$，初始猜想 $u_2(a)=0$，用 D-N 方法求解。
-
-若 $u_1(a)$ 已知，则
-
-$$u_1(x)=\frac{x\bigl(\frac{2u_1(a)}{a}+a-x\bigr)}{2},\tag{3.3.80}$$
-
-故 $u_1'(a)=\frac{u_1(a)}{a}-\frac{a}{2}$。若 $u_2'(a)$ 已知，则
-
-$$u_2(x)=\frac{(1-x)\bigl(x+1-2a-2u_2'(a)\bigr)}{2},\tag{3.3.81}$$
-
-从而 $u_2(a)=\frac{(1-a)(1-a-2u_2'(a))}{2}$。直接用交替迭代格式：
-
-$$\frac{\mathrm{d}u_1^n(a)}{\mathrm{d}x}=\frac{u_2^{n-1}(a)}{a}-\frac{a}{2},\tag{3.3.82}$$
-
-$$u_2^n(a)=\frac{(1-a)^2}{2}-(1-a)\frac{\mathrm{d}u_1^n(a)}{\mathrm{d}x}.\tag{3.3.83}$$
-
-结合两式得
-
-$$u_2^n(a)=\frac{(1-a)^2}{2}-(1-a)\Bigl(\frac{u_2^{n-1}(a)}{a}-\frac{a}{2}\Bigr)=\frac{1-a}{2}-\frac{1-a}{a}u_2^{n-1}(a).\tag{3.3.84}$$
-
-若迭代收敛，必收敛到精确解 $u_2(a)=\frac{a(1-a)}{2}$；但当 $\frac{1-a}{a}\geqslant1$，即 $0<a\leqslant\frac12$ 时格式不收敛。
-
-**算法 (Dirichlet-Neumann方法)** @185
-
-与不动点迭代一样，可引入松弛参数 $\omega$：把 (3.3.84) 的计算值作为预估值 $\tilde{u}_2^n(a)$，再取
-
-$$u_2^n(a)=\omega\tilde{u}_2^n(a)+(1-\omega)u_2^{n-1}(a)\tag{3.3.85}$$
-
-计算第 $n$ 步的值。不动点不变，迭代格式变为
-
-$$u_2^n(a)=\frac{(1-a)\omega}{2}+\Bigl(1-\frac{\omega}{a}\Bigr)u_2^{n-1}(a).\tag{3.3.86}$$
-
-只要 $\omega\in(0,2a)$，松弛后的格式都收敛；特别当 $\omega=a$ 时一步就收敛。可见松弛（加速）参数在 D-N 方法中是必需的。
-
-对零边界条件的 Poisson 方程，给定 $u_2^0$ 在交界面 $\Gamma$ 上的初始猜想 $g^0$：
-
-1. 在 $\Omega_1$ 上求解 Dirichlet 边值问题
-
-$$-\Delta u_1^k=f,\quad\text{在 }\Omega_1\text{ 内},\tag{3.3.87}$$
-
-$$u_1^k=0,\quad\text{在 }\partial\Omega_1\cap\partial\Omega\text{ 上},\tag{3.3.88}$$
-
-$$u_1^k=g^{k-1},\quad\text{在 }\Gamma\text{ 上};\tag{3.3.89}$$
-
-2. 在 $\Omega_2$ 上求解 Neumann 边值问题
-
-$$-\Delta u_2^k=f,\quad\text{在 }\Omega_2\text{ 内},\tag{3.3.90}$$
-
-$$u_2^k=0,\quad\text{在 }\partial\Omega_2\cap\partial\Omega\text{ 上},\tag{3.3.91}$$
-
-$$\frac{\partial u_2^k}{\partial n_2}=-\frac{\partial u_1^k}{\partial n_1},\quad\text{在 }\Gamma\text{ 上};\tag{3.3.92}$$
-
-3. 更新 $g^n$：
-
-$$g^k=\theta u_2^k\big|_\Gamma+(1-\theta)g^{k-1}.\tag{3.3.93}$$
-
-Dirichlet-Neumann 方法只是众多非重叠区域分解方法的一种，类似可构造 Neumann-Neumann 方法、Robin-Robin 方法等。
+类似可构造 Neumann-Neumann 方法、Robin-Robin 方法等非重叠区域分解方法。
 
 ## 第4章 发展方程的差分方法
 
