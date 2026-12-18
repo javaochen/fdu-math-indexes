@@ -4150,7 +4150,7 @@ $$g^k=\theta u_2^k|_\Gamma+(1-\theta)g^{k-1}.\tag{3.3.93}$$
 
 ## 第4章 发展方程的差分方法
 
-### 4.1 抛物型方程（p187–191）
+### 4.1 抛物型方程（p187–192）
 
 **定义 (热传导方程)** @187
 
@@ -4296,7 +4296,33 @@ $$\frac{\partial u}{\partial t}-\frac{\partial^2 u}{\partial x^2}=0.\tag{4.1.24}
 
 $$\|u(t,\cdot)\|_{L^2(0,1)}\leqslant \mathrm{e}^{-ct}\|u^0\|_{L^2(0,1)}.$$
 
-### 4.2 抛物型方程的基本差分格式（p192–194）
+**注 4.1.2 (最优常数与三种分析方法)** @192
+
+最优的 $\frac{1}{C_P^2}$ 等于 $\pi^2$，即两点边值问题对应的最小特征值。Fourier 级数法和能量方法都说明了解对初始值的连续依赖性。
+
+**命题 (极值原理与最大模连续依赖)** @192
+
+类似于椭圆型方程，抛物型方程也有极值原理：解的最大值和最小值只能在初始时刻或者区域边界达到，由此在最大模意义下得到解对初值的连续依赖性。Fourier 分析、能量分析与极值原理这 3 种分析方法，在后面差分格式的稳定性分析中都有对应的离散版本。
+
+**定义 (Cauchy 问题)** @192
+
+若考虑无界区域（或半无界区域），即 $-\infty<x<\infty$，则称该定解问题为 Cauchy 问题。设 $u(t,x)$ 满足
+
+$$\frac{\partial u}{\partial t}-a\frac{\partial^2u}{\partial x^2}=f(t,x),\qquad x\in(-\infty,+\infty).\tag{4.1.25}$$
+
+**命题 (Cauchy 问题的解)** @192
+
+当右端 $f$ 恒为 $0$ 时，
+
+$$u(t,x)=\frac{1}{\sqrt{4\pi at}}\int_{-\infty}^{\infty}\mathrm{e}^{-\frac{(x-\xi)^2}{4at}}u^0(\xi)\,\mathrm{d}\xi.\tag{4.1.26}$$
+
+当初值条件为 $0$ 时，
+
+$$u(t,x)=\frac{1}{\sqrt{4a\pi}}\int_0^t\int_{-\infty}^{+\infty}\frac{f(\xi,\tau)}{\sqrt{t-\tau}}\mathrm{e}^{-\frac{(x-\xi)^2}{4a(t-\tau)}}\,\mathrm{d}\xi\,\mathrm{d}\tau.\tag{4.1.27}$$
+
+关于解更多的定性分析，可参考教材《数学物理方程》。
+
+### 4.2 抛物型方程的基本差分格式（p192–195）
 
 **定义 (一维抛物型方程)** @192
 
@@ -4376,7 +4402,7 @@ $$R_i^n=R_t+R_x.\tag{4.2.13}$$
 
 **命题 (时间截断误差)** @194
 
-$$R_t=\frac{u(t_{n+1},x_i)-u(t_n,x_i)}{\tau}-(1-\theta)\frac{\partial u(t_n,x_i)}{\partial t}-\theta\frac{\partial u(t_{n+1},x_i)}{\partial t} =\Bigl(\frac{1}{2}-\theta\Bigr)\tau\frac{\partial^2u(t_n,x_i)}{\partial t^2}+O(\tau^2).$$
+$$R_t=\frac{u(t_{n+1},x_i)-u(t_n,x_i)}{\tau}-(1-\theta)\frac{\partial u(t_n,x_i)}{\partial t}-\theta\frac{\partial u(t_{n+1},x_i)}{\partial t}=\Bigl(\frac{1}{2}-\theta\Bigr)\tau\frac{\partial^2u(t_n,x_i)}{\partial t^2}+O(\tau^2).$$
 
 **命题 (空间截断误差)** @194
 
@@ -4384,11 +4410,29 @@ $$R_x=-\frac{ah^2}{12}\frac{\partial^4u(t_n,x_i)}{\partial x^4}+O(h^2\tau).$$
 
 **命题 (θ 格式的截断误差主部)** @194
 
-$$R_i^n=\Bigl(\frac{1}{2}-\theta\Bigr)\tau\frac{\partial^2u(t_n,x_i)}{\partial t^2}-\frac{ah^2}{12}\frac{\partial^4u(t_n,x_i)}{\partial x^4}+O(\tau^2)+O(h^2\tau).\tag{4.2.14}$$
+$$\begin{aligned}R_i^n={}&\Bigl(\frac{1}{2}-\theta\Bigr)\tau\frac{\partial^2u(t_n,x_i)}{\partial t^2}-\frac{ah^2}{12}\frac{\partial^4u(t_n,x_i)}{\partial x^4}\\&+O(\tau^2)+O(h^2\tau).\end{aligned}\tag{4.2.14}$$
 
 **命题 (θ 格式的精度)** @194
 
 由 (4.2.14)，$\theta=1/2$（Crank-Nicolson）格式为时间、空间二阶精度；$\theta\neq1/2$ 时时间一阶、空间二阶。显式 Euler 与隐式 Euler 格式均为时间一阶、空间二阶。
+
+**注 (θ 格式的精度总结与单步方法)** @195
+
+$\theta=1/2$，也就是 Crank-Nicolson 格式，时间和空间都是两阶的；显式 Euler 和隐式 Euler 格式是时间方向一阶、空间方向两阶的。从常微分方程数值方法的观点，θ 格式是单步方法，也可构建各种多步格式。
+
+**构造 (Richardson 格式)** @195
+
+时间方向上的三层格式（两步方法）称为 Richardson 格式：
+
+$$\frac{u_i^{n+1}-u_i^{n-1}}{2\tau}=a\Delta_h u_i^n+f_i^n.\tag{4.2.15}$$
+
+它在点 $(t_n,x_i)$ 处对时间和空间分别用中心差商，故 Richardson 格式也称为 CTCS 格式（central time and central space）；显式 Euler 格式称 FTCS 格式，隐式 Euler 格式称 BTCS 格式。
+
+**命题 (Richardson 格式的截断误差)** @195
+
+Richardson 格式在时间方向和空间方向都用中心差商，其截断误差为 $O(\tau^2+h^2)$：
+
+$$R_i^n=\frac{\tau^2}{6}\frac{\partial^3u}{\partial t^3}(t_n,x_i)-\frac{ah^2}{12}\frac{\partial^4u}{\partial x^4}(t_n,x_i)+O(\tau^4)+O(h^4).\tag{4.2.16}$$
 
 #### 习题（p195）
 
