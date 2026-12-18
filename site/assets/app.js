@@ -1251,6 +1251,8 @@
     }
   }
 
+  const recallDraft = '<label class="recall-draft">默写板<textarea rows="3" spellcheck="false"></textarea></label>';
+
   function renderSection(s) {
     if (s.scope === "chapter") { renderChapter(s); return; }
     const b = s.book;
@@ -1260,7 +1262,7 @@
     const body = rows.length ? rows.map((row) => readingRow(row, b.id)).join("")
       : `<div class="empty">这一节没有该类型的条目。</div>`;
     const view = $("#view");
-    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + body + pickBarHtml() + sectionNav(s);
+    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + recallDraft + body + pickBarHtml() + sectionNav(s);
     syncReadingReveal();
     bindReadingDraw(s);
     updatePickBar();
@@ -1293,7 +1295,7 @@
     const picks = rows.filter((row) => row.it);
     setPickPage(picks, `${s.book.id}/${s.id}`, ({ sid, it }) => `${s.book.id}/${sid}/${it.anchor}`);
     const view = $("#view");
-    view.innerHTML = searchBackLink() + sectionHead(s, rows.length > 0) +
+    view.innerHTML = searchBackLink() + sectionHead(s, rows.length > 0) + recallDraft +
       (rows.length ? chapterContent : '<div class="empty">本章没有该类型的正文条目。</div>') +
       pickBarHtml() + sectionNav(s);
     syncReadingReveal();
@@ -2086,7 +2088,7 @@
     stopExerciseLight?.();
     $("#view").innerHTML = searchBackLink() +
       `<section class="exercise-paper"><span class="exercise-light" aria-hidden="true" hidden></span>${head}
-        <label class="exercise-draft">默写板<textarea rows="3" spellcheck="false"></textarea></label>
+        ${recallDraft}
         ${body}</section>` + pickBarHtml() + navigation;
   }
 

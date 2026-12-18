@@ -1021,8 +1021,8 @@ kbd {
   inset-block-start: 0;
   inset-inline-start: -10px;
   width: 22px;
-  height: 70px;
-  transform: translateY(calc(var(--exercise-light-y, 0px) - 50%)) rotate(-17deg);
+  height: 140px;
+  transform: translateY(calc(var(--exercise-light-y, 0px) - 50%)) rotate(-9deg);
   opacity: var(--exercise-light-strength, 1);
   pointer-events: none;
   background: radial-gradient(ellipse 48% 37% at 55% 71%, hsl(var(--exercise-light-tip, 48) 96% 65% / .23), transparent);
@@ -1054,17 +1054,17 @@ kbd {
   .exercise-light { display: none; }
 }
 .exercise-paper .sec-head { margin-bottom: 12px; padding: 4px 0 10px; }
-.exercise-draft {
+.recall-draft {
   display: grid; gap: 4px; margin-bottom: 12px;
   color: var(--muted); font-size: .8rem;
 }
-.exercise-draft textarea {
+.recall-draft textarea {
   box-sizing: border-box; width: 100%; min-width: 0; padding: 6px 9px;
   border: 1px solid var(--line); border-radius: 5px;
   color: var(--ink); background: color-mix(in srgb, var(--panel) 88%, white);
   font: 1rem/1.4 var(--serif); resize: vertical; overflow: auto;
 }
-.exercise-draft textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.recall-draft textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .exercise-paper :is(.exercise-items, #chapter-content) > .item {
   padding: 7px 0; margin: 0; border: 0; border-radius: 0;
 }
@@ -1087,7 +1087,7 @@ kbd {
 @media (max-width: 600px) {
   #view:has(> .random-paper) { padding-inline: 10px; }
   #view:has(> .exercise-paper) { padding-inline: 10px; }
-  .exercise-light { width: 17px; height: 56px; }
+  .exercise-light { width: 17px; height: 112px; }
 }
 
 /* ---------- 单条卡片视图 ---------- */
