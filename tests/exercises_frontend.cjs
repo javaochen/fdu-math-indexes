@@ -504,6 +504,7 @@ async function main() {
     'Section exercises must be a sibling link beside the section title');
   assert.match(app.html(), /class="exercise-items"/);
   assert.match(app.html(), /class="exercise-paper"/);
+  assert.match(app.html(), / class="exercise-draft">默写板<textarea rows="3"/);
   const exerciseSearch = app.html().match(/class="item-search" href="([^"]+)"/);
   assert.ok(exerciseSearch);
   const searchURL = new URL(exerciseSearch[1]);

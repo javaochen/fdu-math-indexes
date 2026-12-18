@@ -2085,7 +2085,9 @@
   function mountExercisePaper(head, body, navigation) {
     stopExerciseLight?.();
     $("#view").innerHTML = searchBackLink() +
-      `<section class="exercise-paper"><span class="exercise-light" aria-hidden="true" hidden></span>${head}${body}</section>` + pickBarHtml() + navigation;
+      `<section class="exercise-paper"><span class="exercise-light" aria-hidden="true" hidden></span>${head}
+        <label class="exercise-draft">默写板<textarea rows="3" spellcheck="false"></textarea></label>
+        ${body}</section>` + pickBarHtml() + navigation;
   }
 
   function startExerciseLight(targetId) {

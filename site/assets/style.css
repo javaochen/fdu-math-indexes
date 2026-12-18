@@ -1014,8 +1014,8 @@ kbd {
   padding: clamp(11px, 2vw, 24px);
 }
 .exercise-light {
-  --exercise-blade: hsl(var(--exercise-light-hue, 16) 82% 39%);
-  --exercise-blade-tip: hsl(var(--exercise-light-tip, 48) 96% 61%);
+  --exercise-blade: hsl(var(--exercise-light-hue, 16) 92% 58% / .82);
+  --exercise-blade-tip: hsl(var(--exercise-light-tip, 48) 98% 72%);
   position: absolute;
   z-index: 2;
   inset-block-start: 0;
@@ -1032,8 +1032,8 @@ kbd {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom, #50483f 0 16%, #302c29 20%, var(--exercise-blade-tip) 21% 25%, transparent 26%),
-    linear-gradient(154deg, var(--exercise-blade-tip) 25%, var(--exercise-blade) 60%, var(--exercise-blade-tip) 100%);
+    linear-gradient(100deg, transparent 23%, #fffef3e0 54%, transparent 70%),
+    linear-gradient(158deg, transparent, var(--exercise-blade) 22%, var(--exercise-blade-tip) 68%, #fffef4 100%);
   clip-path: polygon(43% 0, 67% 0, 73% 4%, 73% 20%, 91% 21%, 91% 25%, 77% 26%,
     77% 100%, 56% 94%, 35% 82%, 21% 66%, 17% 52%, 17% 27%, 5% 26%, 5% 21%, 38% 20%, 38% 4%);
 }
@@ -1054,6 +1054,17 @@ kbd {
   .exercise-light { display: none; }
 }
 .exercise-paper .sec-head { margin-bottom: 12px; padding: 4px 0 10px; }
+.exercise-draft {
+  display: grid; gap: 4px; margin-bottom: 12px;
+  color: var(--muted); font-size: .8rem;
+}
+.exercise-draft textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; padding: 6px 9px;
+  border: 1px solid var(--line); border-radius: 5px;
+  color: var(--ink); background: color-mix(in srgb, var(--panel) 88%, white);
+  font: 1rem/1.4 var(--serif); resize: vertical; overflow: auto;
+}
+.exercise-draft textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .exercise-paper :is(.exercise-items, #chapter-content) > .item {
   padding: 7px 0; margin: 0; border: 0; border-radius: 0;
 }
