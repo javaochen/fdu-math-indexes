@@ -54,11 +54,15 @@ $$0.1=\frac{1}{2^{4}}+\frac{1}{2^{5}}+\frac{0}{2^{6}}+\frac{0}{2^{7}}+\frac{1}{2
 
 **定义 (浮点数的存储)** @4
 
-按 IEEE754-1985 标准（新标准为 IEEE754-2008，等价国际标准为 ISO/IEC/IEEE 60559:2011）规范化后，浮点数写作
+按 IEEE754 标准规范化后，浮点数写作
 
 $$0.1=+2^{e}\cdot(1+f)_{2},\qquad e=-4,\quad f=10011001\cdots,$$
 
-存储时需保存符号位 $s$、指数部分 $e$、尾数部分 $f$。$s=0$ 表示正数、$s=1$ 表示负数；单精度指数用 8 位存 $e+127$，双精度用 11 位存 $e+1023$；单精度尾数存 23 位，双精度存 52 位。规范化后 $1.f$ 中的首 $1$ 不存储。
+存储时需保存符号位 $s$、指数 $e$、尾数 $f$。
+
+**注 (浮点数的存储格式)** @4
+
+$s=0$ 表示正数、$s=1$ 表示负数；单精度指数用 8 位存 $e+127$，双精度用 11 位存 $e+1023$；单精度尾数存 23 位，双精度存 52 位。规范化后 $1.f$ 中的首 $1$ 不存储。
 
 **命题 (0.1的单精度表示)** @5
 
@@ -1062,11 +1066,11 @@ $$f(x)-H_N(x)=\frac{f^{(N+1)}(\xi)}{(N+1)!}\prod_{i=1}^{n}(x-x_i)^{m_i+1}.\tag{1
 
 **注 (插值节点的选取)** @36
 
-假设区间为 $[-1,1]$，常见的 3 种取点方式是：
+区间 $[-1,1]$ 上常见 3 种取点方式：
 
-- 等距节点：$x_j=-1+\frac{2j}{N}$（$0\leqslant j\leqslant N$）；- Chebyshev 多项式极值点：$x_j=-\cos\frac{j\pi}{N}$（$0\leqslant j\leqslant N$），或 Chebyshev 多项式零点：$x_j=-\cos\frac{2j-1}{2N}\pi$（$j=1,\cdots,N$）；- Legendre 多项式极值点或零点。
+- 等距节点：$x_j=-1+\frac{2j}{N}$（$0\leqslant j\leqslant N$）；- Chebyshev 多项式极值点：$x_j=-\cos\frac{j\pi}{N}$（$0\leqslant j\leqslant N$），或多项式零点：$x_j=-\cos\frac{2j-1}{2N}\pi$（$j=1,\cdots,N$）；- Legendre 多项式极值点或零点。
 
-等距节点最常见方便；用 Chebyshev 极值点作为插值节点可以得到更好的逼近性。
+等距节点最方便；用 Chebyshev 极值点作插值节点，逼近性更好。
 
 **定义 (Lebesgue函数与Lebesgue常数)** @37
 
@@ -1118,17 +1122,17 @@ $$\Lambda_N^{\mathrm{Ch}}=O(\ln N),\qquad\Lambda_N^{\mathrm{Leg}}=O(\sqrt{N}),\q
 
 **注 (Runge现象)** @38
 
-对等距节点的 Lagrange 插值，其 Lebesgue 常数 $\Lambda_N^{\mathrm{eq}}$ 可能指数增长（含 $2^N$ 因子），这从某一方面解释了 Runge 现象的原因：Runge（1901）发现对于函数
+等距节点 Lagrange 插值的 Lebesgue 常数 $\Lambda_N^{\mathrm{eq}}$ 可指数增长（含 $2^N$ 因子），这解释了 Runge 现象：Runge（1901）发现对函数
 
 $$f(x)=\frac{1}{1+25x^2},\tag{1.4.27}$$
 
-其等距 Lagrange 插值多项式只在 $x=0$ 附近逼近得比较好，在两端点 $x=\pm1$ 附近发散，而且随着多项式次数的增加而变坏。
+其等距 Lagrange 插值只在 $x=0$ 附近逼近较好，在两端点 $x=\pm1$ 附近发散，且随多项式次数增加而变坏。
 
 **注 (避免Runge现象的方法)** @39
 
-通常为避免 Runge 现象可用两种方法：
+避免 Runge 现象有两种方法：
 
-- 用不等距插值节点，例如 Chebyshev 多项式零点。此时端点 $x=\pm1$ 附近两节点距离是 $O\left(\frac{1}{N^2}\right)$，而等距节点是 $O\left(\frac{1}{N}\right)$。- 用分片多项式（或样条函数）逼近：把区间分成许多小段，每段上用低次多项式（$N<8$），通过缩小区间长度提高近似程度。
+- 用不等距插值节点，如 Chebyshev 多项式零点。端点 $x=\pm1$ 附近节点距离为 $O\left(\frac{1}{N^2}\right)$，等距节点为 $O\left(\frac{1}{N}\right)$。- 用分片多项式（或样条函数）：区间分为小段，每段用低次多项式（$N<8$），缩小区间长度提高精度。
 
 **命题 (Chebyshev零点插值的逼近估计)** @39
 
@@ -1404,7 +1408,7 @@ $$I_0(f)=(b-a)f\left(\frac{a+b}{2}\right).\tag{1.5.8}$$
 
 **注 (Runge现象与改进途径)** @45
 
-在固定区间中用 $n$ 次多项式逼近函数，误差有 $O(2^n)$ 增长的 Runge 现象，因此积分公式不会随 $n$ 的增长而变得准确。解决方法有两种：把区间分成许多小区间后在小区间上用 Newton-Cotes 公式，即复化求积公式（composite integration formulas）；或用高精度的 Gauss 求积公式（也可用在小区间上）。
+固定区间上 $n$ 次多项式逼近有 $O(2^n)$ 增长的 Runge 现象，故积分公式不随 $n$ 增大而变准。解决途径：分小区间后用 Newton-Cotes 公式（复化求积公式），或用高精度 Gauss 求积公式（也可分小区间使用）。
 
 #### 1.5.1 复化求积公式 @45
 
@@ -1754,9 +1758,15 @@ $$u(t)=\mathrm{e}^{\int_{t_0}^{t}a(s)\,\mathrm{d}s} \left[u_0+\int_{t_0}^{t}b(s)
 
 **命题 (线性时变系统的基本解矩阵)** @59
 
-设 $\boldsymbol{X}(t)$ 满足齐次矩阵方程 $\boldsymbol{X}'=\boldsymbol{A}(t)\boldsymbol{X}$，$\boldsymbol{X}(t_0)=\boldsymbol{I}$，则线性时变系统$$\boldsymbol{u}'=\boldsymbol{A}(t)\boldsymbol{u}+\boldsymbol{f}(t),\qquad \boldsymbol{u}(t_0)=\boldsymbol{u}_0$$
+设 $\boldsymbol{X}(t)$ 满足齐次矩阵方程 $\boldsymbol{X}'=\boldsymbol{A}(t)\boldsymbol{X}$，$\boldsymbol{X}(t_0)=\boldsymbol{I}$，则线性时变系统
 
-的解为 $\boldsymbol{u}(t)=\boldsymbol{X}(t)\boldsymbol{u}_0+\int_{t_0}^{t}\boldsymbol{X}(t)\boldsymbol{X}^{-1}(s)\boldsymbol{f}(s)\,\mathrm{d}s$。对一般齐次解 $\boldsymbol{X}$，将 $\boldsymbol{u}_0$ 换为 $\boldsymbol{X}^{-1}(t_0)\boldsymbol{u}_0$ 即可；一般 $\boldsymbol{X}(t)\ne\mathrm{e}^{\int_{t_0}^{t}\boldsymbol{A}(s)\,\mathrm{d}s}$，仅当该指数与 $\boldsymbol{A}(t)$ 可交换时才成立。
+$$\boldsymbol{u}'=\boldsymbol{A}(t)\boldsymbol{u}+\boldsymbol{f}(t),\qquad \boldsymbol{u}(t_0)=\boldsymbol{u}_0$$
+
+的解为 $\boldsymbol{u}(t)=\boldsymbol{X}(t)\boldsymbol{u}_0+\int_{t_0}^{t}\boldsymbol{X}(t)\boldsymbol{X}^{-1}(s)\boldsymbol{f}(s)\,\mathrm{d}s$。
+
+**命题 (一般齐次解与矩阵指数)** @59
+
+对一般齐次解 $\boldsymbol{X}$，将 $\boldsymbol{u}_0$ 换为 $\boldsymbol{X}^{-1}(t_0)\boldsymbol{u}_0$ 即可；一般 $\boldsymbol{X}(t)\ne\mathrm{e}^{\int_{t_0}^{t}\boldsymbol{A}(s)\,\mathrm{d}s}$，仅当该指数与 $\boldsymbol{A}(t)$ 可交换时才成立。
 
 #### 2.1.2 适定性 @59
 
@@ -1822,7 +1832,9 @@ $$u'(t)=f(t,u)\tag{2.1.28}$$
 
 $$|f(t,u)-\tilde f(t,u)|\le\delta(t),\tag{2.1.29}$$
 
-初值 $u(t_0)$ 扰动为 $\tilde u(t_0)$，$\tilde u$ 为扰动方程的解，则
+**命题 (解的连续依赖估计)** @61
+
+在上述条件下，初值 $u(t_0)$ 扰动为 $\tilde u(t_0)$，$\tilde u$ 为扰动方程的解，则
 
 $$|u(t)-\tilde u(t)|\le|u(t_0)-\tilde u(t_0)|\mathrm{e}^{L(t-t_0)}+\int_{t_0}^{t}\mathrm{e}^{L(t-s)}\delta(s)\,\mathrm{d}s.\tag{2.1.30}$$
 
@@ -2168,15 +2180,15 @@ $$\frac{\boldsymbol a\ \big|\ \boldsymbol B}{{\vphantom{\big|}}\ \ \boldsymbol c
 
 **注 (级数与阶的关系)** @78
 
-一般 Runge-Kutta 方法中
+Runge-Kutta 方法中
 
 $$k_i=f\left(t_n+a_i\Delta t,\ u_n+\Delta t\sum_{j=1}^{q}b_{ij}k_j\right),\quad 1\le i\le q.\tag{2.3.24}$$
 
-$j\ge i$ 时 $b_{ij}=0$ 为显式方法，否则为隐式方法。Butcher 证明五阶以上不存在 $q=p$ 级显式 RK 格式；达到 $p$ 阶所需的最小级数 $q(p)$ 多数仍未定：
+$j\ge i$ 时 $b_{ij}=0$ 为显式，否则为隐式。Butcher 证明五阶以上不存在 $q=p$ 级显式 RK 格式；达到 $p$ 阶所需的最小级数 $q(p)$ 多未定。隐式 $q$ 级方法最大阶为 $p(q)=2q$；四阶仅需 4 级，五阶至少 6 级，这是四阶 RK 流行的原因。
+
+**注 (最小级数表)** @78
 
 | $p$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 ||---|---|---|---|---|---|---|---|---|---|| $q(p)$ | 1 | 2 | 3 | 4 | 6 | 7 | 9 | 11 | 12–17 | 13–17 |
-
-隐式 $q$ 级方法的最大阶为 $p(q)=2q$。四阶格式只需 4 级，而五阶需至少 6 级，这是四阶 RK 流行的一个原因。
 
 #### 2.3.3 Runge-Kutta-Fehlberg格式和自适应步长调整 @79
 
@@ -2184,7 +2196,13 @@ $j\ge i$ 时 $b_{ij}=0$ 为显式方法，否则为隐式方法。Butcher 证明
 
 Fehlberg 4(5) 格式用 5 个级（或 6 个级）构造四阶公式：
 
-$$\begin{aligned} k_1&=f(t_n,u_n),\\ k_2&=f\left(t_n+\frac{\Delta t}{4},\ u_n+\frac{\Delta t}{4}k_1\right),\\ k_3&=f\left(t_n+\frac{3\Delta t}{8},\ u_n+\frac{3\Delta t}{32}k_1+\frac{9\Delta t}{32}k_2\right),\\ k_4&=f\left(t_n+\frac{12\Delta t}{13},\ u_n+\frac{1932\Delta t}{2197}k_1-\frac{7200\Delta t}{2197}k_2+\frac{7296\Delta t}{2197}k_3\right),\\ k_5&=f\left(t_n+\Delta t,\ u_n+\frac{439\Delta t}{216}k_1-8\Delta tk_2+\frac{3680\Delta t}{513}k_3-\frac{845\Delta t}{4104}k_4\right). \end{aligned}$$四阶公式为$$u_{n+1}=u_n+\Delta t\left(\frac{25}{216}k_1+\frac{1408}{2565}k_3+\frac{2197}{4104}k_4-\frac15 k_5\right).\tag{2.3.25}$$
+$$\begin{aligned} k_1&=f(t_n,u_n),\\ k_2&=f\left(t_n+\frac{\Delta t}{4},\ u_n+\frac{\Delta t}{4}k_1\right),\\ k_3&=f\left(t_n+\frac{3\Delta t}{8},\ u_n+\frac{3\Delta t}{32}k_1+\frac{9\Delta t}{32}k_2\right),\\ k_4&=f\left(t_n+\frac{12\Delta t}{13},\ u_n+\frac{1932\Delta t}{2197}k_1-\frac{7200\Delta t}{2197}k_2+\frac{7296\Delta t}{2197}k_3\right),\\ k_5&=f\left(t_n+\Delta t,\ u_n+\frac{439\Delta t}{216}k_1-8\Delta tk_2+\frac{3680\Delta t}{513}k_3-\frac{845\Delta t}{4104}k_4\right). \end{aligned}$$
+
+**构造 (四阶公式)** @79
+
+四阶公式为
+
+$$u_{n+1}=u_n+\Delta t\left(\frac{25}{216}k_1+\frac{1408}{2565}k_3+\frac{2197}{4104}k_4-\frac15 k_5\right).\tag{2.3.25}$$
 
 **构造 (Fehlberg五阶公式)** @80
 
@@ -2212,15 +2230,15 @@ $$\Delta t_{\mathrm{new}}=0.8\,\Delta t\left(\frac{Tol}{|u_{n+1}-\hat u_{n+1}|}\
 
 **构造 (Dormand-Prince 5(4)格式)** @81
 
-ode45 采用 Dormand-Prince 5(4) 格式（RK5(4)7M），用五阶公式计算
+ode45 用 Dormand-Prince 5(4) 格式（RK5(4)7M），以五阶公式
 
 $$u_{n+1}=u_n+\Delta t\left(\frac{35}{384}k_1+\frac{500}{1113}k_3+\frac{125}{192}k_4-\frac{2187}{6784}k_5+\frac{11}{84}k_6\right),$$
 
-并用四阶公式
+计算，并用四阶公式
 
 $$\tilde u_{n+1}=u_n+\Delta t\left(\frac{5179}{57600}k_1+\frac{7571}{16695}k_3+\frac{393}{640}k_4-\frac{92097}{339200}k_5+\frac{187}{2100}k_6+\frac{1}{40}k_7\right)$$
 
-调整步长。这里 $k_7=f(t_{n+1},u_{n+1})$，它同时可作为下一步的 $f_n$，从而节省一次函数求值；这种技巧称为 FSAL（first same as last）。步长调整仍可用 (2.3.30)。
+调整步长。$k_7=f(t_{n+1},u_{n+1})$ 兼作下一步的 $f_n$，省一次求值，称 FSAL（first same as last）。步长仍用 (2.3.30)。
 
 **注 (Bogacki-Shampine 3(2)格式)** @81
 
@@ -2302,7 +2320,15 @@ $$\left\{z\in\mathbb{C}\ \middle|\ \left|1+z+\frac{z^2}{2!}+\cdots+\frac{z^p}{p!
 
 在 $[t_n,t_{n+1}]$ 上积分 $\mathrm{d}u/\mathrm{d}t=f(t,u)$，得
 
-$$\int_{t_n}^{t_{n+1}}\frac{\mathrm{d}u}{\mathrm{d}t}\,\mathrm{d}t=\int_{t_n}^{t_{n+1}}f(t,u)\,\mathrm{d}t,\qquad u(t_{n+1})-u(t_n)=\int_{t_n}^{t_{n+1}}f(t,u)\,\mathrm{d}t.\tag{2.4.1}$$对右端积分用基本 Newton-Cotes 公式，得到$$u(t_{n+1})-u(t_n)= \begin{cases} \Delta t\,f_n, & \text{左矩形},\\ \Delta t\,f_{n+1}, & \text{右矩形},\\ \Delta t\,f_{n+\frac12}, & \text{中点公式},\\ \dfrac{\Delta t}{2}(f_n+f_{n+1}), & \text{梯形公式},\\ \dfrac{\Delta t}{6}(f_{n+1}+4f_{n+\frac12}+f_n), & \text{Simpson公式}. \end{cases}\tag{2.4.3}$$前四种即 Euler 方法及其变形。把插值点改取为 $t_{n-1},t_n,t_{n+1}$，可避免未知的 $f_{n+\frac12}$，由此构造 Adams 格式。
+$$\int_{t_n}^{t_{n+1}}\frac{\mathrm{d}u}{\mathrm{d}t}\,\mathrm{d}t=\int_{t_n}^{t_{n+1}}f(t,u)\,\mathrm{d}t,\qquad u(t_{n+1})-u(t_n)=\int_{t_n}^{t_{n+1}}f(t,u)\,\mathrm{d}t.\tag{2.4.1}$$
+
+**构造 (Newton-Cotes公式)** @85
+
+对右端积分用基本 Newton-Cotes 公式，得到
+
+$$u(t_{n+1})-u(t_n)= \begin{cases} \Delta t\,f_n, & \text{左矩形},\\ \Delta t\,f_{n+1}, & \text{右矩形},\\ \Delta t\,f_{n+\frac12}, & \text{中点公式},\\ \dfrac{\Delta t}{2}(f_n+f_{n+1}), & \text{梯形公式},\\ \dfrac{\Delta t}{6}(f_{n+1}+4f_{n+\frac12}+f_n), & \text{Simpson公式}. \end{cases}\tag{2.4.3}$$
+
+前四种即 Euler 方法及其变形。把插值点改取为 $t_{n-1},t_n,t_{n+1}$，可避免未知的 $f_{n+\frac12}$，由此构造 Adams 格式。
 
 **构造 (二次Lagrange插值)** @85
 
@@ -2392,9 +2418,11 @@ $$u_{n+1}=u_n+\frac{\Delta t}{24}\left(55f_n-59f_{n-1}+37f_{n-2}-9f_{n-3}\right)
 
 **算法 (PECE预估-校正)** @89
 
-用显式 Adams 格式预估、隐式 Adams 格式校正，可避免解非线性方程，步骤为：
+以显式 Adams 预估、隐式 Adams 校正，可避免解非线性方程：
 
 1. P（预估）：用 Adams-Bashforth 算 $\hat u_{n+1}$；2. E（求值）：算 $\hat f_{n+1}=f(t_{n+1},\hat u_{n+1})$；3. C（校正）：用 $\hat f_{n+1}$ 代入 Adams-Moulton 格式算 $u_{n+1}$；4. E（求值）：算 $f_{n+1}=f(t_{n+1},u_{n+1})$。
+
+**构造 (两步二阶PECE公式)** @89
 
 例如用两步二阶 AB 与单步二阶 AM 组成
 
@@ -2483,6 +2511,8 @@ $$\sum_{j=1}^{k}\frac{1}{j}\nabla^ju_{n+1}=\Delta tf_{n+1}+\kappa\left(\sum_{j=1
 参数 $\kappa$ 用来平衡步长选取的效率和稳定性；例如 NDF1 格式为
 
 $$u_{n+1}-u_n-\kappa(u_{n+1}-2u_n+u_{n-1})=\Delta tf_{n+1},\qquad \kappa=-\frac{37}{200}.\tag{2.4.26}$$
+
+**注 (ode15s的步长与阶)** @93
 
 ode15s 是变步长变阶方法，会在一到五阶 NDF 中自动选择格式并调整步长。
 
@@ -2726,11 +2756,19 @@ Milne 格式的单位圆周根为 $\lambda_1=1$ 与 $\lambda_2=-1$。在扰动 $
 
 $$z=\frac{\rho(\lambda)}{\sigma(\lambda)}\tag{2.5.65}$$
 
-寻找。根在边界上对应 $|\lambda|=1$，即 $\lambda=\exp(\mathrm i\theta)$；令 $\lambda=\exp(\mathrm i\theta)$ 得到的曲线称为根轨迹曲线（root locus curve），它可能是绝对稳定区域的边界。图 2.7 给出 Adams-Moulton 两至五阶和 Adams-Bashforth 一至四阶方法的区域：阶数越高区域越小，同阶隐式格式的区域比显式格式大得多。
+寻找。边界上的根对应 $|\lambda|=1$，即 $\lambda=\exp(\mathrm i\theta)$；令 $\lambda=\exp(\mathrm i\theta)$ 所得曲线称根轨迹曲线（root locus curve），可能是绝对稳定区域的边界。
+
+**注 (Adams方法的绝对稳定区域)** @110
+
+图 2.7 给出 Adams-Moulton 两至五阶和 Adams-Bashforth 一至四阶方法的区域：阶数越高区域越小，同阶隐式格式的区域比显式格式大得多。
 
 **注 (边界轨迹的判定与Gear区域)** @111
 
-边界轨迹法找出的区域不一定全是绝对稳定区域。例如四步 Adams-Bashforth 方法只有部分区域稳定：令 $\lambda=r\exp(\mathrm i\theta)$，$r=1.05$ 时曲线经过的区域不稳定，$r=0.95$ 时曲线经过的区域才可能稳定（图 2.8）。Gear（BDF）格式的稳定区域也可用边界轨迹法得到（图 2.9）；其中图 2.9(a) 的灰色区域是绝对不稳定区域，外部空白处才是绝对稳定区域。当阶数 $k=1,2$ 时其绝对稳定区域包含复左半平面，即 $A$-稳定；$k=3,\cdots,6$ 时则包含以原点为圆心的扇形区域。
+边界轨迹法找出的区域不一定全是绝对稳定区域。例如四步 Adams-Bashforth 方法只有部分区域稳定：令 $\lambda=r\exp(\mathrm i\theta)$，$r=1.05$ 时曲线经过的区域不稳定，$r=0.95$ 时曲线经过的区域才可能稳定（图 2.8）。
+
+**注 (Gear区域)** @111
+
+Gear（BDF）格式的稳定区域也可用边界轨迹法得到（图 2.9）；图 2.9(a) 灰色区域为绝对不稳定区域，外部空白才是绝对稳定区域。阶数 $k=1,2$ 时稳定区域包含复左半平面，即 $A$-稳定；$k=3,\cdots,6$ 时包含以原点为圆心的扇形区域。
 
 **定义 2.5.21 (Widlund(1967))** @112
 
@@ -2742,11 +2780,11 @@ $$z=\frac{\rho(\lambda)}{\sigma(\lambda)}\tag{2.5.65}$$
 
 **注 (Dahlquist障碍)** @112
 
-Dahlquist（1963）证明：只有 $p\le2$ 阶的线性多步方法才可能是 $A$-稳定的。在 $A$-稳定的二阶线性多步方法中，梯形公式的线性多步方法
+Dahlquist（1963）证明：仅 $p\le2$ 阶线性多步方法可能 $A$-稳定。$A$-稳定的二阶线性多步方法中，梯形公式
 
 $$u_{n+1}=u_n+\frac{\Delta t}{2}(f_{n+1}+f_n)\tag{2.5.66}$$
 
-有最小的截断误差常数。显式线性多步方法（包括显式 Runge-Kutta 方法）不可能是 $A$-稳定的。
+截断误差常数最小。显式线性多步方法（含显式 Runge-Kutta 方法）不可能 $A$-稳定。
 
 **注 (A0稳定)** @112
 
@@ -3128,7 +3166,13 @@ $$\boldsymbol D\boldsymbol a_{n+1} =\boldsymbol f_{n+1} -\boldsymbol C[\boldsymb
 
 **构造 (Newmark位移形式)** @123
 
-若只需用 $\boldsymbol x_n$ 表示，Newmark 格式可写成$$\begin{aligned} &\left(\boldsymbol M+\beta\Delta t^2\boldsymbol K\right)\delta_{tt}^2\boldsymbol x_n +\gamma\boldsymbol C\delta_t\boldsymbol x_n +\left((1-\gamma)\boldsymbol C+\Delta t\left(\gamma-\frac12\right)\boldsymbol K\right)\delta_{\bar t}\boldsymbol x_n +\boldsymbol K\boldsymbol x_n\\ &\qquad=\left(\boldsymbol I+\Delta t\left(\gamma-\frac12\right)\delta_{\bar t} +\beta\Delta t^2\delta_{tt}^2\right)\boldsymbol f_n. \end{aligned}\tag{2.8.19}$$这里 $\delta_t\boldsymbol u_n=(\boldsymbol u_{n+1}-\boldsymbol u_n)/\Delta t$、$\delta_{\bar t}\boldsymbol u_n=(\boldsymbol u_n-\boldsymbol u_{n-1})/\Delta t$ 分别为向前、向后差商，$\delta_{tt}^2\boldsymbol u_n=(\delta_t\boldsymbol u_n-\delta_{\bar t}\boldsymbol u_n)/\Delta t$ 为二阶差商。
+若只需用 $\boldsymbol x_n$ 表示，Newmark 格式可写成
+
+$$\begin{aligned} &\left(\boldsymbol M+\beta\Delta t^2\boldsymbol K\right)\delta_{tt}^2\boldsymbol x_n +\gamma\boldsymbol C\delta_t\boldsymbol x_n +\left((1-\gamma)\boldsymbol C+\Delta t\left(\gamma-\frac12\right)\boldsymbol K\right)\delta_{\bar t}\boldsymbol x_n +\boldsymbol K\boldsymbol x_n\\ &\qquad=\left(\boldsymbol I+\Delta t\left(\gamma-\frac12\right)\delta_{\bar t} +\beta\Delta t^2\delta_{tt}^2\right)\boldsymbol f_n. \end{aligned}\tag{2.8.19}$$
+
+**注 (差商记号)** @123
+
+这里 $\delta_t\boldsymbol u_n=(\boldsymbol u_{n+1}-\boldsymbol u_n)/\Delta t$、$\delta_{\bar t}\boldsymbol u_n=(\boldsymbol u_n-\boldsymbol u_{n-1})/\Delta t$ 分别为向前、向后差商，$\delta_{tt}^2\boldsymbol u_n=(\delta_t\boldsymbol u_n-\delta_{\bar t}\boldsymbol u_n)/\Delta t$ 为二阶差商。
 
 **构造 (HHT-α方法)** @124
 
@@ -4572,7 +4616,7 @@ $$\|u(t,\cdot)\|_{L^2(0,1)}\leqslant \mathrm{e}^{-ct}\|u^0\|_{L^2(0,1)}.$$
 
 **命题 (极值原理与最大模连续依赖)** @192
 
-类似于椭圆型方程，抛物型方程也有极值原理：解的最大值和最小值只能在初始时刻或者区域边界达到，由此在最大模意义下得到解对初值的连续依赖性。Fourier 分析、能量分析与极值原理这 3 种分析方法，在后面差分格式的稳定性分析中都有对应的离散版本。
+与椭圆型方程类似，抛物型方程也有极值原理：解的最大、最小值只能在初始时刻或区域边界达到，由此在最大模意义下得解对初值的连续依赖性。Fourier 分析、能量分析与极值原理在差分格式稳定性分析中都有离散版本。
 
 **定义 (Cauchy 问题)** @192
 
@@ -4692,11 +4736,11 @@ $\theta=1/2$，也就是 Crank-Nicolson 格式，时间和空间都是两阶的�
 
 **构造 (Richardson 格式)** @195
 
-时间方向上的三层格式（两步方法）称为 Richardson 格式：
+时间方向三层格式（两步法）称 Richardson 格式：
 
 $$\frac{u_i^{n+1}-u_i^{n-1}}{2\tau}=a\Delta_h u_i^n+f_i^n.\tag{4.2.15}$$
 
-它在点 $(t_n,x_i)$ 处对时间和空间分别用中心差商，故 Richardson 格式也称为 CTCS 格式（central time and central space）；显式 Euler 格式称 FTCS 格式，隐式 Euler 格式称 BTCS 格式。
+它在 $(t_n,x_i)$ 处时间、空间均用中心差商，故称 CTCS 格式（central time and central space）；显式 Euler 称 FTCS，隐式 Euler 称 BTCS。
 
 **命题 (Richardson 格式的截断误差)** @195
 
@@ -5228,7 +5272,11 @@ $$\left(1-\frac{1}{2}\tau\delta_x^2-\frac{1}{2}\tau\delta_y^2\right)u^{n+1}=\lef
 
 **注 (交替方向方法的背景)** @210
 
-Crank-Nicolson 格式无条件稳定，但每步需求解大型矩阵；一维三对角矩阵可用 Gaussian 消去（LU 或 Cholesky 分解），高维带宽增大使直接消去困难，20 世纪五六十年代石油模拟催生交替方向隐式方法（alternating-direction implicit method）、分裂（splitting）算法与分数步方法（fractional steps）。
+Crank-Nicolson 格式无条件稳定，但每步需求解大型矩阵；一维三对角矩阵可用 Gaussian 消去（LU 或 Cholesky 分解），高维带宽增大使直接消去困难。
+
+**注 (交替方向方法)** @210
+
+20 世纪五六十年代石油模拟催生交替方向隐式方法（alternating-direction implicit method）、分裂（splitting）算法与分数步方法（fractional steps）。
 
 **构造 (Peaceman-Rachford 格式)** @210
 
