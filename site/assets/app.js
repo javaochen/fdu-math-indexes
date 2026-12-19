@@ -383,6 +383,7 @@
       const token = ++revision;
       const active = () => token === revision && page?.head?.isConnected
         && page.hash === location.hash && wide.matches && !document.hidden
+        && document.documentElement?.dataset?.noRoom === undefined
         && !navigator.connection?.saveData && !image.getAttribute("src");
       afterContentPaint(active, () => {
         if (!image.decode) image.addEventListener("load", () => { image.hidden = false; }, { once: true });
@@ -406,6 +407,8 @@
     const card = $("#view [data-fog-fractal]");
     const hash = location.hash;
     const active = () => !fogAtlasRequested && card?.isConnected && location.hash === hash
+      && document.documentElement?.dataset?.noFog === undefined
+      && document.documentElement?.dataset?.noFogArt === undefined
       && !document.hidden && !navigator.connection?.saveData;
     afterContentPaint(active, () => {
       fogAtlasRequested = true;
@@ -2093,6 +2096,7 @@
   }
 
   function startExerciseLight(targetId) {
+    if (document.documentElement?.dataset?.noExerciseLight !== undefined) return;
     const light = $("#view .exercise-light");
     if (!light?.style) return;
     const list = light.parentElement.querySelector(".exercise-items, #chapter-content");
@@ -2143,6 +2147,7 @@
 
     stopExerciseLight = () => {
       clearInterval(timer);
+      light.hidden = true;
       document.removeEventListener("visibilitychange", syncVisibility);
       stopExerciseLight = null;
     };
@@ -3095,6 +3100,28 @@
   const commandToggle = $("#command-toggle");
   const bookEntriesCommand = $("#book-entries-command");
   const bookEntryType = $("#book-entry-type");
+  for (const input of document.querySelectorAll("[data-decoration]")) {
+    const key = input.dataset.decoration;
+    const settings = document.documentElement.dataset;
+    const storageKey = `fduMath.decoration.${key}`;
+    try {
+      if (localStorage.getItem(storageKey) === "off") settings[key] = "";
+    } catch (_) { /* Keep session settings when storage is unavailable. */ }
+    input.checked = settings[key] === undefined;
+    input.addEventListener("change", () => {
+      if (input.checked) delete settings[key];
+      else settings[key] = "";
+      try { localStorage.setItem(storageKey, input.checked ? "on" : "off"); } catch (_) { /* Session only. */ }
+      if (key === "noExerciseLight") {
+        if (input.checked) startExerciseLight();
+        else stopExerciseLight?.();
+      } else if (input.checked && key === "noRoom") {
+        scheduleReadingScene($("#view > [data-reading-section]"), location.hash);
+      } else if (input.checked && (key === "noFog" || key === "noFogArt")) {
+        scheduleFogAtlas();
+      }
+    });
+  }
   bookEntriesCommand.addEventListener("submit", (event) => {
     event.preventDefault();
     const bookId = bookFromHash(location.hash);

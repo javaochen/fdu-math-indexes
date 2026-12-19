@@ -817,8 +817,8 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
     background-image: var(--fog-point), var(--fog-outline);
   }
   @supports (mask-image: linear-gradient(#000, #000)) {
-    .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content) { --fog-point: none; }
-    .fog-atlas-ready [data-fog-fractal] > :is(.stmt, .prose-content)::before {
+    .fog-atlas-ready:not([data-no-fog-art]) [data-fog-fractal] > :is(.stmt, .prose-content) { --fog-point: none; }
+    .fog-atlas-ready:not([data-no-fog-art]) [data-fog-fractal] > :is(.stmt, .prose-content)::before {
       --fog-half: min(calc(var(--fog-height) / 2), 50%);
       content: var(--fog-content);
       position: absolute; z-index: 2;
@@ -832,7 +832,8 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
   }
   [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > :is(.stmt, .prose-content),
   [data-reading-fog] > .stmt:has(> pre.src),
-  #view.reading-unveiled [data-reading-fog] > :is(.stmt, .prose-content) { --fog-content: none; }
+  #view.reading-unveiled [data-reading-fog] > :is(.stmt, .prose-content),
+  [data-no-fog] [data-reading-fog] > :is(.stmt, .prose-content) { --fog-content: none; }
 }
 @media (hover: hover) {
   [data-reading-fog]:hover > :is(.stmt, .prose-content) { --fog-content: none; }
@@ -931,7 +932,7 @@ kbd {
 .home-mode #view, #view:has(> .book-home) { max-width: 1180px; }
 #reading-scene { display: none; }
 @media screen and (min-width: 861px) and (hover: hover) and (forced-colors: none) {
-  #app:has(#view > [data-reading-section]) > #reading-scene:not([hidden]) {
+  :root:not([data-no-room]) #app:has(#view > [data-reading-section]) > #reading-scene:not([hidden]) {
     display: block;
     position: fixed; inset: 0 auto 0 0; z-index: -1;
     width: min(50%, 680px); height: 100%;
@@ -940,7 +941,7 @@ kbd {
     mask-image: linear-gradient(90deg, #000 var(--sidebar-w), transparent);
     pointer-events: none;
   }
-  #app:has(#view > [data-reading-section]):has(> #reading-scene:not([hidden])) > #sidebar {
+  :root:not([data-no-room]) #app:has(#view > [data-reading-section]):has(> #reading-scene:not([hidden])) > #sidebar {
     background: color-mix(in srgb, var(--panel) 64%, transparent);
   }
 }
@@ -1123,6 +1124,13 @@ kbd {
 .commands > summary::after { content: "▾"; margin-left: .35em; }
 .commands[open] > summary::after { content: "▴"; }
 .command-panel { width: max-content; min-width: 150px; padding: 5px; }
+.decoration-commands {
+  display: grid; gap: 3px; border: 0; border-top: 1px solid var(--line);
+  margin: 5px 0 0; padding: 4px 7px 3px; font-size: 12px;
+}
+.decoration-commands legend { padding: 0 3px; color: var(--muted); }
+.decoration-commands label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.decoration-commands input { accent-color: var(--accent); }
 .command-panel button {
   display: block; width: 100%; padding: 8px 9px; border: 0; border-radius: 4px;
   background: transparent; color: var(--ink); text-align: left; white-space: nowrap; font: inherit; font-size: 13px; cursor: pointer;
@@ -1179,6 +1187,7 @@ kbd {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle, var(--starlight-core) 0 1px, var(--starlight-halo) 1.4px, transparent 2.35px);
 }
+[data-no-stars] .item-starlight { display: none; }
 :root[data-theme="dark"] .item-starlight { --star-lightness: 82%; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .item-starlight { --star-lightness: 82%; }

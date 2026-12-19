@@ -262,6 +262,11 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
     querySelectorAll(selector) {
       if (selector === ".mode" || selector === ".mode[data-mode]") return modes;
       if (selector === ".mode, #src-btn") return [...modes, src];
+      if (selector === "[data-decoration]") return ["noFog", "noFogArt", "noStars", "noRoom", "noExerciseLight"].map((key) => {
+        const input = element(`[data-decoration="${key}"]`);
+        input.dataset.decoration = key;
+        return input;
+      });
       return [];
     },
     addEventListener(name, callback) {
@@ -396,6 +401,17 @@ async function checkSearchBookPriority() {
 }
 
 async function main() {
+  const preferences = new Map([["fduMath.decoration.noStars", "off"]]);
+  const decor = await start({ storage: preferences });
+  assert.equal(decor.element('[data-decoration="noStars"]').checked, false);
+  assert.equal(decor.document.documentElement.dataset.noStars, "");
+  const fogControl = decor.element('[data-decoration="noFog"]');
+  assert.equal(fogControl.checked, true);
+  fogControl.checked = false;
+  fogControl.events.change();
+  assert.equal(preferences.get("fduMath.decoration.noFog"), "off");
+  assert.equal(decor.document.documentElement.dataset.noFog, "");
+  assert.equal(decor.document.documentElement.dataset.noFogArt, undefined);
   const lightStyle = new Map();
   const light = {
     isConnected: true,
