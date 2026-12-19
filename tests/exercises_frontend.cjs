@@ -636,16 +636,14 @@ async function main() {
     .flatMap((chapter) => chapter.sections)
     .find((section) => section.id === "1.1").items[0];
   const firstKey = `fanhan/1.1/${firstItem.anchor}`;
-  const modeBtn = new Element(); modeBtn.dataset.selectMode = "";
-  modeBtn.closest = (selector) => selector === "[data-select-mode]" ? modeBtn : null;
-  await pickApp.document.events.click({ target: modeBtn });
-  await settle();
-  assert.ok(pickApp.document.body.classList.contains("select-mode"));
+  assert.ok(pickApp.html().includes(`data-pick="${firstKey}"`));
+  assert.doesNotMatch(pickApp.html(), /data-select-mode/);
   const pickBtn = new Element(); pickBtn.dataset.pick = firstKey; pickBtn.dataset.pickSection = "1.1";
   pickBtn.closest = (selector) => selector === "[data-pick]" ? pickBtn : null;
   await pickApp.document.events.click({ target: pickBtn });
   await settle();
   assert.equal(pickApp.element("[data-pick-count]").textContent, "1");
+  assert.equal(pickApp.element("[data-pick-bar]").hidden, false);
   const pickCopy = new Element(); pickCopy.dataset.pickCopy = "";
   pickCopy.closest = (selector) => selector === "[data-pick-copy]" ? pickCopy : null;
   await pickApp.document.events.click({ target: pickCopy });
@@ -657,9 +655,6 @@ async function main() {
   const exPickApp = await start({ hash: "#/gailv/chapter-4/exercises" });
   const exItem = readJSON("gailv-exercises.json").sections["chapter-4"].items[0];
   const exKey = `gailv/chapter-4/exercises/${exItem.anchor}`;
-  const exMode = new Element(); exMode.dataset.selectMode = "";
-  exMode.closest = (selector) => selector === "[data-select-mode]" ? exMode : null;
-  await exPickApp.document.events.click({ target: exMode });
   const exPick = new Element(); exPick.dataset.pick = exKey;
   exPick.closest = (selector) => selector === "[data-pick]" ? exPick : null;
   await exPickApp.document.events.click({ target: exPick });
@@ -668,12 +663,12 @@ async function main() {
   await exPickApp.document.events.click({ target: exCopy });
   await settle();
   assert.ok(exPickApp.clipboard.at(-1).startsWith("### 习题"), "Exercise pages must support multi-select copy");
-  await exPickApp.document.events.click({ target: exMode });
+  await exPickApp.document.events.click({ target: exPick });
   assert.equal(exPickApp.element("[data-pick-count]").textContent, "0");
-  await exPickApp.document.events.click({ target: exMode });
+  assert.equal(exPickApp.element("[data-pick-bar]").hidden, true);
   await exPickApp.document.events.click({ target: exPick });
   await exPickApp.document.events.click({ target: exCopy });
-  assert.equal(exPickApp.clipboard.length, 2, "Copy must still work after exiting and re-entering multi-select");
+  assert.equal(exPickApp.clipboard.length, 2, "Copy must still work after deselecting and reselecting");
   assert.equal(exPickApp.clipboard[1], exPickApp.clipboard[0]);
 
   // 拆到小节后，“题号”仍列整章题目，并默认展开。

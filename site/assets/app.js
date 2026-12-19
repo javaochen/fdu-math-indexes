@@ -36,7 +36,6 @@
   let readingRevealTimer;
   let fogAtlasRequested = false;
   let typeFilter = "all";
-  let selectMode = false;
   const selectedItems = new Set();
   let pickPrefix = "";
   let pickItems = [];
@@ -158,7 +157,7 @@
 
   // 多选复制：只处理当前节的条目，按原书顺序合并源码。
   function pickBarHtml() {
-    return `<div class="pick-bar" data-pick-bar ${selectMode ? "" : "hidden"}>
+    return `<div class="pick-bar" data-pick-bar ${selectedItems.size ? "" : "hidden"}>
       <span>已选 <b data-pick-count>${selectedItems.size}</b> 条</span>
       <button class="sec-copy" type="button" data-pick-copy ${selectedItems.size ? "" : "disabled"}>复制选中</button>
       <button class="sec-copy" type="button" data-pick-clear>清空</button>
@@ -167,7 +166,8 @@
 
   function updatePickBar() {
     const bar = document.querySelector("[data-pick-bar]");
-    if (bar) bar.hidden = !selectMode;
+    if (bar) bar.hidden = selectedItems.size === 0;
+    document.body.classList.toggle("has-picks", Boolean(selectedItems.size));
     const count = document.querySelector("[data-pick-count]");
     if (count) count.textContent = String(selectedItems.size);
     const copy = document.querySelector("[data-pick-copy]");
@@ -180,15 +180,6 @@
       const card = btn.closest(".item");
       if (card) card.classList.toggle("picked", picked);
     });
-  }
-
-  function setSelectMode(on) {
-    selectMode = !!on;
-    if (!selectMode) selectedItems.clear();
-    document.body.classList.toggle("select-mode", selectMode);
-    document.querySelectorAll("[data-select-mode]").forEach((btn) =>
-      btn.classList.toggle("active", selectMode));
-    updatePickBar();
   }
 
   function clearPicks() {
@@ -910,9 +901,9 @@
         ${it.title ? `<span class="title">${esc(it.title)}</span>` : ""}
         ${opts.sectionHeading ? `<span class="exercise-section-heading" title="${esc(opts.sectionHeading)}">${esc(opts.sectionHeading)}</span>` : ""}
         <span class="head-right">
-          <button class="item-pick" type="button" data-pick="${esc(key)}" data-pick-section="${esc(it.secId || "")}"
+          ${opts.selectable ? `<button class="item-pick" type="button" data-pick="${esc(key)}"
             aria-pressed="${selectedItems.has(key) ? "true" : "false"}"
-            title="选择该条">${selectedItems.has(key) ? "已选" : "选"}</button>
+            title="选择该条">${selectedItems.has(key) ? "已选" : "选"}</button>` : ""}
           ${opts.href ? `<a class="sr-src book-entry-source" href="${esc(opts.href)}">${esc(opts.label)}</a>`
             : opts.label ? `<span class="sr-src">${esc(opts.label)}</span>` : ""}
           <span class="pageref">p.${it.page}</span>
@@ -1148,7 +1139,6 @@
       return `<button class="chip${typeFilter === key ? " active" : ""}" type="button" data-filter="${key}">${label}<em>${n}</em></button>`;
     }).join("");
     const revealBtn = readingSection ? '<button class="chip" id="reveal-reading" type="button">全部展开 90 秒</button>' : "";
-    const pickBtn = `<button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>`;
     const chapter = chooseReadingChapter(s);
     const randomBtn = chapter ? `<button id="reading-draw" class="chip" type="button"
       title="${esc(chapter.title || "")}">随机题 · 第${esc(chapter.no)}章</button>` : "";
@@ -1157,7 +1147,7 @@
       title: s.scope === "chapter" ? esc(s.title) : `${esc(s.id)}&nbsp;&nbsp;${esc(s.title)}`,
       readingSection,
       tabs: sectionTabs(s),
-      extra: `<div class="filters">${chips}${revealBtn}${pickBtn}${randomBtn}</div>`,
+      extra: `<div class="filters">${chips}${revealBtn}${randomBtn}</div>`,
     });
   }
 
@@ -1243,7 +1233,7 @@
   function readingRow(row, bookId) {
     if (row.heading) return row.heading;
     if (row.block) return blockHtml(row.block, row.blockKey);
-    return itemHtml({ ...row.it, bookId, secId: row.sid }, { showStudyTags: true, fog: true });
+    return itemHtml({ ...row.it, bookId, secId: row.sid }, { showStudyTags: true, fog: true, selectable: true });
   }
 
   function bindReadingDraw(s) {
@@ -1325,7 +1315,7 @@
   }
 
   function renderCard(idx) {
-    setSelectMode(false);
+    clearPicks();
     if (!current) { route(); return; }
     const items = filterItems(current.items);
     if (!items.length) { renderSection(current); return; }
@@ -1399,7 +1389,7 @@
 
   function renderBookHome(meta, { network = false } = {}) {
     stopChapterContent?.();
-    setSelectMode(false);
+    clearPicks();
     window.StudyTimer?.clear();
     setBookBackground(meta);
     setExerciseView(false);
@@ -1512,7 +1502,7 @@
     randomHash = hash;
     const active = () => token === loadToken && mode === "random" && location.hash === hash;
     turnRandomGroup = active;
-    setSelectMode(false);
+    clearPicks();
     window.StudyTimer?.clear();
     setExerciseView(false);
     setPageCommands(null);
@@ -1859,7 +1849,7 @@
   }
 
   function renderSearchResults(q, entries, partial = false) {
-    setSelectMode(false);
+    clearPicks();
     const terms = norm(q).split(" ").filter(Boolean);
     const hits = [];
     if (!partial && searchBook) appendSearchHits(hits, SEARCH_PARTS.get(searchBook) || [], terms);
@@ -1969,7 +1959,7 @@
   function renderHome() {
     stopBookEntries?.();
     stopChapterContent?.();
-    setSelectMode(false);
+    clearPicks();
     window.StudyTimer?.clear();
     ++loadToken;
     setBookBackground(null);
@@ -2164,17 +2154,16 @@
     const href = sectionUrl(s.book.id, s.id, true);
     setPickPage(rows, `${prefix}/exercises`, ({ sid, it }) => `${s.book.id}/${sid}/exercises/${it.anchor}`);
     const target = rows.find((row) => row.jump === anchor);
-    const groups = exerciseInfo(chapter).groups || [];
+    const groups = (exerciseInfo(chapter).groups || []).filter((g) => g.id !== "mixed" && g.id !== "all");
     const comprehensive = rows.find((row) => row.comprehensive);
     const head = pageHead({
       book: s.book,
       title: `${esc(s.title)} · 章习题`,
       tabs: sectionTabs(s, true),
-      extra: !rows.length ? "" : `<div class="exercise-toolbar">
-        <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
+      extra: !rows.length || (!comprehensive && !groups.length) ? "" : `<div class="exercise-toolbar">
         <nav class="exercise-topic-links" aria-label="本章习题主题">
           ${comprehensive ? `<a class="comprehensive-link" href="${esc(href)}/${encodeURIComponent(comprehensive.jump)}" data-chapter-target="${esc(comprehensive.id)}">综合习题</a>` : ""}
-          ${groups.filter((g) => g.id !== "mixed" && g.id !== "all").map((g) =>
+          ${groups.map((g) =>
             `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}">${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}
         </nav>
       </div>`,
@@ -2190,7 +2179,7 @@
     if (rows.length) appendChapterRows(rows, (row) =>
       itemHtml({ ...row.it, bookId: s.book.id, secId: `${row.sid}/exercises` },
         { showStudyTags: true, label: row.sectionHeading ? "" : row.title, sectionHeading: row.sectionHeading,
-          comprehensive: row.comprehensive, starlight: false }), target?.id);
+          comprehensive: row.comprehensive, starlight: false, selectable: true }), target?.id);
     updatePickBar();
     setPageCommands(rows.length ? "chapter" : null);
     setChapterCrumbs(s);
@@ -2237,12 +2226,11 @@
     } else if (!items.length) {
       body = `<div class="empty" role="alert">习题数据暂不可用，请稍后重试。</div>`;
     } else {
-      body = `<div class="exercise-toolbar"><button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button></div>
-        <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
+      body = `<details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) =>
           `<a href="${esc(row.href)}"${row.sid === s.id && currentNumbers.has(row.it.number) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
           itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` },
-            { showStudyTags: true, starlight: false })).join("")}</div>`;
+            { showStudyTags: true, starlight: false, selectable: true })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
@@ -2302,7 +2290,6 @@
       body = `${mixed ? `<p class="exercise-note">以下为未归入具体小节的综合题；其余习题见对应小节。</p>` : ""}
         <div class="exercise-toolbar">
           <nav class="exercise-topic-links" aria-label="本章习题主题">${groups.map((g) => `<a href="${esc(topicUrl(s.book.id, s.id, g.id))}"${g === group ? ' aria-current="page"' : ""}>${esc(g.title)}<span>${g.count} 题</span></a>`).join("")}</nav>
-          <button class="chip${selectMode ? " active" : ""}" type="button" data-select-mode>多选</button>
           ${group && group.sections && group.sections.length ? `<span class="exercise-section-link">对应小节：${group.sections.map((sid) => {
             const sec = findSection(s.book, sid);
             return `<a href="${esc(sectionUrl(s.book.id, sid))}">${esc(sid)}${sec ? ` ${esc(sec.title)}` : ""}</a>`;
@@ -2311,7 +2298,7 @@
         <details class="question-jump" open><summary>题号</summary><nav class="exercise-question-links" aria-label="全章习题题号">${questionIndex.map((row) => `<a href="${esc(row.href)}"${row.sid === s.id && numbers.has(groupNumber(row.it)) ? ' class="in-topic"' : ""}>${esc(questionJumpLabel(row))}</a>`).join("")}</nav></details>
         <div class="exercise-items">${items.map((it) =>
           itemHtml({ ...it, bookId: s.book.id, secId: `${s.id}/exercises` },
-            { showStudyTags: true, starlight: false })).join("")}</div>`;
+            { showStudyTags: true, starlight: false, selectable: true })).join("")}</div>`;
     }
     const head = pageHead({
       book: s.book,
@@ -2413,7 +2400,7 @@
   }
 
   async function renderBookEntries(book, type, token) {
-    setSelectMode(false);
+    clearPicks();
     setExerciseView(false);
     if (mathObserver) { mathObserver.disconnect(); mathObserver = null; }
     window.StudyTimer?.clear();
@@ -2615,7 +2602,7 @@
     const raw = location.hash.replace(/^#\/?/, "");
     const indexLink = $("#study-index-btn");
     if (studyIndexRoute() && window.StudyMarks) {
-      setSelectMode(false);
+      clearPicks();
       setExerciseView(false);
       setPageCommands(null, true);
       document.body.classList.remove("home-mode", "card-mode");
@@ -2801,9 +2788,6 @@
       return;
     }
 
-    const selectModeBtn = e.target.closest("[data-select-mode]");
-    if (selectModeBtn) { setSelectMode(!selectMode); return; }
-
     const pickBtn = e.target.closest("[data-pick]");
     if (pickBtn) { togglePick(pickBtn.dataset.pick); return; }
 
@@ -2858,15 +2842,6 @@
 
     const cardBtn = e.target.closest("[data-card]");
     if (cardBtn) { renderCard(cardIdx + Number(cardBtn.dataset.card)); return; }
-
-    // 多选模式下，点条目任意空白处即可选中/取消，省去逐个点小按钮。
-    if (selectMode) {
-      const pickCard = e.target.closest(".item[data-key]");
-      if (pickCard && !e.target.closest("button, a, input, .src")) {
-        const pick = pickCard.querySelector("[data-pick]");
-        if (pick) { togglePick(pick.dataset.pick); return; }
-      }
-    }
 
     const fogCard = e.target.closest("[data-reading-fog]");
     if (fogCard && !e.target.closest("button, a, input, .src")) {
