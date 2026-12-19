@@ -385,14 +385,6 @@
     {
       "title": "min(x,s) 核的前三个特征函数",
       "description": "对称核 min(x,s) 的特征函数为 sin((k−1/2)πx)，频率逐次升高。"
-    },
-    {
-      "title": "特征值按平方反比衰减",
-      "description": "min(x,s) 核的特征值 λ_k=1/((k−1/2)π)²，对数坐标下与 1/k² 参考虚线平行。"
-    },
-    {
-      "title": "Volterra 方程迭代部分和逼近 e^x",
-      "description": "核为 1、f=1 的 Volterra 方程，φ_{n+1}=1+∫₀ˣ φ_n 的部分和逐次逼近 e^x。"
     }
   ]
 }
