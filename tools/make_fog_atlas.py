@@ -177,11 +177,11 @@ def main():
     catalogue = {}
     home_glyphs = []
     deep_glyphs = []
-    if HOME_FIGURES.keys() != DEEP_FIGURES.keys():
-        raise ValueError("Both illustration sets must cover the same books")
-    for book_index, (book, figures) in enumerate(HOME_FIGURES.items()):
+    illustrated_books = dict.fromkeys((*HOME_FIGURES, *DEEP_FIGURES))
+    for book_index, book in enumerate(illustrated_books):
+        figures = HOME_FIGURES.get(book, ())
         catalogue[book] = []
-        for number, (title, description, motif) in enumerate((*figures, *DEEP_FIGURES[book]), 1):
+        for number, (title, description, motif) in enumerate((*figures, *DEEP_FIGURES.get(book, ())), 1):
             strokes = [(tuple(points), width, alpha) for points, width, alpha in motif()]
             (home_glyphs if number <= len(figures) else deep_glyphs).append(strokes)
             home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(

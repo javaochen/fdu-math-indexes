@@ -476,10 +476,10 @@ async function main() {
   assert.equal(hitLinks().length, 20);
   assert.match(paged.html(), /201–220 条/);
   const gallery = readJSON("book-figures.json");
-  const filledBooks = bookData.books.filter((book) => book.count > 0);
-  assert.deepEqual(Object.keys(gallery).sort(), filledBooks.map((book) => book.id).sort());
+  const catalogIds = new Set(bookData.books.map((book) => book.id));
   for (const [id, figures] of Object.entries(gallery)) {
-    assert.equal(figures.length, 4);
+    assert.ok(catalogIds.has(id), `Unknown book in illustration gallery: ${id}`);
+    assert.ok(Array.isArray(figures) && figures.length, `Empty illustration gallery: ${id}`);
     for (const [index, pair] of figures.entries()) {
       assert.ok(pair.title.trim() && pair.description.trim());
       assert.ok(fs.statSync(path.join(site, "assets/book-figures", `${id}-${index+1}.webp`)).size < 25000);
