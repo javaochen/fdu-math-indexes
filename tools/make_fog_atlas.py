@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from book_deep_figures import DEEP_FIGURES
+from book_geometry_figures import GEOMETRY_FIGURES
 from book_home_figures import HOME_FIGURES
 from fog_book_motifs import BOOK_MOTIFS
 
@@ -187,13 +188,29 @@ def main():
             home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
                 folder/f"{book}-{number}.webp", quality=83, method=5)
             catalogue[book].append({"title":title,"description":description})
+    # These two hand-curated WebPs are already in the repository.
+    catalogue["jifen"] = [
+        {"title": "逐次迫近解收敛到 Fredholm 方程的解",
+         "description": "核 e^{xs}、f=1、λ=1/2 时，φ_0 到 φ_5 的迭代曲线迅速靠拢不动点。"},
+        {"title": "min(x,s) 核的前三个特征函数",
+         "description": "对称核 min(x,s) 的特征函数为 sin((k−1/2)πx)，频率逐次升高。"},
+    ]
+    geometry_glyphs = []
+    for book_index, (book, (title, description, motif)) in enumerate(GEOMETRY_FIGURES.items()):
+        figures = catalogue.setdefault(book, [])
+        number = len(figures) + 1
+        strokes = [(tuple(points), width, alpha) for points, width, alpha in motif()]
+        geometry_glyphs.append(strokes)
+        home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
+            folder/f"{book}-{number}.webp", quality=83, method=5)
+        figures.append({"title":title,"description":description})
     (root/"site/data/book-figures.json").write_text(
         json.dumps(catalogue, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")
 
     motifs = [branches, triangles, cantor_dust, snowflake,
               trefoil, mobius_strip, poincare_disk, saddle_surface]
     motifs.extend(curve_mask(motif()) for _, motif in BOOK_MOTIFS)
-    motifs.extend(curve_mask(strokes) for strokes in home_glyphs + deep_glyphs)
+    motifs.extend(curve_mask(strokes) for strokes in home_glyphs + deep_glyphs + geometry_glyphs)
     count = len(motifs)
     rows = (count + COLUMNS - 1) // COLUMNS
     atlas = Image.new("RGBA", (TILE_SIZE*COLUMNS, TILE_SIZE*rows))

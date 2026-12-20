@@ -236,10 +236,10 @@
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
   const FOG_HUES = [36, 56, 160, 208, 269, 326];
-  // Mirrors the 8×15 atlas grid. Seven cells at the end are empty.
-  const FOG_TILES = Array.from({ length: 113 }, (_, index) => ({
+  // Mirrors the 8×17 atlas grid.
+  const FOG_TILES = Array.from({ length: 136 }, (_, index) => ({
     index,
-    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 14).toFixed(4)}%`,
+    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 16).toFixed(4)}%`,
   }));
 
   function typeset(el) {
@@ -408,7 +408,7 @@
       image.decoding = "async";
       const ready = () => document.documentElement.classList.add("fog-atlas-ready");
       if (!image.decode) image.addEventListener("load", ready, { once: true });
-      image.src = "assets/fog-fractals.webp?v=5";
+      image.src = "assets/fog-fractals.webp?v=6";
       image.decode?.().then(ready).catch(() => {});
     });
   }
@@ -1346,7 +1346,7 @@
 
   async function renderBookFigures(bookId, host) {
     if (!host) return;
-    bookFiguresRequest ||= fetch("data/book-figures.json?v=2").then((response) => {
+    bookFiguresRequest ||= fetch("data/book-figures.json?v=3").then((response) => {
       if (!response.ok) throw new Error("无法加载图解");
       return response.json();
     }).catch(() => {

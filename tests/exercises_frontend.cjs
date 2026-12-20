@@ -226,7 +226,7 @@ async function checkReadingScene() {
   await settle();
   assert.equal(atlasRequests.length, 0, "The atlas waits for an idle callback");
   idle.shift()();
-  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=5", priority: "low" }]);
+  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=6", priority: "low" }]);
   assert.ok(!context.document.documentElement.classList.contains("fog-atlas-ready"));
   resolveAtlas();
   await settle();
@@ -827,7 +827,7 @@ async function main() {
   const motifs = () => [...readingApp.html().matchAll(/data-fog-fractal="(\d+)"/g)].map((match) => Number(match[1]));
   const variants = motifs();
   assert.ok(variants.some((variant) => variant < 29), "Reading should still draw from the previous shared motifs");
-  assert.ok(variants.some((variant) => variant >= 71) && variants.every((variant) => variant < 113));
+  assert.ok(variants.some((variant) => variant >= 113) && variants.every((variant) => variant < 136));
   assert.ok(variants.length > styles.length / 2 && variants.length < styles.length, "Motifs should outnumber regular spots");
   const heights = styles.map(([, , y]) => parseInt(y, 10));
   assert.ok(heights.some((height) => height <= 30));

@@ -824,7 +824,7 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
       transform: translate(-50%, -50%);
       height: min(var(--fog-height), 100%); aspect-ratio: 1;
       background: var(--fog-glint); opacity: .78; pointer-events: none;
-      mask: url("fog-fractals.webp?v=5") var(--fog-tile-position, 0 0) / 800% 1500% no-repeat;
+      mask: url("fog-fractals.webp?v=6") var(--fog-tile-position, 0 0) / 800% 1700% no-repeat;
     }
   }
   [data-reading-fog]:is(:focus-within, .reading-fog-open, .reading-fog-pinned) > :is(.stmt, .prose-content),
