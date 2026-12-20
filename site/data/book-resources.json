@@ -47,6 +47,20 @@
   ],
   "xiehuimin": [
     {
+      "title": "《数学分析习题课讲义（第2版）》合订阅读版",
+      "url": "https://github.com/DongYaoZe/xiehuimin-math-analysis/releases",
+      "source": "DongYaoZe · GitHub",
+      "kind": "分章题解 PDF",
+      "description": "公开发布的阅读版按原书顺序收录第 1–26 章，题后附解答。解答由社区整理，项目注明使用 AI 辅助。"
+    },
+    {
+      "title": "第十五章 Fourier 级数习题解答",
+      "url": "https://github.com/DongYaoZe/xiehuimin-math-analysis/blob/main/solutions/ch15.tex",
+      "source": "DongYaoZe · GitHub",
+      "kind": "在线文字题解",
+      "description": "该项目可直接在浏览器打开的下册题解示例，含 Fourier 系数计算、收敛点判断等原书练习。"
+    },
+    {
       "title": "谢惠民《数学分析习题课讲义》分章选讲",
       "url": "https://www.bilibili.com/video/BV14S4y147pR/",
       "source": "aceaccce · 哔哩哔哩",
@@ -59,13 +73,6 @@
       "source": "小朱的读书笔记 · 哔哩哔哩",
       "kind": "原书习题",
       "description": "按谢惠民等编著的讲义讲解本章课后习题及部分参考题。"
-    },
-    {
-      "title": "《数学分析习题课讲义（第2版）》下册配套资源",
-      "url": "https://www.aijiaocai.com/textbook/details?textbook_id=670606",
-      "source": "高等教育出版社 · 爱教材",
-      "kind": "出版方配套",
-      "description": "收录下册教材介绍和数字资源目录，平台注明配套资源随购书附送。"
     }
   ],
   "gaodai": [
