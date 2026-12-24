@@ -398,6 +398,11 @@ async function checkSearchBookPriority() {
   await app.navigate("#/");
   await app.search("极限");
   assert.equal(resultBooks()[0], "loufenxi", "A fresh global search follows the catalog order");
+  await app.search("一致 收敛");
+  const firstTitle = app.html().match(/class="hit-title">([\s\S]*?)<\/span>/)[1].replace(/<[^>]+>/g, "");
+  assert.ok(firstTitle.includes("一致") && firstTitle.includes("收敛"),
+    "Multi-term search ranks a title containing all terms first");
+  assert.match(app.html(), /按匹配度排序/);
 }
 
 async function main() {

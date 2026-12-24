@@ -1840,12 +1840,55 @@
     return bookFromHash(location.hash) || current?.book?.id || "";
   }
 
+  function searchScore(entry, terms, searchable) {
+    const words = Array.from(new Set(terms));
+    const title = norm(entry[5] || "");
+    const number = norm(entry[4] || "");
+    const kind = norm(entry[3] || "");
+    const body = searchable;
+    const tight = words.join("");
+    const spaced = words.join(" ");
+    let score = 0;
+    let inTitle = 0;
+    for (const word of words) {
+      if (title.includes(word)) { score += 24; inTitle += 1; }
+      else if (number.includes(word)) score += 18;
+      else if (kind.includes(word)) score += 3;
+      if (body.includes(word)) {
+        let count = 0;
+        for (let at = body.indexOf(word); at !== -1 && count < 4; at = body.indexOf(word, at + word.length)) count += 1;
+        score += 5 + count * 1.5;
+      }
+    }
+    if (words.length > 1) {
+      if (title.includes(tight) || title.includes(spaced)) score += 30;
+      else if (body.includes(tight) || body.includes(spaced)) score += 12;
+      if (inTitle === words.length) score += 30;
+      if (title === tight || title === spaced) score += 60;
+    } else {
+      const only = words[0] || "";
+      if (title === only) score += 60;
+      else if (title.startsWith(only)) score += 10;
+    }
+    return score;
+  }
+
   function appendSearchHits(hits, entries, terms, skipBook) {
+    const matched = [];
     for (const entry of entries) {
       if (entry[0] === skipBook) continue;
       const searchable = entry[7] || norm(`${entry[3]} ${entry[4]} ${entry[5]} ${entry[6]}`);
-      if (terms.every((term) => searchable.includes(term))) hits.push(entry);
+      if (terms.every((term) => searchable.includes(term))) matched.push(entry);
     }
+    if (terms.length > 1) {
+      const scored = matched.map((entry, i) => ({
+        entry, i, score: searchScore(entry, terms, entry[7] || norm(`${entry[3]} ${entry[4]} ${entry[5]} ${entry[6]}`)),
+      }));
+      scored.sort((a, b) => b.score - a.score || a.i - b.i);
+      for (const { entry } of scored) hits.push(entry);
+      return;
+    }
+    for (const entry of matched) hits.push(entry);
   }
 
   function renderSearchResults(q, entries, partial = false) {
@@ -1871,7 +1914,7 @@
       return `<a class="hit" href="#/${esc(e[0])}/${esc(e[1])}/${esc(e[2])}">
         <span class="badge" data-type="${esc(e[3])}">${esc(e[3])}</span>
         <b>${esc(e[4] || "")}</b>
-        <span class="hit-title">${esc(e[5] || "")}</span>
+        <span class="hit-title">${highlight(e[5] || "", terms)}</span>
         <span class="hit-src">${esc(book ? book.short || book.title : e[0])} · ${esc(sourceLocation)}</span>
         <p class="hit-text">${highlight(e[6], terms)}</p>
       </a>`;
@@ -1880,7 +1923,7 @@
     const scope = originBook ? `《${esc(originBook.short || originBook.title)}》内` : "";
     $("#view").innerHTML = `
       <div class="sec-head"><h1>搜索</h1>
-        <div class="meta"><span>${scope}“${esc(q)}” 命中 ${hits.length} 条${partial ? "，正在搜索全库…" : ""}</span>
+        <div class="meta"><span>${scope}“${esc(q)}” 命中 ${hits.length} 条${hits.length > 1 && terms.length > 1 ? "，按匹配度排序" : ""}${partial ? "，正在搜索全库…" : ""}</span>
           ${partial ? `<button class="sec-copy" type="button" data-search-all>搜索全部书</button>` : ""}
           ${hits.length ? `<button class="sec-copy" type="button" data-copy-search title="复制全部命中结果为 Markdown">${partial ? "复制本书" : "复制全部"} ${hits.length} 条</button>` : ""}
         </div>
