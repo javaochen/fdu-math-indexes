@@ -334,6 +334,7 @@ async function start({ hash = "#/fanhan/1.1/exercises", search = "", random = nu
   };
   vm.runInNewContext(fs.readFileSync(path.join(site, 'assets/probability-network.js'), 'utf8'), context,
     { filename: 'site/assets/probability-network.js' });
+  vm.runInNewContext(fs.readFileSync(path.join(site, "assets/section-figures.js"), "utf8"), context);
   vm.runInNewContext(source, context, { filename: "site/assets/app.js" });
   await settle();
   return {
@@ -406,6 +407,13 @@ async function checkSearchBookPriority() {
 }
 
 async function main() {
+  const figured = await start({ hash: "#/fanhan/2.3" });
+  assert.match(figured.html(), /assets\/section-figures\/fanhan-2\.3\.webp/);
+  assert.match(figured.html(), /loading="lazy"/);
+  await figured.navigate("#/fanhan/2.2");
+  assert.doesNotMatch(figured.html(), /class="section-figures"/);
+  await figured.navigate("#/fanhan/chapter-4");
+  assert.match(figured.html(), /assets\/section-figures\/fanhan-4\.1\.webp/);
   const preferences = new Map([["fduMath.decoration.noStars", "off"]]);
   const decor = await start({ storage: preferences });
   assert.equal(decor.element('[data-decoration="noStars"]').checked, false);

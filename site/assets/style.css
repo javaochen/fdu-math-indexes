@@ -612,6 +612,9 @@ body.has-picks #view { padding-bottom: 96px; }
 .bh-resource:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .bh-resource:focus-visible, .bh-contents a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .bh-figures { margin-top: 22px; }
+.section-figures figure { margin: 10px 0 16px; }
+.section-figures img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.section-figures figcaption { margin-top: 6px; color: var(--muted); font-size: .85rem; }
 .bh-figures h2 { margin: 0 0 8px; font: 700 1.25rem var(--serif); }
 .bh-figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .bh-figure-grid figure { margin: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }

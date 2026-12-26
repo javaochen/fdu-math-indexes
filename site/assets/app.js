@@ -1246,6 +1246,17 @@
 
   const recallDraft = '<label class="recall-draft">默写板<textarea rows="3" spellcheck="false"></textarea></label>';
 
+  function sectionFigures(s) {
+    const figures = window.SectionFigures?.[s.book.id]?.[s.id];
+    if (!figures?.length) return "";
+    return `<div class="section-figures">${figures.map(({file, alt, caption}) => {
+      const url = `assets/section-figures/${encodeURIComponent(file)}`;
+      return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" title="查看原图">
+        <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async"></a>
+        <figcaption>${esc(caption)}</figcaption></figure>`;
+    }).join("")}</div>`;
+  }
+
   function renderSection(s) {
     if (s.scope === "chapter") { renderChapter(s); return; }
     const b = s.book;
@@ -1255,7 +1266,7 @@
     const body = rows.length ? rows.map((row) => readingRow(row, b.id)).join("")
       : `<div class="empty">这一节没有该类型的条目。</div>`;
     const view = $("#view");
-    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + recallDraft + body + pickBarHtml() + sectionNav(s);
+    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + recallDraft + sectionFigures(s) + body + pickBarHtml() + sectionNav(s);
     syncReadingReveal();
     bindReadingDraw(s);
     updatePickBar();
@@ -1280,10 +1291,10 @@
       const section = sectionRows(part);
       if (!section.length) continue;
       const href = sectionUrl(s.book.id, part.id);
-      rows.push({ heading: `<div class="chapter-section-head">
+      rows.push({ heading: `<div><div class="chapter-section-head">
         <h2><a href="${esc(href)}">${esc(part.id)} ${esc(part.title)}</a></h2>
         ${exerciseInfo(part).status === "ready" ? `<a class="chapter-exercises" href="${esc(href)}/exercises">习题</a>` : ""}
-      </div>` }, ...section);
+      </div>${sectionFigures(part)}</div>` }, ...section);
     }
     const picks = rows.filter((row) => row.it);
     setPickPage(picks, `${s.book.id}/${s.id}`, ({ sid, it }) => `${s.book.id}/${sid}/${it.anchor}`);
