@@ -432,6 +432,22 @@ async function main() {
   for (const id of probabilitySections) {
     assert.ok(fs.statSync(path.join(site, "assets/section-figures", `gailv-${id}.webp`)).size < 60000);
   }
+  for (const bookId of ["shibian", "gaodai"]) {
+    const request = `data/${bookId}-figures.json?v=1`;
+    await figured.navigate(`#/${bookId}/1.1`);
+    assert.ok(!figured.requests.includes(request));
+    await figured.navigate(`#/${bookId}`);
+    assert.equal(figured.requests.filter(url => url === request).length, 1);
+    const gallery = figured.element("#bh-figures").innerHTML;
+    const links = [...gallery.matchAll(/class="figure-section-link" href="([^"]+)"/g)].map(([, href]) => href);
+    const book = readJSON("books.json").books.find(({ id }) => id === bookId);
+    const ids = book.chapters.flatMap(({ sections }) => sections.map(({ id }) => id));
+    assert.deepEqual(links, ids.map(id => `#/${bookId}/${id}`));
+    assert.ok((gallery.match(/loading="lazy"/g) || []).length >= ids.length);
+    for (const id of ids) {
+      assert.ok(fs.statSync(path.join(site, "assets/section-figures", `${bookId}-${id}.webp`)).size < 40000);
+    }
+  }
   const preferences = new Map([["fduMath.decoration.noStars", "off"]]);
   const decor = await start({ storage: preferences });
   assert.equal(decor.element('[data-decoration="noStars"]').checked, false);

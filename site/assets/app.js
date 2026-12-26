@@ -1361,6 +1361,22 @@
 
   let bookResourcesRequest;
   let bookFiguresRequest;
+  const sectionFigureRequests = new Map();
+
+  function loadSectionFigures(bookId) {
+    if (bookId !== "shibian" && bookId !== "gaodai") return window.SectionFigures?.[bookId] || {};
+    if (!sectionFigureRequests.has(bookId)) {
+      sectionFigureRequests.set(bookId, fetch(`data/${bookId}-figures.json?v=1`)
+        .then(response => {
+          if (!response.ok) throw new Error("无法加载小节图解");
+          return response.json();
+        }).catch(() => {
+          sectionFigureRequests.delete(bookId);
+          return {};
+        }));
+    }
+    return sectionFigureRequests.get(bookId);
+  }
 
   async function renderBookFigures(meta, host) {
     if (!host) return;
@@ -1372,14 +1388,14 @@
       return {};
     });
     const bookId = meta.id;
-    const figures = (await bookFiguresRequest)[bookId] || [];
+    const [bookFigures, sectionCatalogue] = await Promise.all([bookFiguresRequest, loadSectionFigures(bookId)]);
+    const figures = bookFigures[bookId] || [];
     if (!host.isConnected) return;
-    const sectionCatalogue = window.SectionFigures?.[bookId] || {};
     const sectionCards = (meta.chapters || []).flatMap(ch => ch.sections).flatMap(section =>
       (sectionCatalogue[section.id] || []).map(({file, alt, caption}) => {
         const url = `assets/section-figures/${encodeURIComponent(file)}?v=${file === "gailv-7.2.webp" ? 4 : 3}`;
         return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" title="查看原图">
-          <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async"></a>
+          <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async" fetchpriority="low"></a>
           <figcaption><a class="figure-section-link" href="${esc(sectionUrl(bookId, section.id))}">${esc(section.id)} ${esc(section.title)}</a>
           <span>${esc(caption)}</span></figcaption></figure>`;
       }));
