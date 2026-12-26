@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, Polygon, Rectangle
+from matplotlib.patches import Polygon, Rectangle
 
 
 OUT = Path(__file__).resolve().parents[1] / "site/assets/section-figures"
@@ -106,22 +106,69 @@ def hahn_banach():
 
 
 def shift_spectra():
-    fig, axes = layout(2)
-    for ax, title, explanation in zip(
-        axes, (r"$S$ / Forward shift", r"$S^*$ / Backward shift"),
-        ("Residual spectrum", "Point spectrum")
-    ):
-        ax.add_patch(Circle((0,0),1,facecolor="#214860",edgecolor=BLUE,linewidth=2))
-        ax.axhline(0,color="#48657c",lw=.8)
-        ax.scatter([.55],[0],color=GOLD,zorder=4)
-        ax.text(.55,.12,r"$\lambda$",ha="center",color=GOLD,fontsize=14)
-        ax.text(0,-.58,explanation,ha="center",color=INK,fontsize=12)
-        ax.text(0,-1.21,"Boundary · Continuous spectrum",ha="center",color=BLUE,fontsize=10)
-        heading(ax,title)
-    fig.text(.5,.105,r"$S^*k_\lambda=\lambda k_\lambda,\quad k_\lambda=(1,\lambda,\lambda^2,\ldots)$",
-             color=GOLD, fontsize=13, ha="center")
-    fig.text(.5,.045,r"$\operatorname{ran}(S-\lambda I)\perp k_\lambda\quad(0<\lambda<1)$",
-             color=BLUE, fontsize=12, ha="center")
+    fig, (inside, edge) = analytical_layout()
+    n = np.arange(12)
+    coefficients = .8**n
+    inside.vlines(n,0,coefficients,color=BLUE,lw=2)
+    inside.scatter(n,coefficients,color=BLUE,s=18)
+    inside.plot(n,coefficients*.8,"o--",color=GOLD,ms=4,label=r"$(S^*k)_n=.8k_n$")
+    inside.set_ylim(0,1.13)
+    inside.set_xlabel(r"Coordinate $n$",color=INK)
+    inside.legend(facecolor=PAPER,labelcolor=INK)
+    heading(inside,r"Inside: $\lambda=.8,\ k_n=.8^n$")
+    size = 2**np.arange(1,9)
+    edge.loglog(size,np.sqrt(2/size),"o-",color=GOLD)
+    endpoints = edge.inset_axes([.58,.65,.38,.29])
+    endpoints.set(xlim=(-.6,8.6),ylim=(-1.2,1.2))
+    endpoints.axis("off")
+    endpoints.axhline(0,color="#455671",lw=.8)
+    endpoints.vlines([0,8],0,[-.8,.8],color=BLUE,lw=2)
+    endpoints.scatter([0,8],[-.8,.8],color=BLUE,s=14)
+    endpoints.text(4,.57,r"$(S-I)u_N$",ha="center",color=INK,fontsize=10)
+    edge.annotate("Only two endpoints contribute",xy=(16,np.sqrt(2/16)),
+                  xytext=(3,.17),color=BLUE,fontsize=10,
+                  arrowprops={"arrowstyle":"->","color":BLUE})
+    edge.set_xlabel(r"Block length $N$",color=INK)
+    heading(edge,r"Boundary: $\|(S-I)u_N\|=\sqrt{2/N}$")
+    return fig
+
+
+def dense_circle():
+    fig, (circle, distance) = analytical_layout()
+    theta = np.linspace(0,2*np.pi,1201)
+    circle.plot(np.cos(theta),np.sin(theta),color=INK,alpha=.5)
+    for n,color in ((6,GOLD),(18,BLUE)):
+        angles=2*np.pi*np.arange(n)/n
+        circle.scatter(np.cos(angles),np.sin(angles),color=color,s=18,label=f"{n} points")
+        delta=np.abs((theta+np.pi/n)%(2*np.pi/n)-np.pi/n)
+        distance.plot(theta/(2*np.pi),2*np.sin(delta/2),color=color,label=f"{n} points")
+    circle.set_aspect("equal")
+    circle.legend(facecolor=PAPER,labelcolor=INK,loc="upper right")
+    heading(circle,"Two finite samples")
+    distance.axhline(0,color=PINK,lw=2,label="Dense set")
+    distance.set_xlabel("Position around the circle",color=INK)
+    heading(distance,"Distance to the sampled set")
+    distance.legend(facecolor=PAPER,labelcolor=INK,loc="upper right")
+    return fig
+
+
+def volterra_iteration():
+    from math import factorial
+    fig, (curves, errors) = analytical_layout()
+    t=np.linspace(0,1,301)
+    curves.plot(t,np.exp(t),color=INK,lw=2,label=r"$e^t$")
+    for n,color in ((1,PINK),(2,BLUE),(4,GOLD)):
+        curves.plot(t,sum(t**k/factorial(k) for k in range(n+1)),color=color,label=fr"$y_{n}$")
+    heading(curves,r"$y_{n+1}=1+\int_0^t y_n(s)\,ds$")
+    curves.set_xlabel(r"$t$",color=INK)
+    curves.legend(facecolor=PAPER,labelcolor=INK,loc="upper left")
+    n=np.arange(1,9)
+    errors.semilogy(n,[1/factorial(int(k)) for k in n],"o-",color=BLUE,label=r"$\|y_n-y_{n-1}\|_\infty$")
+    errors.semilogy(n,[np.e-sum(1/factorial(j) for j in range(int(k)+1)) for k in n],
+                    "s--",color=GOLD,label=r"$\|e^t-y_n\|_\infty$")
+    errors.set_xlabel(r"Iteration $n$",color=INK)
+    heading(errors,"Successive differences and error")
+    errors.legend(facecolor=PAPER,labelcolor=INK)
     return fig
 
 
@@ -147,6 +194,7 @@ def fredholm():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for section, draw in (("1.2",shrinking_peaks),("1.3",fourier_projection),
+                          ("1.4",dense_circle),("1.5",volterra_iteration),
                           ("2.3",hahn_banach),("4.1",shift_spectra),("4.3",fredholm)):
         figure=draw()
         figure.savefig(OUT/f"fanhan-{section}.webp", pil_kwargs={"quality":85})
