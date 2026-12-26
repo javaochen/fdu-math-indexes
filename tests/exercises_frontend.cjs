@@ -226,7 +226,7 @@ async function checkReadingScene() {
   await settle();
   assert.equal(atlasRequests.length, 0, "The atlas waits for an idle callback");
   idle.shift()();
-  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=6", priority: "low" }]);
+  assert.deepEqual(atlasRequests, [{ url: "assets/fog-fractals.webp?v=7", priority: "low" }]);
   assert.ok(!context.document.documentElement.classList.contains("fog-atlas-ready"));
   resolveAtlas();
   await settle();
@@ -638,6 +638,8 @@ async function main() {
   }
   assert.match(figuresHTML, /谱点的累积方向/);
   assert.match(figuresHTML, /Volterra/);
+  assert.equal((figuresHTML.match(/class="bh-motif-sample"/g) || []).length, 16);
+  assert.ok(figuresHTML.indexOf("条目雾面素材") > figuresHTML.indexOf("fanhan-5.webp"));
 
   // Regression: the prior card preference must not render a lightweight,
   // empty exercise section after searching and pressing Escape outside input.
@@ -856,7 +858,7 @@ async function main() {
   const motifs = () => [...readingApp.html().matchAll(/data-fog-fractal="(\d+)"/g)].map((match) => Number(match[1]));
   const variants = motifs();
   assert.ok(variants.some((variant) => variant < 29), "Reading should still draw from the previous shared motifs");
-  assert.ok(variants.some((variant) => variant >= 113) && variants.every((variant) => variant < 136));
+  assert.ok(variants.some((variant) => variant >= 136) && variants.every((variant) => variant < 152));
   assert.ok(variants.length > styles.length / 2 && variants.length < styles.length, "Motifs should outnumber regular spots");
   const heights = styles.map(([, , y]) => parseInt(y, 10));
   assert.ok(heights.some((height) => height <= 30));

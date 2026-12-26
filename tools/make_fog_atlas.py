@@ -10,6 +10,7 @@ from book_deep_figures import DEEP_FIGURES
 from book_geometry_figures import GEOMETRY_FIGURES
 from book_home_figures import HOME_FIGURES
 from fog_book_motifs import BOOK_MOTIFS
+from fog_fanhan_motifs import FANHAN_MOTIFS
 
 
 SIZE = 64
@@ -216,6 +217,7 @@ def main():
               trefoil, mobius_strip, poincare_disk, saddle_surface]
     motifs.extend(curve_mask(motif()) for _, motif in BOOK_MOTIFS)
     motifs.extend(curve_mask(strokes) for strokes in home_glyphs + deep_glyphs + geometry_glyphs)
+    motifs.extend(curve_mask(motif()) for _, motif in FANHAN_MOTIFS)
     count = len(motifs)
     rows = (count + COLUMNS - 1) // COLUMNS
     atlas = Image.new("RGBA", (TILE_SIZE*COLUMNS, TILE_SIZE*rows))

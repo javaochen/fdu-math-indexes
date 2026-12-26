@@ -236,10 +236,28 @@
     ["其他", "其他", ["命题", "引理", "推论", "注", "构造", "公理"]],
   ];
   const FOG_HUES = [36, 56, 160, 208, 269, 326];
-  // Mirrors the 8×17 atlas grid.
-  const FOG_TILES = Array.from({ length: 136 }, (_, index) => ({
+  const FANHAN_MOTIF_CUES = [
+    "菱形、圆、方形 · p 增大时的单位球",
+    "同宽逐层压扁 · 算子压缩一个方向",
+    "两线夹椭圆 · 支撑线恰好相切",
+    "直角三角形 · 投影与残差正交",
+    "阶梯贴向交线 · 交替投影",
+    "一波、两波、四波 · 正弦频率",
+    "峰越来越窄 · 集中在小区间",
+    "沿对角线排小方格 · 对角算子",
+    "刻痕越排越密 · 谱点聚到零",
+    "折线踏向交点 · 压缩迭代",
+    "台阶边的小过冲 · 傅里叶部分和",
+    "抬升再回落 · Volterra 积分累积",
+    "尾部柱高下降 · 有限秩截断",
+    "正负摆幅变小 · 配对趋零",
+    "平行线穿过同一横截线 · 商空间陪集",
+    "同一尖点的三条直线 · 次梯度",
+  ];
+  // Mirrors the 8×19 atlas grid, with Functional Analysis additions in the last two rows.
+  const FOG_TILES = Array.from({ length: 136 + FANHAN_MOTIF_CUES.length }, (_, index) => ({
     index,
-    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 16).toFixed(4)}%`,
+    position: `${(index % 8 * 100 / 7).toFixed(4)}% ${(Math.floor(index / 8) * 100 / 18).toFixed(4)}%`,
   }));
 
   function typeset(el) {
@@ -408,7 +426,7 @@
       image.decoding = "async";
       const ready = () => document.documentElement.classList.add("fog-atlas-ready");
       if (!image.decode) image.addEventListener("load", ready, { once: true });
-      image.src = "assets/fog-fractals.webp?v=6";
+      image.src = "assets/fog-fractals.webp?v=7";
       image.decode?.().then(ready).catch(() => {});
     });
   }
@@ -1372,10 +1390,16 @@
         <img src="${esc(url)}" loading="lazy" decoding="async" fetchpriority="low" alt="" width="720" height="480"></a>
         <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`;
     }).join("");
+    const motifs = bookId === "fanhan" ? FANHAN_MOTIF_CUES.map((cue, index) => {
+      const { position } = FOG_TILES[136 + index];
+      return `<li><span class="bh-motif-sample" style="--fog-tile-position:${position}" aria-hidden="true"></span><span>${esc(cue)}</span></li>`;
+    }).join("") : "";
     host.innerHTML = `<h2 id="bh-figures-title">图解</h2>
       ${sectionCards.length ? `<div class="bh-figure-grid">${sectionCards.join("")}</div>` : ""}
       ${supplemental ? `${sectionCards.length ? '<h3 class="bh-figure-supplement">补充图解</h3>' : ""}
-        <div class="bh-figure-grid">${supplemental}</div>` : ""}`;
+        <div class="bh-figure-grid">${supplemental}</div>` : ""}
+      ${motifs ? `<h3 class="bh-figure-supplement">条目雾面素材</h3>
+        <ul class="bh-motif-grid">${motifs}</ul>` : ""}`;
     host.hidden = false;
   }
 
