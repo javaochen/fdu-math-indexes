@@ -253,7 +253,7 @@ GEOMETRY_FIGURES = {
     "shibian": ("从折线到 Cantor 分布", "每轮将质量分给剩下的区间。分布函数的平坦段越积越多，极限仍然连续。", cantor_distribution),
     "tuopu": ("环面上的两条方向", "加粗的闭轨绕环面长方向一圈、短方向三圈，两种绕行可以分别计数。", torus_identification),
     "tongji": ("正态似然在标准差方向的偏斜", "样本均值为零、样本二阶矩为一时，等似然线关于均值轴左右对称，沿标准差方向则向上拉长。", likelihood_sections),
-    "fanhan": ("单位向量的弱收敛", "长线对应 ‖eₙ‖=1。短线是 eₙ 与系数为 1/n 的固定向量的内积，按 1/n 下降。", weak_unit_vectors),
+    "fanhan": ("单位向量的弱收敛", "左图把恒定的单位范数与按 1/n 衰减的一组内积并列。右图补出范数距离矩阵，任意两个不同的标准单位向量相距 √2。", weak_unit_vectors),
     "weifenjihe": ("螺旋面的直线截面", "每个角度给出一条经过轴线的直母线，沿固定半径移动却得到螺线。", helicoid_sections),
     "NumericalDE": ("显式 Euler 的稳定圆", "步长改变时，λ 平面上的稳定域是彼此相切的圆。它们都经过原点。", stability_lobes),
     "feixianxing": ("倍周期后的蛛网", "交替读函数图像与对角线，迭代落到两点之间来回跳动。", cobweb_doubling),

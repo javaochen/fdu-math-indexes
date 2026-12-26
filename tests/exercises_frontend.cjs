@@ -423,6 +423,13 @@ async function main() {
   assert.match(fanhanGallery, /assets\/section-figures\/fanhan-3\.1\.webp/);
   assert.match(fanhanGallery, /class="figure-section-link" href="#\/fanhan\/4\.6"/);
   assert.match(fanhanGallery, /loading="lazy"/);
+  await figured.navigate("#/gailv");
+  const probabilityGallery = figured.element("#bh-figures").innerHTML;
+  const probabilitySections = [...probabilityGallery.matchAll(/class="figure-section-link" href="#\/gailv\/(\d+)\.[^"]+"/g)];
+  assert.equal(probabilitySections.length, 20);
+  for (let chapter = 1; chapter <= 10; chapter++) {
+    assert.equal(probabilitySections.filter(([, number]) => Number(number) === chapter).length, 2);
+  }
   const preferences = new Map([["fduMath.decoration.noStars", "off"]]);
   const decor = await start({ storage: preferences });
   assert.equal(decor.element('[data-decoration="noStars"]').checked, false);
@@ -504,7 +511,8 @@ async function main() {
     assert.ok(Array.isArray(figures) && figures.length, `Empty illustration gallery: ${id}`);
     for (const [index, pair] of figures.entries()) {
       assert.ok(pair.title.trim() && pair.description.trim());
-      assert.ok(fs.statSync(path.join(site, "assets/book-figures", `${id}-${index+1}.webp`)).size < 25000);
+      const byteBudget = id === "fanhan" ? 52000 : 25000;
+      assert.ok(fs.statSync(path.join(site, "assets/book-figures", `${id}-${index+1}.webp`)).size < byteBudget);
     }
   }
   const appearanceHTML = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
@@ -625,10 +633,9 @@ async function main() {
     }
   }
   const figuresHTML = app.element("#bh-figures").innerHTML;
-  assert.match(figuresHTML, /assets\/book-figures\/fanhan-1\.webp\?v=1" loading="lazy"/);
-  assert.match(figuresHTML, /assets\/book-figures\/fanhan-2\.webp\?v=1" loading="lazy"/);
-  assert.match(figuresHTML, /assets\/book-figures\/fanhan-3\.webp\?v=1" loading="lazy"/);
-  assert.match(figuresHTML, /assets\/book-figures\/fanhan-4\.webp\?v=1" loading="lazy"/);
+  for (let index = 1; index <= 5; index++) {
+    assert.ok(figuresHTML.includes(`assets/book-figures/fanhan-${index}.webp?v=2" loading="lazy"`));
+  }
   assert.match(figuresHTML, /谱点的累积方向/);
   assert.match(figuresHTML, /Volterra/);
 

@@ -185,8 +185,11 @@ def main():
         for number, (title, description, motif) in enumerate((*figures, *DEEP_FIGURES.get(book, ())), 1):
             strokes = [(tuple(points), width, alpha) for points, width, alpha in motif()]
             (home_glyphs if number <= len(figures) else deep_glyphs).append(strokes)
-            home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
-                folder/f"{book}-{number}.webp", quality=83, method=5)
+            output = folder/f"{book}-{number}.webp"
+            # The Functional Analysis gallery has a separate labelled renderer.
+            if book != "fanhan" or not output.exists():
+                home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
+                    output, quality=83, method=5)
             catalogue[book].append({"title":title,"description":description})
     # These two hand-curated WebPs are already in the repository.
     catalogue["jifen"] = [
@@ -201,8 +204,10 @@ def main():
         number = len(figures) + 1
         strokes = [(tuple(points), width, alpha) for points, width, alpha in motif()]
         geometry_glyphs.append(strokes)
-        home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
-            folder/f"{book}-{number}.webp", quality=83, method=5)
+        output = folder/f"{book}-{number}.webp"
+        if book != "fanhan" or not output.exists():
+            home_illustration(strokes, background, palettes[(book_index+number)%len(palettes)]).save(
+                output, quality=83, method=5)
         figures.append({"title":title,"description":description})
     (root/"site/data/book-figures.json").write_text(
         json.dumps(catalogue, ensure_ascii=False, indent=2)+"\n", encoding="utf-8", newline="\n")

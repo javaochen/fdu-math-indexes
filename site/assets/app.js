@@ -1346,7 +1346,7 @@
 
   async function renderBookFigures(meta, host) {
     if (!host) return;
-    bookFiguresRequest ||= fetch("data/book-figures.json?v=4").then((response) => {
+    bookFiguresRequest ||= fetch("data/book-figures.json?v=5").then((response) => {
       if (!response.ok) throw new Error("无法加载图解");
       return response.json();
     }).catch(() => {
@@ -1367,7 +1367,7 @@
       }));
     if (!figures.length && !sectionCards.length) return;
     const supplemental = figures.map(({title, description}, index) => {
-      const url = `assets/book-figures/${encodeURIComponent(bookId)}-${index+1}.webp?v=1`;
+      const url = `assets/book-figures/${encodeURIComponent(bookId)}-${index+1}.webp?v=${bookId === "fanhan" ? 2 : 1}`;
       return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="查看原图：${esc(title)}">
         <img src="${esc(url)}" loading="lazy" decoding="async" fetchpriority="low" alt="" width="720" height="480"></a>
         <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`;
