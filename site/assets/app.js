@@ -1250,7 +1250,7 @@
     const figures = window.SectionFigures?.[s.book.id]?.[s.id];
     if (!figures?.length) return "";
     return `<div class="section-figures">${figures.map(({file, alt, caption}) => {
-      const url = `assets/section-figures/${encodeURIComponent(file)}`;
+      const url = `assets/section-figures/${encodeURIComponent(file)}?v=2`;
       return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" title="查看原图">
         <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async"></a>
         <figcaption>${esc(caption)}</figcaption></figure>`;
