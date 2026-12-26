@@ -1377,7 +1377,7 @@
     const sectionCatalogue = window.SectionFigures?.[bookId] || {};
     const sectionCards = (meta.chapters || []).flatMap(ch => ch.sections).flatMap(section =>
       (sectionCatalogue[section.id] || []).map(({file, alt, caption}) => {
-        const url = `assets/section-figures/${encodeURIComponent(file)}?v=3`;
+        const url = `assets/section-figures/${encodeURIComponent(file)}?v=${file === "gailv-7.2.webp" ? 4 : 3}`;
         return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" title="查看原图">
           <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async"></a>
           <figcaption><a class="figure-section-link" href="${esc(sectionUrl(bookId, section.id))}">${esc(section.id)} ${esc(section.title)}</a>

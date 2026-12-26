@@ -1,10 +1,12 @@
-"""Generate quantitative figure pairs for the probability book."""
+"""Generate a quantitative figure for each section of the probability book."""
 
 from collections import defaultdict
 from math import comb, erf, sqrt
 from pathlib import Path
 
 from fanhan_section_figures import BLUE, GOLD, INK, PAPER, PINK, analytical_layout, heading, np, plt
+
+from probability_section_figures import SECTION_FIGURES
 
 OUT = Path(__file__).resolve().parents[1] / "site/assets/section-figures"
 
@@ -196,22 +198,6 @@ def escaping_expectation(a,b):
     return r"$X_n=n\,\mathbf{1}_{(0,1/n)}$","Probability falls, expectation stays"
 
 
-def moving_intervals(a,b):
-    row=0
-    for m in range(2,6):
-        width=2**-m
-        a.plot([0,width],[m,m],color=BLUE,lw=4)
-        for j in range(2**m):
-            b.plot([j*width,(j+1)*width],[row,row],color=GOLD,lw=2)
-            row+=1
-    for ax in (a,b):
-        ax.axvline(.38,color=PINK,ls="--")
-        ax.set(xlim=(0,1))
-        ax.set_xlabel("Sample point",color=INK)
-        ax.invert_yaxis()
-    return "Shrinking intervals at the origin","Intervals sweep the unit segment repeatedly"
-
-
 def phase_amplitude(a,b):
     t=np.linspace(-4,4,501)
     amplitude=np.exp(-t*t/2)
@@ -314,8 +300,9 @@ FIGURES = {
     "1.2": birthday, "1.4": broken_stick, "2.2": countable_atoms, "2.3": uniform_to_atoms,
     "3.2": simpson, "3.3": bayes_table, "4.2": tail_sum, "4.5": sample_mean,
     "5.2": exponential_quantile, "5.3": shrinking_density, "6.2": gaussian_projection, "6.3": uniform_sum,
-    "7.1": escaping_expectation, "7.2": moving_intervals, "8.1": phase_amplitude, "8.3": mass_escape,
+    "7.1": escaping_expectation, "8.1": phase_amplitude, "8.3": mass_escape,
     "9.1": binomial_clt, "9.3": dominant_term, "10.3": conditional_projection, "10.4": stopped_walk,
+    **SECTION_FIGURES,
 }
 
 if __name__ == "__main__":
@@ -324,5 +311,12 @@ if __name__ == "__main__":
         fig,axes=analytical_layout()
         for ax,title in zip(axes,draw(*axes)):
             heading(ax,title)
-        fig.savefig(OUT/f"gailv-{section}.webp",pil_kwargs={"quality":84})
+        options = {}
+        if section in SECTION_FIGURES:
+            for ax in axes:
+                ax.xaxis.label.set_color(INK)
+                ax.yaxis.label.set_color(INK)
+                ax.title.set_fontsize(12)
+            options = {"dpi": 100, "bbox_inches": fig.bbox_inches}
+        fig.savefig(OUT/f"gailv-{section}.webp",pil_kwargs={"quality":84}, **options)
         plt.close(fig)

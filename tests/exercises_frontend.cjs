@@ -425,10 +425,12 @@ async function main() {
   assert.match(fanhanGallery, /loading="lazy"/);
   await figured.navigate("#/gailv");
   const probabilityGallery = figured.element("#bh-figures").innerHTML;
-  const probabilitySections = [...probabilityGallery.matchAll(/class="figure-section-link" href="#\/gailv\/(\d+)\.[^"]+"/g)];
-  assert.equal(probabilitySections.length, 20);
-  for (let chapter = 1; chapter <= 10; chapter++) {
-    assert.equal(probabilitySections.filter(([, number]) => Number(number) === chapter).length, 2);
+  const probabilitySections = [...probabilityGallery.matchAll(/class="figure-section-link" href="#\/gailv\/([\d.]+)"/g)]
+    .map(([, id]) => id);
+  const probabilityBook = readJSON("books.json").books.find(({ id }) => id === "gailv");
+  assert.deepEqual(probabilitySections, probabilityBook.chapters.flatMap(({ sections }) => sections.map(({ id }) => id)));
+  for (const id of probabilitySections) {
+    assert.ok(fs.statSync(path.join(site, "assets/section-figures", `gailv-${id}.webp`)).size < 60000);
   }
   const preferences = new Map([["fduMath.decoration.noStars", "off"]]);
   const decor = await start({ storage: preferences });
