@@ -408,14 +408,18 @@ async function checkSearchBookPriority() {
 
 async function main() {
   const figured = await start({ hash: "#/fanhan/2.3" });
-  assert.match(figured.html(), /assets\/section-figures\/fanhan-2\.3\.webp/);
-  assert.match(figured.html(), /loading="lazy"/);
+  assert.doesNotMatch(figured.html(), /assets\/section-figures\//);
   await figured.navigate("#/fanhan/2.2");
-  assert.match(figured.html(), /assets\/section-figures\/fanhan-2\.2\.webp/);
+  assert.doesNotMatch(figured.html(), /assets\/section-figures\//);
   await figured.navigate("#/fanhan/1.1");
   assert.doesNotMatch(figured.html(), /class="section-figures"/);
   await figured.navigate("#/fanhan/chapter-4");
-  assert.match(figured.html(), /assets\/section-figures\/fanhan-4\.1\.webp/);
+  assert.doesNotMatch(figured.html(), /assets\/section-figures\//);
+  await figured.navigate("#/fanhan");
+  const fanhanGallery = figured.element("#bh-figures").innerHTML;
+  assert.match(fanhanGallery, /assets\/section-figures\/fanhan-3\.1\.webp/);
+  assert.match(fanhanGallery, /class="figure-section-link" href="#\/fanhan\/4\.6"/);
+  assert.match(fanhanGallery, /loading="lazy"/);
   const preferences = new Map([["fduMath.decoration.noStars", "off"]]);
   const decor = await start({ storage: preferences });
   assert.equal(decor.element('[data-decoration="noStars"]').checked, false);

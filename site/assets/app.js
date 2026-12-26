@@ -1246,17 +1246,6 @@
 
   const recallDraft = '<label class="recall-draft">默写板<textarea rows="3" spellcheck="false"></textarea></label>';
 
-  function sectionFigures(s) {
-    const figures = window.SectionFigures?.[s.book.id]?.[s.id];
-    if (!figures?.length) return "";
-    return `<div class="section-figures">${figures.map(({file, alt, caption}) => {
-      const url = `assets/section-figures/${encodeURIComponent(file)}?v=3`;
-      return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" title="查看原图">
-        <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async"></a>
-        <figcaption>${esc(caption)}</figcaption></figure>`;
-    }).join("")}</div>`;
-  }
-
   function renderSection(s) {
     if (s.scope === "chapter") { renderChapter(s); return; }
     const b = s.book;
@@ -1266,7 +1255,7 @@
     const body = rows.length ? rows.map((row) => readingRow(row, b.id)).join("")
       : `<div class="empty">这一节没有该类型的条目。</div>`;
     const view = $("#view");
-    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + recallDraft + sectionFigures(s) + body + pickBarHtml() + sectionNav(s);
+    view.innerHTML = searchBackLink() + sectionHead(s, hasText) + recallDraft + body + pickBarHtml() + sectionNav(s);
     syncReadingReveal();
     bindReadingDraw(s);
     updatePickBar();
@@ -1291,10 +1280,10 @@
       const section = sectionRows(part);
       if (!section.length) continue;
       const href = sectionUrl(s.book.id, part.id);
-      rows.push({ heading: `<div><div class="chapter-section-head">
+      rows.push({ heading: `<div class="chapter-section-head">
         <h2><a href="${esc(href)}">${esc(part.id)} ${esc(part.title)}</a></h2>
         ${exerciseInfo(part).status === "ready" ? `<a class="chapter-exercises" href="${esc(href)}/exercises">习题</a>` : ""}
-      </div>${sectionFigures(part)}</div>` }, ...section);
+      </div>` }, ...section);
     }
     const picks = rows.filter((row) => row.it);
     setPickPage(picks, `${s.book.id}/${s.id}`, ({ sid, it }) => `${s.book.id}/${sid}/${it.anchor}`);
@@ -1355,7 +1344,7 @@
   let bookResourcesRequest;
   let bookFiguresRequest;
 
-  async function renderBookFigures(bookId, host) {
+  async function renderBookFigures(meta, host) {
     if (!host) return;
     bookFiguresRequest ||= fetch("data/book-figures.json?v=3").then((response) => {
       if (!response.ok) throw new Error("无法加载图解");
@@ -1364,12 +1353,23 @@
       bookFiguresRequest = null;
       return {};
     });
-    const figures = (await bookFiguresRequest)[bookId];
-    if (!host.isConnected || !figures?.length) return;
+    const bookId = meta.id;
+    const figures = (await bookFiguresRequest)[bookId] || [];
+    if (!host.isConnected) return;
+    const sectionCatalogue = window.SectionFigures?.[bookId] || {};
+    const sectionCards = (meta.chapters || []).flatMap(ch => ch.sections).flatMap(section =>
+      (sectionCatalogue[section.id] || []).map(({file, alt, caption}) => {
+        const url = `assets/section-figures/${encodeURIComponent(file)}?v=3`;
+        return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" title="查看原图">
+          <img src="${esc(url)}" alt="${esc(alt)}" width="960" height="400" loading="lazy" decoding="async"></a>
+          <figcaption><a class="figure-section-link" href="${esc(sectionUrl(bookId, section.id))}">${esc(section.id)} ${esc(section.title)}</a>
+          <span>${esc(caption)}</span></figcaption></figure>`;
+      }));
+    if (!figures.length && !sectionCards.length) return;
     host.innerHTML = `<h2 id="bh-figures-title">图解</h2><div class="bh-figure-grid">${figures.map(({ title, description }, index) =>
       `<figure><img src="assets/book-figures/${encodeURIComponent(bookId)}-${index+1}.webp?v=1" loading="lazy"
         decoding="async" fetchpriority="low" alt="" width="720" height="480">
-        <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`).join("")}</div>`;
+        <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`).join("")}${sectionCards.join("")}</div>`;
     host.hidden = false;
   }
 
@@ -1450,7 +1450,7 @@
           <section id="bh-figures" class="bh-figures" aria-labelledby="bh-figures-title" hidden></section>
       </div>`;
     renderBookResources(meta.id, $("#bh-resources"));
-    renderBookFigures(meta.id, $("#bh-figures"));
+    renderBookFigures(meta, $("#bh-figures"));
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.short || meta.title)}</b>`;
     document.querySelectorAll(".book-btn").forEach((x) => x.classList.toggle("active", x.dataset.book === meta.id));
     document.querySelectorAll(".sec-link").forEach((x) => x.classList.remove("active"));

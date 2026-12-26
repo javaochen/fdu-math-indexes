@@ -56,8 +56,8 @@
 
 ## 制作规格
 
-首批 2.3、4.1、4.3 已接入。后续将 WebP 放在 `site/assets/section-figures/`，在 `site/assets/section-figures.js` 的书目和节号下登记文件名、替代文字及图注。节正文和章正文的小节标题下共用这份登记。生成首批图片可运行 `python tools/fanhan_section_figures.py`。
+后续将 WebP 放在 `site/assets/section-figures/`，在 `site/assets/section-figures.js` 的书目和节号下登记文件名、替代文字及图注。书首页的「图解」按节排序，并链接到对应小节。运行 `python tools/fanhan_section_figures.py` 可重新生成图片。
 
 - 优先绘制 2.3、4.1、4.3。这三张分别检验双坐标几何、并列对照和退化过程能否在手机宽度下读清。
-- 主图在对应命题附近出现，保留一条短图注。画宽图时将公式、坐标轴和图例留在安全区，手机可点开原图细读。
+- 主图配一条短图注和对应小节的链接。画宽图时将公式、坐标轴和图例留在安全区，手机可点开原图细读。
 - 带标签的主图按需加载。共享高光若采用其中某张，另抽取可单独辨认的几何轮廓。
