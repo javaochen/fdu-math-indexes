@@ -417,6 +417,9 @@ async function main() {
   assert.doesNotMatch(figured.html(), /assets\/section-figures\//);
   await figured.navigate("#/fanhan");
   const fanhanGallery = figured.element("#bh-figures").innerHTML;
+  assert.ok(fanhanGallery.indexOf("/fanhan-1.1.webp") < fanhanGallery.indexOf("/fanhan-1.webp"));
+  assert.match(fanhanGallery, /class="figure-section-link" href="#\/fanhan\/1\.6"/);
+  assert.match(fanhanGallery, /class="bh-figure-supplement"/);
   assert.match(fanhanGallery, /assets\/section-figures\/fanhan-3\.1\.webp/);
   assert.match(fanhanGallery, /class="figure-section-link" href="#\/fanhan\/4\.6"/);
   assert.match(fanhanGallery, /loading="lazy"/);

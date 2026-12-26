@@ -1346,7 +1346,7 @@
 
   async function renderBookFigures(meta, host) {
     if (!host) return;
-    bookFiguresRequest ||= fetch("data/book-figures.json?v=3").then((response) => {
+    bookFiguresRequest ||= fetch("data/book-figures.json?v=4").then((response) => {
       if (!response.ok) throw new Error("无法加载图解");
       return response.json();
     }).catch(() => {
@@ -1366,10 +1366,16 @@
           <span>${esc(caption)}</span></figcaption></figure>`;
       }));
     if (!figures.length && !sectionCards.length) return;
-    host.innerHTML = `<h2 id="bh-figures-title">图解</h2><div class="bh-figure-grid">${figures.map(({ title, description }, index) =>
-      `<figure><img src="assets/book-figures/${encodeURIComponent(bookId)}-${index+1}.webp?v=1" loading="lazy"
-        decoding="async" fetchpriority="low" alt="" width="720" height="480">
-        <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`).join("")}${sectionCards.join("")}</div>`;
+    const supplemental = figures.map(({title, description}, index) => {
+      const url = `assets/book-figures/${encodeURIComponent(bookId)}-${index+1}.webp?v=1`;
+      return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="查看原图：${esc(title)}">
+        <img src="${esc(url)}" loading="lazy" decoding="async" fetchpriority="low" alt="" width="720" height="480"></a>
+        <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption></figure>`;
+    }).join("");
+    host.innerHTML = `<h2 id="bh-figures-title">图解</h2>
+      ${sectionCards.length ? `<div class="bh-figure-grid">${sectionCards.join("")}</div>` : ""}
+      ${supplemental ? `${sectionCards.length ? '<h3 class="bh-figure-supplement">补充图解</h3>' : ""}
+        <div class="bh-figure-grid">${supplemental}</div>` : ""}`;
     host.hidden = false;
   }
 

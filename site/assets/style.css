@@ -613,6 +613,7 @@ body.has-picks #view { padding-bottom: 96px; }
 .bh-resource:focus-visible, .bh-contents a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .bh-figures { margin-top: 22px; }
 .figure-section-link { color: var(--accent); font-size: .86rem; font-weight: 650; }
+.bh-figure-supplement { margin: 20px 0 8px; font: 700 1rem var(--serif); }
 .bh-figures h2 { margin: 0 0 8px; font: 700 1.25rem var(--serif); }
 .bh-figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .bh-figure-grid figure { margin: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }

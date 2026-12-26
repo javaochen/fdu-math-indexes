@@ -26,6 +26,51 @@ def analytical_layout():
     return fig, axes
 
 
+def rational_completion():
+    fig, (nested, widths) = analytical_layout()
+    n=np.arange(2,10)
+    limit=np.sqrt(2)
+    left=np.floor(limit*2**n)/2**n
+    right=left+2.**(-n)
+    nested.hlines(n,left,right,color=BLUE,lw=4)
+    nested.scatter(left,n,color=GOLD,s=28,zorder=3)
+    nested.scatter(right,n,facecolors=PAPER,edgecolors=BLUE,s=28,zorder=3)
+    nested.axvline(limit,ls="--",color=PINK)
+    nested.invert_yaxis()
+    nested.set_xlabel("Rational endpoints",color=INK)
+    nested.set_ylabel("Refinement level",color=INK)
+    heading(nested,r"Rational brackets around $\sqrt{2}$")
+    widths.semilogy(n,right-left,"o-",color=BLUE,label=r"$b_n-a_n=2^{-n}$")
+    widths.semilogy(n,limit-left,"s--",color=GOLD,label=r"$\sqrt{2}-a_n$")
+    widths.set_xlabel(r"Refinement $n$",color=INK)
+    widths.legend(facecolor=PAPER,labelcolor=INK)
+    heading(widths,"Intervals and endpoint errors")
+    return fig
+
+
+def compactness_cover():
+    fig, (cover, distances) = analytical_layout()
+    angles=np.linspace(0,2*np.pi,401)
+    cover.plot(np.cos(angles),np.sin(angles),color=INK,lw=1.5)
+    centers=2*np.pi*np.arange(12)/12
+    for angle in centers:
+        x,y=np.cos(angle),np.sin(angle)
+        cover.fill(x+.29*np.cos(angles),y+.29*np.sin(angles),color=BLUE,alpha=.16)
+        cover.scatter([x],[y],color=GOLD,s=15,zorder=4)
+    cover.set(xlim=(-1.36,1.36),ylim=(-1.36,1.36),aspect="equal")
+    heading(cover,r"Circle covered by 12 balls, $\varepsilon=.29$")
+    matrix=np.ones((8,8))-np.eye(8)
+    distances.imshow(matrix,cmap=matplotlib.colors.ListedColormap(["#232f42","#245465"]),vmin=0,vmax=1)
+    distances.grid(False)
+    distances.set_xticks(range(8),range(1,9))
+    distances.set_yticks(range(8),range(1,9))
+    for i in range(8):
+        for j in range(8):
+            distances.text(j,i,"0" if i==j else r"$\sqrt{2}$",color=INK,ha="center",va="center",fontsize=9)
+    heading(distances,r"Distance matrix of $(e_n)$ in $\ell^2$")
+    return fig
+
+
 def shrinking_peaks():
     fig, (curves, norms) = analytical_layout()
     x = np.linspace(-1,1,2049)
@@ -432,8 +477,8 @@ def spectral_projection():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for section, draw in (("1.2",shrinking_peaks),("1.3",fourier_projection),
-                          ("1.4",dense_circle),("1.5",volterra_iteration),
+    for section, draw in (("1.1",rational_completion),("1.2",shrinking_peaks),("1.3",fourier_projection),
+                          ("1.4",dense_circle),("1.5",volterra_iteration),("1.6",compactness_cover),
                           ("2.1",operator_norm),("2.2",functional_kernels),("2.3",hahn_banach),
                           ("2.4",convex_separation),("2.5",measure_pairing),
                           ("3.1",nested_intervals),("3.2",inverse_instability),("3.3",adjoint_geometry),
