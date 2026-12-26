@@ -85,6 +85,105 @@ def heading(ax, text):
     ax.set_title(text, color=INK, fontsize=14, pad=10)
 
 
+def operator_norm():
+    fig, (domain, image) = layout(2)
+    A = np.array([[1., 1.], [0., 1.]])
+    u, singular, vt = np.linalg.svd(A)
+    t = np.linspace(0, 2*np.pi, 361)
+    circle = np.array([np.cos(t), np.sin(t)])
+    for ax, contour, basis in ((domain,circle,vt.T),(image,A@circle,u*singular)):
+        ax.set(xlim=(-1.82,1.82),ylim=(-1.35,1.35))
+        ax.fill(*contour, color="#214860")
+        ax.plot(*contour, color=INK, alpha=.6)
+        for vector,color in zip(basis.T,(GOLD,BLUE)):
+            ax.plot([-vector[0],vector[0]], [-vector[1],vector[1]], color=color,lw=2)
+            ax.scatter(*vector,color=color,s=23)
+        ax.axhline(0,color=PINK,alpha=.65,ls=":")
+    heading(domain,r"Input directions $v_1,v_2$")
+    heading(image,r"Image axes $\sigma_1u_1,\sigma_2u_2$")
+    fig.text(.5,.073,fr"$\|A\|_2={singular[0]:.3f},\quad \min_{{\|x\|_2=1}}\|Ax\|_2={singular[1]:.3f}$",
+             color=GOLD,fontsize=14,ha="center")
+    return fig
+
+
+def functional_kernels():
+    fig, (point, integral) = analytical_layout()
+    x=np.linspace(0,1,401)
+    for t,color in ((-.55,BLUE),(0,INK),(.55,GOLD)):
+        point.plot(x,x-.5+4*t*(x-.5)**2,color=color,label=fr"$\int f={t/3:+.3f}$")
+        integral.plot(x,x-.5+t*np.cos(2*np.pi*(x-.5)),color=color,label=fr"$f(1/2)={t:+.2f}$")
+        integral.scatter([.5],[t],color=color,s=20,zorder=3)
+    for ax in (point,integral):
+        ax.set(xlim=(0,1),ylim=(-1.1,1.1))
+        ax.axhline(0,color=PINK,alpha=.6,lw=.9)
+        ax.axvline(.5,color=INK,alpha=.45,ls=":")
+        ax.legend(facecolor=PAPER,labelcolor=INK,loc="upper left")
+    heading(point,r"$\ker \delta_{1/2}$: Value fixed at zero")
+    heading(integral,r"$\ker \int$: Integral fixed at zero")
+    return fig
+
+
+def convex_separation():
+    fig, (geometry, gaps) = analytical_layout()
+    t=np.linspace(-np.pi,np.pi,401)
+    a,b=1.23,.67
+    contact=np.array([a*np.cos(.79),b*np.sin(.79)])
+    normal=contact/np.array([a*a,b*b])
+    normal/=np.linalg.norm(normal)
+    p=contact+.58*normal
+    tangent=np.array([-normal[1],normal[0]])
+    geometry.fill(a*np.cos(t),b*np.sin(t),color="#214860",edgecolor=BLUE)
+    for offset,color in ((contact,BLUE),(p,GOLD)):
+        ends=offset[:,None]+tangent[:,None]*np.array([-1.45,1.45])
+        geometry.plot(*ends,color=color,ls="--",lw=1.4)
+        geometry.scatter(*offset,color=color,s=31,zorder=4)
+    geometry.annotate("",xy=p,xytext=contact,arrowprops={"arrowstyle":"<->","color":GOLD,"lw":1.7})
+    geometry.text(*(p+.08),r"$p$",color=GOLD,fontsize=13)
+    geometry.set(xlim=(-1.45,1.65),ylim=(-1.04,1.42),aspect="equal")
+    heading(geometry,"Nearest point and parallel supports")
+    angle=np.linspace(0,np.pi,361)
+    gap=p[0]*np.cos(angle)+p[1]*np.sin(angle)-np.hypot(a*np.cos(angle),b*np.sin(angle))
+    gaps.plot(angle,gap,color=INK,lw=1.4)
+    gaps.fill_between(angle,0,gap,where=gap>=0,color=GOLD,alpha=.42)
+    gaps.axhline(0,color=BLUE,lw=.8)
+    gaps.scatter([np.arctan2(*normal[::-1])],[.58],color=GOLD,s=38,zorder=3)
+    gaps.set_xticks([0,np.pi/2,np.pi],["0",r"$\pi/2$",r"$\pi$"])
+    gaps.set_xlabel(r"Normal angle $\theta$",color=INK)
+    heading(gaps,r"Gap $\langle p,n\rangle-h_C(n)$")
+    return fig
+
+
+def measure_pairing():
+    fig, (measure, pairing) = analytical_layout()
+    x=np.linspace(0,1,301)
+    density=2*x-1
+    measure.plot(x,density,color=BLUE,lw=2,label=r"$g(x)=2x-1$")
+    measure.fill_between(x,0,density,color=BLUE,alpha=.22)
+    measure.annotate("",xy=(.3,1.1),xytext=(.3,0),
+                     arrowprops={"arrowstyle":"-|>","color":GOLD,"lw":2.6})
+    measure.text(.33,.99,r"$1.1\,\delta_{0.3}$",color=GOLD,fontsize=12)
+    measure.axhline(0,color=INK,alpha=.45,lw=.8)
+    measure.legend(facecolor=PAPER,labelcolor=INK,loc="lower right")
+    heading(measure,"One signed measure")
+    index=np.arange(2)
+    for j, (values,color,label) in enumerate((
+        ([1.1,-.44],GOLD,r"Atom $1.1f(0.3)$"),
+        ([0,1/3],BLUE,r"Density $\int fg$"),
+        ([1.1,1/3-.44],PINK,r"Total $L(f)$"),
+    )):
+        positions=index+(j-1)*.22
+        pairing.bar(positions,values,width=.19,color=color,label=label,zorder=3)
+        for position,value in zip(positions,values):
+            pairing.text(position,value+.035 if value>=0 else value-.085,
+                         f"{value:.2f}",ha="center",color=INK,fontsize=9)
+    pairing.axhline(0,color=INK,alpha=.45,lw=.8)
+    pairing.set(ylim=(-.61,1.31))
+    pairing.set_xticks(index,[r"$f=1$",r"$f=2x-1$"])
+    pairing.legend(facecolor=PAPER,labelcolor=INK,loc="upper right")
+    heading(pairing,"Two functions paired with the measure")
+    return fig
+
+
 def hahn_banach():
     fig, (left, right) = layout(2)
     heading(left, r"Input space $\ell^1_2$")
@@ -195,7 +294,9 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for section, draw in (("1.2",shrinking_peaks),("1.3",fourier_projection),
                           ("1.4",dense_circle),("1.5",volterra_iteration),
-                          ("2.3",hahn_banach),("4.1",shift_spectra),("4.3",fredholm)):
+                          ("2.1",operator_norm),("2.2",functional_kernels),("2.3",hahn_banach),
+                          ("2.4",convex_separation),("2.5",measure_pairing),
+                          ("4.1",shift_spectra),("4.3",fredholm)):
         figure=draw()
         figure.savefig(OUT/f"fanhan-{section}.webp", pil_kwargs={"quality":85})
         plt.close(figure)

@@ -411,6 +411,8 @@ async function main() {
   assert.match(figured.html(), /assets\/section-figures\/fanhan-2\.3\.webp/);
   assert.match(figured.html(), /loading="lazy"/);
   await figured.navigate("#/fanhan/2.2");
+  assert.match(figured.html(), /assets\/section-figures\/fanhan-2\.2\.webp/);
+  await figured.navigate("#/fanhan/1.1");
   assert.doesNotMatch(figured.html(), /class="section-figures"/);
   await figured.navigate("#/fanhan/chapter-4");
   assert.match(figured.html(), /assets\/section-figures\/fanhan-4\.1\.webp/);
