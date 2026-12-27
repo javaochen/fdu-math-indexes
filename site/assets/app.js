@@ -1590,6 +1590,17 @@
       for (const sec of chapter.sections) sectionLabels.set(sec.id, `${sec.id} ${sec.title}`);
     }
     const exerciseTotal = rows.filter(({ item }) => item.type === "习题").length;
+    const typeRank = ["定理", "习题", "命题", "引理", "推论", "定义", "例", "注", "构造", "公理", "反例", "附录", "算法", "思考题", "另解"];
+    const availableTypes = [...new Set(rows.map(({ item }) => item.type).filter(Boolean))].sort((a, b) => {
+      const ia = typeRank.indexOf(a), ib = typeRank.indexOf(b);
+      return (ia < 0 ? typeRank.length : ia) - (ib < 0 ? typeRank.length : ib) || a.localeCompare(b);
+    });
+    const preferredTypes = availableTypes.filter((type) => type === "定理" || type === "习题");
+    const defaultTypes = preferredTypes.length ? preferredTypes : availableTypes;
+    const rowsOfTypes = (types) => {
+      const chosen = new Set(types);
+      return rows.filter(({ item }) => chosen.has(item.type));
+    };
     const storageKey = `fa.randomGroups.v1.${book.id}`;
     let raw = null;
     let grouping = unsavedRandomGroups.get(book.id) || null;
@@ -1604,6 +1615,16 @@
           ? Math.max(0, Math.min(saved.page, Math.ceil(saved.keys.length / saved.size) - 1)) : 0;
       }
     } catch (_) { /* 无法读取时仍可在当前页面分组。 */ }
+    let selectedTypes = new Set(defaultTypes);
+    let multi = false;
+    if (grouping) {
+      multi = grouping.single !== true;
+      selectedTypes = new Set(availableTypes);
+      if (Array.isArray(grouping.types)) {
+        const savedTypes = grouping.types.filter((type) => availableTypes.includes(type));
+        selectedTypes = new Set(savedTypes.length ? savedTypes : defaultTypes);
+      }
+    }
     let walking = false;
     let walkTimer;
     let walkBack = null;
@@ -1724,12 +1745,17 @@
       const page = grouping?.page ?? 0;
       const keys = grouping?.keys.slice(page * grouping.size, (page + 1) * grouping.size) || [];
       const picks = keys.filter((key) => pool.has(key));
-      const size = Math.min(grouping?.size ?? randomGroupDefaults, pool.size);
+      const selectedRows = rowsOfTypes([...selectedTypes]);
+      const formSize = selectedRows.length;
+      const size = Math.min(grouping?.size ?? randomGroupDefaults, Math.max(1, formSize));
       const head = pageHead({
         title: total ? `第 ${page + 1} 卷` : "随机自测",
         meta: `<span>${esc(book.title)}</span>
           <span>${total ? `共 ${keys.length} 条` : `本书共 ${pool.size} 个条目${exerciseTotal ? `（含 ${exerciseTotal} 道习题）` : ""}`}</span>`,
       });
+      const typeChecks = availableTypes.map((type, index) =>
+        `<label class="random-check"><input type="checkbox" id="random-type-${index}" value="${esc(type)}"${selectedTypes.has(type) ? " checked" : ""}>${esc(type)}</label>`).join("");
+      const againLabel = grouping ? (multi ? "重新分试卷" : "重新抽一套") : (multi ? "分试卷" : "抽一套");
       const controls = `<div class="random-controls">
           ${total ? `<form id="random-group" class="random-draw">
             <button id="random-prev" class="ghost-btn" type="button" aria-label="上一卷" ${page === 0 ? "disabled" : ""}>←</button>
@@ -1739,10 +1765,17 @@
             <button id="random-go" class="ghost-btn" type="submit">跳转</button>
             <button id="random-next" class="ghost-btn" type="button" aria-label="下一卷" ${page + 1 === total ? "disabled" : ""}>→</button>
           </form>` : ""}
-          <form id="random-draw" class="random-draw">
-            <label for="random-count">每卷条数</label>
-            <input id="random-count" type="number" min="1" max="${pool.size}" step="1" value="${size}" required>
-            <button id="again" class="ghost-btn" type="submit">${grouping ? "重新分试卷" : "分试卷"}</button>
+          <form id="random-draw" class="random-draw random-form">
+            <div class="random-types" role="group" aria-labelledby="random-types-label">
+              <span id="random-types-label" class="random-types-label">抽取类型</span>
+              ${typeChecks}
+            </div>
+            <label class="random-check"><input type="checkbox" id="random-multi"${multi ? " checked" : ""}>分成多套</label>
+            <label for="random-count">每套条数</label>
+            <input id="random-count" type="number" min="1" max="${Math.max(1, formSize)}" step="1" value="${size}" required>
+            <button id="again" class="ghost-btn" type="submit">${againLabel}</button>
+            <span id="random-pool-count" class="random-hint">可选 ${formSize} 条</span>
+            <span id="random-hint" class="random-hint" role="status"></span>
           </form>
           ${total > 1 ? `<div class="random-draw">
             <button id="random-walk" class="ghost-btn" type="button" aria-pressed="${walking}">自动游走</button>
@@ -1770,16 +1803,61 @@
       else window.StudyTimer?.clear();
       $("#crumbs").innerHTML = `<b>随机</b> · ${esc(book.short || book.title)}${total ? ` · ${page + 1} / ${total}` : ""}`;
 
+      availableTypes.forEach((type, index) => {
+        const box = $(`#random-type-${index}`);
+        if (!box) return;
+        box.checked = selectedTypes.has(type);
+        box.onchange = () => {
+          selectedTypes = new Set(availableTypes.filter((_, i) => $(`#random-type-${i}`)?.checked));
+          syncForm();
+        };
+      });
+      const multiBox = $("#random-multi");
+      if (multiBox) {
+        multiBox.checked = multi;
+        multiBox.onchange = () => {
+          multi = Boolean(multiBox.checked);
+          syncForm();
+        };
+      }
+      function syncForm() {
+        const count = rowsOfTypes([...selectedTypes]).length;
+        const input = $("#random-count");
+        if (input) {
+          input.max = String(Math.max(1, count));
+          if (count > 0 && input.valueAsNumber > count) input.value = String(count);
+        }
+        const poolText = $("#random-pool-count");
+        if (poolText) poolText.textContent = `可选 ${count} 条`;
+        const again = $("#again");
+        if (again) again.textContent = grouping ? (multi ? "重新分试卷" : "重新抽一套") : (multi ? "分试卷" : "抽一套");
+        const hint = $("#random-hint");
+        if (hint) hint.textContent = count ? "" : "请至少选择一种类型";
+      }
+      syncForm();
+
       $("#random-draw").onsubmit = (event) => {
         event.preventDefault();
+        const chosen = availableTypes.filter((_, i) => Boolean($(`#random-type-${i}`)?.checked));
+        if (!chosen.length) {
+          const hint = $("#random-hint");
+          if (hint) hint.textContent = "请至少选择一种类型";
+          return;
+        }
+        const chosenRows = rowsOfTypes(chosen);
         const requested = $("#random-count").valueAsNumber;
-        if (!active() || !Number.isSafeInteger(requested) || requested < 1 || requested > pool.size) return;
-        const shuffled = [...pool.keys()];
+        const useMulti = Boolean($("#random-multi")?.checked);
+        if (!active() || !Number.isSafeInteger(requested) || requested < 1 || requested > chosenRows.length) return;
+        const shuffled = chosenRows.map(({ key }) => key);
         for (let i = shuffled.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
-        grouping = { keys: shuffled, size: requested, page: 0 };
+        selectedTypes = new Set(chosen);
+        multi = useMulti;
+        grouping = useMulti
+          ? { keys: shuffled, size: requested, page: 0, types: [...chosen], single: false }
+          : { keys: shuffled.slice(0, requested), size: requested, page: 0, types: [...chosen], single: true };
         recentPages = [0];
         walkBack = null;
         if (walking && pageCount() < 2) stopWalk();

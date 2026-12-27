@@ -796,6 +796,14 @@ mark { background: rgba(255, 210, 90, .45); color: inherit; padding: 0 1px; bord
 }
 .random-draw button { min-height: 34px; }
 .random-draw button:disabled { opacity: .45; cursor: default; }
+.random-form { align-items: center; row-gap: 6px; }
+.random-types { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.random-types-label { color: var(--muted); font-size: 13px; }
+.random-draw .random-check { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-size: 13px; cursor: pointer; }
+.random-draw input[type="checkbox"] { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }
+.random-hint { color: var(--muted); font-size: 12.5px; }
+.random-hint:empty { display: none; }
+#random-hint { color: var(--accent); }
 .random-controls { display: flex; flex-wrap: wrap; column-gap: 18px; margin-bottom: 12px; }
 .random-controls span { color: var(--muted); font-size: 13px; }
 

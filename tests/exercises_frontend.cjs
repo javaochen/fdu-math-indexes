@@ -742,7 +742,14 @@ async function main() {
   assert.match(randomApp.html(), /<h1 class="section-title">随机自测<\/h1>/);
   assert.match(randomApp.html(), /本书共 \d+ 个条目（含 315 道习题）/);
   assert.match(randomApp.html(), /id="random-count"[^>]*value="10"/);
-  assert.match(randomApp.html(), /id="again"[^>]*>分试卷<\/button>/);
+  assert.match(randomApp.html(), /id="again"[^>]*>抽一套<\/button>/);
+  assert.match(randomApp.html(), /id="random-pool-count"[^>]*>可选 454 条<\/span>/);
+  const typeBoxes = () => [...randomApp.html().matchAll(/<input type="checkbox" id="(random-type-\d+)" value="([^"]+)"( checked)?>/g)]
+    .map((match) => ({ selector: `#${match[1]}`, type: match[2], checked: Boolean(match[3]) }));
+  const renderedTypes = () => [...randomApp.html().matchAll(/data-type="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(typeBoxes().map((box) => box.type).slice(0, 2), ["定理", "习题"]);
+  assert.deepEqual(typeBoxes().filter((box) => box.checked).map((box) => box.type), ["定理", "习题"]);
+  assert.doesNotMatch(randomApp.html(), /id="random-multi"[^>]*checked/);
   assert.ok(randomApp.requests.includes("data/fanhan-exercises.json"));
   const storageKey = "fa.randomGroups.v1.fanhan";
   const drawnKeys = (app = randomApp) => [...app.html().matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
@@ -757,6 +764,32 @@ async function main() {
     await app.element("#random-group").onsubmit({ preventDefault() {} });
   };
   const poolSize = fanhan.count + fanhan.exercise_count;
+  // Default: one light paper, drawn only from 定理 and 习题.
+  await draw(10);
+  assert.match(randomApp.html(), /id="again"[^>]*>重新抽一套<\/button>/);
+  assert.doesNotMatch(randomApp.html(), /id="random-walk"/);
+  const singleRound = JSON.parse(storage.get(storageKey));
+  assert.equal(singleRound.keys.length, 10);
+  assert.equal(singleRound.size, 10);
+  assert.equal(singleRound.single, true);
+  assert.deepEqual(singleRound.types, ["定理", "习题"]);
+  assert.deepEqual(drawnKeys(), singleRound.keys);
+  assert.equal(new Set(singleRound.keys).size, 10);
+  assert.ok(renderedTypes().length === 10 && renderedTypes().every((type) => type === "定理" || type === "习题"));
+  const reopenedSingle = await start(randomOptions);
+  assert.match(reopenedSingle.html(), /id="again"[^>]*>重新抽一套<\/button>/);
+  assert.deepEqual(drawnKeys(reopenedSingle), singleRound.keys);
+  // Narrowing the type filter draws from the remaining types only.
+  randomApp.element(typeBoxes().find((box) => box.type === "习题").selector).checked = false;
+  await draw(5);
+  const onlyTheory = JSON.parse(storage.get(storageKey));
+  assert.equal(onlyTheory.keys.length, 5);
+  assert.deepEqual(onlyTheory.types, ["定理"]);
+  assert.ok(renderedTypes().every((type) => type === "定理"));
+  assert.match(randomApp.html(), /id="random-pool-count"[^>]*>可选 139 条<\/span>/);
+  // Opt into multiple papers over every type for the rest of the flow.
+  for (const box of typeBoxes()) randomApp.element(box.selector).checked = true;
+  randomApp.element("#random-multi").checked = true;
   await draw(10);
   assert.match(randomApp.html(), /id="again"[^>]*>重新分试卷<\/button>/);
   assert.match(randomApp.html(), /<h1 class="section-title">第 1 卷<\/h1>/);
@@ -835,6 +868,15 @@ async function main() {
   assert.equal(walkApp.document.listeners.visibilitychange.length, visibilityListeners);
   clock.advance(60000);
   assert.doesNotMatch(walkApp.html(), /class="random-paper"/);
+
+  // A grouping saved before type/multi fields existed keeps its all-type papers.
+  const legacyStorage = new Map([[storageKey, JSON.stringify({ keys: round.keys, size: round.size, page: 0 })]]);
+  const legacyApp = await start({ hash: "#/fanhan/random", random: 0.999, storage: legacyStorage });
+  assert.match(legacyApp.html(), /id="again"[^>]*>重新分试卷<\/button>/);
+  assert.deepEqual(drawnKeys(legacyApp), round.keys.slice(0, 10));
+  const legacyChecks = legacyApp.html().match(/id="random-type-\d+"/g) || [];
+  assert.ok(legacyChecks.length > 0
+    && (legacyApp.html().match(/<input type="checkbox" id="random-type-\d+" value="[^"]+" checked>/g) || []).length === legacyChecks.length);
 
   const explore = await start({ hash: "#/gailv/1.2", random: 0 });
   assert.match(explore.html(), /随机题 · 第2章/);
@@ -960,6 +1002,10 @@ async function main() {
 
   const gailvRandom = await start({ hash: "#/gailv/1.2", search: "?mode=random", random: 0.999, storage });
   assert.match(gailvRandom.html(), /（含 278 道习题）/);
+  for (const match of gailvRandom.html().matchAll(/<input type="checkbox" id="(random-type-\d+)" value="[^"]+"/g)) {
+    gailvRandom.element(`#${match[1]}`).checked = true;
+  }
+  gailvRandom.element("#random-multi").checked = true;
   await draw(10, gailvRandom);
   const gailvRound = JSON.parse(storage.get("fa.randomGroups.v1.gailv"));
   assert.ok(gailvRound.keys.some((key) => /^gailv\/chapter-\d+\/exercises\//.test(key)));
