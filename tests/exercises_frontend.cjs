@@ -1033,8 +1033,14 @@ async function main() {
   }
   assert.ok(selftestHtml.includes("第1章 集合与映射") && selftestHtml.includes("第16章 Fourier 级数"));
   assert.equal(app.element("#selftest-btn").hidden, true, "The command hides on the selftest page itself");
-  await app.navigate("#/fanhan/1.1");
+  await app.navigate("#/gaodai/1.1");
   assert.equal(app.element("#selftest-btn").hidden, true, "Books without a selftest hide the command");
+  await app.navigate("#/fanhan/selftest");
+  assert.equal((app.html().match(/class="selftest-chapter"/g) || []).length, 16);
+  assert.ok(app.html().includes("第4章 谱理论初步"));
+  await app.navigate("#/gailv/selftest");
+  assert.equal((app.html().match(/class="selftest-chapter"/g) || []).length, 40);
+  assert.ok(app.html().includes("第10章 单调类方法与条件期望"));
 
   await checkProbabilityChapters();
   const probabilityTotal = bookData.books.find((book) => book.id === "gailv").exercise_count;

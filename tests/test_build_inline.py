@@ -65,6 +65,20 @@ class SelftestTest(unittest.TestCase):
             self.assertEqual(chapter["title"], "集合与映射")
             self.assertIn("<p>集合、$x$。</p>", chapter["html"])
 
+    def test_selftest_rejects_explicit_hint_markers(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "_book.md").write_text(
+                "---\nid: sample\ntitle: 样本\norder: 1\n---\n", encoding="utf-8")
+            (root / "01-01.md").write_text(
+                '---\nchapter: 1\nchapter_title: 章\nsection: "1.1"\nsection_title: 节\npages: "1–2"\n---\n'
+                "### 定理 1.1 @1\n\n陈述。\n", encoding="utf-8")
+            (root / "_selftest.md").write_text(
+                "## 定义\n\n### 第1章 集合与映射\n\n集合。（提示：这里要用选择公理）\n", encoding="utf-8")
+            problems = []
+            build.load_book(root, problems)
+            self.assertTrue(any("多余提示" in p for p in problems))
+
 
 if __name__ == "__main__":
     unittest.main()

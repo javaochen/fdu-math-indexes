@@ -175,6 +175,9 @@ def load_selftest(book_dir: Path, book_id: str, problems: list[str]) -> dict | N
         if not html:
             problems.append(f"{path.name}: {block['title']} / {chapter['label']} 正文为空")
         check_math(html, f"{path.name} {block['title']} {chapter['label']}", problems)
+        for p in paras:
+            if re.search(r"(?:提示|答案|解答|略解|Hint)\s*[：:]|[（(]\s*(?:提示|答案|解答|略解|Hint)", p):
+                problems.append(f"{path.name} {block['title']} {chapter['label']}: 含多余提示")
         chapter["html"] = html
         block["chapters"].append(chapter)
         chapter = None
