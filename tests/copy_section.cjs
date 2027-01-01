@@ -126,17 +126,21 @@ async function start({ hash = "#/fanhan/1.1", search = "" } = {}) {
       });
       await settle();
     },
-    async copyCommand() {
-      const button = element("#copy-btn");
-      assert.equal(button.hidden, false);
-      button.closest = (selector) => {
-        if (selector === "[data-copy-section]" && button.dataset.copySection !== undefined) return button;
-        if (selector === "[data-copy-exercises]" && button.dataset.copyExercises !== undefined) return button;
+    async clickCopy(selector = "#copy-btn") {
+      const button = element(selector);
+      assert.equal(button.hidden, false, `${selector} must be visible`);
+      button.closest = (s) => {
+        if (s === "[data-copy-section]" && button.dataset.copySection !== undefined) return button;
+        if (s === "[data-copy-exercises]" && button.dataset.copyExercises !== undefined) return button;
+        if (s === "[data-copy-chapter-text]" && button.dataset.copyChapterText !== undefined) return button;
+        if (s === "[data-copy-chapter-all]" && button.dataset.copyChapterAll !== undefined) return button;
+        if (s === "[data-copy-chosen-section]" && button.dataset.copyChosenSection !== undefined) return button;
         return null;
       };
       await document.events.click({ target: button });
       await settle();
     },
+    async copyCommand() { await this.clickCopy("#copy-btn"); },
     async filter(name) {
       const chip = new Element();
       chip.dataset.filter = name;
@@ -392,19 +396,44 @@ async function main() {
   assert.equal((chCopied.match(/### /g) || []).length, allQuestions.length,
     "Chapter copy includes section and comprehensive exercises in printed order");
 
-  // Chapter body page: copy the whole chapter, including text and every exercise.
+  // Chapter body page: copy chapter text, a chosen section, or the whole chapter separately.
   const chapterBodyApp = await start({ hash: "#/gailv/chapter-4" });
-  assert.equal(chapterBodyApp.element("#copy-btn").textContent, "复制本章");
+  const chapterTextExpected = ch4.sections.map((part) => expectedStatements(part)).join("\n\n");
+  const chapterBodyExpected = [chapterTextExpected, expectedExerciseSrc(chapterSection, { items: allQuestions })].join("\n\n");
+  assert.equal(chapterBodyApp.element("#copy-btn").textContent, "复制章正文");
+  assert.equal(chapterBodyApp.element("#copy-chapter-text").hidden, true);
+  assert.equal(chapterBodyApp.element("#copy-chapter-all").hidden, false);
+  assert.equal(chapterBodyApp.element("#copy-section-command").hidden, false);
+  assert.equal(chapterBodyApp.element("#copy-section-go").hidden, false);
   await chapterBodyApp.copyCommand();
-  const chapterBodyExpected = [
-    ...ch4.sections.map((part) => expectedStatements(part)),
-    expectedExerciseSrc(chapterSection, { items: allQuestions }),
-  ].join("\n\n");
+  assert.equal(chapterBodyApp.clipboard.at(-1), chapterTextExpected, "复制章正文 must omit exercises");
+  await chapterBodyApp.clickCopy("#copy-chapter-all");
   assert.equal(chapterBodyApp.clipboard.at(-1), chapterBodyExpected);
   const chapterBodyExercises = chapterBodyExpected.slice(chapterBodyExpected.indexOf(`## 第4章 ${ch4.title} · 习题`));
   assert.equal((chapterBodyExercises.match(/### /g) || []).length, allQuestions.length,
     "Chapter body copy includes every exercise of the chapter");
   assert.ok(!chapterBodyApp.requests.includes("data/fanhan-exercises.json"));
+
+  // Pick one section on the chapter page: copy its statements plus its own exercises only.
+  const pickedSection = ch4.sections[0];
+  let pickedSectionExpected = expectedStatements(pickedSection);
+  if (pickedSection.exercises?.status === "ready" && gailvEx[pickedSection.id]) {
+    pickedSectionExpected += `\n\n${expectedExerciseSrc(pickedSection, gailvEx[pickedSection.id])}`;
+  }
+  chapterBodyApp.element("#copy-section-choice").value = pickedSection.id;
+  await chapterBodyApp.clickCopy("#copy-section-go");
+  assert.equal(chapterBodyApp.clipboard.at(-1), pickedSectionExpected);
+
+  // A section page offers section copy plus chapter text/all copy for its chapter.
+  const sectionWithChapter = await start({ hash: `#/gailv/${pickedSection.id}` });
+  assert.equal(sectionWithChapter.element("#copy-btn").textContent, "复制小节");
+  assert.equal(sectionWithChapter.element("#copy-chapter-text").hidden, false);
+  assert.equal(sectionWithChapter.element("#copy-chapter-all").hidden, false);
+  assert.equal(sectionWithChapter.element("#copy-section-command").hidden, true);
+  await sectionWithChapter.clickCopy("#copy-chapter-text");
+  assert.equal(sectionWithChapter.clipboard.at(-1), chapterTextExpected);
+  await sectionWithChapter.clickCopy("#copy-chapter-all");
+  assert.equal(sectionWithChapter.clipboard.at(-1), chapterBodyExpected);
 
   // No copy button when there is nothing to copy.
   const noneExApp = await start({ hash: "#/fanhan/A/exercises" });

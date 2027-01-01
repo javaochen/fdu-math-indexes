@@ -143,7 +143,7 @@
     return parts.filter(Boolean).join("\n\n");
   }
 
-  // 章正文页“复制本章”：章内正文 + 全章习题（各节习题与章末综合题，顺序同章习题页）。
+  // 章正文页“复制章正文”：只含章内各节正文；章正文页“复制章全部”另追加全章习题。
   async function chapterExerciseSrc(s) {
     const chapter = (s.book.chapters || []).find((ch) => String(ch.no) === String(s.chapter));
     if (!chapter) return "";
@@ -158,17 +158,41 @@
     return parts.join("\n\n");
   }
 
-  // 正文页“复制本小节”：正文 + 节级习题（仅该节有独立习题时追加，章级习题不并入）；
-  // 章正文页则追加全章习题。
-  async function sectionText(s) {
-    if (s.scope === "chapter") {
-      const parts = s.parts.map(sectionSrc);
-      if (s.exerciseCount) {
-        const ex = await chapterExerciseSrc(s);
-        if (ex) parts.push(ex);
-      }
-      return parts.join("\n\n");
+  function chapterText(s) {
+    return s.parts.map(sectionSrc).join("\n\n");
+  }
+
+  async function chapterAllText(s) {
+    const parts = s.parts.map(sectionSrc);
+    if (s.exerciseCount) {
+      const ex = await chapterExerciseSrc(s);
+      if (ex) parts.push(ex);
     }
+    return parts.join("\n\n");
+  }
+
+  // 从章正文页或节页构造整章复制所需的上下文（其他节内容按需加载）。
+  async function chapterContext(s) {
+    if (!s) return null;
+    const chapters = s.book.chapters || [];
+    const chapter = s.scope === "chapter"
+      ? chapters.find((ch) => String(ch.no) === String(s.chapter))
+      : chapters.find((ch) => ch.sections.some((sec) => sec.id === s.id));
+    if (!chapter) return null;
+    if (s.scope === "chapter" && s.parts && s.parts.length) return s;
+    const loaded = await ensureBook(s.book.id);
+    const parts = loaded.sections.filter((sec) => String(sec.chapter) === String(chapter.no));
+    return {
+      id: chapterExerciseId(chapter), book: s.book, scope: "chapter", chapter: chapter.no,
+      chapterTitle: chapter.title, title: chapterTitle(chapter),
+      exerciseCount: chapterExerciseCount(chapter), exercises: chapter.exercises,
+      parts, items: parts.flatMap((part) => part.items || []),
+    };
+  }
+
+  // 节页“复制小节”：该节正文 + 节级习题（章级习题不并入）。
+  async function sectionText(s) {
+    if (s.scope === "chapter") return chapterAllText(s);
     let text = sectionSrc(s);
     if (exerciseInfo(s).status === "ready") {
       await ensureExercises(s.book.id);
@@ -471,6 +495,22 @@
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done).catch(fallback);
     } else fallback();
+  }
+
+  async function copyPageText(button, load) {
+    const label = button.dataset.label || button.textContent;
+    button.disabled = true;
+    button.textContent = "复制中…";
+    try {
+      const text = await load();
+      button.textContent = label;
+      button.disabled = false;
+      copyText(text, button);
+    } catch (_) {
+      button.textContent = "复制失败";
+      button.disabled = false;
+      setTimeout(() => { button.textContent = label; }, 1400);
+    }
   }
 
   /* ---------------- 数据 ---------------- */
@@ -1035,6 +1075,11 @@
     const btn = $("#copy-btn");
     const bookId = bookFromHash(location.hash);
     const book = BOOKS.find((meta) => meta.id === bookId);
+    const chapterTextBtn = $("#copy-chapter-text");
+    const chapterAllBtn = $("#copy-chapter-all");
+    const sectionCmd = $("#copy-section-command");
+    const sectionChoice = $("#copy-section-choice");
+    const sectionGo = $("#copy-section-go");
     bookEntriesCommand.hidden = !(book?.count || book?.exercise_count);
     srcBtn.hidden = !source;
     commandMenu.hidden = !kind && !source && bookEntriesCommand.hidden;
@@ -1044,12 +1089,42 @@
     btn.disabled = false;
     delete btn.dataset.copySection;
     delete btn.dataset.copyExercises;
+    delete btn.dataset.copyChapterText;
+    delete btn.dataset.copyChapterAll;
+    for (const extra of [chapterTextBtn, chapterAllBtn, sectionCmd, sectionGo]) {
+      if (!extra) continue;
+      extra.hidden = true;
+      extra.disabled = false;
+      delete extra.dataset.copyChapterText;
+      delete extra.dataset.copyChapterAll;
+      delete extra.dataset.copyChosenSection;
+      delete extra.dataset.label;
+    }
+    if (sectionChoice) sectionChoice.innerHTML = "";
     if (!kind) return;
-    const label = { section: "复制小节", chapterText: "复制本章", chapter: "复制本章习题", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
+    const label = { section: "复制小节", chapterText: "复制章正文", chapter: "复制本章习题", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
     btn.textContent = label;
     btn.dataset.label = label;
-    if (kind === "section" || kind === "chapterText") btn.dataset.copySection = "";
+    if (kind === "section") btn.dataset.copySection = "";
+    else if (kind === "chapterText") btn.dataset.copyChapterText = "";
     else if (kind !== "random") btn.dataset.copyExercises = "";
+    if (kind === "random" || !current || !current.book) return;
+    if (kind !== "chapterText") {
+      chapterTextBtn.hidden = false;
+      chapterTextBtn.dataset.copyChapterText = "";
+      chapterTextBtn.dataset.label = "复制章正文";
+    }
+    chapterAllBtn.hidden = false;
+    chapterAllBtn.dataset.copyChapterAll = "";
+    chapterAllBtn.dataset.label = "复制章全部";
+    if (kind === "chapterText" && current.parts && current.parts.length) {
+      sectionCmd.hidden = false;
+      sectionChoice.innerHTML = current.parts.map((part) =>
+        `<option value="${esc(part.id)}">${esc(part.id)}${part.title ? ` ${esc(part.title)}` : ""}</option>`).join("");
+      sectionGo.hidden = false;
+      sectionGo.dataset.copyChosenSection = "";
+      sectionGo.dataset.label = "复制小节";
+    }
   }
 
   // 共用页头：正文、节习题、章习题、随机都用同一套结构（标题行、元信息、标签、头像）。
@@ -3015,22 +3090,37 @@
     const searchAllBtn = e.target.closest("[data-search-all]");
     if (searchAllBtn) { searchAll = true; renderSearch(lastSearch); return; }
 
+    const copyChapterText = e.target.closest("[data-copy-chapter-text]");
+    if (copyChapterText) {
+      copyPageText(copyChapterText, async () => {
+        const source = await chapterContext(current);
+        return source ? chapterText(source) : "";
+      });
+      return;
+    }
+
+    const copyChapterAll = e.target.closest("[data-copy-chapter-all]");
+    if (copyChapterAll) {
+      copyPageText(copyChapterAll, async () => {
+        const source = await chapterContext(current);
+        return source ? chapterAllText(source) : "";
+      });
+      return;
+    }
+
+    const copyChosenSection = e.target.closest("[data-copy-chosen-section]");
+    if (copyChosenSection) {
+      const choice = $("#copy-section-choice");
+      const part = current && (current.parts || []).find((item) => item.id === choice?.value)
+        || current?.parts?.[0];
+      if (part) copyPageText(copyChosenSection, () => sectionText(part));
+      return;
+    }
+
     const copySection = e.target.closest("[data-copy-section]");
     if (copySection) {
       if (!current) return;
-      const label = copySection.dataset.label || "复制";
-      copySection.disabled = true;
-      copySection.textContent = "复制中…";
-      try {
-        const text = await sectionText(current);
-        copySection.textContent = label;
-        copySection.disabled = false;
-        copyText(text, copySection);
-      } catch (_) {
-        copySection.textContent = "复制失败";
-        copySection.disabled = false;
-        setTimeout(() => { copySection.textContent = label; }, 1400);
-      }
+      copyPageText(copySection, () => sectionText(current));
       return;
     }
 
