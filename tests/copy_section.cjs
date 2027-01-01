@@ -435,6 +435,17 @@ async function main() {
   await sectionWithChapter.clickCopy("#copy-chapter-all");
   assert.equal(sectionWithChapter.clipboard.at(-1), chapterBodyExpected);
 
+  // Exercise pages for the chapter/section keep their own copy and also offer chapter text/all.
+  const chapterExPage = await start({ hash: "#/gailv/chapter-4/exercises" });
+  assert.equal(chapterExPage.element("#copy-btn").textContent, "复制本章习题");
+  assert.equal(chapterExPage.element("#copy-chapter-text").hidden, false);
+  assert.equal(chapterExPage.element("#copy-chapter-all").hidden, false);
+  assert.equal(chapterExPage.element("#copy-section-command").hidden, true);
+  await chapterExPage.clickCopy("#copy-chapter-text");
+  assert.equal(chapterExPage.clipboard.at(-1), chapterTextExpected);
+  await chapterExPage.clickCopy("#copy-chapter-all");
+  assert.equal(chapterExPage.clipboard.at(-1), chapterBodyExpected);
+
   // No copy button when there is nothing to copy.
   const noneExApp = await start({ hash: "#/fanhan/A/exercises" });
   assert.match(noneExApp.html(), /已核对原书，本节没有独立习题/);
