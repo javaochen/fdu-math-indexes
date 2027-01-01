@@ -156,6 +156,61 @@ def sort_key(section_id: str) -> list[int]:
     return [int(x) for x in re.findall(r"\d+", section_id)] or [0]
 
 
+def load_selftest(book_dir: Path, book_id: str, problems: list[str]) -> dict | None:
+    """快速自测：## 板块标题，### 章标题（第N章 章名），章下段落压缩为 html。"""
+    path = book_dir / "_selftest.md"
+    if not path.exists():
+        return None
+    blocks: list[dict] = []
+    block = None
+    chapter = None
+    buf: list[str] = []
+
+    def flush() -> None:
+        nonlocal chapter, buf
+        if chapter is None:
+            return
+        paras = to_paragraphs("\n".join(buf))
+        html = "".join(f"<p>{inline(p)}</p>" for p in paras)
+        if not html:
+            problems.append(f"{path.name}: {block['title']} / {chapter['label']} 正文为空")
+        check_math(html, f"{path.name} {block['title']} {chapter['label']}", problems)
+        chapter["html"] = html
+        block["chapters"].append(chapter)
+        chapter = None
+        buf = []
+
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.rstrip()
+        if line.startswith("## "):
+            flush()
+            block = {"title": line[3:].strip(), "chapters": []}
+            blocks.append(block)
+        elif line.startswith("### "):
+            flush()
+            if block is None:
+                problems.append(f"{path.name}: 章标题出现在板块标题之前")
+                continue
+            label = line[4:].strip()
+            m = re.match(r"^第(?P<no>[^章\s]+)章\s*(?P<title>.*)$", label)
+            chapter = {
+                "no": m.group("no") if m else "",
+                "title": (m.group("title").strip() if m else label),
+                "label": label,
+            }
+            buf = []
+        elif block is not None and chapter is not None:
+            buf.append(raw)
+    flush()
+    if not blocks:
+        problems.append(f"{path.name}: 没有 ## 板块标题")
+        return None
+    for item in blocks:
+        if not item["chapters"]:
+            problems.append(f"{path.name}: 板块「{item['title']}」没有章段落")
+    return {"id": book_id, "title": "全书快速自测", "blocks": blocks}
+
+
 def load_book(book_dir: Path, problems: list[str]) -> dict | None:
     meta_path = book_dir / "_book.md"
     if meta_path.exists():
@@ -173,6 +228,10 @@ def load_book(book_dir: Path, problems: list[str]) -> dict | None:
         "order": int(meta["order"]) if str(meta.get("order", "")).strip() else 99,
         "chapters": [],
     }
+
+    selftest = load_selftest(book_dir, book["id"], problems)
+    if selftest:
+        book["selftest"] = selftest
 
     files = [p for p in sorted(book_dir.glob("*.md")) if not p.name.startswith("_")]
     if not files:
@@ -490,6 +549,11 @@ def main() -> int:
             chapters_meta.append({"no": ch["no"], "title": ch["title"], "sections": secs,
                                   "exercises": ch["exercises"]})
         size = write_json(DATA / f"{b['id']}.json", {"id": b["id"], "chapters": b["chapters"]})
+        selftest = b.get("selftest")
+        if selftest:
+            write_json(DATA / f"{b['id']}-selftest.json", selftest)
+        else:
+            (DATA / f"{b['id']}-selftest.json").unlink(missing_ok=True)
         ex_data = exercise_books[b["id"]]
         if ex_data is not None:
             write_json(DATA / f"{b['id']}-exercises.json", ex_data)
@@ -507,7 +571,7 @@ def main() -> int:
             "id": b["id"], "title": b["title"], "short": b["short"], "author": b["author"],
         "author_img": b["author_img"],
             "note": b["note"], "order": b["order"], "count": count, "chapters": chapters_meta,
-            "size": size,
+            "size": size, "selftest": bool(selftest),
             "exercise_count": sum(record["count"] for record in ex_data["sections"].values()) if ex_data else 0,
         })
 

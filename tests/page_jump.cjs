@@ -14,6 +14,7 @@ assert(filter(items,'投影定理').every(i=>`${i.label} ${i.chapter}`.includes(
 assert(filter(items,'习题','fanhan').every(i=>i.bookId==='fanhan'&&['习题','章习题'].includes(i.kind)));
 assert(items.some(i=>i.href==='#/fanhan/chapter-1'&&i.kind==='章正文'));
 assert(items.some(i=>i.href==='#/fanhan/chapter-1/exercises'&&i.kind==='章习题'));
+assert(items.some(i=>i.href==='#/shufen/selftest'&&i.kind==='快速自测'&&i.label==='全书快速自测'));
 for(const item of items)assert(!('src' in item || 'html' in item),'Jump list must only use titles and metadata');
 const html=fs.readFileSync(path.join(root,'site/index.html'),'utf8');
 assert(html.indexOf('id="search"')>html.indexOf('<main id="main">'));

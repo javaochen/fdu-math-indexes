@@ -4,7 +4,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function entries(books) {
     const result=[];
-    for(const b of books) for(const ch of b.chapters || []) {
+    for(const b of books) {
+      if (b.selftest) result.push({bookId:b.id,book:b.title,chapter:"",label:"全书快速自测",href:`#/${b.id}/selftest`,kind:"快速自测"});
+      for(const ch of b.chapters || []) {
       function add(label,href,kind){result.push({bookId:b.id,book:b.title,chapter:ch.title,label,href,kind});}
       const ex=ch.exercises;
       const id=ex?.id || `chapter-${ch.no}`;
@@ -22,6 +24,7 @@
         for(const group of ex.groups || []) if(group.id!=='mixed') {
           add(`${number} · ${group.title}`,`#/${b.id}/${id}/exercises/topic-${group.id}`,'习题主题');
         }
+      }
       }
     }
     return result;
@@ -57,6 +60,7 @@
       const end = key.lastIndexOf("/");
       const parent = key.slice(0, end);
       if (key.endsWith("/random") && titles.has(parent)) return `${titles.get(parent)} · 随机自测`;
+      if (key.endsWith("/selftest") && titles.has(parent)) return `${titles.get(parent)} · 快速自测`;
       if (!titles.has(parent) || parent.split("/").length < 3) return "";
       return `${titles.get(parent)} · ${decodeURIComponent(key.slice(end + 1))}`;
     }

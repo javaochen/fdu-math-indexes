@@ -43,5 +43,28 @@ class SectionPreambleTest(unittest.TestCase):
             self.assertIn("$x+y$", section["blocks"][0]["html"])
 
 
+class SelftestTest(unittest.TestCase):
+    def test_selftest_blocks_and_chapters(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "_book.md").write_text(
+                "---\nid: sample\ntitle: 样本\norder: 1\n---\n", encoding="utf-8")
+            (root / "01-01.md").write_text(
+                '---\nchapter: 1\nchapter_title: 章\nsection: "1.1"\nsection_title: 节\npages: "1–2"\n---\n'
+                "### 定理 1.1 @1\n\n陈述。\n", encoding="utf-8")
+            (root / "_selftest.md").write_text(
+                "## 定义\n\n### 第1章 集合与映射\n\n集合、$x$。\n\n"
+                "## 习题\n\n### 第1章 集合与映射\n\n求解 $x^2=1$。\n", encoding="utf-8")
+            problems = []
+            book = build.load_book(root, problems)
+            self.assertEqual(problems, [])
+            blocks = book["selftest"]["blocks"]
+            self.assertEqual([item["title"] for item in blocks], ["定义", "习题"])
+            chapter = blocks[0]["chapters"][0]
+            self.assertEqual(chapter["no"], "1")
+            self.assertEqual(chapter["title"], "集合与映射")
+            self.assertIn("<p>集合、$x$。</p>", chapter["html"])
+
+
 if __name__ == "__main__":
     unittest.main()

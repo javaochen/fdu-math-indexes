@@ -1014,6 +1014,28 @@ async function main() {
   assert.match(gailvRandom.html(), /class="section-tabs"/);
   assert.doesNotMatch(gailvRandom.html(), /class="random-paper"/);
 
+  // Whole-book quick self-test page and the command entry (陈纪修 draft).
+  await app.navigate("#/shufen/1.1");
+  const selftestButton = app.element("#selftest-btn");
+  assert.equal(selftestButton.hidden, false, "Books with a selftest expose the command");
+  assert.equal(selftestButton.textContent, "全书快速自测");
+  assert.equal(typeof selftestButton.onclick, "function");
+  selftestButton.onclick();
+  assert.equal(app.location.hash, "#/shufen/selftest");
+  await app.navigate("#/shufen/selftest");
+  assert.ok(app.requests.includes("data/shufen-selftest.json"));
+  const selftestHtml = app.html();
+  assert.match(selftestHtml, /<h1 class="section-title">全书快速自测<\/h1>/);
+  assert.equal((selftestHtml.match(/class="selftest-block"/g) || []).length, 4);
+  assert.equal((selftestHtml.match(/class="selftest-chapter"/g) || []).length, 64);
+  for (const blockTitle of ["定义", "定理叙述", "例子", "习题"]) {
+    assert.ok(selftestHtml.includes(`>${blockTitle}</h2>`), `selftest must include the ${blockTitle} block`);
+  }
+  assert.ok(selftestHtml.includes("第1章 集合与映射") && selftestHtml.includes("第16章 Fourier 级数"));
+  assert.equal(app.element("#selftest-btn").hidden, true, "The command hides on the selftest page itself");
+  await app.navigate("#/fanhan/1.1");
+  assert.equal(app.element("#selftest-btn").hidden, true, "Books without a selftest hide the command");
+
   await checkProbabilityChapters();
   const probabilityTotal = bookData.books.find((book) => book.id === "gailv").exercise_count;
   console.log(`PASS: Functional Analysis 315 questions; Probability ${probabilityTotal} questions in 10 chapters; exercise routes, search/copy, lazy loading, reading draws, timed paper walks, controls and card-mode regression.`);

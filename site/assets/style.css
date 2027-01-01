@@ -1517,3 +1517,26 @@ body.network-home { background: #f5f2e9; }
   .page-search-actions :is(.mode, .ghost-toggle) { padding-inline: 5px; }
   #study-timer:not([hidden]) { min-width: 49px; font-size: 13px; gap: 4px; }
 }
+
+/* 全书快速自测 */
+.selftest { max-width: 960px; margin: 0 auto; }
+.selftest-nav { margin-top: 10px; }
+.selftest-nav .chip em { font-style: normal; margin-left: 4px; opacity: .65; font-variant-numeric: tabular-nums; }
+.selftest-block { margin: 0 0 30px; scroll-margin-top: 12px; }
+.selftest-block > h2 {
+  font-family: var(--serif); font-size: clamp(20px, 3vw, 26px);
+  margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.selftest-chapters { display: grid; gap: 12px; }
+.selftest-chapter {
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  background: var(--panel);
+}
+.selftest-chapter h3 {
+  margin: 0 0 6px; font-family: var(--serif); font-size: 15.5px; color: var(--accent);
+}
+.selftest-text { font-family: var(--serif); font-size: var(--reading-size); line-height: 1.66; }
+.selftest-text p { margin: 0; }
+@media (forced-colors: active) {
+  .selftest-chapter { border-color: CanvasText; }
+}

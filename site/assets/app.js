@@ -1101,6 +1101,16 @@
       delete extra.dataset.label;
     }
     if (sectionChoice) sectionChoice.innerHTML = "";
+    const selftestBtn = $("#selftest-btn");
+    const selftestActive = parseHash().secId === "selftest";
+    if (selftestBtn) {
+      selftestBtn.textContent = "全书快速自测";
+      selftestBtn.hidden = !book?.selftest || selftestActive;
+      selftestBtn.onclick = null;
+      if (book?.selftest && !selftestActive) {
+        selftestBtn.onclick = () => { location.hash = `#/${encodeURIComponent(book.id)}/selftest`; };
+      }
+    }
     if (!kind) return;
     const label = { section: "复制小节", chapterText: "复制章正文", chapter: "复制本章习题", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
     btn.textContent = label;
@@ -1598,6 +1608,55 @@
     $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <b>${esc(meta.short || meta.title)}</b>`;
     document.querySelectorAll(".book-btn").forEach((x) => x.classList.toggle("active", x.dataset.book === meta.id));
     document.querySelectorAll(".sec-link").forEach((x) => x.classList.remove("active"));
+    window.scrollTo({ top: 0 });
+  }
+
+  async function renderSelftest(meta, token) {
+    setExerciseView(false);
+    setMode("read");
+    stopBookEntries?.();
+    stopChapterContent?.();
+    clearPicks();
+    window.StudyTimer?.clear();
+    current = null;
+    document.body.classList.remove("home-mode", "card-mode", "network-home");
+    if (currentMeta !== meta) setBook(meta);
+    setPageCommands(null);
+    showLoading();
+    let data;
+    try {
+      const res = await fetch(`data/${meta.id}-selftest.json`, { cache: "no-cache" });
+      if (!res.ok) throw new Error("本书暂无全书快速自测内容");
+      data = await res.json();
+    } catch (err) {
+      if (token !== loadToken) return;
+      $("#view").innerHTML = `<div class="empty" role="alert">${esc(err.message)} <a href="#/${esc(meta.id)}">返回本书</a></div>`;
+      $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(meta.id)}">${esc(meta.short || meta.title)}</a> · 全书快速自测`;
+      return;
+    }
+    if (token !== loadToken) return;
+    const blocks = data.blocks || [];
+    const totalChapters = blocks.reduce((sum, block) => sum + (block.chapters || []).length, 0);
+    const nav = blocks.map((block, index) =>
+      `<button type="button" class="chip" data-selftest-jump="selftest-block-${index}">${esc(block.title)}<em>${(block.chapters || []).length}</em></button>`).join("");
+    const sections = blocks.map((block, index) => `<section class="selftest-block" id="selftest-block-${index}" aria-labelledby="selftest-heading-${index}">
+        <h2 id="selftest-heading-${index}">${esc(block.title)}</h2>
+        <div class="selftest-chapters">${(block.chapters || []).map((chapter) => `<article class="selftest-chapter">
+            <h3>${esc(chapter.label || (chapter.no ? `第${chapter.no}章 ${chapter.title || ""}`.trim() : chapter.title || ""))}</h3>
+            <div class="selftest-text">${chapter.html || ""}</div>
+          </article>`).join("")}</div>
+      </section>`).join("");
+    const head = pageHead({
+      book: meta,
+      title: "全书快速自测",
+      meta: `<span>${esc(meta.title)}</span><span>${blocks.length} 个板块 · ${totalChapters} 段</span>`,
+      tagline: "先按章回忆，再对照段落查漏。",
+      extra: nav ? `<nav class="filters selftest-nav" aria-label="快速自测板块">${nav}</nav>` : "",
+    });
+    $("#view").innerHTML = `${head}<div class="selftest">${sections || '<div class="empty">本书暂无快速自测内容。</div>'}</div>`;
+    $("#crumbs").innerHTML = `<a class="crumb-home" href="#/">书目</a> · <a class="crumb-home" href="#/${esc(meta.id)}">${esc(meta.short || meta.title)}</a> · 全书快速自测`;
+    typesetLazy($("#view"), ".selftest-chapter");
+    markActive();
     window.scrollTo({ top: 0 });
   }
 
@@ -2942,6 +3001,10 @@
     }
     setBook(meta);
     if (!secId) { current = null; renderBookHome(meta); return; }
+    if (secId === "selftest" && !exercises) {
+      await renderSelftest(meta, token);
+      return;
+    }
     if (meta.id === "gailv" && secId === "network" && !exercises) {
       current = null; renderBookHome(meta, { network: true }); return;
     }
@@ -3089,6 +3152,12 @@
 
     const searchAllBtn = e.target.closest("[data-search-all]");
     if (searchAllBtn) { searchAll = true; renderSearch(lastSearch); return; }
+
+    const selftestJump = e.target.closest("[data-selftest-jump]");
+    if (selftestJump) {
+      document.getElementById(selftestJump.dataset.selftestJump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
 
     const copyChapterText = e.target.closest("[data-copy-chapter-text]");
     if (copyChapterText) {
