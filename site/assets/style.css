@@ -306,6 +306,19 @@ body.network-home::before { display: none; }
   border: 2px solid transparent; color: #193832; font-weight: 600;
   background: linear-gradient(#fff, #fff) padding-box, var(--spectrum-frame) border-box;
 }
+#study-quick .study-level-track {
+  display: inline-flex; flex-wrap: wrap; gap: 4px;
+  padding-left: 4px; border-left: 1px solid var(--line);
+}
+#study-quick [data-study-field="level"] { transition: border-color .15s, color .15s, background-color .15s; }
+#study-quick [data-study-field="level"][data-study-hover]:not([aria-pressed="true"]) {
+  border-color: var(--accent); color: var(--accent);
+  animation: study-level-hover 450ms linear forwards;
+}
+@keyframes study-level-hover { to { background-color: var(--accent-soft); } }
+@media (prefers-reduced-motion: reduce) {
+  #study-quick [data-study-hover] { animation: none; background-color: var(--accent-soft); }
+}
 @media (forced-colors: active) {
   #study-quick button[aria-pressed="true"] { border-color: Highlight; }
 }

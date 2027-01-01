@@ -8,7 +8,7 @@
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="description" content="本科数学教材的命题与习题索引，支持跨书搜索、按书序阅读和做题、多标签对照与随机自测。">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=section-gallery-4">
+<link rel="stylesheet" href="assets/style.css?v=study-level-track-1">
 </head>
 <body>
 <div id="app">
@@ -121,9 +121,13 @@
 <div id="study-quick" role="group" aria-label="快速标记" hidden>
   <button class="src-copy" type="button" data-study-field="priority" data-study-value="important" aria-pressed="false">重要</button>
   <button class="src-copy" type="button" data-study-field="intent" data-study-value="wanted" aria-pressed="false">想做</button>
-  <button class="src-copy" type="button" data-study-field="level" data-study-value="unknown" aria-pressed="false">不会</button>
-  <button class="src-copy" type="button" data-study-field="level" data-study-value="unfamiliar" aria-pressed="false">不熟</button>
-  <button class="src-copy" type="button" data-study-field="level" data-study-value="independent" aria-pressed="false">能默写</button>
+  <div class="study-level-track" role="group" aria-label="掌握程度：鼠标停留约半秒自动应用" title="鼠标停留约半秒自动应用；点击立即生效">
+    <button class="src-copy" type="button" data-study-field="level" data-study-value="unknown" aria-pressed="false">不会</button>
+    <button class="src-copy" type="button" data-study-field="level" data-study-value="seen" aria-pressed="false">看懂标准解</button>
+    <button class="src-copy" type="button" data-study-field="level" data-study-value="derived" aria-pressed="false">推过</button>
+    <button class="src-copy" type="button" data-study-field="level" data-study-value="recall" aria-pressed="false">能回忆到</button>
+    <button class="src-copy" type="button" data-study-field="level" data-study-value="fluent" aria-pressed="false">能速推</button>
+  </div>
   <button class="src-copy" type="button" data-study-details aria-haspopup="dialog">更多</button>
 </div>
 
@@ -137,7 +141,7 @@
     <p>普通跳转在当前标签页打开。<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> 新建，<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> 关闭当前标签，<kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> 切换标签。标签页和阅读位置保存在当前浏览器。</p>
     <p>条目可单独复制 Markdown/LaTeX。开启「多选」后，「复制选中」按原书顺序合并已勾选条目。工具行的「命令」可复制整节、整组习题或当前试卷，也可切换整页源码。在书内可按类型分页查看整本书的条目。</p>
     <p>阅读页的条目和普通正文段落默认蒙雾，保留标题与编号。鼠标经过或键盘聚焦时揭开，触屏滚动停稳后揭开屏幕中间的内容。「全部展开 90 秒」可暂时揭开本节正文，也可提前恢复遮挡。卡片和个人索引沿用同样的揭雾方式。「外观」可切换自动、浅色、深色模式，并调整阅读字号。重点入口使用白底七彩边框，深色模式下的小型选中项也保持白底深色文字。</p>
-    <p>从书页打开个人索引，默认按整本书排列正文和习题，每页最多 4 张卡片。未设置掌握程度的条目默认为“不会”。标记和卡点保存在当前浏览器。</p>
+    <p>从书页打开个人索引，默认按整本书排列正文和习题，每页最多 4 张卡片。未设置掌握程度的条目默认为“不会”。掌握程度分为“不会、看懂标准解、推过、能回忆到、能速推”；在快速标记中，鼠标在等级按钮上停留约半秒会自动应用（向右移升级、向左移降级），点击立即生效。标记和卡点保存在当前浏览器。</p>
   </div>
 </div>
 
@@ -147,9 +151,9 @@
 <script src="assets/probability-network.js?v=chapter-reading-1"></script>
 <script src="assets/drawer.js"></script>
 <script src="assets/page-jump.js?v=chapter-reading-1"></script>
-<script src="assets/study-marks.js?v=entry-data-1"></script>
+<script src="assets/study-marks.js?v=study-level-track-1"></script>
 <script src="assets/study-timer.js"></script>
 <script src="assets/section-figures.js?v=8"></script>
-<script src="assets/app.js?v=section-gallery-6"></script>
+<script src="assets/app.js?v=chapter-copy-1"></script>
 </body>
 </html>

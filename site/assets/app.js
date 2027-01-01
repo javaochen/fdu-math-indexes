@@ -143,9 +143,32 @@
     return parts.filter(Boolean).join("\n\n");
   }
 
-  // 正文页“复制本小节”：正文 + 节级习题（仅该节有独立习题时追加，章级习题不并入）。
+  // 章正文页“复制本章”：章内正文 + 全章习题（各节习题与章末综合题，顺序同章习题页）。
+  async function chapterExerciseSrc(s) {
+    const chapter = (s.book.chapters || []).find((ch) => String(ch.no) === String(s.chapter));
+    if (!chapter) return "";
+    await ensureExercises(s.book.id);
+    const rows = chapterQuestions(s, chapter, EXERCISES.get(s.book.id) || {});
+    if (!rows.length) return "";
+    const parts = [`## ${s.title} · 习题`];
+    for (const { it } of rows) {
+      parts.push(itemHeadSrc(it));
+      parts.push(it.src || srcFromHtml(it.html));
+    }
+    return parts.join("\n\n");
+  }
+
+  // 正文页“复制本小节”：正文 + 节级习题（仅该节有独立习题时追加，章级习题不并入）；
+  // 章正文页则追加全章习题。
   async function sectionText(s) {
-    if (s.scope === "chapter") return s.parts.map(sectionSrc).join("\n\n");
+    if (s.scope === "chapter") {
+      const parts = s.parts.map(sectionSrc);
+      if (s.exerciseCount) {
+        const ex = await chapterExerciseSrc(s);
+        if (ex) parts.push(ex);
+      }
+      return parts.join("\n\n");
+    }
     let text = sectionSrc(s);
     if (exerciseInfo(s).status === "ready") {
       await ensureExercises(s.book.id);
@@ -1022,7 +1045,7 @@
     delete btn.dataset.copySection;
     delete btn.dataset.copyExercises;
     if (!kind) return;
-    const label = { section: "复制小节", chapterText: "复制章正文", chapter: "复制本章", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
+    const label = { section: "复制小节", chapterText: "复制本章", chapter: "复制本章习题", mixed: "复制综合", exercises: "复制习题", random: "复制本卷" }[kind];
     btn.textContent = label;
     btn.dataset.label = label;
     if (kind === "section" || kind === "chapterText") btn.dataset.copySection = "";

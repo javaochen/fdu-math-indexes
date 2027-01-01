@@ -6,8 +6,10 @@
   const priorities = { important: "重要", secondary: "次要" };
   const levels = {
     unknown: "不会",
-    unfamiliar: "不熟",
-    independent: "能默写",
+    seen: "看懂标准解",
+    derived: "推过",
+    recall: "能回忆到",
+    fluent: "能速推",
   };
   const intents = { wanted: "想做" };
   const markFields = { priority: priorities, intent: intents, level: levels };
@@ -24,6 +26,9 @@
   let quickAnchor = null;
   let quickPinned = false;
   let closeTimer;
+  let levelHoverTimer = null;
+  let levelHoverChoice = null;
+  const levelHoverDelay = 450;
   let mountedIndex;
   const indexPageSize = 4;
   const catalogues = new Map();
@@ -47,7 +52,9 @@
     const saved = new Map(JSON.parse(localStorage.getItem(storageKey) || "[]").filter(([key, record]) =>
       typeof key === "string" && key.includes("/") && record?.key === key && Array.isArray(record.blockers)));
     for (const record of saved.values()) {
-      if (record.level === "stuck" || record.level === "partial") record.level = "unfamiliar";
+      // 旧三档迁移：不会保持默认；不熟归入“看懂标准解”；能默写归入“能回忆到”。
+      if (record.level === "stuck" || record.level === "partial" || record.level === "unfamiliar") record.level = "seen";
+      else if (record.level === "independent") record.level = "recall";
     }
     return saved;
   }
@@ -180,8 +187,16 @@
     quick.style.top = Math.max(4, top) + "px";
   }
 
+  function cancelLevelHover() {
+    if (levelHoverTimer !== null) clearTimeout(levelHoverTimer);
+    levelHoverTimer = null;
+    if (levelHoverChoice) levelHoverChoice.removeAttribute("data-study-hover");
+    levelHoverChoice = null;
+  }
+
   function hideQuick(restoreFocus = false) {
     clearTimeout(closeTimer);
+    cancelLevelHover();
     if (!quickAnchor) return;
     const anchor = quickAnchor;
     quickAnchor = null;
@@ -194,6 +209,7 @@
 
   function showQuick(anchor, pinned = false) {
     clearTimeout(closeTimer);
+    cancelLevelHover();
     if (quickAnchor !== anchor) hideQuick();
     quickAnchor = anchor;
     quickPinned ||= pinned;
@@ -500,7 +516,7 @@
         <div class="study-fields">
           <label>重要性<select name="priority">${options(priorities, record?.priority, "未标记")}</select></label>
           <label>练习意向<select name="intent">${options(intents, record?.intent, "未标记")}</select></label>
-          <label>掌握程度<select name="level">${options({ unfamiliar: levels.unfamiliar, independent: levels.independent }, record?.level, levels.unknown)}</select></label>
+          <label>掌握程度<select name="level">${options({ seen: levels.seen, derived: levels.derived, recall: levels.recall, fluent: levels.fluent }, record?.level, levels.unknown)}</select></label>
         </div>
         <ul class="study-list">${(record?.blockers || []).map((blocker) => `<li><div>${itemLink(blocker)}</div>
           <button type="button" class="ghost-toggle" data-study-remove="${esc(blocker.key)}">移除卡点</button></li>`).join("")}</ul>
@@ -572,8 +588,7 @@
   new MutationObserver(() => {
     if (quickAnchor && !quickAnchor.isConnected) hideQuick();
   }).observe(view, { childList: true });
-  quick.addEventListener("click", (event) => {
-    const choice = event.target.closest("button");
+  function applyQuickChoice(choice) {
     if (!choice || !quickAnchor) return;
     const anchor = quickAnchor;
     const item = itemFromButton(anchor);
@@ -592,6 +607,36 @@
       renderEditor(item);
       open(anchor);
     }
+  }
+  quick.addEventListener("click", (event) => {
+    const choice = event.target.closest("button");
+    if (!choice || !quickAnchor) return;
+    cancelLevelHover();
+    applyQuickChoice(choice);
+  });
+  quick.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse" || !quickAnchor) return;
+    const choice = event.target.closest?.('[data-study-field="level"]');
+    if (!choice || !quick.contains(choice) || choice === levelHoverChoice) return;
+    cancelLevelHover();
+    levelHoverChoice = choice;
+    choice.setAttribute("data-study-hover", "");
+    levelHoverTimer = setTimeout(() => {
+      const current = levelHoverChoice;
+      levelHoverTimer = null;
+      cancelLevelHover();
+      if (!quickAnchor || current !== choice) return;
+      if (levelOf(records.get(quickAnchor.dataset.studyKey)) === choice.dataset.studyValue) return;
+      applyQuickChoice(choice);
+    }, levelHoverDelay);
+  });
+  quick.addEventListener("pointerout", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const choice = event.target.closest?.('[data-study-field="level"]');
+    if (choice && !(event.relatedTarget && choice.contains?.(event.relatedTarget))) cancelLevelHover();
+  });
+  quick.addEventListener("pointerleave", () => {
+    if (levelHoverChoice) cancelLevelHover();
   });
   view.addEventListener("click", (event) => {
     const button = event.target.closest("[data-study-key]");

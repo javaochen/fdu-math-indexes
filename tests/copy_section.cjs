@@ -349,7 +349,7 @@ async function main() {
   assert.equal(topExApp.clipboard.at(-1), expectedExerciseSrc(dense, denseEx));
 
   const topChApp = await start({ hash: "#/gailv/chapter-4/exercises" });
-  assert.equal(topChApp.element("#copy-btn").textContent, "复制本章");
+  assert.equal(topChApp.element("#copy-btn").textContent, "复制本章习题");
 
   // Chapter-level exercise books: a section copy must not append the whole chapter's questions.
   const gailvSec = findSection(gailv, "7.3");
@@ -391,6 +391,20 @@ async function main() {
   assert.ok(chCopied.startsWith(`## 第4章 ${ch4.title} · 习题\n\n`));
   assert.equal((chCopied.match(/### /g) || []).length, allQuestions.length,
     "Chapter copy includes section and comprehensive exercises in printed order");
+
+  // Chapter body page: copy the whole chapter, including text and every exercise.
+  const chapterBodyApp = await start({ hash: "#/gailv/chapter-4" });
+  assert.equal(chapterBodyApp.element("#copy-btn").textContent, "复制本章");
+  await chapterBodyApp.copyCommand();
+  const chapterBodyExpected = [
+    ...ch4.sections.map((part) => expectedStatements(part)),
+    expectedExerciseSrc(chapterSection, { items: allQuestions }),
+  ].join("\n\n");
+  assert.equal(chapterBodyApp.clipboard.at(-1), chapterBodyExpected);
+  const chapterBodyExercises = chapterBodyExpected.slice(chapterBodyExpected.indexOf(`## 第4章 ${ch4.title} · 习题`));
+  assert.equal((chapterBodyExercises.match(/### /g) || []).length, allQuestions.length,
+    "Chapter body copy includes every exercise of the chapter");
+  assert.ok(!chapterBodyApp.requests.includes("data/fanhan-exercises.json"));
 
   // No copy button when there is nothing to copy.
   const noneExApp = await start({ hash: "#/fanhan/A/exercises" });
