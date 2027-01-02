@@ -1519,7 +1519,10 @@ body.network-home { background: #f5f2e9; }
 }
 
 /* 全书快速自测 */
-.selftest { max-width: 960px; margin: 0 auto; }
+.selftest { max-width: none; margin: 0 auto; }
+@media (min-width: 861px) {
+  #view:has(> .selftest) { max-width: 1240px; }
+}
 .selftest-nav { margin-top: 10px; }
 .selftest-nav .chip em { font-style: normal; margin-left: 4px; opacity: .65; font-variant-numeric: tabular-nums; }
 .selftest-block { margin: 0 0 30px; scroll-margin-top: 12px; }
@@ -1527,7 +1530,7 @@ body.network-home { background: #f5f2e9; }
   font-family: var(--serif); font-size: clamp(20px, 3vw, 26px);
   margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
 }
-.selftest-chapters { display: grid; gap: 12px; }
+.selftest-chapters { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
 .selftest-chapter {
   border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
   background: var(--panel);
