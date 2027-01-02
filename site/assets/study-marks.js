@@ -16,6 +16,23 @@
   const $ = (id) => document.getElementById(id);
   const esc = (text) => String(text).replace(/[&<>"]/g, (char) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
+  function copyText(text, button) {
+    const done = () => {
+      const old = button.textContent;
+      button.textContent = "已复制";
+      button.classList.add("copied");
+      setTimeout(() => { button.textContent = old; button.classList.remove("copied"); }, 1400);
+    };
+    const fallback = () => {
+      const area = document.createElement("textarea");
+      area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      try { document.execCommand("copy"); done(); } catch (_) { /* 保留文字 */ }
+      area.remove();
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+    else fallback();
+  }
   const trigger = $("study-index-btn");
   const dialog = $("study-dialog");
   const content = $("study-content");
@@ -265,6 +282,15 @@
   }
 
   async function paintIndex(state) {
+    state.viewButtons?.forEach((button) => {
+      const on = button.dataset.indexView === state.view;
+      button.classList.toggle("active", on);
+      button.setAttribute("aria-pressed", String(on));
+    });
+    if (state.view === "groups") return paintGroups(state);
+    if (state.nav) state.nav.hidden = false;
+    state.cards.classList.remove("groups-mode");
+    state.groupView = null;
     const request = ++state.request;
     const isCurrent = () => state.panel.isConnected && request === state.request;
     const { fields, cards, status, prev, next } = state;
@@ -307,6 +333,7 @@
         && matchesTags(records.get(key), { priority, intent, level });
     });
     const pages = Math.ceil(matches.length / indexPageSize);
+    state.matches = matches;
     state.page = Math.max(0, Math.min(state.page, pages - 1));
     prev.disabled = state.page === 0;
     next.disabled = state.page + 1 >= pages;
@@ -346,6 +373,107 @@
     state.onPage?.(state.keys);
   }
 
+  async function paintGroups(state) {
+    const { fields, cards, status } = state;
+    const { book, range, kind, priority, intent, level } = Object.fromEntries(new FormData(fields));
+    state.book = book;
+    state.onBook?.(book);
+    state.dirty = false;
+    state.matches = [];
+    state.keys = [];
+    state.groupView = null;
+    if (state.nav) state.nav.hidden = true;
+    cards.classList.add("groups-mode");
+    const request = ++state.request;
+    const current = () => state.panel.isConnected && request === state.request && state.view === "groups";
+    if (!book) {
+      status.textContent = "选择具体书籍查看题组";
+      cards.innerHTML = '<p class="empty">题组按书组织，请先选择一本书。</p>';
+      state.onPage?.([]);
+      return;
+    }
+    if (!state.loadGroups) {
+      status.textContent = "无法加载题组";
+      cards.innerHTML = "";
+      return;
+    }
+    status.textContent = "正在加载题组…";
+    cards.innerHTML = "";
+    if (!state.groups.has(book)) {
+      try { state.groups.set(book, await state.loadGroups(book)); }
+      catch (_) { state.groups.set(book, null); }
+    }
+    if (!current()) return;
+    const data = state.groups.get(book);
+    if (!data || !Array.isArray(data.groups) || !data.groups.length) {
+      status.textContent = "本书暂无题组";
+      cards.innerHTML = '<p class="empty">这本书还没有题组，可在 content/&lt;书&gt;/_groups.md 添加。</p>';
+      state.onPage?.([]);
+      return;
+    }
+    const filtered = data.groups.map((group) => {
+      const items = (group.items || []).filter((item) => {
+        if (range && !itemRanges(item.key).includes(`${book}/${range}`)) return false;
+        if (kind && (kind === "exercises") !== (item.kind === "exercise")) return false;
+        return matchesTags(records.get(item.key), { priority, intent, level });
+      });
+      return { ...group, items };
+    }).filter((group) => group.items.length);
+    if (!filtered.length) {
+      status.textContent = "没有符合筛选的题组";
+      cards.innerHTML = '<p class="empty">没有符合当前筛选的题组条目。</p>';
+      state.onPage?.([]);
+      return;
+    }
+    const nodes = [];
+    const groupMap = new Map();
+    const categoryMap = new Map();
+    let groupSeq = 0;
+    let categorySeq = 0;
+    for (const group of filtered) {
+      const entry = { id: `qg-${groupSeq++}`, title: group.title, items: group.items };
+      groupMap.set(entry.id, entry);
+      if (!group.category) {
+        nodes.push({ kind: "group", group: entry });
+        continue;
+      }
+      let category = categoryMap.get(group.category);
+      if (!category) {
+        category = { kind: "category", id: `qc-${categorySeq++}`, title: group.category, groups: [] };
+        categoryMap.set(group.category, category);
+        nodes.push(category);
+      }
+      category.groups.push(entry);
+    }
+    state.groupView = {
+      groups: groupMap,
+      categories: new Map(nodes.filter((node) => node.kind === "category").map((node) => [node.id, node])),
+    };
+    state.matches = filtered.flatMap((group) => group.items.map((item) => ({ key: item.key, item })));
+    const totalItems = filtered.reduce((sum, group) => sum + group.items.length, 0);
+    status.textContent = `${filtered.length} 组 · ${totalItems} 条`;
+    const groupHtml = (entry) => `<article class="study-qgroup">
+        <header class="study-qgroup-head">
+          <h3>${esc(entry.title)} <small>${entry.items.length} 条</small></h3>
+          <button type="button" class="ghost-toggle" data-copy-group="${entry.id}">复制整组</button>
+        </header>
+        <ol class="study-qgroup-items">${entry.items.map((item) => {
+          const label = [item.type, item.number, item.title].filter(Boolean).join(" ");
+          const page = item.page ? `<span class="study-qitem-page">@${esc(item.page)}</span>` : "";
+          return `<li><a href="${esc(itemHref(item.key))}">${esc(label)}</a>${page}${button(item.key, item, false)}</li>`;
+        }).join("")}</ol>
+      </article>`;
+    cards.innerHTML = `<div class="study-groups">${nodes.map((node) => node.kind === "group" ? groupHtml(node.group) :
+      `<section class="study-group-category">
+        <header class="study-group-category-head">
+          <h2>${esc(node.title)}</h2>
+          <button type="button" class="ghost-toggle" data-copy-group-category="${node.id}">复制整类</button>
+        </header>
+        <div class="study-group-list">${node.groups.map(groupHtml).join("")}</div>
+      </section>`).join("")}</div>`;
+    state.onPage?.([]);
+  }
+
   function recordLabel(row) {
     return row.label || [row.item?.type, row.item?.number, row.item?.title].filter(Boolean).join(" ") || row.key.split("/").at(-1);
   }
@@ -365,7 +493,7 @@
     paintIndex(state);
   }
 
-  function mountIndex({ book, range, back, load, card, rendered, onBook, onPage }) {
+  function mountIndex({ book, range, back, load, loadGroups, card, rendered, onBook, onPage }) {
     hideQuick();
     const meta = bookDetails.find((item) => item.id === book)
       || (!records.size ? bookDetails.find((item) => item.count) : null);
@@ -375,7 +503,14 @@
         <a class="ghost-toggle" href="${esc(back)}">返回上一页</a>
         <button class="ghost-toggle" type="button" data-index-batch>批量管理</button>
       </header>
-      <form class="study-index-filters">
+      <div class="study-index-toolbar">
+        <span class="study-index-filter-label">筛选</span>
+        <div class="study-index-views" role="group" aria-label="查看方式">
+          <button class="ghost-toggle active" type="button" data-index-view="items" aria-pressed="true">条目</button>
+          <button class="ghost-toggle" type="button" data-index-view="groups" aria-pressed="false">题组</button>
+        </div>
+      </div>
+      <form class="study-index-filters" aria-label="筛选">
         <label>书籍<select name="book">${options(Object.fromEntries(books), meta?.id, "全部书籍 · 已标记")}</select></label>
         <label>章、节<select name="range">${options(ranges, range, "全部章、节")}</select></label>
         <label>内容<select name="kind">${options({ text: "正文", exercises: "习题" }, "", "全部内容")}</select></label>
@@ -392,12 +527,15 @@
     </section>`;
     const panel = view.firstElementChild;
     const state = mountedIndex = {
-      panel, load, card, rendered, onBook, onPage, book: meta?.id, page: 0, request: 0, keys: [],
+      panel, load, loadGroups, card, rendered, onBook, onPage, book: meta?.id, page: 0, request: 0, keys: [],
+      matches: [], view: "items", groups: new Map(), groupView: null,
       fields: panel.querySelector("form"),
       status: panel.querySelector("[role=status]"),
+      nav: panel.querySelector(".study-index-nav"),
       prev: panel.querySelector("[data-index-prev]"),
       next: panel.querySelector("[data-index-next]"),
       cards: panel.querySelector(".study-index-cards"),
+      viewButtons: [...panel.querySelectorAll("[data-index-view]")],
     };
     const { fields } = state;
     fields.elements.range.disabled = !meta;
@@ -413,7 +551,33 @@
     });
     state.prev.addEventListener("click", () => turnPage(-1));
     state.next.addEventListener("click", () => turnPage(1));
-    state.cards.addEventListener("click", (event) => {
+    panel.addEventListener("click", (event) => {
+      const viewButton = event.target.closest("[data-index-view]");
+      if (viewButton) {
+        const nextView = viewButton.dataset.indexView === "groups" ? "groups" : "items";
+        if (state.view !== nextView) {
+          state.view = nextView;
+          state.page = 0;
+          paintIndex(state);
+        }
+        return;
+      }
+      const copyGroup = event.target.closest("[data-copy-group]");
+      if (copyGroup) {
+        const entry = state.groupView?.groups.get(copyGroup.dataset.copyGroup);
+        if (entry) copyText(`## ${entry.title}\n\n${entry.items.map((item) => item.source).join("\n\n")}`, copyGroup);
+        return;
+      }
+      const copyCategory = event.target.closest("[data-copy-group-category]");
+      if (copyCategory) {
+        const node = state.groupView?.categories.get(copyCategory.dataset.copyGroupCategory);
+        if (node) {
+          const text = `# ${node.title}\n\n${node.groups.map((group) =>
+            `## ${group.title}\n\n${group.items.map((item) => item.source).join("\n\n")}`).join("\n\n")}`;
+          copyText(text, copyCategory);
+        }
+        return;
+      }
       if (event.target.closest("[data-index-retry]")) paintIndex(state);
     });
     const batch = panel.querySelector("[data-index-batch]");
@@ -428,9 +592,15 @@
 
   function indexItems() {
     if (scope === "saved") return [...records.values()];
-    return [...document.querySelectorAll("#view [data-study-key]")].map((button) => {
-      const item = itemFromButton(button);
-      return records.get(item.key) || { ...item, priority: "", level: "", blockers: [] };
+    const rows = mountedIndex?.matches || [];
+    return rows.map((row) => {
+      const saved = records.get(row.key);
+      if (saved) return saved;
+      const item = row.item || {};
+      return {
+        key: row.key, label: recordLabel(row), page: item.page ? String(item.page) : "",
+        priority: "", intent: "", level: "", blockers: [],
+      };
     });
   }
 
@@ -452,8 +622,8 @@
       .map(({ blocker, related }) => `<li>${itemLink(blocker)}
         <small>关联 ${related.length} 条</small><ul>${related.map((item) =>
           `<li>${itemLink(item)}</li>`).join("")}</ul></li>`).join("");
-    const empty = scope === "page" ? "本页没有符合筛选的条目。"
-      : records.size ? "当前没有匹配的记录。" : "可切到“本页条目”批量添加标记。";
+    const empty = scope === "page" ? "当前筛选结果中没有符合筛选的条目。"
+      : records.size ? "当前没有匹配的记录。" : "可切到“当前筛选结果”批量添加标记。";
     $("study-results").innerHTML = `<p role="status">${matches.length} 条${scope === "page" ? "条目" : "记录"}</p>
       ${groupedHtml ? `<details class="study-group"><summary>按卡点查看（${grouped.size} 处）</summary><ul>${groupedHtml}</ul></details>` : ""}
       ${matches.length ? `<form id="study-batch">
@@ -493,7 +663,7 @@
     $("study-title").textContent = "批量管理";
     content.innerHTML = `${warning()}<div class="study-scopes" role="group" aria-label="条目范围">
       <button type="button" class="ghost-toggle${scope === "saved" ? " active" : ""}" data-study-scope="saved" aria-pressed="${scope === "saved"}">已标记</button>
-      <button type="button" class="ghost-toggle${scope === "page" ? " active" : ""}" data-study-scope="page" aria-pressed="${scope === "page"}">本页条目</button>
+      <button type="button" class="ghost-toggle${scope === "page" ? " active" : ""}" data-study-scope="page" aria-pressed="${scope === "page"}">当前筛选结果</button>
     </div><div class="study-fields">
       ${scope === "saved" ? `
       <label>书籍<select data-study-filter="book">${options(Object.fromEntries(books), filters.book, "全部书籍")}</select></label>

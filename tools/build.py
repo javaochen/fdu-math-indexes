@@ -156,6 +156,127 @@ def sort_key(section_id: str) -> list[int]:
     return [int(x) for x in re.findall(r"\d+", section_id)] or [0]
 
 
+def md_item_head(it: dict) -> str:
+    h = f"### {it['type']}"
+    if it.get("number"):
+        h += f" {it['number']}"
+    if it.get("title"):
+        h += f" ({it['title']})"
+    if it.get("page"):
+        h += f" @{it['page']}"
+    return h
+
+
+def load_groups(text: str, book: dict, exercises_data: dict, problems: list[str]) -> dict | None:
+    """解析 _groups.md：## 大类 / ### 子组 / - 引用；或 ## 独立组 / - 引用（无大类）。"""
+    sections = {}
+    for ch in book["chapters"]:
+        for sec in ch["sections"]:
+            sections[sec["id"]] = sec
+    ex_sections = exercises_data.get("sections", {}) if exercises_data else {}
+    groups: list[dict] = []
+    category = ""
+    pending = None
+    group = None
+
+    def resolve(raw: str) -> dict | None:
+        m = re.match(r"^(正文|习题)\s+(\S+)\s+(.+)$", raw.strip())
+        if not m:
+            problems.append(f"{book['id']} 题组：无法解析引用「{raw}」")
+            return None
+        kind, sec_id, rest = m.groups()
+        if kind == "正文":
+            sec = sections.get(sec_id)
+            if not sec:
+                problems.append(f"{book['id']} 题组：未知节 {sec_id}（{raw}）")
+                return None
+            parts = rest.split(None, 1)
+            if len(parts) != 2:
+                problems.append(f"{book['id']} 题组：正文引用缺类型或编号/标题（{raw}）")
+                return None
+            typ, ident = parts
+            ident = ident.strip()
+            matches = [it for it in sec["items"]
+                       if it["type"] == typ and (it.get("number") == ident or it.get("title") == ident)]
+            if len(matches) != 1:
+                problems.append(f"{book['id']} 题组：{sec_id} {typ}「{ident}」匹配到 {len(matches)} 条（{raw}）")
+                return None
+            it = matches[0]
+            body = it.get("src") or src_from_html(it["html"])
+        else:
+            record = ex_sections.get(sec_id)
+            if not record:
+                problems.append(f"{book['id']} 题组：未知习题节 {sec_id}（{raw}）")
+                return None
+            ident = rest.strip()
+            matches = [it for it in record.get("items", []) if str(it.get("number")) == ident]
+            if not matches:
+                matches = [it for it in record.get("items", []) if str(it.get("number")).rstrip("*") == ident.rstrip("*")]
+            if len(matches) != 1:
+                problems.append(f"{book['id']} 题组：习题 {sec_id} {ident} 匹配到 {len(matches)} 条（{raw}）")
+                return None
+            it = matches[0]
+            typ = it.get("type", "习题")
+            body = it.get("src") or src_from_html(it["html"])
+        return {
+            "key": f"{book['id']}/{sec_id}/{('exercises/' if kind == '习题' else '')}{it['anchor']}",
+            "kind": "exercise" if kind == "习题" else "text",
+            "type": typ,
+            "number": it.get("number", ""),
+            "title": it.get("title", ""),
+            "page": str(it.get("page", "")),
+            "source": md_item_head(it) + "\n\n" + body,
+        }
+
+    def start_group(title: str, cat: str) -> dict:
+        item = {"category": cat, "title": title, "items": []}
+        groups.append(item)
+        return item
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("# "):
+            continue
+        if line.startswith("## "):
+            if pending is not None:
+                problems.append(f"{book['id']} 题组：大类或组「{pending}」为空")
+            pending = line[3:].strip()
+            category = ""
+            group = None
+        elif line.startswith("### "):
+            if pending is not None:
+                category = pending
+                pending = None
+            if not category:
+                problems.append(f"{book['id']} 题组：子组「{line[4:].strip()}」缺少 ## 大类")
+                group = None
+            else:
+                group = start_group(line[4:].strip(), category)
+        elif line.startswith("- "):
+            if pending is not None:
+                category = ""
+                group = start_group(pending, "")
+                pending = None
+            if group is None:
+                problems.append(f"{book['id']} 题组：条目「{line[:40]}」不在组中")
+                continue
+            item = resolve(line[2:])
+            if item:
+                group["items"].append(item)
+        else:
+            problems.append(f"{book['id']} 题组：无法解析行「{line[:60]}」")
+    if pending is not None:
+        problems.append(f"{book['id']} 题组：大类或组「{pending}」为空")
+    if not groups:
+        problems.append(f"{book['id']} 题组：没有 ## 大类或独立组")
+        return None
+    for grp in groups:
+        if not grp["items"]:
+            label = f"{grp['category']} / {grp['title']}" if grp["category"] else grp["title"]
+            problems.append(f"{book['id']} 题组：「{label}」没有条目")
+    return {"id": book["id"], "groups": groups}
+
+
 def load_selftest(book_dir: Path, book_id: str, problems: list[str]) -> dict | None:
     """快速自测：## 板块标题，### 章标题（第N章 章名），章下段落压缩为 html。"""
     path = book_dir / "_selftest.md"
@@ -235,6 +356,9 @@ def load_book(book_dir: Path, problems: list[str]) -> dict | None:
     selftest = load_selftest(book_dir, book["id"], problems)
     if selftest:
         book["selftest"] = selftest
+    groups_path = book_dir / "_groups.md"
+    if groups_path.exists():
+        book["_groups_text"] = groups_path.read_text(encoding="utf-8")
 
     files = [p for p in sorted(book_dir.glob("*.md")) if not p.name.startswith("_")]
     if not files:
@@ -501,6 +625,11 @@ def main() -> int:
                         and (record is None or record.get("status") != "ready")):
                     s["exercises"]["chapter_id"] = chapter_id
 
+    group_books = {}
+    for b in books:
+        if "_groups_text" in b:
+            group_books[b["id"]] = load_groups(b["_groups_text"], b, exercise_books.get(b["id"]), problems)
+
     seen: dict[str, str] = {}
     total = 0
     for b in books:
@@ -557,6 +686,11 @@ def main() -> int:
             write_json(DATA / f"{b['id']}-selftest.json", selftest)
         else:
             (DATA / f"{b['id']}-selftest.json").unlink(missing_ok=True)
+        groups = group_books.get(b["id"])
+        if groups:
+            write_json(DATA / f"{b['id']}-groups.json", groups)
+        else:
+            (DATA / f"{b['id']}-groups.json").unlink(missing_ok=True)
         ex_data = exercise_books[b["id"]]
         if ex_data is not None:
             write_json(DATA / f"{b['id']}-exercises.json", ex_data)
@@ -574,7 +708,7 @@ def main() -> int:
             "id": b["id"], "title": b["title"], "short": b["short"], "author": b["author"],
         "author_img": b["author_img"],
             "note": b["note"], "order": b["order"], "count": count, "chapters": chapters_meta,
-            "size": size, "selftest": bool(selftest),
+            "size": size, "selftest": bool(selftest), "groups": bool(groups),
             "exercise_count": sum(record["count"] for record in ex_data["sections"].values()) if ex_data else 0,
         })
 

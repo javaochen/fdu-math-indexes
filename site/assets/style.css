@@ -282,6 +282,37 @@ body.network-home::before { display: none; }
 .study-card-meta a { color: var(--accent); }
 .study-tags { gap: 4px; }
 .study-tags span { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); }
+.study-index-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 8px; }
+.study-index-filter-label { color: var(--muted); font: 600 12px var(--sans); letter-spacing: .08em; }
+.study-index-views { display: inline-flex; gap: 4px; }
+.study-index-views .ghost-toggle { padding: 4px 10px; font-size: 12.5px; }
+.study-index-views .ghost-toggle.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.study-index-cards.groups-mode { display: block; }
+.study-groups {
+  display: grid; gap: 14px; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+}
+.study-group-category { grid-column: 1 / -1; display: grid; gap: 8px; }
+.study-group-category-head { display: flex; align-items: center; gap: 8px; }
+.study-group-category-head h2 { margin: 0 auto 0 0; font-family: var(--serif); font-size: 20px; }
+.study-group-list {
+  display: grid; gap: 10px; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+}
+.study-qgroup {
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  background: var(--panel); min-width: 0;
+}
+.study-qgroup-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.study-qgroup-head h3 { margin: 0 auto 0 0; font-family: var(--serif); font-size: 15px; line-height: 1.3; }
+.study-qgroup-head h3 small { color: var(--muted); font: 400 11.5px var(--sans); margin-left: 4px; }
+.study-qgroup-items { margin: 0; padding-left: 1.35em; display: grid; gap: 4px; font: 13px/1.55 var(--sans); }
+.study-qgroup-items li { min-width: 0; }
+.study-qgroup-items a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.study-qgroup-items a:hover { text-decoration: underline; }
+.study-qitem-page { color: var(--muted); font-size: 11px; margin-left: 5px; }
+.study-qgroup-items .study-mark-controls { margin-left: 4px; display: inline-flex; }
+.study-qgroup-items .study-mark { min-height: 0; padding: 1px 6px; font-size: 11.5px; }
 @media (max-width: 600px) {
   .study-index-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

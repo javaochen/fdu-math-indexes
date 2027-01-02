@@ -80,5 +80,40 @@ class SelftestTest(unittest.TestCase):
             self.assertTrue(any("多余提示" in p for p in problems))
 
 
+class GroupsTest(unittest.TestCase):
+    def test_flat_and_categorical_groups(self):
+        book = {"id": "sample", "chapters": [{"no": "1", "title": "章", "sections": [{
+            "id": "1.1", "items": [
+                {"type": "定义", "number": "", "title": "集合", "page": 2,
+                 "anchor": "定义-集合", "html": "<p>集合的定义。</p>"},
+            ],
+        }]}]}
+        exercises = {"sections": {"1.1": {"items": [
+            {"type": "习题", "number": "1", "title": "", "page": 3,
+             "anchor": "习题-1", "src": "证明结论。", "html": "<p>证明结论。</p>"},
+        ]}}}
+        text = (
+            "## 独立组\n\n"
+            "- 正文 1.1 定义 集合\n"
+            "- 习题 1.1 1\n\n"
+            "## 大类\n\n"
+            "### 子组\n\n"
+            "- 习题 1.1 1\n"
+        )
+        problems = []
+        data = build.load_groups(text, book, exercises, problems)
+        self.assertEqual(problems, [])
+        self.assertEqual(len(data["groups"]), 2)
+        flat, nested = data["groups"]
+        self.assertEqual(flat["category"], "")
+        self.assertEqual(flat["title"], "独立组")
+        self.assertEqual(len(flat["items"]), 2)
+        self.assertTrue(flat["items"][0]["source"].startswith("### 定义 (集合) @2\n\n"))
+        self.assertIn("证明结论。", flat["items"][1]["source"])
+        self.assertEqual(nested["category"], "大类")
+        self.assertEqual(nested["title"], "子组")
+        self.assertEqual(nested["items"][0]["key"], "sample/1.1/exercises/习题-1")
+
+
 if __name__ == "__main__":
     unittest.main()

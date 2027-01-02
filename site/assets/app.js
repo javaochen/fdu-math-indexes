@@ -588,6 +588,19 @@
     return loaded;
   }
 
+  const GROUP_LOADS = new Map();
+  function loadBookGroups(id) {
+    if (GROUP_LOADS.has(id)) return GROUP_LOADS.get(id);
+    const request = (async () => {
+      const res = await fetch(`data/${encodeURIComponent(id)}-groups.json`, { cache: "no-cache" });
+      if (!res.ok) return null;
+      return res.json();
+    })();
+    GROUP_LOADS.set(id, request);
+    request.catch(() => GROUP_LOADS.delete(id));
+    return request;
+  }
+
   async function loadSearchBook(id) {
     if (SEARCH_PARTS.has(id)) return SEARCH_PARTS.get(id);
     const res = await fetch(`data/search/${id}.json`);
@@ -2951,6 +2964,7 @@
       const [, book, range] = raw.split("/").map(decodeURIComponent);
       await window.StudyMarks.mountIndex({
         book, range, back: indexBack, load: loadStudyCatalogue, card: studyCard,
+        loadGroups: loadBookGroups,
         rendered: () => typesetLazy($("#view"), ".item", scheduleFogAtlas),
         onBook: id => {
           if (token === loadToken) updateDataLink(id);
